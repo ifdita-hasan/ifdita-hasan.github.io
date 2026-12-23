@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-009 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-004.html">&larr; PB-Basic-004</a> &nbsp;|&nbsp; <a href="PB-Basic-021.html">PB-Basic-021 &rarr;</a></div>
+<h1>PB-Basic-009 <span class="note">(IMO-easy, Combinatorics)</span></h1>
+<p class="note">Source: (Modified) ELMO 2013 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (3)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-009</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Combinatorics</td></tr>
+    <tr><th>Source</th><td>(Modified) ELMO 2013</td></tr>
+    <tr><th>Confirmed in</th><td>Round 2 (arm: <code>retry</code>, internal attempt ID: <code>retry.s9.0.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution is as follows:</p>
+<ol>
+<li><strong>Reduction / Centering:</strong> The proposed solution correctly centers the variables by defining $x_i = a_i - m$, ensuring $\sum x_i = 0$ and translating the condition to $x_i + x_j + x_k \ge 0$.</li>
+<li><strong>Lower Bound Proof via Averaging/Probabilistic Method:</strong></li>
+</ol>
+<ul>
+<li>The student considers a random cyclic permutation $\pi$ and the 18 cyclic consecutive triples $S_t$.</li>
+<li>These 18 triples partition into 3 families of 6 disjoint triples, each summing to $\sum_{i=1}^{18} x_i = 0$.</li>
+<li>By the pigeonhole principle, each family contains at least one non-negative sum, establishing that $N(\pi) \ge 3$ for every permutation $\pi$.</li>
+<li>The probability that any fixed triple appears consecutively in a random permutation is correctly calculated as $\frac{3}{136}$.</li>
+<li>Linearity of expectation gives $\mathbb{E}[N] = \frac{3}{136}A$. Since $N(\pi) \ge 3$ always, $\mathbb{E}[N] \ge 3 \implies A \ge 136$.</li>
+</ul>
+<ol start="3">
+<li><strong>Construction / Attainability:</strong></li>
+</ol>
+<ul>
+<li>The student provides the correct extremal configuration (e.g., $m+17t$ and 17 copies of $m-t$ for $t &gt; 0$) and explicitly verifies that exactly $\binom{17}{2} = 136$ triples have sum $\ge 3m$.</li>
+</ul>
+<p>The proof is completely rigorous, elegant, and correct in every detail.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Let $a_1,a_2,...,a_{18}$ be 18 real numbers, not necessarily distinct, with average $m$. Let $A$ denote the number of triples $1 \le i &lt; j &lt; k \le 18$ for which $a_i + a_j + a_k \ge 3m$. What is the minimum possible value of $A$?</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+x_i:=a_i-m\qquad(i=1,\dots ,18).
+\]
+
+Then  
+
+\[
+\sum_{i=1}^{18}x_i=0 ,\qquad 
+\{i,j,k\}\text{ contributes to }A\iff x_i+x_j+x_k\ge0 .\tag{1}
+\]
+
+--------------------------------------------------------------------
+### 1.  A random permutation and the expected number of non‑negative
+consecutive triples  
+
+Fix a permutation \(\pi\) of \(\{1,\dots ,18\}\) and write  
+
+\[
+y_t:=x_{\pi(t)}\qquad(t=1,\dots ,18),\qquad   
+y_{19}=y_1,\;y_{20}=y_2 .
+\]
+
+For each \(t\) set  
+
+\[
+S_t:=y_t+y_{t+1}+y_{t+2}\qquad(t=1,\dots ,18).
+\]
+
+Each \(x_i\) occurs in exactly three of the sums \(\{S_t\}\); therefore  
+
+\[
+\sum_{t=1}^{18}S_t=3\sum_{i=1}^{18}x_i=0 .\tag{2}
+\]
+
+The 18 triples \((\pi(t),\pi(t+1),\pi(t+2))\) can be divided into three
+families  
+
+\[
+\mathcal F_r=\{S_r,S_{r+3},S_{r+6},S_{r+9},S_{r+12},S_{r+15}\},
+\qquad r=1,2,3 .
+\]
+
+In each family the six triples are pairwise disjoint and together contain
+every index exactly once; consequently, by (2),
+
+\[
+\sum_{S\in\mathcal F_r}S=0\qquad(r=1,2,3). \tag{3}
+\]
+
+Hence each family must contain at least one non‑negative sum; otherwise
+(3) would give a negative total.  Let  
+
+\[
+N(\pi):=\#\{t\in\{1,\dots ,18\}:S_t\ge0\}.
+\]
+
+From the discussion we obtain  
+
+\[
+N(\pi)\ge3\qquad\text{for every permutation }\pi . \tag{4}
+\]
+
+--------------------------------------------------------------------
+### 2.  Relating the expectation of \(N\) to the quantity \(A\)
+
+Choose a permutation \(\pi\) uniformly at random.
+For a fixed unordered triple \(T=\{i,j,k\}\) define  
+
+\[
+\mathbf 1_T(\pi)=
+\begin{cases}
+1,&amp;\text{if the three elements of }T\text{ appear consecutively (cyclically) in }\pi,\\
+0,&amp;\text{otherwise.}
+\end{cases}
+\]
+
+The probability that a given unordered triple appears as a consecutive
+block is  
+
+\[
+\Pr\bigl(\mathbf 1_T=1\bigr)=\frac{18\cdot3!}{18\cdot17\cdot16}
+       =\frac{3}{136}. \tag{5}
+\]
+
+Indeed we may choose the starting position of the block (18 choices),
+the internal order of the three elements ( \(3!\) choices), and then
+permute the remaining \(15\) elements arbitrarily.
+
+Write  
+
+\[
+I_T(\pi)=\mathbf 1_T(\pi)\,\mathbf 1_{\{x_i+x_j+x_k\ge0\}} .
+\]
+
+Because \(N(\pi)\) counts exactly those consecutive triples whose sum is
+non‑negative, we have  
+
+\[
+N(\pi)=\sum_{|T|=3} I_T(\pi).
+\]
+
+Taking expectation and using (5),
+
+\[
+\mathbb E[N]
+   =\sum_{|T|=3}\mathbf 1_{\{x_i+x_j+x_k\ge0\}}\,
+      \mathbb E[\mathbf 1_T]
+   =\frac{3}{136}\,
+      \#\{T:\;x_i+x_j+x_k\ge0\}
+   =\frac{3}{136}\,A .\tag{6}
+\]
+
+--------------------------------------------------------------------
+### 3.  The lower bound for \(A\)
+
+From (4) we have \(N(\pi)\ge3\) for every \(\pi\); consequently
+\(\mathbb E[N]\ge3\).  Substituting this into (6) yields  
+
+\[
+\frac{3}{136}\,A\ge3\qquad\Longrightarrow\qquad A\ge136 .
+\]
+
+--------------------------------------------------------------------
+### 4.  Attaining the bound  
+
+Let \(t&gt;0\) and put  
+
+\[
+a_1=m+17t,\qquad a_2=a_3=\dots =a_{18}=m-t .
+\]
+
+Then  
+
+\[
+x_1:=a_1-m=17t,\qquad x_2=\dots =x_{18}= -t,
+\]
+so \(\sum x_i=0\).
+If a triple contains \(a_1\) its sum is  
+
+\[
+(m+17t)+(m-t)+(m-t)=3m+15t&gt;3m .
+\]
+
+If a triple consists only of the remaining \(17\) numbers its sum is  
+
+\[
+3(m-t)=3m-3t&lt;3m .
+\]
+
+Thus the only triples that satisfy the required inequality are those
+that contain \(a_1\); there are exactly  
+
+\[
+\binom{17}{2}=136
+\]
+
+of them.  Hence \(A=136\) is achievable.
+
+--------------------------------------------------------------------
+### 5.  Conclusion  
+
+For any real numbers \(a_1,\dots ,a_{18}\) with average \(m\),
+
+\[
+A\ge 136,
+\]
+
+and the bound is best possible.  Consequently the minimum possible value
+of \(A\) is  
+
+\[
+\boxed{136}.
+\]
+
+(One extremal configuration is \((a_1,\dots ,a_{18})=(m+17t,m-t,\dots,
+m-t)\) with any \(t&gt;0\); any arrangement that, after centering,
+has exactly one positive entry and the remaining \(17\) entries non‑positive
+(and not three of them equal to zero) also yields \(A=136\).)  
+\(\square\)" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+x_i:=a_i-m\qquad(i=1,\dots ,18).
+\]</p>
+<p>Then</p>
+<p>\[
+\sum_{i=1}^{18}x_i=0 ,\qquad 
+\{i,j,k\}\text{ contributes to }A\iff x_i+x_j+x_k\ge0 .\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  A random permutation and the expected number of non‑negative</h4>
+<p>consecutive triples</p>
+<p>Fix a permutation \(\pi\) of \(\{1,\dots ,18\}\) and write</p>
+<p>\[
+y_t:=x_{\pi(t)}\qquad(t=1,\dots ,18),\qquad   
+y_{19}=y_1,\;y_{20}=y_2 .
+\]</p>
+<p>For each \(t\) set</p>
+<p>\[
+S_t:=y_t+y_{t+1}+y_{t+2}\qquad(t=1,\dots ,18).
+\]</p>
+<p>Each \(x_i\) occurs in exactly three of the sums \(\{S_t\}\); therefore</p>
+<p>\[
+\sum_{t=1}^{18}S_t=3\sum_{i=1}^{18}x_i=0 .\tag{2}
+\]</p>
+<p>The 18 triples \((\pi(t),\pi(t+1),\pi(t+2))\) can be divided into three families</p>
+<p>\[
+\mathcal F_r=\{S_r,S_{r+3},S_{r+6},S_{r+9},S_{r+12},S_{r+15}\},
+\qquad r=1,2,3 .
+\]</p>
+<p>In each family the six triples are pairwise disjoint and together contain every index exactly once; consequently, by (2),</p>
+<p>\[
+\sum_{S\in\mathcal F_r}S=0\qquad(r=1,2,3). \tag{3}
+\]</p>
+<p>Hence each family must contain at least one non‑negative sum; otherwise (3) would give a negative total.  Let</p>
+<p>\[
+N(\pi):=\#\{t\in\{1,\dots ,18\}:S_t\ge0\}.
+\]</p>
+<p>From the discussion we obtain</p>
+<p>\[
+N(\pi)\ge3\qquad\text{for every permutation }\pi . \tag{4}
+\]</p>
+<hr class="light" />
+<h4>2.  Relating the expectation of \(N\) to the quantity \(A\)</h4>
+<p>Choose a permutation \(\pi\) uniformly at random. For a fixed unordered triple \(T=\{i,j,k\}\) define</p>
+<p>\[
+\mathbf 1_T(\pi)=
+@@MATH_0@@
+\]</p>
+<p>The probability that a given unordered triple appears as a consecutive block is</p>
+<p>\[
+\Pr\bigl(\mathbf 1_T=1\bigr)=\frac{18\cdot3!}{18\cdot17\cdot16}
+       =\frac{3}{136}. \tag{5}
+\]</p>
+<p>Indeed we may choose the starting position of the block (18 choices), the internal order of the three elements ( \(3!\) choices), and then permute the remaining \(15\) elements arbitrarily.</p>
+<p>Write</p>
+<p>\[
+I_T(\pi)=\mathbf 1_T(\pi)\,\mathbf 1_{\{x_i+x_j+x_k\ge0\}} .
+\]</p>
+<p>Because \(N(\pi)\) counts exactly those consecutive triples whose sum is non‑negative, we have</p>
+<p>\[
+N(\pi)=\sum_{|T|=3} I_T(\pi).
+\]</p>
+<p>Taking expectation and using (5),</p>
+<p>\[
+\mathbb E[N]
+   =\sum_{|T|=3}\mathbf 1_{\{x_i+x_j+x_k\ge0\}}\,
+      \mathbb E[\mathbf 1_T]
+   =\frac{3}{136}\,
+      \#\{T:\;x_i+x_j+x_k\ge0\}
+   =\frac{3}{136}\,A .\tag{6}
+\]</p>
+<hr class="light" />
+<h4>3.  The lower bound for \(A\)</h4>
+<p>From (4) we have \(N(\pi)\ge3\) for every \(\pi\); consequently \(\mathbb E[N]\ge3\).  Substituting this into (6) yields</p>
+<p>\[
+\frac{3}{136}\,A\ge3\qquad\Longrightarrow\qquad A\ge136 .
+\]</p>
+<hr class="light" />
+<h4>4.  Attaining the bound</h4>
+<p>Let \(t&gt;0\) and put</p>
+<p>\[
+a_1=m+17t,\qquad a_2=a_3=\dots =a_{18}=m-t .
+\]</p>
+<p>Then</p>
+<p>\[
+x_1:=a_1-m=17t,\qquad x_2=\dots =x_{18}= -t,
+\]</p>
+<p>so \(\sum x_i=0\). If a triple contains \(a_1\) its sum is</p>
+<p>\[
+(m+17t)+(m-t)+(m-t)=3m+15t&gt;3m .
+\]</p>
+<p>If a triple consists only of the remaining \(17\) numbers its sum is</p>
+<p>\[
+3(m-t)=3m-3t&lt;3m .
+\]</p>
+<p>Thus the only triples that satisfy the required inequality are those that contain \(a_1\); there are exactly</p>
+<p>\[
+\binom{17}{2}=136
+\]</p>
+<p>of them.  Hence \(A=136\) is achievable.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>For any real numbers \(a_1,\dots ,a_{18}\) with average \(m\),</p>
+<p>\[
+A\ge 136,
+\]</p>
+<p>and the bound is best possible.  Consequently the minimum possible value of \(A\) is</p>
+<p>\[
+\boxed{136}.
+\]</p>
+<p>(One extremal configuration is \((a_1,\dots ,a_{18})=(m+17t,m-t,\dots,
+m-t)\) with any \(t&gt;0\); any arrangement that, after centering, has exactly one positive entry and the remaining \(17\) entries non‑positive (and not three of them equal to zero) also yields \(A=136\).)</p>
+<p>\(\square\)</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-009, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s8.0</code>; optimal actor attempt: <code>s8.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.102$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 7, 1], Var=0.102; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO criteria:</p>
+<h4>1. Analysis of the Problem and Task</h4>
+<p>The task requires proving or disproving the claim that replacing two positive numbers (or two negative numbers) by their average does not increase the number of non-negative triples ($A&#x27; \le A$). If the claim is disproved, explicit 18-tuples summing to 0 along with the chosen pair must be provided showing $A&#x27; &gt; A$.</p>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<h4>Positive-Pair Case</h4>
+<ul>
+<li><strong>Configuration:</strong></li>
+</ul>
+<p>\[
+  x_1 = 5, \quad x_2 = 1, \quad x_3 = \dots = x_8 = -1, \quad x_9 = \dots = x_{18} = 0
+  \]</p>
+<ul>
+<li>Length is 18, sum is $5 + 1 + 6(-1) + 10(0) = 0$.</li>
+<li>$x_1 &gt; x_2 &gt; 0$, so $(1, 2)$ is a valid positive pair.</li>
+<li><strong>Calculation of $A$:</strong></li>
+<li>Triples containing both 5 and 1: $16$ triples, all have sum $\ge 5+1-1=5 \ge 0$.</li>
+<li>Triples containing only 5: $\binom{16}{2} = 120$ triples, all have sum $\ge 5-1-1=3 \ge 0$.</li>
+<li>Triples containing only 1: of the $\binom{16}{2} = 120$ triples, only the $\binom{6}{2} = 15$ pairs containing two $(-1)$&#x27;s give a negative sum ($1 - 1 - 1 = -1 &lt; 0$). The remaining $120 - 15 = 105$ are non-negative.</li>
+<li>Triples with no positive entries: only three zeros give a non-negative sum, yielding $\binom{10}{3} = 120$ triples.</li>
+<li>Total: $A = 16 + 120 + 105 + 120 = 361$.</li>
+<li><strong>Calculation of $A&#x27;$:</strong></li>
+<li>$y_1 = y_2 = 3$, six $-1$&#x27;s, ten $0$&#x27;s.</li>
+<li>Triples containing both 3&#x27;s: $16$.</li>
+<li>Triples containing exactly one 3: each has sum at least $3 - 1 - 1 = 1 &gt; 0$, so all $2 \binom{16}{2} = 240$ are non-negative.</li>
+<li>Triples with no 3: $\binom{10}{3} = 120$.</li>
+<li>Total: $A&#x27; = 16 + 240 + 120 = 376$.</li>
+<li>Since $A&#x27; = 376 &gt; 361 = A$, the positive-pair claim is definitively disproved.</li>
+</ul>
+<h4>Negative-Pair Case</h4>
+<ul>
+<li><strong>Configuration:</strong></li>
+</ul>
+<p>\[
+  x_1 = -5, \quad x_2 = -1, \quad x_3 = x_4 = 3, \quad x_5 = \dots = x_{18} = 0
+  \]</p>
+<ul>
+<li>Length is 18, sum is $-5 - 1 + 2(3) + 14(0) = 0$.</li>
+<li>$x_1 &lt; x_2 &lt; 0$, so $(1, 2)$ is a valid negative pair.</li>
+<li><strong>Calculation of $A$:</strong></li>
+<li>Triples containing both 3&#x27;s: $16$ triples, all non-negative since $3+3-5 = 1 &gt; 0$.</li>
+<li>Triples containing exactly one 3: non-negative iff the other two elements sum to at least $-3$. Out of $\binom{16}{2} = 120$ pairs, the prohibited ones are $(-5, -1)$ ($1$ pair) and $(-5, 0)$ ($14$ pairs). Thus $120 - 15 = 105$ pairs are non-negative per 3, giving $2 \times 105 = 210$ triples.</li>
+<li>Triples with no 3: only three zeros give a non-negative sum, giving $\binom{14}{3} = 364$ triples.</li>
+<li>Total: $A = 16 + 210 + 364 = 590$.</li>
+<li><strong>Calculation of $A&#x27;$:</strong></li>
+<li>$y_1 = y_2 = -3$, two $3$&#x27;s, fourteen $0$&#x27;s.</li>
+<li>Triples containing both 3&#x27;s: $16$.</li>
+<li>Triples containing exactly one 3: non-negative iff the other two elements sum to at least $-3$. Out of the pairs from $\{-3, -3, 0^{\times 14}\}$, only the pair $(-3, -3)$ is negative (sum is $-6 &lt; -3$). Thus, each 3 gives $\binom{14}{2} + 2 \times 14 = 91 + 28 = 119$ triples, giving $2 \times 119 = 238$ triples.</li>
+<li>Triples with no 3: $\binom{14}{3} = 364$.</li>
+<li>Total: $A&#x27; = 16 + 238 + 364 = 618$.</li>
+<li>Since $A&#x27; = 618 &gt; 590 = A$, the negative-pair claim is definitively disproved.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The counterexamples are completely correct, verified, and explicitly answer all parts of the prompt with flawless arithmetic and combinatorial counting.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $x_1,\dots ,x_{18}\in\mathbb R$ satisfy $\displaystyle\sum_{i=1}^{18}x_i=0$. For a triple $1\le i&lt;j&lt;k\le 18$ call it <em>non‑negative</em> if $x_i+x_j+x_k\ge0$. Denote by $A(x_1,\dots ,x_{18})$ the number of non‑negative triples.</p>
+<p>Fix two distinct indices $p,q$ with $x_p&gt;x_q&gt;0$ (both entries are positive). Define a new sequence $y_1,\dots ,y_{18}$ by</p>
+<p>\[
+y_i=@@MATH_0@@
+\]</p>
+<p>(Thus $y_p=y_q$ is the common average of the original two positives; all other entries stay the same.) Let $A&#x27; = A(y_1,\dots ,y_{18})$.</p>
+<p><strong>Claim (Lemma 1).</strong> $A&#x27; \le A(x_1,\dots ,x_{18})$.</p>
+<p>Similarly, if $x_p&lt;x_q&lt;0$ (both entries are negative) and we replace them both by their common average, the same inequality $A&#x27; \le A$ is claimed.</p>
+<p><strong>Task.</strong> Prove or disprove the claim for both the positive‑pair and negative‑pair cases. If you disprove it, present an explicit $18$‑tuple (with sum $0$) and the chosen pair showing $A&#x27;&gt;A$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your solution must address exactly the statement above: either a rigorous proof that $A&#x27;\le A$ for any admissible pair, <strong>or</strong> a concrete counterexample with full verification (list all $18$ numbers, compute $A$ and $A&#x27;$, and show $A&#x27;&gt;A$).</li>
+<li>If you provide a counterexample, you must clearly identify the indices of the replaced pair and give both $A$ and $A&#x27;$.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Consider how the replacement affects triples that contain none, exactly one, or both of the two selected entries.</li>
+<li>The total sum of all triples containing exactly one of the two entries is unchanged; use this to analyse sign changes.</li>
+<li>To search for a counterexample, try small, highly imbalanced configurations (e.g., one large positive and many small negatives) and compute $A$ before and after smoothing.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>We disprove Lemma 1 by giving concrete 18‑tuples for which the smoothing operation increases the number of non‑negative triples. Both the “positive‑pair’’ and the “negative‑pair’’ versions are false.</p>
+<hr class="light" />
+<h4>1.  Notation</h4>
+<p>For a sequence \((x_{1},\dots ,x_{18})\) set</p>
+<p>\[
+A(x_{1},\dots ,x_{18})\;=\;\#\Big\{\{i,j,k\}\subset\{1,\dots ,18\}\;:\;
+x_{i}+x_{j}+x_{k}\ge0\Big\}.
+\]</p>
+<p>If we choose two indices \(p\neq q\) and replace \(x_{p},x_{q}\) by the common average \(\dfrac{x_{p}+x_{q}}2\), the new sequence is denoted \((y_{1},\dots ,y_{18})\) and \(A&#x27; =A(y_{1},\dots ,y_{18})\).</p>
+<hr class="light" />
+<h4>2.  Counterexample for the <strong>positive‑pair</strong> case</h4>
+<p>Take</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>The sum is \(5+1+6(-1)+10\cdot0=0\); \(x_{1}&gt;x_{2}&gt;0\), so we may smooth the pair \((p,q)=(1,2)\).</p>
+<hr class="light" />
+<h4>2.1  The value \(A\)</h4>
+<p>We count the non‑negative triples according to the number of the two positive entries they contain.</p>
+<p><em>Both 5 and 1 are present.</em> The third element can be any of the remaining 16 numbers. All these triples have sum \(5+1+(\text{other})\ge 0\); there are</p>
+<p>\[
+\binom{2}{2}\binom{16}{1}=16
+\]</p>
+<p>such triples.</p>
+<p><em>Only the 5 is present.</em> Choosing any two of the other 16 numbers gives</p>
+<p>\[
+\binom{1}{1}\binom{16}{2}=120
+\]</p>
+<p>triples, and each has sum \(5+(\text{two numbers})\ge5-2=3&gt;0\).</p>
+<p><em>Only the 1 is present.</em> Again there are \(\binom{16}{2}=120\) triples, but the sum is \(1+(\text{two numbers})\).  The sum is negative exactly when the two chosen numbers are both \(-1\); there are \(\binom{6}{2}=15\) such pairs. Hence the non‑negative triples of this type are \(120-15=105\).</p>
+<p><em>No positive number is present.</em> A triple consists of six copies of \(-1\) and ten zeros. Only a triple of three zeros has sum \(0\); the number of such triples is</p>
+<p>\[
+\binom{10}{3}=120 .
+\]</p>
+<p>Adding everything,</p>
+<p>\[
+A=16+120+105+120=361 .
+\]</p>
+<hr class="light" />
+<h4>2.2  The value \(A&#x27;\)</h4>
+<p>After smoothing we have</p>
+<p>\[
+y_{1}=y_{2}= \frac{5+1}{2}=3,\qquad   
+y_{3},\dots ,y_{8}=-1,\qquad   
+y_{9},\dots ,y_{18}=0 .
+\]</p>
+<p>Now the counting is even simpler.</p>
+<p><em>Both 3’s are present:</em> again \(16\) triples, all non‑negative.</p>
+<p><em>Exactly one 3 is present:</em> for a fixed 3 we choose any two of the remaining \(16\) numbers.  The smallest possible sum of those two numbers is \((-1)+(-1)=-2\); therefore each triple has sum at least \(3-2=1&gt;0\). Thus all \(2\binom{16}{2}=240\) such triples are non‑negative.</p>
+<p><em>No 3 is present:</em> as before only triples made of three zeros are non‑negative, giving \(\binom{10}{3}=120\) triples.</p>
+<p>Consequently</p>
+<p>\[
+A&#x27;=16+240+120=376 .
+\]</p>
+<hr class="light" />
+<h4>2.3  Conclusion for the positive‑pair case</h4>
+<p>\[
+A&#x27;=376\;&gt;\;361=A .
+\]</p>
+<p>Hence the statement “replacing two positive entries by their average never increases the number of non‑negative triples’’ is <strong>false</strong>.</p>
+<hr class="light" />
+<h4>3.  Counterexample for the <strong>negative‑pair</strong> case</h4>
+<p>Now take</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>The total sum is \(-5-1+2\cdot3+14\cdot0=0\); the chosen pair \((p,q)=(1,2)\) satisfies \(x_{1}&lt;x_{2}&lt;0\).</p>
+<hr class="light" />
+<h4>3.1  The value \(A\)</h4>
+<p>Again we separate the triples according to how many of the two positive entries \(3\) they contain.</p>
+<p><em>Both 3’s are present.</em> There are \(16\) triples (the third element may be any of the other numbers); all have sum at least \(6-5=1&gt;0\).</p>
+<p><em>Exactly one 3 is present.</em> Fix a 3.  The other two entries are chosen from the set \(\{-5,-1,0^{\times14}\}\). The sum is non‑negative iff the chosen pair has sum at least \(-3\). Among the \(\binom{16}{2}=120\) unordered pairs, the only prohibited ones are \((-5,-1)\) and the fourteen pairs \((-5,0)\); all remaining \(105\) pairs are acceptable.  Hence for each of the two 3’s we obtain \(105\) non‑negative triples, i.e. \(210\) in total.</p>
+<p><em>No 3 is present.</em> Only a triple of three zeros has non‑negative sum; there are</p>
+<p>\[
+\binom{14}{3}=364
+\]</p>
+<p>such triples.</p>
+<p>Summing,</p>
+<p>\[
+A=16+210+364=590 .
+\]</p>
+<hr class="light" />
+<h4>3.2  The value \(A&#x27;\)</h4>
+<p>Smoothing the two negatives replaces them by their common average</p>
+<p>\[
+y_{1}=y_{2}= \frac{-5-1}{2} = -3 .
+\]</p>
+<p>Thus the new 18‑tuple is \((-3,-3,3,3,0^{\times14})\).</p>
+<p><em>Both 3’s are present:</em> again \(16\) non‑negative triples.</p>
+<p><em>Exactly one 3 is present.</em> For a fixed 3 we must choose two numbers from \(\{-3,-3,0^{\times14}\}\). All unordered pairs except the pair \((-3,-3)\) give a non‑negative sum:</p>
+<p>\[
+@@MATH_2@@
+\]</p>
+<p>Hence each 3 contributes \(91+28=119\) non‑negative triples, i.e.</p>
+<p>\(2\times119=238\) triples in total.</p>
+<p><em>No 3 is present.</em> Only triples of three zeros are non‑negative, giving again \(\binom{14}{3}=364\).</p>
+<p>Thus</p>
+<p>\[
+A&#x27;=16+238+364=618 .
+\]</p>
+<hr class="light" />
+<h4>3.3  Conclusion for the negative‑pair case</h4>
+<p>\[
+A&#x27;=618\;&gt;\;590=A .
+\]</p>
+<p>Therefore the assertion “replacing two negative entries by their average never increases the number of non‑negative triples’’ is also <strong>false</strong>.</p>
+<hr class="light" />
+<h4>4.  Final statement</h4>
+<p>Both parts of Lemma 1 are false.  The two explicit 18‑tuples displayed above show that smoothing two positive entries or two negative entries can <em>increase</em> the number of triples \(\{i,j,k\}\) with \(x_i+x_j+x_k\ge0\).  Consequently the proof that relies on Lemma 1 is not valid. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s6.0</code>; optimal actor attempt: <code>s6.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 6, 6]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.004$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 6, 6], Var=0.004; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Evaluation and Verification</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks us to determine the truth value of the claim that the minimal number of triples with non-negative sum ($A$) is achieved when the two positive numbers are equal and the four negative numbers are equal. If false, we must provide an explicit rational counterexample and compute $A$ for both the equal-valued configuration and the counterexample, showing that $A$ is smaller for the counterexample.</p>
+</ol>
+<ol start="2">
+<li><strong>Step-by-Step Verification of Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Equal-valued configuration:</strong></li>
+<li>Two positive numbers $a, a &gt; 0$ and four negative numbers $b, b, b, b &lt; 0$ with $2a + 4b = 0 \implies b = -a/2$.</li>
+<li>Triples with two positives: $\binom{2}{2}\binom{4}{1} = 4$ triples, each summing to $2a + b = 3a/2 &gt; 0$.</li>
+<li>Triples with one positive: $\binom{2}{1}\binom{4}{2} = 12$ triples, each summing to $a + 2b = 0 \ge 0$.</li>
+<li>Triples with zero positives: $\binom{4}{3} = 4$ triples, each summing to $3b = -3a/2 &lt; 0$.</li>
+<li>Total: $A_{\text{equal}} = 4 + 12 = 16$.</li>
+<li><em>Verification:</em> Fully correct.</li>
+</ul>
+<ul>
+<li><strong>Counterexample:</strong></li>
+<li>The sequence provided is $(7, 1, -5, -1, -1, -1)$.</li>
+<li>All components are rational integers.</li>
+<li>Sum is $7 + 1 - 5 - 1 - 1 - 1 = 0$.</li>
+<li>Exactly $2$ are positive ($7, 1$) and $4$ are negative ($-5, -1, -1, -1$).</li>
+<li>Counting triples:</li>
+<li>Triples with two positives: $7 + 1 - 5 = 3 \ge 0$, and $7 + 1 - 1 = 7 \ge 0$ (occurs $\binom{3}{1} = 3$ times). Total = $4$.</li>
+<li>Triples with one positive:</li>
+<li>Using $1$: $1 - 5 - 1 = -5 &lt; 0$ (3 times), $1 - 1 - 1 = -1 &lt; 0$ (3 times). Total = $0$.</li>
+<li>Using $7$: $7 - 5 - 1 = 1 \ge 0$ (3 times), $7 - 1 - 1 = 5 \ge 0$ (3 times). Total = $6$.</li>
+<li>Triples with zero positives: all are negative sums. Total = $0$.</li>
+<li>Total: $A = 4 + 0 + 6 + 0 = 10$.</li>
+<li>Comparison: $10 &lt; 16$.</li>
+<li><em>Verification:</em> Fully correct and directly refutes the claim.</li>
+</ul>
+<ul>
+<li><strong>Proof of Global Minimum (Additional Work):</strong></li>
+<li>The student also establishes a complementary bijection between pairs summing to $s_{ij}$ and $s_{k\ell}$ with $s_{ij} + s_{k\ell} = D$, proving rigorously that $f(p_1) + f(p_2) \ge 6$, which implies $A \ge 10$ for any admissible sextuple.</li>
+<li>This proves that $10$ is indeed the absolute minimum.</li>
+</ul>
+<ol start="3">
+<li><strong>Rubric Assessment:</strong></li>
+</ol>
+<ul>
+<li>The response is completely correct, transparent, and mathematically rigorous. It answers every required prompt component clearly and accurately.</li>
+</ul>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n=6$.  Let $x_1,\dots ,x_6\in\mathbb R$ satisfy</p>
+<p>\[
+\sum_{i=1}^{6}x_i=0,
+\qquad\text{exactly $p=2$ of the $x_i$ are $&gt;0$ and the remaining $4$ are $&lt;0$.}
+\]</p>
+<p>For a triple $\{i,j,k\}\subset\{1,\dots ,6\}$ set $S_{ijk}=x_i+x_j+x_k$. Denote by $A$ the number of triples with $S_{ijk}\ge 0$.</p>
+<blockquote><strong>Claim to investigate.</strong></blockquote>
+<blockquote>The minimal possible value of $A$ (over all such sequences) is attained when the two positive numbers are equal and the four negative numbers are equal.</blockquote>
+<p>Determine whether the claim is true.  If it is false, furnish an explicit counterexample (using rational numbers) and compute $A$ for both the equal‑valued configuration and your example, showing that the latter gives a smaller $A$.  If it is true, give a rigorous proof.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your answer must either (a) present a complete proof that the claim holds for the case $n=6$, $p=2$, or (b) give a concrete counterexample with rational entries, together with a correct count of $A$ for the equal‑valued configuration and for the counterexample, demonstrating $A_{\text{counter}}&lt;A_{\text{equal}}$.</li>
+<li>All calculations must be shown; the counterexample must be fully specified (list all six numbers).</li>
+<li>No reference to any external problem statement or the original problem is allowed; the solution must be self‑contained.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Try the equal‑valued configuration: let the positives be $a$ and the negatives $b$ with $2a+4b=0$. Compute $A$ (you will find $A=16$).</li>
+<li>To obtain fewer non‑negative triples, make the negatives unequal (one relatively large in magnitude, the others close to $0$) while keeping the sum zero.</li>
+<li>Count the triples of each type (2 positives + 1 negative, 1 positive + 2 negatives) for your chosen numbers.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let the two positive numbers be \(p_{1},p_{2}&gt;0\) and the four negative numbers be \(-d_{1},-d_{2},-d_{3},-d_{4}\) with \(d_{i}&gt;0\). The condition \(\sum_{i=1}^{6}x_i=0\) becomes</p>
+<p>\[
+p_{1}+p_{2}=d_{1}+d_{2}+d_{3}+d_{4}\;(:=D).
+\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  Triples containing both positive numbers</h4>
+<p>A triple that contains \(p_{1}\) and \(p_{2}\) is of the form \(\{p_{1},p_{2},-d_{i}\}\). Its sum equals \(p_{1}+p_{2}-d_{i}=D-d_{i}&gt;0\) because each \(d_i&lt;D\). Consequently <strong>all four</strong> triples of this type have non‑negative sum. Hence they contribute a fixed amount</p>
+<p>\[
+A_{2+1}=4 .
+\tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  Triples containing exactly one positive number</h4>
+<p>Fix a positive number \(p\in\{p_{1},p_{2}\}\). A triple \(\{p,-d_{i},-d_{j}\}\) has non‑negative sum iff</p>
+<p>\[
+p\ge d_{i}+d_{j}.
+\tag{3}
+\]</p>
+<p>Denote</p>
+<p>\[
+f(p)=\#\{\,\{i,j\}\subset\{1,2,3,4\}:d_{i}+d_{j}\le p\,\},
+\]</p>
+<p>the number of unordered pairs of the negatives whose sum does not exceed \(p\). Then the number of non‑negative triples using the positive \(p\) is exactly \(f(p)\).</p>
+<p>Let the two positives be ordered so that \(p_{1}\le p_{2}\); by (1) we have \(p_{1}+p_{2}=D\).</p>
+<hr class="light" />
+<h4>3.  A lower bound for \(f(p_{1})+f(p_{2})\)</h4>
+<p>Consider the six numbers</p>
+<p>\[
+s_{ij}=d_{i}+d_{j}\qquad (1\le i&lt;j\le4).
+\]</p>
+<p>For each unordered pair \(\{i,j\}\) its complement \(\{k,\ell\}=\{1,2,3,4\}\setminus\{i,j\}\) satisfies</p>
+<p>\[
+s_{ij}+s_{k\ell}=D. \tag{4}
+\]</p>
+<p>Hence the six numbers come in three complementary pairs \((s,\,D-s)\).</p>
+<p>If a pair sum satisfies \(s_{ij}&gt;p_{2}\) then, by (4), its complement fulfills \(s_{k\ell}=D-s_{ij}&lt;D-p_{2}=p_{1}\). Thus every pair counted in \( \{\,s_{ij}&gt;p_{2}\,\}\) corresponds to a different pair counted in \(\{\,s_{k\ell}&lt;p_{1}\,\}\). Consequently</p>
+<p>\[
+\#\{s_{ij}&gt;p_{2}\}\le\#\{s_{ij}&lt;p_{1}\}\le f(p_{1}).
+\tag{5}
+\]</p>
+<p>Since there are six pair sums, \(\#\{s_{ij}&gt;p_{2}\}=6-f(p_{2})\).  Inserting this into (5) gives</p>
+<p>\[
+6-f(p_{2})\le f(p_{1})\qquad\Longrightarrow\qquad
+f(p_{1})+f(p_{2})\ge6. \tag{6}
+\]</p>
+<hr class="light" />
+<h4>4.  Minimal possible total \(A\)</h4>
+<p>From (2) and (6)</p>
+<p>\[
+A = A_{2+1}+f(p_{1})+f(p_{2})
+   \ge 4+6 = 10 .
+\tag{7}
+\]</p>
+<hr class="light" />
+<h4>5.  A configuration attaining the bound</h4>
+<p>Take</p>
+<p>\[
+(p_{1},p_{2})=(1,7),\qquad
+(d_{1},d_{2},d_{3},d_{4})=(5,1,1,1).
+\]</p>
+<p>Then \(D=1+7=5+1+1+1=8\), so (1) holds and</p>
+<p>\[
+(x_{1},\dots ,x_{6})=(7,\;1,\;-5,\;-1,\;-1,\;-1)
+\]</p>
+<p>satisfies the required hypotheses (exactly two positives, four negatives, total sum \(0\)).</p>
+<p><em>Triples with both positives:</em> \(7+1-5=3\) and \(7+1-1=7\); all four such triples are non‑negative.</p>
+<p><em>Triples with the small positive \(1\):</em> \(1-5-1=-5\) and \(1-1-1=-1\); none of the six triples containing \(1\) is non‑negative.</p>
+<p><em>Triples with the large positive \(7\):</em> \(7-5-1=1\) and \(7-1-1=5\); all six triples containing \(7\) are non‑negative.</p>
+<p><em>Triples of three negatives</em> are clearly negative.</p>
+<p>Hence</p>
+<p>\[
+A = 4\;(2\!+\!1\text{ triples})+6\;(1\!+\!2\text{ triples}) = 10 .
+\tag{8}
+\]</p>
+<hr class="light" />
+<h4>6.  The equal–valued configuration</h4>
+<p>If the two positives are equal to \(a&gt;0\) and the four negatives are all equal to \(b&lt;0\) with \(2a+4b=0\) (\(b=-\frac{a}{2}\)), then</p>
+<ul>
+<li>\(a+a+b= \dfrac{3a}{2}&gt;0\) – all four \(2\!+\!1\) triples are non‑negative;</li>
+<li>\(a+2b = a-a =0\) – every one of the twelve \(1\!+\!2\) triples has sum</li>
+<p>\(0\).</p>
+</ul>
+<p>Thus</p>
+<p>\[
+A_{\text{equal}} =4+12=16 .
+\tag{9}
+\]</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>The configuration \((7,1,-5,-1,-1,-1)\) yields \(A=10\), whereas the equal‑valued configuration gives \(A=16\).  Since \(10&lt;16\), the proposed claim “the minimal possible value of \(A\) is attained when the two positive numbers are equal and the four negative numbers are equal’’ is <strong>false</strong>.  Moreover, inequality (7) shows that \(A\ge10\) for every admissible sextuple, so the example provided actually attains the global minimum.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 3 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s6.1</code>; optimal actor attempt: <code>s6.1.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 0, 0], Var=0.000; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>To evaluate the proposed solution, we follow the structured process:</p>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks whether the two-valued configuration minimizes the number of non-negative triples $A(x)$ for all $p \in \{1, 2, 3, 4, 5\}$. If the claim is false, the solver must:</p>
+<ol>
+<li>State that the claim is false.</li>
+<li>Choose some $p \in \{1, \dots, 5\}$ and provide an explicit 6-tuple $x_1, \dots, x_6$ summing to 0 with exactly $p$ positive entries.</li>
+<li>Compute $A(x)$ for this configuration.</li>
+<li>Compute $E(p)$ for the two-valued configuration.</li>
+<li>Show that $A(x) &lt; E(p)$.</li>
+</ol>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Computation of $E(2)$:</strong></li>
+<p>For $p=2$, let the positive entries equal $a &gt; 0$ and the negative entries equal $b &lt; 0$. Then $2a + 4b = 0 \implies a = -2b$.</p>
+<li>Triples with zero positives: sum is $3b &lt; 0$.</li>
+<li>Triples with one positive: sum is $a + 2b = (-2b) + 2b = 0 \ge 0$. There are $\binom{2}{1}\binom{4}{2} = 12$ such triples.</li>
+<li>Triples with two positives: sum is $2a + b = 2(-2b) + b = -3b &gt; 0$. There are $\binom{2}{2}\binom{4}{1} = 4$ such triples.</li>
+<li>Triples with three positives: 0 (since $p=2$).</li>
+<p>Thus, $E(2) = 12 + 4 = 16$. The student&#x27;s computation of $E(2) = 16$ is fully correct. <em>(Note: While the student makes incidental errors when discussing the general formula for other values of $p$, such as $p=1$ and $p=3$, these remarks are superfluous since only the case $p=2$ is needed for the counterexample).</em></p>
+</ul>
+<ul>
+<li><strong>The Proposed Counterexample:</strong></li>
+<p>The student proposes $x = (8, 2, -3, -3, -2, -2)$.</p>
+<li><strong>Sum condition:</strong> $8 + 2 - 3 - 3 - 2 - 2 = 0$. (Satisfied)</li>
+<li><strong>Count of positive entries:</strong> Exactly two entries are positive ($8$ and $2$), so $p = 2$. (Satisfied)</li>
+</ul>
+<ul>
+<li><strong>Computation of $A(x)$:</strong></li>
+<li>One positive:</li>
+<li>If the positive is $8$: the minimal sum with two negatives is $8 + (-3) + (-3) = 2 \ge 0$. Thus, all $\binom{4}{2} = 6$ triples are non-negative.</li>
+<li>If the positive is $2$: the maximal sum with two negatives is $2 + (-2) + (-2) = -2 &lt; 0$. None of these triples are non-negative.</li>
+<li>Two positives:</li>
+<li>Both $8$ and $2$ together with any negative $y \in \{-3, -3, -2, -2\}$: the sum is $8 + 2 + y \ge 10 - 3 = 7 &gt; 0$. All $\binom{4}{1} = 4$ triples are non-negative.</li>
+<li>Zero positives:</li>
+<li>Sum of three negatives is at most $-2 - 2 - 2 = -6 &lt; 0$. None are non-negative.</li>
+<li>Hence, $A(x) = 6 + 4 = 10$. The calculation is complete and rigorously verified.</li>
+</ul>
+<ul>
+<li><strong>Comparison:</strong></li>
+<p>The student observes $A(x) = 10 &lt; 16 = E(2)$, directly disproving the claim.</p>
+</ul>
+<h4>3. Conclusion</h4>
+<p>The counterexample is fully valid, the computations of both $A(x)$ and $E(2)$ are completely sound and verified, and all requirements of the problem are satisfied.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n=6$.  Let $x_1,\dots ,x_6$ be real numbers satisfying</p>
+<p>\[
+\sum_{i=1}^{6}x_i=0 .
+\]</p>
+<p>Let $p$ be the number of indices $i$ with $x_i&gt;0$ (hence $1\le p\le5$).  Define</p>
+<p>\[
+A(x)=\#\Bigl\{\{i,j,k\}\subseteq\{1,\dots ,6\}\;:\;x_i+x_j+x_k\ge0\Bigr\},
+\]</p>
+<p>the number of $3$‑element subsets whose sum is non‑negative. For a given $p$, let $E(p)$ denote $A(x)$ when the $p$ positive entries are all equal to some $a&gt;0$, the $6-p$ negative entries are all equal to some $b&lt;0$, and $pa+(6-p)b=0$ (so the sum is zero).</p>
+<p><strong>Problem.</strong>  Is it true that for every $p\in\{1,2,3,4,5\}$</p>
+<p>\[
+\min_{\substack{x_1,\dots ,x_6\\ \sum x_i=0\\ \#\{i:x_i&gt;0\}=p}} A(x)=E(p)\;?
+\]</p>
+<p>If you think the statement is false, exhibit a concrete counterexample: give explicit numbers $x_1,\dots ,x_6$ satisfying the conditions for some $p$, compute $A(x)$, compute $E(p)$, and show $A(x)&lt;E(p)$. If you think the statement is true, provide a self‑contained proof that the two‑valued configuration indeed minimizes $A(x)$ for each $p$.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li><em>Counterexample route:</em> list all six numbers, state the value of $p$, give a complete and correct count of the triples with non‑negative sum for your example and for the corresponding two‑valued configuration $E(p)$, and verify that $A(x)&lt;E(p)$.</li>
+<li><em>Proof route:</em> present a rigorous argument (using only elementary algebra and combinatorial counting) that works for every $p$ and shows no other sequence with the same $p$ can have fewer non‑negative triples than the equal‑positive/equal‑negative configuration.</li>
+</ul>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Compute $E(p)$ for $p=1,2,3$ (note there are $\binom{6}{3}=20$ triples in total).</li>
+<li>To look for a counterexample with $p=2$, try making the two positives unequal while keeping the total sum zero; for example $(8,2,-3,-3,-2,-2)$ works.</li>
+<li>When counting triples, separate them according to how many positive entries they contain.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>The claim is false.</strong> A counterexample already exists for the case \(p=2\).</p>
+<hr class="light" />
+<h4>1.  The configuration \(E(p)\)</h4>
+<p>Let the \(p\) positive entries be equal to \(a&gt;0\) and the remaining \(6-p\) entries equal to \(b&lt;0\) with the zero‑sum condition</p>
+<p>\[
+pa+(6-p)b=0\qquad\Longrightarrow\qquad a=-\frac{6-p}{p}\,b .
+\]</p>
+<p>Every unordered triple contains \(k\in\{0,1,2,3\}\) positive numbers. Its sum is</p>
+<p>\[
+k a+(3-k)b .
+\]</p>
+<p>Hence a triple is non‑negative precisely when</p>
+<p>\[
+k a+(3-k)b\ge0\iff
+@@MATH_0@@
+\]</p>
+<p>Because \(a&gt;0\) and \(b&lt;0\) we have</p>
+<p>\[
+a+2b=a-2\frac{p}{6-p}a= a\Bigl(1-\frac{2p}{6-p}\Bigr),\qquad
+2a+b=2a-\frac{6-p}{p}a= a\Bigl(2-\frac{6-p}{p}\Bigr).
+\]</p>
+<p>For the admissible values \(p=1,\dots ,5\) one checks that</p>
+<ul>
+<li>for \(p=1\): \(a+2b&gt;0\) and \(2a+b&lt;0\);</li>
+<li>for \(p=2\): \(a+2b=0\) and \(2a+b&gt;0\);</li>
+<li>for \(p=3\): \(a+2b&lt;0\) and \(2a+b&gt;0\);</li>
+<li>for \(p=4,5\): the roles of \(k=1\) and \(k=2\) are interchanged</li>
+<p>(by symmetry this is the same as the cases \(p=2,1\)).</p>
+</ul>
+<p>Consequently the number \(E(p)\) of non‑negative triples in the two‑valued configuration is</p>
+<p>\[
+E(p)=\binom{p}{1}\binom{6-p}{2}
+      +\binom{p}{2}\binom{6-p}{1}
+\]</p>
+<p>with the convention that a term is omitted when its binomial coefficient has a negative lower entry.  In particular</p>
+<p>\[
+E(2)=\binom{2}{1}\binom{4}{2}+\binom{2}{2}\binom{4}{1}
+     =2\cdot6+1\cdot4=16 .
+\]</p>
+<hr class="light" />
+<h4>2.  Counterexample for \(p=2\)</h4>
+<p>Take</p>
+<p>\[
+x=(8,\;2,\;-3,\;-3,\;-2,\;-2).
+\]</p>
+<p><em>The constraints.</em> \(8+2-3-3-2-2=0\), so the sum is zero. Exactly two entries are positive, therefore \(p=2\).</p>
+<p><em>Counting the non‑negative triples.</em> We distinguish the triples according to how many positive numbers they contain.</p>
+<ul>
+<li><strong>Exactly one positive.</strong></li>
+<p>– If the positive entry is \(8\), any choice of two negatives works, because \(8+(\text{any two negatives})\ge8-3-3=2&gt;0\). There are \(\binom{4}{2}=6\) such triples. – If the positive entry is \(2\), the sum with any two negatives is at most \(2-2-2=-2&lt;0\); hence no triple of this type is counted.</p>
+</ul>
+<ul>
+<li><strong>Exactly two positives.</strong></li>
+<p>The only way is to take the two positives together with one of the four negatives.  The sums are \(8+2-3=7,\;8+2-2=8\), all positive.  Hence all \(\binom{4}{1}=4\) triples of this type are counted.</p>
+</ul>
+<ul>
+<li><strong>No positive.</strong></li>
+<p>Such a triple contains three numbers chosen from \(\{-3,-3,-2,-2\}\); its sum is at most \(-2-2-2=-6&lt;0\).  No triple of this type contributes.</p>
+</ul>
+<p>Summing up,</p>
+<p>\[
+A(x)=6\;(\text{one positive})+4\;(\text{two positives})=10 .
+\]</p>
+<hr class="light" />
+<h4>3.  Comparison with \(E(2)\)</h4>
+<p>From the computation in §1 we have \(E(2)=16\).  Our example satisfies</p>
+<p>\[
+A(x)=10\;&lt;\;16=E(2).
+\]</p>
+<p>Thus the configuration with equal positive entries and equal negative entries does <strong>not</strong> minimise the number of non‑negative triples for \(p=2\).</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The statement</p>
+<p>\[
+\min_{\substack{x_1,\dots ,x_6\\ \sum x_i=0\\ \#\{i:x_i&gt;0\}=p}} A(x)
+   =E(p)\qquad(p=1,\dots ,5)
+\]</p>
+<p>is false.  The explicit six‑tuple \((8,2,-3,-3,-2,-2)\) (with \(p=2\)) provides a concrete counterexample, since it yields only \(10\) non‑negative triples whereas the two‑valued configuration \(E(2)\) yields \(16\).</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-004.html">&larr; PB-Basic-004</a> &nbsp;|&nbsp; <a href="PB-Basic-021.html">PB-Basic-021 &rarr;</a></div>
+
+</body>
+</html>

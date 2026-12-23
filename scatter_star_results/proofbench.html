@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMO-ProofBench Solutions — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="index.html">&larr; Back to Index</a></div>
+<h1>IMO-ProofBench: 19 Confirmed Solutions &amp; Synthetic Problems</h1>
+<p>
+  Across 50 rounds on the 36 hard training problems of IMO-ProofBench, <strong>Scatter*</strong> discovered strictly confirmed $[7,7,7]$ solutions for 19 problems. Select any problem below to read the full statement, its confirmed $7/7$ proof, and its curated <em>transfer</em> and <em>exploratory</em> synthetic problems (each with the actor's optimal attempt).
+</p>
+<details class="meta-box">
+  <summary>Metadata &amp; provenance</summary>
+  <table class="meta-table">
+    <tr><th>Benchmark</th><td>IMO-ProofBench (36 hard training problems where the untrained base model scored $\ge 6/7$ in at most $2/32$ attempts)</td></tr>
+    <tr><th>Base model</th><td><code>openai/gpt-oss-120b</code> (shared rank-32 LoRA, 27,000-token thinking budget)</td></tr>
+    <tr><th>Verification standard</th><td>Every listed solution passed strict $3\times$ independent confirmation ($[7, 7, 7]$) by <code>Gemini-3.8-flash</code></td></tr>
+    <tr><th>Curated synthetics</th><td>61 distinct accepted synthetic problems (<code>same_problem = False</code>): 23 labeled <em>transfer</em> and 38 labeled <em>exploratory</em>, each paired with its optimal actor attempt</td></tr>
+    <tr><th>Raw downloads</th><td><a href="downloads/proofbench/all_19_confirmed_proofs.json" download>all_19_confirmed_proofs.json</a> · <a href="downloads/proofbench/synthetic_problems.json" download>synthetic_problems.json</a></td></tr>
+  </table>
+</details>
+
+<hr />
+<h2>IMO-Hard (1 solved of 10)</h2>
+<ul>
+  <li><a href="proofbench/PB-Advanced-027.html"><strong>PB-Advanced-027</strong></a> — Combinatorics (USAMO 2025) <span class="note">[2 transfer, 2 exploratory synthetic problems]</span></li>
+</ul><h2>IMO-Medium (8 solved of 16)</h2>
+<ul>
+  <li><a href="proofbench/PB-Advanced-011.html"><strong>PB-Advanced-011</strong></a> — Algebra (Novel Problem) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-014.html"><strong>PB-Advanced-014</strong></a> — Combinatorics (Novel Problem) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-020.html"><strong>PB-Advanced-020</strong></a> — Number theory ((Modified) IMO 2024 P2) <span class="note">[2 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-026.html"><strong>PB-Advanced-026</strong></a> — Algebra (USAMO 2025) <span class="note">[1 transfer, 1 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-006.html"><strong>PB-Basic-006</strong></a> — Algebra ((Modified) ELMO 2023 Shortlist A3) <span class="note">[3 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-007.html"><strong>PB-Basic-007</strong></a> — Algebra ((Modified)  Taiwan TST 2024, 3J Day2 P6) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-023.html"><strong>PB-Basic-023</strong></a> — Number theory ((Modified) Vietnam TST 2019 P4) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-028.html"><strong>PB-Basic-028</strong></a> — Geometry (Novel Problem) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+</ul><h2>IMO-Easy (10 solved of 10)</h2>
+<ul>
+  <li><a href="proofbench/PB-Advanced-013.html"><strong>PB-Advanced-013</strong></a> — Algebra (Novel Problem) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-016.html"><strong>PB-Advanced-016</strong></a> — Geometry (Novel Problem) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-017.html"><strong>PB-Advanced-017</strong></a> — Number theory (Novel Problem) <span class="note">[2 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-019.html"><strong>PB-Advanced-019</strong></a> — Algebra ((Modified) IMO 2024 P1) <span class="note">[2 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Advanced-022.html"><strong>PB-Advanced-022</strong></a> — Geometry ((Modified) IMO 2024 P4) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-004.html"><strong>PB-Basic-004</strong></a> — Algebra ((Modified) VMO 2012, Day2 P3) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-009.html"><strong>PB-Basic-009</strong></a> — Combinatorics ((Modified) ELMO 2013) <span class="note">[3 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-021.html"><strong>PB-Basic-021</strong></a> — Number theory ((Modified) ELMO 2015 P1) <span class="note">[2 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-027.html"><strong>PB-Basic-027</strong></a> — Geometry ((Modified) FKMO 2016 P1) <span class="note">[1 transfer, 2 exploratory synthetic problems]</span></li>
+  <li><a href="proofbench/PB-Basic-030.html"><strong>PB-Basic-030</strong></a> — Geometry (Novel Problem) <span class="note">[2 transfer, 1 exploratory synthetic problems]</span></li>
+</ul>
+<hr />
+<div class="back-nav"><a href="index.html">&larr; Back to Index</a></div>
+
+</body>
+</html>

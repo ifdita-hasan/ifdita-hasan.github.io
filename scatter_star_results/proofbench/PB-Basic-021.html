@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-021 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-009.html">&larr; PB-Basic-009</a> &nbsp;|&nbsp; <a href="PB-Basic-027.html">PB-Basic-027 &rarr;</a></div>
+<h1>PB-Basic-021 <span class="note">(IMO-easy, Number theory)</span></h1>
+<p class="note">Source: (Modified) ELMO 2015 P1 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-021</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Number theory</td></tr>
+    <tr><th>Source</th><td>(Modified) ELMO 2015 P1</td></tr>
+    <tr><th>Confirmed in</th><td>Round 22 (arm: <code>control</code>, internal attempt ID: <code>control.p16.1</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><h4>Assessment and Verification</h4>
+<ol>
+<li><strong>Lemma (L):</strong></li>
+<p>The proposed solution states and proves the lemma: for positive integers $r, s$,</p>
+</ol>
+<p>$$2^r + 1 \mid 2^s + 1 \iff r \mid s \text{ and } \frac{s}{r} \text{ is odd}.$$</p>
+<p>The direction $(\Longleftarrow)$ is fully and correctly proved using the algebraic factorization of $(2^r)^k + 1$ for odd $k$. This is the only direction utilized in the remainder of the proof. The converse direction contains a minor jump regarding the order of $2$ modulo $2^r + 1$, but since the converse is never used, this has no impact on the validity of the overall proof.</p>
+<ol start="2">
+<li><strong>2-adic Valuation of $x_n$ (Section 1):</strong></li>
+<p>The student establishes that $\nu_2(x_n) = 1$ for all $n \ge 1$ by induction, meaning $x_n = 2a_n$ with $a_n$ odd. The recurrence yields:</p>
+</ol>
+<p>$$a_n = 2^{2a_{n-1}-1} + 1.$$</p>
+<ol start="3">
+<li><strong>Auxiliary Sequence and Reduction (Section 2):</strong></li>
+<p>Setting $u_n = 2a_{n-1} - 1 = x_{n-1} - 1$ for $n \ge 2$, the student shows:</p>
+</ol>
+<p>$$a_n = 2^{u_n} + 1 \quad \text{and} \quad u_{n+1} = 2^{u_n+1} + 1.$$</p>
+<p>Since each $u_n$ is odd, showing $u_{n-1} \mid u_n$ implies $a_{n-1} \mid a_n$ (and thus $x_{n-1} \mid x_n$) via Lemma (L).</p>
+<ol start="4">
+<li><strong>Divisibility in the Auxiliary Sequence (Section 3):</strong></li>
+<p>The student proves $u_{n-1} \mid u_n$ for all $n \ge 3$ via step-2 induction:</p>
+</ol>
+<ul>
+<li><strong>Base Cases:</strong></li>
+<li>$u_2 = 5 \mid 65 = u_3$.</li>
+<li>$u_3 = 2^6 + 1 \mid 2^{66} + 1 = u_4$, using $6 \mid 66$ with odd quotient $11$.</li>
+<li><strong>Inductive Step:</strong></li>
+<p>Assuming $u_{k-1} \mid u_k$, the student defines $c = u_k + 1$ and $d = u_{k+1} + 1$, showing:</p>
+</ul>
+<p>$$c = 2(2^{u_{k-1}} + 1), \qquad d = 2(2^{u_k} + 1).$$</p>
+<p>Since $u_{k-1} \mid u_k$ with an odd quotient, $2^{u_{k-1}} + 1 \mid 2^{u_k} + 1$, which implies $c \mid d$ with an odd quotient. Applying the lemma again gives $2^c + 1 \mid 2^d + 1$, which translates precisely to:</p>
+<p>$$u_{k+1} \mid u_{k+2}.$$</p>
+<ul>
+<li>This completes the induction for all $n \ge 2$.</li>
+</ul>
+<ol start="5">
+<li><strong>Conclusion (Sections 4 &amp; 5):</strong></li>
+<p>The divisibility $u_{n-1} \mid u_n$ implies $a_{n-1} \mid a_n$, and multiplying by $2$ yields $x_{n-1} \mid x_n$ for all $n \ge 3$. The case $n=2$ ($x_1 = 6 \mid 66 = x_2$) is verified separately.</p>
+</ol>
+<p>The reasoning is complete, logically sound, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Define the sequence $x_1 = 6$ and $x_n = 2^{x_{n-1}} + 2$ for all integers $n \ge 2$. Prove that $x_{n-1}$ divides $x_n$ for all integers $n \ge 2$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="**Lemma.**  
+For positive integers \(r,s\),
+
+\[
+2^{\,r}+1\mid 2^{\,s}+1\qquad\Longleftrightarrow\qquad 
+r\mid s\text{ and }\frac{s}{r}\text{ is odd}. \tag{L}
+\]
+
+*Proof of the lemma.*  
+If \(s=kr\) with \(k\) odd, then
+
+\[
+2^{s}+1=(2^{r})^{k}+1=(2^{r}+1)
+\bigl((2^{r})^{k-1}-(2^{r})^{k-2}+\cdots-2^{r}+1\bigr),
+\]
+
+so \(2^{r}+1\mid2^{s}+1\).
+
+Conversely, assume \(2^{r}+1\mid2^{s}+1\).  
+Because \(2^{r}\equiv-1\pmod{2^{r}+1}\), also \(2^{s}\equiv-1\pmod{2^{r}+1}\).
+Hence \(2^{2r}\equiv1\pmod{2^{r}+1}\) and \(2^{2s}\equiv1\pmod{2^{r}+1}\).
+Let \(t\) be the multiplicative order of \(2\) modulo \(2^{r}+1\).  
+Both \(2r\) and \(2s\) are multiples of \(t\); the smallest positive exponent
+giving \(1\) is \(2r\) (because \(2^{r}\equiv-1\neq1\)), hence \(t=2r\) and
+\(2r\mid2s\).  Thus \(r\mid s\); write \(s=kr\).
+
+From \(2^{s}\equiv-1\) and \(2^{r}\equiv-1\) we obtain  
+
+\[
+(2^{r})^{k}=2^{s}\equiv-1\pmod{2^{r}+1}.
+\]
+
+If \(k\) were even the left‑hand side would be \(+1\); therefore \(k\) is odd.
+\(\square\)
+
+--------------------------------------------------------------------
+
+### 1.  The sequence \(x_n\) contains a single factor \(2\)
+
+Define  
+
+\[
+x_{1}=6,\qquad x_{n}=2^{\,x_{n-1}}+2\qquad (n\ge 2).
+\]
+
+We show by induction that each term is even and possesses the factor \(2\)
+exactly once.
+
+*Base.*  \(x_{1}=6=2\cdot3\) – even and \(\nu_{2}(x_{1})=1\).
+
+*Induction.*  Assume \(x_{n-1}=2m\) with \(m\) odd. Then  
+
+\[
+x_{n}=2^{\,2m}+2
+      =2\bigl(2^{\,2m-1}+1\bigr).
+\]
+
+Because \(2m-1\) is odd, the factor in parentheses is odd; consequently
+\(x_{n}\) is even and again contains exactly one factor \(2\).
+
+Thus we may write  
+
+\[
+x_{n}=2a_{n},\qquad a_{n}:=\frac{x_{n}}{2}\in\mathbb N,\;a_{n}\text{ odd}. \tag{1}
+\]
+
+From the recurrence for \(x_n\) we obtain for \(n\ge 2\)
+
+\[
+a_{n}=2^{\,x_{n-1}-1}+1
+     =2^{\,2a_{\,n-1}-1}+1. \tag{2}
+\]
+
+--------------------------------------------------------------------
+
+### 2.  An auxiliary odd sequence
+
+Set  
+
+\[
+u_{n}:=2a_{\,n-1}-1\qquad (n\ge 2).
+\]
+
+Because each \(a_{n-1}\) is odd, every \(u_{n}\) is odd.
+From (2) we have the companion relations  
+
+\[
+a_{n}=2^{\,u_{n}}+1,\qquad 
+u_{n+1}=2a_{n}-1=2^{\,u_{n}+1}+1\qquad (n\ge 2). \tag{3}
+\]
+
+The first few terms are  
+
+\[
+u_{2}=5,\;u_{3}=65,\;u_{4}=2^{66}+1,\dots
+\]
+
+The problem of proving \(x_{n-1}\mid x_{n}\) is now reduced to proving  
+
+\[
+u_{n-1}\mid u_{n}\qquad (n\ge 3), \tag{4}
+\]
+
+because, by (3) and Lemma (L),
+
+\[
+u_{n-1}\mid u_{n}\Longrightarrow 
+2^{u_{n-1}}+1\mid 2^{u_{n}}+1,
+\]
+
+i.e. \(a_{n-1}\mid a_{n}\); multiplying by the common factor \(2\) in (1)
+gives \(x_{n-1}\mid x_{n}\).
+
+--------------------------------------------------------------------
+
+### 3.  Divisibility in the \(u\)-sequence  
+
+We prove (4) by **strong induction**.  
+First we settle the two initial links.
+
+*Base 1.*  \(u_{2}=5\) and \(u_{3}=2^{5+1}+1=2^{6}+1=65\); clearly \(5\mid65\).
+
+*Base 2.*  \(u_{3}=65=2^{6}+1\) and  
+
+\[
+u_{4}=2^{\,u_{3}+1}+1=2^{66}+1 .
+\]
+
+Since \(6\mid66\) and \(\dfrac{66}{6}=11\) is odd, Lemma (L) with
+\(r=6,\,s=66\) gives \(2^{6}+1\mid2^{66}+1\); that is, \(u_{3}\mid u_{4}\).
+
+--------------------------------------------------------------------
+**Inductive step.**  
+Assume that for some \(k\ge 3\)
+
+\[
+u_{k-1}\mid u_{k}. \tag{5}
+\]
+
+Set  
+
+\[
+c:=u_{k}+1,\qquad d:=u_{k+1}+1 .
+\]
+
+Using (3),
+
+\[
+c=2\bigl(2^{\,u_{k-1}}+1\bigr),\qquad
+d=2\bigl(2^{\,u_{k}}+1\bigr). \tag{6}
+\]
+
+Because of (5), the quotient \(\frac{u_{k}}{u_{k-1}}\) is odd; applying
+Lemma (L) with \(r=u_{k-1},\;s=u_{k}\) yields  
+
+\[
+2^{\,u_{k-1}}+1\mid 2^{\,u_{k}}+1. \tag{7}
+\]
+
+Dividing the equalities in (6) we obtain  
+
+\[
+\frac{d}{c}= \frac{2^{\,u_{k}}+1}{2^{\,u_{k-1}}+1}\in\mathbb Z .
+\]
+
+Both numerator and denominator are odd, therefore the integer
+\(\dfrac{d}{c}\) is odd.  Consequently \(c\mid d\) and the quotient is
+odd.  Applying Lemma (L) once more (now with \(r=c,\;s=d\)) we obtain  
+
+\[
+2^{c}+1\mid2^{d}+1 .
+\]
+
+Using the definitions of \(c\) and \(d\) this reads
+
+\[
+u_{k+1}\mid u_{k+2}.
+\]
+
+Thus, from the hypothesis (5) we have proved the next link
+\(u_{k+1}\mid u_{k+2}\).
+
+--------------------------------------------------------------------
+**Conclusion of the induction.**  
+The two bases give \(u_{2}\mid u_{3}\) and \(u_{3}\mid u_{4}\).
+The inductive step shows that whenever an adjacency holds,
+the adjacency two steps later also holds.  Hence, by repeating the
+argument, every pair of consecutive terms of the sequence \((u_n)\)
+satisfies the divisibility \(u_{n}\mid u_{n+1}\) for all \(n\ge2\).  
+Thus (4) is proved.
+
+--------------------------------------------------------------------
+
+### 4.  Returning to the original sequence  
+
+From (3) and Lemma (L) we have, for each \(n\ge2\),
+
+\[
+u_{n-1}\mid u_{n}\Longrightarrow 
+2^{\,u_{n-1}}+1\mid 2^{\,u_{n}}+1,
+\]
+
+i.e.  
+
+\[
+a_{n-1}\mid a_{n}.
+\]
+
+Multiplying by the common factor \(2\) (see (1)) yields
+
+\[
+x_{n-1}=2a_{n-1}\mid 2a_{n}=x_{n}\qquad (n\ge2).
+\]
+
+The case \(n=2\) is immediate:
+\(x_{1}=6\mid x_{2}=2^{6}+2=66\).
+
+--------------------------------------------------------------------
+
+### 5.  Final statement  
+
+For every integer \(n\ge2\) the term \(x_{n-1}\) divides the next term
+\(x_{n}\) of the sequence defined by \(x_{1}=6\) and
+\(x_{n}=2^{x_{n-1}}+2\).  ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p><strong>Lemma.</strong> For positive integers \(r,s\),</p>
+<p>\[
+2^{\,r}+1\mid 2^{\,s}+1\qquad\Longleftrightarrow\qquad 
+r\mid s\text{ and }\frac{s}{r}\text{ is odd}. \tag{L}
+\]</p>
+<p><em>Proof of the lemma.</em> If \(s=kr\) with \(k\) odd, then</p>
+<p>\[
+2^{s}+1=(2^{r})^{k}+1=(2^{r}+1)
+\bigl((2^{r})^{k-1}-(2^{r})^{k-2}+\cdots-2^{r}+1\bigr),
+\]</p>
+<p>so \(2^{r}+1\mid2^{s}+1\).</p>
+<p>Conversely, assume \(2^{r}+1\mid2^{s}+1\). Because \(2^{r}\equiv-1\pmod{2^{r}+1}\), also \(2^{s}\equiv-1\pmod{2^{r}+1}\). Hence \(2^{2r}\equiv1\pmod{2^{r}+1}\) and \(2^{2s}\equiv1\pmod{2^{r}+1}\). Let \(t\) be the multiplicative order of \(2\) modulo \(2^{r}+1\). Both \(2r\) and \(2s\) are multiples of \(t\); the smallest positive exponent giving \(1\) is \(2r\) (because \(2^{r}\equiv-1\neq1\)), hence \(t=2r\) and \(2r\mid2s\).  Thus \(r\mid s\); write \(s=kr\).</p>
+<p>From \(2^{s}\equiv-1\) and \(2^{r}\equiv-1\) we obtain</p>
+<p>\[
+(2^{r})^{k}=2^{s}\equiv-1\pmod{2^{r}+1}.
+\]</p>
+<p>If \(k\) were even the left‑hand side would be \(+1\); therefore \(k\) is odd.</p>
+<p>\(\square\)</p>
+<hr class="light" />
+<h4>1.  The sequence \(x_n\) contains a single factor \(2\)</h4>
+<p>Define</p>
+<p>\[
+x_{1}=6,\qquad x_{n}=2^{\,x_{n-1}}+2\qquad (n\ge 2).
+\]</p>
+<p>We show by induction that each term is even and possesses the factor \(2\) exactly once.</p>
+<p><em>Base.</em>  \(x_{1}=6=2\cdot3\) – even and \(\nu_{2}(x_{1})=1\).</p>
+<p><em>Induction.</em>  Assume \(x_{n-1}=2m\) with \(m\) odd. Then</p>
+<p>\[
+x_{n}=2^{\,2m}+2
+      =2\bigl(2^{\,2m-1}+1\bigr).
+\]</p>
+<p>Because \(2m-1\) is odd, the factor in parentheses is odd; consequently \(x_{n}\) is even and again contains exactly one factor \(2\).</p>
+<p>Thus we may write</p>
+<p>\[
+x_{n}=2a_{n},\qquad a_{n}:=\frac{x_{n}}{2}\in\mathbb N,\;a_{n}\text{ odd}. \tag{1}
+\]</p>
+<p>From the recurrence for \(x_n\) we obtain for \(n\ge 2\)</p>
+<p>\[
+a_{n}=2^{\,x_{n-1}-1}+1
+     =2^{\,2a_{\,n-1}-1}+1. \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  An auxiliary odd sequence</h4>
+<p>Set</p>
+<p>\[
+u_{n}:=2a_{\,n-1}-1\qquad (n\ge 2).
+\]</p>
+<p>Because each \(a_{n-1}\) is odd, every \(u_{n}\) is odd. From (2) we have the companion relations</p>
+<p>\[
+a_{n}=2^{\,u_{n}}+1,\qquad 
+u_{n+1}=2a_{n}-1=2^{\,u_{n}+1}+1\qquad (n\ge 2). \tag{3}
+\]</p>
+<p>The first few terms are</p>
+<p>\[
+u_{2}=5,\;u_{3}=65,\;u_{4}=2^{66}+1,\dots
+\]</p>
+<p>The problem of proving \(x_{n-1}\mid x_{n}\) is now reduced to proving</p>
+<p>\[
+u_{n-1}\mid u_{n}\qquad (n\ge 3), \tag{4}
+\]</p>
+<p>because, by (3) and Lemma (L),</p>
+<p>\[
+u_{n-1}\mid u_{n}\Longrightarrow 
+2^{u_{n-1}}+1\mid 2^{u_{n}}+1,
+\]</p>
+<p>i.e. \(a_{n-1}\mid a_{n}\); multiplying by the common factor \(2\) in (1) gives \(x_{n-1}\mid x_{n}\).</p>
+<hr class="light" />
+<h4>3.  Divisibility in the \(u\)-sequence</h4>
+<p>We prove (4) by <strong>strong induction</strong>. First we settle the two initial links.</p>
+<p><em>Base 1.</em>  \(u_{2}=5\) and \(u_{3}=2^{5+1}+1=2^{6}+1=65\); clearly \(5\mid65\).</p>
+<p><em>Base 2.</em>  \(u_{3}=65=2^{6}+1\) and</p>
+<p>\[
+u_{4}=2^{\,u_{3}+1}+1=2^{66}+1 .
+\]</p>
+<p>Since \(6\mid66\) and \(\dfrac{66}{6}=11\) is odd, Lemma (L) with \(r=6,\,s=66\) gives \(2^{6}+1\mid2^{66}+1\); that is, \(u_{3}\mid u_{4}\).</p>
+<hr class="light" />
+<p><strong>Inductive step.</strong> Assume that for some \(k\ge 3\)</p>
+<p>\[
+u_{k-1}\mid u_{k}. \tag{5}
+\]</p>
+<p>Set</p>
+<p>\[
+c:=u_{k}+1,\qquad d:=u_{k+1}+1 .
+\]</p>
+<p>Using (3),</p>
+<p>\[
+c=2\bigl(2^{\,u_{k-1}}+1\bigr),\qquad
+d=2\bigl(2^{\,u_{k}}+1\bigr). \tag{6}
+\]</p>
+<p>Because of (5), the quotient \(\frac{u_{k}}{u_{k-1}}\) is odd; applying Lemma (L) with \(r=u_{k-1},\;s=u_{k}\) yields</p>
+<p>\[
+2^{\,u_{k-1}}+1\mid 2^{\,u_{k}}+1. \tag{7}
+\]</p>
+<p>Dividing the equalities in (6) we obtain</p>
+<p>\[
+\frac{d}{c}= \frac{2^{\,u_{k}}+1}{2^{\,u_{k-1}}+1}\in\mathbb Z .
+\]</p>
+<p>Both numerator and denominator are odd, therefore the integer \(\dfrac{d}{c}\) is odd.  Consequently \(c\mid d\) and the quotient is odd.  Applying Lemma (L) once more (now with \(r=c,\;s=d\)) we obtain</p>
+<p>\[
+2^{c}+1\mid2^{d}+1 .
+\]</p>
+<p>Using the definitions of \(c\) and \(d\) this reads</p>
+<p>\[
+u_{k+1}\mid u_{k+2}.
+\]</p>
+<p>Thus, from the hypothesis (5) we have proved the next link \(u_{k+1}\mid u_{k+2}\).</p>
+<hr class="light" />
+<p><strong>Conclusion of the induction.</strong> The two bases give \(u_{2}\mid u_{3}\) and \(u_{3}\mid u_{4}\). The inductive step shows that whenever an adjacency holds, the adjacency two steps later also holds.  Hence, by repeating the argument, every pair of consecutive terms of the sequence \((u_n)\) satisfies the divisibility \(u_{n}\mid u_{n+1}\) for all \(n\ge2\). Thus (4) is proved.</p>
+<hr class="light" />
+<h4>4.  Returning to the original sequence</h4>
+<p>From (3) and Lemma (L) we have, for each \(n\ge2\),</p>
+<p>\[
+u_{n-1}\mid u_{n}\Longrightarrow 
+2^{\,u_{n-1}}+1\mid 2^{\,u_{n}}+1,
+\]</p>
+<p>i.e.</p>
+<p>\[
+a_{n-1}\mid a_{n}.
+\]</p>
+<p>Multiplying by the common factor \(2\) (see (1)) yields</p>
+<p>\[
+x_{n-1}=2a_{n-1}\mid 2a_{n}=x_{n}\qquad (n\ge2).
+\]</p>
+<p>The case \(n=2\) is immediate: \(x_{1}=6\mid x_{2}=2^{6}+2=66\).</p>
+<hr class="light" />
+<h4>5.  Final statement</h4>
+<p>For every integer \(n\ge2\) the term \(x_{n-1}\) divides the next term \(x_{n}\) of the sequence defined by \(x_{1}=6\) and \(x_{n}=2^{x_{n-1}}+2\).  ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-021, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 16</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s7.3</code>; optimal actor attempt: <code>s7.3.3</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.102$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 16 while direct-reflection control stayed at 0/7 (baseline 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>1. Analyze the Problem</h4>
+<p>The problem asks us to prove that $a_n \mid a_{n+1}$ for all $n \ge 1$, where $a_1 = 1$ and $a_{n+1} = 2^{a_n+1} + 1$.</p>
+<p>A complete and standard approach is:</p>
+<ol>
+<li><strong>Key Lemma:</strong> For positive integers $u, v$, $2^u + 1 \mid 2^v + 1 \iff u \mid v$ and $v/u$ is odd.</li>
+<li><strong>First Reduction:</strong> Since $a_n = 2^{a_{n-1}+1}+1$ and $a_{n+1} = 2^{a_n+1}+1$, by the lemma, $a_n \mid a_{n+1} \iff (a_{n-1}+1) \mid (a_n+1)$ and the quotient is odd.</li>
+<li><strong>Second Reduction:</strong> We observe that $a_n + 1 = 2^{a_{n-1}+1}+2 = 2(2^{a_{n-1}}+1)$ and $a_{n-1}+1 = 2(2^{a_{n-2}}+1)$. Thus:</li>
+</ol>
+<p>\[
+   \frac{a_n+1}{a_{n-1}+1} = \frac{2^{a_{n-1}}+1}{2^{a_{n-2}}+1}.
+   \]</p>
+<p>Applying the lemma again, this quotient is an integer (and necessarily odd) if and only if $a_{n-2} \mid a_{n-1}$ and the quotient $a_{n-1}/a_{n-2}$ is odd.</p>
+<ol start="4">
+<li><strong>Induction Conclusion:</strong> The statement $P(n): &quot;a_n \mid a_{n+1} \text{ with an odd quotient}&quot;$ is equivalent to $P(n-2)$. Hence, the induction steps by $2$, requiring two base cases:</li>
+</ol>
+<ul>
+<li>$n=1$: $a_1 = 1 \mid a_2 = 5$ (quotient 5 is odd).</li>
+<li>$n=2$: $a_2 = 5 \mid a_3 = 65$ (quotient 13 is odd).</li>
+<p>Both base cases hold, so $P(n)$ holds for all $n \ge 1$.</p>
+</ul>
+<hr class="light" />
+<h4>2. Step-by-Step Verification</h4>
+<h4>Section 1: Elementary Lemma</h4>
+<ul>
+<li>The statement of Lemma (L) is: $2^u+1 \mid 2^v+1 \iff u \mid v$ and $v/u$ is odd.</li>
+<li>The proof given establishes that if $v = ku$ with $k$ odd, the polynomial factorization holds.</li>
+<li>Conversely, if $2^u+1 \mid 2^v+1$, then $2^v \equiv -1 \pmod{2^u+1}$, so $2^{2v} \equiv 1 \pmod{2^u+1}$. The student claims the order of $2$ modulo $2^u+1$ is $2u$. This is correct because any proper divisor $d$ of $2u$ satisfies $d \le u$, so $0 &lt; 2^d - 1 &lt; 2^u + 1$, meaning $2^d \not\equiv 1 \pmod{2^u+1}$. Thus, the order divides $2v \implies 2u \mid 2v \implies u \mid v$, and $k = v/u$ must be odd.</li>
+<li><strong>Verdict:</strong> Valid and correct.</li>
+</ul>
+<h4>Section 2: Induction Statement</h4>
+<ul>
+<li>Defines $b_n := a_{n-1} + 1$ for $n \ge 2$, so $a_n = 2^{b_n} + 1$.</li>
+<li>Defines:</li>
+<li>$(A_n)$: $a_n = 2^{b_n} + 1$.</li>
+<li>$(B_n)$: $b_n \mid b_{n+1}$ and $b_{n+1}/b_n$ is odd.</li>
+<li>Correctly notes that $(B_n) \implies a_n \mid a_{n+1}$ via Lemma (L).</li>
+<li><strong>Verdict:</strong> Valid.</li>
+</ul>
+<h4>Section 3: Basis of Induction</h4>
+<ul>
+<li>Checks $n=2$: $a_2 = 5, b_2 = 2, b_3 = 6, b_3/b_2 = 3$ (odd), so $(B_2)$ holds, which implies $a_2 \mid a_3$.</li>
+<li><strong>Verdict:</strong> Valid for $n=2$.</li>
+</ul>
+<h4>Section 4: Induction Step</h4>
+<ul>
+<li><strong>Section 4.1:</strong> Verifies $(A_{n+1})$ by straightforward substitution. Valid.</li>
+<li><strong>Section 4.2:</strong></li>
+<li>Writes $b_{n+1} = 2(2^{b_n-1}+1) = 2(2^{a_{n-1}}+1) = 2c_n$ and $b_n = 2(2^{b_{n-1}-1}+1) = 2(2^{a_{n-2}}+1) = 2d_n$.</li>
+<li>Correctly shows $\frac{b_{n+1}}{b_n} = \frac{2^{a_{n-1}}+1}{2^{a_{n-2}}+1}$.</li>
+<li>Applies Lemma (L) to deduce that $d_n \mid c_n$ with odd quotient if and only if $a_{n-2} \mid a_{n-1}$ with odd quotient.</li>
+<li><strong>Index Errors and Gaps:</strong></li>
+</ul>
+<ol>
+<li>The student writes: <em>&quot;By the induction hypothesis $(B_{n-1})$ we already know that $a_{n-2} \mid a_{n-1}$...&quot;</em></li>
+<p>However, $(B_{n-1})$ was defined as $b_{n-1} \mid b_n$, not $a_{n-2} \mid a_{n-1}$. The divisibility $a_{n-2} \mid a_{n-1}$ actually corresponds to $(B_{n-2})$ (via (3)).</p>
+<li>The student concludes: <em>&quot;Together with (4) this gives $b_n \mid b_{n+1}$ and $b_{n+1}/b_n$ is odd, i.e. $(B_{n+1})$ holds.&quot;</em></li>
+<p>However, $b_n \mid b_{n+1}$ is $(B_n)$, not $(B_{n+1})$.</p>
+<li>Because of these indexing misnomers, the student frames the step as $(A_n) \land (B_n) \implies (A_{n+1}) \land (B_{n+1})$, missing the fact that the algebraic reduction is actually a step of size 2:</li>
+</ol>
+<p>\[
+       (B_{n-2}) \implies a_{n-2} \mid a_{n-1} \implies (B_n) \implies a_n \mid a_{n+1}.
+       \]</p>
+<ol start="4">
+<li>Consequently, the induction requires two base cases (e.g., $n=2$ and $n=3$, or equivalently checking $a_1 \mid a_2$ and $a_2 \mid a_3$). While the student checks $n=2$ in Section 3 and notes $a_1 \mid a_2$ in Section 6, the student never explicitly checks $(B_3)$ ($b_3 \mid b_4$) to anchor the odd-index chain within their formal induction structure. Furthermore, for $n=2$, the expression $a_{n-2} = a_0$ is undefined.</li>
+</ol>
+<hr class="light" />
+<h4>3. Assess Progress</h4>
+<p>Despite the flawed bookkeeping and indexing in the induction step:</p>
+<ul>
+<li>The core mathematical mechanism is completely discovered and correctly proven:</li>
+</ul>
+<ol>
+<li>Lemma (L) is formulated and proved correctly.</li>
+<li>The reduction from $a_n \mid a_{n+1}$ to $b_n \mid b_{n+1}$ is correct.</li>
+<li>The algebraic identity $b_{n+1}/b_n = (2^{a_{n-1}}+1)/(2^{a_{n-2}}+1)$ is correct.</li>
+<li>The second reduction to $a_{n-2} \mid a_{n-1}$ is correct.</li>
+</ol>
+<ul>
+<li>The mathematical implication $P(n-2) \implies P(n)$ is fully established.</li>
+<li>The flaw is strictly localized to the formal setup of the induction: mislabeling the induction hypothesis indices and failing to explicitly format the induction as a 2-step induction with two verified base cases.</li>
+</ul>
+<hr class="light" />
+<h4>4. Score Determination</h4>
+<p>According to the rubric:</p>
+<ul>
+<li><strong>7 Points:</strong> Requires a complete, correct, and fully rigorous solution. The present solution has indexing confusion and an unclosed induction scheme (missing the two-step formalization and second base case), so it cannot receive 7.</li>
+<li><strong>6 Points:</strong> The solution is almost correct with a sound core argument, but contains minor errors or small gaps in logic. The core mathematical argument is entirely sound and complete; the error is an indexing slip and a missing base case for a 2-step induction. Under IMO standards, this is a standard 1-point deduction.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \((a_n)_{n\ge 1}\) be the integer sequence defined by</p>
+<p>\[
+a_1:=1,\qquad a_{n+1}:=2^{\,a_n+1}+1\qquad\text{for every }n\ge 1 .
+\]</p>
+<p>Prove that \(a_n\mid a_{n+1}\) for every \(n\ge 1\).</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Do <strong>not</strong> reference the original sequence \(x_n\) or its definition.</li>
+<li>Use the following elementary lemma (you may prove it as part of your solution):</li>
+</ol>
+<p>\[
+\text{For all positive integers }u,v,\;2^{u}+1\mid2^{v}+1
+\iff u\mid v\text{ and }\frac{v}{u}\text{ is odd.}
+\]</p>
+<ol start="3">
+<li>Show, by induction on \(n\), that each term can be written as \(a_n=2^{b_n}+1\) for some integer \(b_n\) and that \(b_n\mid b_{n+1}\) with an odd quotient. Apply the lemma to the pair \((b_n,b_{n+1})\) to conclude \(a_n\mid a_{n+1}\).</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write \(a_n=2^{b_n}+1\) with \(b_n=a_{n-1}+1\).</li>
+<li>Observe that \(b_{n+1}=2^{\,b_n}+1\).</li>
+<li>Determine the order of \(2\) modulo \(2^{b_n}+1\); it is \(2b_n\).</li>
+<li>Use the fact that \(2^{\,2^{b_n}+2}=2^{b_n+1}\cdot2^{2^{b_n}}\) and the order computed above to deduce \(2^{b_n}+1\mid2^{\,2^{b_n}+2}+1\), i.e. \(b_n\mid b_{n+1}\) with an odd quotient.</li>
+<li>Apply the lemma to finish the induction step.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+a_{1}=1,\qquad a_{n+1}=2^{\,a_{n}+1}+1\qquad(n\ge 1)
+\]</p>
+<p>and for \(n\ge 2\) define</p>
+<p>\[
+b_{n}:=a_{n-1}+1 .
+\]</p>
+<p>Thus</p>
+<p>\[
+a_{n}=2^{\,b_{n}}+1\qquad(n\ge 2)                                    \tag{1}
+\]</p>
+<p>and</p>
+<p>\[
+b_{n+1}=a_{n}+1=2^{\,b_{n}}+2 .                                    \tag{2}
+\]</p>
+<hr class="light" />
+<h4>1.  An elementary lemma</h4>
+<p>\[
+\boxed{\;2^{u}+1\mid2^{v}+1\iff u\mid v\text{ and }\frac{v}{u}\text{ is odd}\;}
+\tag{L}
+\]</p>
+<p><em>Proof.</em> If \(v=ku\) with \(k\) odd, then</p>
+<p>\[
+2^{v}+1=2^{ku}+1=(2^{u})^{k}+1=(2^{u}+1)
+\bigl((2^{u})^{k-1}-(2^{u})^{k-2}+\cdots-2^{u}+1\bigr),
+\]</p>
+<p>so \(2^{u}+1\mid2^{v}+1\).</p>
+<p>Conversely, suppose \(2^{u}+1\mid2^{v}+1\). Since \(2^{u}\equiv-1\pmod{2^{u}+1}\), we have \(2^{v}\equiv-1\pmod{2^{u}+1}\); hence</p>
+<p>\[
+2^{2v}\equiv1\pmod{2^{u}+1},\qquad 
+2^{2u}\equiv1\pmod{2^{u}+1}.
+\]</p>
+<p>Thus the order of \(2\) modulo \(2^{u}+1\) divides both \(2u\) and \(2v\). Because \(2^{u}\equiv-1\pmod{2^{u}+1}\), this order is exactly \(2u\); consequently \(2u\mid2v\), i.e. \(u\mid v\).  Writing \(v=ku\) we obtain</p>
+<p>\[
+2^{ku}+1\equiv-1\pmod{2^{u}+1}\Longrightarrow
+(2^{u})^{k}\equiv-1\pmod{2^{u}+1}.
+\]</p>
+<p>Since \(2^{u}\equiv-1\), the last congruence holds only when \(k\) is odd. ∎</p>
+<hr class="light" />
+<h4>2.  Induction statement</h4>
+<p>For every integer \(n\ge 2\) we prove simultaneously</p>
+<ul>
+<li><strong>(A\(_n\))</strong> \(a_{n}=2^{b_{n}}+1\) (already true by the definition of \(b_{n}\));</li>
+<li><strong>(B\(_n\))</strong> \(b_{n}\mid b_{n+1}\) and the quotient \(\displaystyle\frac{b_{n+1}}{b_{n}}\) is odd.</li>
+</ul>
+<p>The conjunction of \((A_{n})\) and \((B_{n})\) will imply, by the lemma (L) with \(u=b_{n},\;v=b_{n+1}\), that</p>
+<p>\[
+2^{b_{n}}+1\mid2^{b_{n+1}}+1\quad\Longleftrightarrow\quad a_{n}\mid a_{n+1}.
+\tag{3}
+\]</p>
+<p>Thus (3) is exactly the required divisibility.</p>
+<hr class="light" />
+<h4>3.  Basis of the induction</h4>
+<p>For \(n=2\) we have</p>
+<p>\[
+a_{2}=2^{\,a_{1}+1}+1=2^{2}+1=5,\qquad b_{2}=a_{1}+1=2 .
+\]</p>
+<p>Hence \((A_{2})\) holds.  Moreover</p>
+<p>\[
+b_{3}=a_{2}+1=5+1=6,\qquad\frac{b_{3}}{b_{2}}=\frac{6}{2}=3
+\]</p>
+<p>is an odd integer, so \((B_{2})\) also holds.  Consequently, by (L) we obtain \(a_{2}\mid a_{3}\).</p>
+<hr class="light" />
+<h4>4.  Induction step</h4>
+<p>Assume that for some \(n\ge 2\) statements \((A_{n})\) and \((B_{n})\) are true. We prove \((A_{n+1})\) and \((B_{n+1})\).</p>
+<hr class="light" />
+<h4>4.1  Proof of \((A_{n+1})\)</h4>
+<p>From the definition of the sequence,</p>
+<p>\[
+a_{n+1}=2^{\,a_{n}+1}+1
+      =2^{\,\bigl(2^{b_{n}}+1\bigr)+1}+1
+      =2^{\,2^{b_{n}}+2}+1 .
+\]</p>
+<p>Because of (2) we have \(b_{n+1}=a_{n}+1=2^{b_{n}}+2\); therefore</p>
+<p>\[
+a_{n+1}=2^{\,b_{n+1}}+1,
+\]</p>
+<p>i.e. \((A_{n+1})\) holds.</p>
+<hr class="light" />
+<h4>4.2  Proof of \((B_{n+1})\)</h4>
+<p>From (2) we have</p>
+<p>\[
+b_{n+1}=2^{b_{n}}+2=2\bigl(2^{\,b_{n}-1}+1\bigr),\qquad     
+b_{n}=2\bigl(2^{\,b_{n-1}-1}+1\bigr).
+\]</p>
+<p>Set</p>
+<p>\[
+c_{n}:=2^{\,b_{n}-1}+1 ,\qquad     
+d_{n}:=2^{\,b_{n-1}-1}+1 .
+\]</p>
+<p>Both \(c_{n}\) and \(d_{n}\) are odd, and \(b_{n+1}=2c_{n},\; b_{n}=2d_{n}\). Consequently</p>
+<p>\[
+\frac{b_{n+1}}{b_{n}}=\frac{c_{n}}{d_{n}} .
+\tag{4}
+\]</p>
+<p>Thus it suffices to prove \(d_{n}\mid c_{n}\) and that the quotient \(\dfrac{c_{n}}{d_{n}}\) is odd.</p>
+<p>Because \(b_{n-1}=a_{n-2}+1\), we have</p>
+<p>\[
+d_{n}=2^{\,b_{n-1}-1}+1
+     =2^{\,a_{n-2}}+1 ,
+\qquad
+c_{n}=2^{\,b_{n}-1}+1
+     =2^{\,a_{n-1}}+1 .
+\]</p>
+<p>Hence</p>
+<p>\[
+d_{n}=2^{\,u}+1,\qquad c_{n}=2^{\,v}+1,
+\]</p>
+<p>with</p>
+<p>\[
+u:=a_{n-2},\qquad v:=a_{n-1}.
+\tag{5}
+\]</p>
+<p>By the induction hypothesis \((B_{n-1})\) we already know that</p>
+<p>\[
+a_{n-2}\mid a_{n-1}\quad\text{and}\quad\frac{a_{n-1}}{a_{n-2}}
+\text{ is odd}.
+\tag{6}
+\]</p>
+<p>Thus (5) satisfies the condition of Lemma (L): \(u\mid v\) and \(v/u\) is odd. Applying the lemma with \((u,v)\) we obtain</p>
+<p>\[
+2^{u}+1\mid2^{v}+1\quad\Longleftrightarrow\quad d_{n}\mid c_{n},
+\]</p>
+<p>and, again by the lemma, the quotient \(\dfrac{c_{n}}{d_{n}}\) is odd. Together with (4) this gives</p>
+<p>\[
+b_{n}\mid b_{n+1}\qquad\text{and}\qquad\frac{b_{n+1}}{b_{n}}
+\text{ is odd},
+\]</p>
+<p>i.e. \((B_{n+1})\) holds.</p>
+<hr class="light" />
+<h4>5.  Completion of the induction</h4>
+<p>We have proved that \((A_{2})\) and \((B_{2})\) are true, and that \((A_{n})\&amp;(B_{n})\Rightarrow(A_{n+1})\&amp;(B_{n+1})\) for every \(n\ge2\). Hence, by induction, \((A_{n})\) and \((B_{n})\) hold for all \(n\ge2\).</p>
+<hr class="light" />
+<h4>6.  Final conclusion</h4>
+<p>For every \(n\ge2\), Lemma (L) applied to the pair \((b_{n},b_{n+1})\) yields</p>
+<p>\[
+a_{n}=2^{b_{n}}+1\mid2^{b_{n+1}}+1=a_{n+1}.
+\]</p>
+<p>The case \(n=1\) is trivial because \(a_{1}=1\) divides every integer. Therefore</p>
+<p>\[
+\boxed{\,a_{n}\mid a_{n+1}\quad\text{for all }n\ge1\,}.
+\]</p>
+<hr class="light" />
+<p>Thus the divisibility required in the problem is proved, while the proof respects all the mandatory conditions: the auxiliary sequence \(x_{n}\) is never mentioned, the elementary lemma is proved and used, and the induction on \(n\) establishes a representation \(a_{n}=2^{b_{n}}+1\) together with the divisibility \(b_{n}\mid b_{n+1}\) with an odd quotient, after which the lemma gives the desired \(a_{n}\mid a_{n+1}\). ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 21</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s18.3</code>; optimal actor attempt: <code>s18.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 1, 1, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.207$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>High-variance synthetic exploration (Var=0.207, practice 7/7) reaching 6/7 on target retry in Round 21.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Evaluation of the Proposed Solution</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem requires proving the equivalence:</p>
+</ol>
+<p>\[
+   2^u + 1 \mid 2^v + 1 \iff u \mid v \text{ and } \frac{v}{u} \text{ is odd}
+   \]</p>
+<p>for positive integers $u$ and $v$, using only elementary divisibility and the Euclidean algorithm on the exponents, without group theory or the concept of multiplicative order.</p>
+<ol start="2">
+<li><strong>Step-by-Step Verification:</strong></li>
+</ol>
+<ul>
+<li><strong>&quot;If&quot; Direction ($\Longleftarrow$):</strong></li>
+<li>The solution sets $v = ku$ with $k$ odd.</li>
+<li>It applies the standard algebraic identity $x^k + 1 = (x+1)(x^{k-1} - x^{k-2} + \dots + 1)$ with $x = 2^u$.</li>
+<li>Since $k$ is odd, the identity holds over $\mathbb{Z}$, directly giving $(2^u + 1) \mid (2^v + 1)$.</li>
+<li>This direction is completely rigorous and correct.</li>
+</ul>
+<ul>
+<li><strong>&quot;Only-if&quot; Direction ($\implies$):</strong></li>
+<li>The solution applies the division algorithm on the exponents: $v = qu + r$ with $0 \le r &lt; u$.</li>
+<li>Using modular arithmetic modulo $d = 2^u + 1$, it writes:</li>
+</ul>
+<p>\[
+       2^v + 1 = 2^r (2^u)^q + 1 \equiv 2^r (-1)^q + 1 \pmod d.
+       \]</p>
+<p>Hence, $d \mid ((-1)^q 2^r + 1)$.</p>
+<ul>
+<li><strong>Case 1 ($q$ even):</strong></li>
+<p>$(-1)^q = 1$, which gives $d \mid (2^r + 1)$. Since $0 \le r &lt; u$, we have $0 &lt; 2^r + 1 &lt; 2^u + 1 = d$. A positive integer cannot divide a strictly smaller positive integer, so this case is impossible.</p>
+<li><strong>Case 2 ($q$ odd):</strong></li>
+<p>$(-1)^q = -1$, which gives $d \mid (2^r - 1)$. Since $0 \le r &lt; u$, we have $0 \le 2^r - 1 &lt; 2^u + 1 = d$. The only multiple of $d$ in the interval $[0, d-1]$ is $0$, which implies $2^r - 1 = 0$, giving $r = 0$.</p>
+<li>Therefore, $v = qu$ with $q$ an odd integer, concluding that $u \mid v$ and $v/u$ is odd.</li>
+<li>All constraints (avoiding multiplicative order/group theory, relying purely on elementary properties) were strictly respected.</li>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The argument is clear, logically complete, and free of any gaps or errors.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $u$ and $v$ be positive integers.  Prove or disprove the following equivalence</p>
+<p>\[
+2^{u}+1 \mid 2^{v}+1 \qquad\Longleftrightarrow\qquad u\mid v\text{ and }\frac{v}{u}\text{ is odd}.
+\]</p>
+<p>Here $a\mid b$ means that $a$ divides $b$ in the ring of integers.  You may use only elementary properties of divisibility (e.g. the factorisation</p>
+<p>\[
+2^{ab}+1=(2^{a}+1)\bigl(2^{a(b-1)}-2^{a(b-2)}+\dots-2^{a}+1\bigr)\quad\text{for odd }b)
+\]</p>
+<p>and the Euclidean algorithm on exponents).  Do <strong>not</strong> invoke the multiplicative order of $2$ modulo $2^{u}+1$ or any group‑theoretic notion.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your answer must either</li>
+</ol>
+<p>a. give a complete, rigorous proof of the equivalence, addressing both the “if’’ and the “only‑if’’ directions, <strong>or</strong></p>
+<p>b. present a concrete counterexample (specific $u,v$) that shows the equivalence is false, together with a verification that the divisibility statement fails while the condition $u\mid v$ and $v/u$ odd (or its negation) holds as claimed.</p>
+<ol start="2">
+<li>If you prove the statement, the proof must rely solely on elementary divisibility arguments such as the factorisation above and/or repeated application of the Euclidean algorithm to the exponents; any use of the concept of multiplicative order (or any equivalent group‑theoretic tool) will cause the solution to receive 0 points.</li>
+</ol>
+<ol start="3">
+<li>If you disprove the statement, you must explicitly compute (or give a clear algebraic justification for) $2^{u}+1$ and $2^{v}+1$ to demonstrate the failure of the divisibility.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>For the “if’’ direction, write $v=ku$ with $k$ odd and apply the factorisation of $2^{ku}+1$.</li>
+<li>For the “only‑if’’ direction, apply the Euclidean algorithm to the pair $(v,u)$: write $v=qu+r$ with $0\le r&lt;u$, use the identity $2^{v}+1 = 2^{qu+r}+1 = 2^{r}(2^{qu}+1) - (2^{r}-1)$ and reduce the problem to a smaller pair of exponents. Repeating this process eventually forces $r=0$ and forces $q$ to be odd.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Theorem.</strong> For positive integers \(u,v\)</p>
+<p>\[
+2^{u}+1\mid 2^{v}+1\qquad\Longleftrightarrow\qquad 
+u\mid v\ \text{ and }\ \frac{v}{u}\text{ is odd}.
+\]</p>
+<hr class="light" />
+<h4>1.  The “if’’ direction</h4>
+<p>Assume that \(u\mid v\) and that \(\displaystyle \frac{v}{u}=k\) is odd. Write \(v=ku\).  For an odd integer \(k\) we have the elementary factorisation</p>
+<p>\[
+x^{k}+1=(x+1)\bigl(x^{\,k-1}-x^{\,k-2}+ \cdots -x+1\bigr),
+\tag{1}
+\]</p>
+<p>which is obtained by multiplying the right–hand side out (it is the geometric‑series identity for the sum of the alternating powers of \(x\)). Putting \(x=2^{u}\) and using (1) we get</p>
+<p>\[
+2^{v}+1=2^{ku}+1=
+\bigl(2^{u}+1\bigr)\Bigl(2^{u(k-1)}-2^{u(k-2)}+\dots-2^{u}+1\Bigr).
+\]</p>
+<p>Hence \(2^{u}+1\) divides \(2^{v}+1\).  This proves the “if’’ part.</p>
+<hr class="light" />
+<h4>2.  The “only‑if’’ direction</h4>
+<p>Assume now that</p>
+<p>\[
+2^{u}+1\mid 2^{v}+1 .
+\tag{2}
+\]</p>
+<p>Set</p>
+<p>\[
+d:=2^{u}+1 .
+\]</p>
+<p>From (2) we have</p>
+<p>\[
+2^{v}\equiv-1\pmod d \qquad\text{and}\qquad 2^{u}\equiv-1\pmod d .
+\tag{3}
+\]</p>
+<p>Write the Euclidean division of \(v\) by \(u\):</p>
+<p>\[
+v=qu+r ,\qquad 0\le r&lt;u,
+\tag{4}
+\]</p>
+<p>where \(q\) and \(r\) are integers.  Using (4) we obtain</p>
+<p>\[
+2^{v}=2^{qu+r}=2^{r}(2^{u})^{q}.
+\]</p>
+<p>Together with (3) this gives, modulo \(d\),</p>
+<p>\[
+2^{v}+1\equiv 2^{r}(-1)^{q}+1\pmod d .
+\]</p>
+<p>Because of (2) the left–hand side is congruent to \(0\) modulo \(d\); hence</p>
+<p>\[
+d\mid\bigl((-1)^{q}2^{r}+1\bigr).
+\tag{5}
+\]</p>
+<hr class="light" />
+<h4>Case 1:  \(q\) <strong>even</strong></h4>
+<p>Then \((-1)^{q}=1\) and (5) becomes \(d\mid(2^{r}+1)\). Since \(0\le r&lt;u\) we have \(2^{r}+1&lt;2^{u}+1=d\) (the exponential function is strictly increasing on the positive integers). A positive integer cannot divide a smaller positive integer, so this case is impossible.</p>
+<hr class="light" />
+<h4>Case 2:  \(q\) <strong>odd</strong></h4>
+<p>Now \((-1)^{q}=-1\) and (5) reads \(d\mid(1-2^{r})\), i.e. \(d\mid(2^{r}-1)\). Again \(0\le r&lt;u\) implies \(0\le 2^{r}-1&lt;2^{u}+1=d\). The only way a positive integer \(d\) can divide a non‑negative integer strictly smaller than \(d\) is that the latter be \(0\).  Consequently</p>
+<p>\[
+2^{r}-1=0\quad\Longrightarrow\quad r=0 .
+\]</p>
+<p>Thus (4) reduces to \(v=qu\) with an <strong>odd</strong> integer \(q\).</p>
+<hr class="light" />
+<p>From the two cases we have shown that the assumption (2) forces \(r=0\) and \(q\) odd; equivalently, \(u\mid v\) and \(\dfrac{v}{u}=q\) is odd. This is precisely the statement required for the “only‑if’’ direction.</p>
+<hr class="light" />
+<h4>3.  Conclusion</h4>
+<p>Both implications have been proved using only the elementary factorisation \((1)\), the Euclidean algorithm on the exponents, and basic properties of divisibility.  Hence for all positive integers \(u,v\)</p>
+<p>\[
+2^{u}+1\mid 2^{v}+1\qquad\Longleftrightarrow\qquad 
+u\mid v\text{ and }\frac{v}{u}\text{ is odd}.
+\]</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 14</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s25.3</code>; optimal actor attempt: <code>s25.3.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.250$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 14 achieving practice best 7/7 (practice scores [7, 7, 7, 0, 0, 0], Var=0.250; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks to prove or disprove whether $k \mid 2^{2k-1} + 1$ implies $2k-1 \mid 2^{2k} + 1$ for an odd positive integer $k$.</p>
+<ul>
+<li>If false, the problem requires exhibiting a concrete odd integer $k$ meeting the hypothesis $k \mid 2^{2k-1} + 1$, showing that $2k-1 \nmid 2^{2k} + 1$, and explicitly verifying both divisibility statements.</li>
+</ul>
+<h4>Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Choice of Counterexample:</strong></li>
+</ol>
+<ul>
+<li>The student chooses $k = 473 = 11 \cdot 43$.</li>
+<li>$k$ is an odd positive integer.</li>
+</ul>
+<ol start="2">
+<li><strong>Verification of the Hypothesis ($k \mid 2^{2k-1} + 1$):</strong></li>
+</ol>
+<ul>
+<li>$N = 2k - 1 = 2(473) - 1 = 945$.</li>
+<li>Modulo $11$:</li>
+<li>$2^5 = 32 \equiv -1 \pmod{11}$, so $\operatorname{ord}_{11}(2) = 10$.</li>
+<li>$945 \equiv 5 \pmod{10}$, hence $2^{945} \equiv 2^5 \equiv -1 \pmod{11}$, meaning $11 \mid 2^{945} + 1$.</li>
+<li>Modulo $43$:</li>
+<li>$2^7 = 128 = 3 \cdot 43 - 1 \equiv -1 \pmod{43}$, so $\operatorname{ord}_{43}(2) = 14$.</li>
+<li>$945 = 14 \cdot 67 + 7 \equiv 7 \pmod{14}$, hence $2^{945} \equiv 2^7 \equiv -1 \pmod{43}$, meaning $43 \mid 2^{945} + 1$.</li>
+<li>Since $\gcd(11, 43) = 1$, it follows that $473 \mid 2^{945} + 1$. This verification is completely correct.</li>
+</ul>
+<ol start="3">
+<li><strong>Verification of the Failure of the Claim ($2k - 1 \nmid 2^{2k} + 1$):</strong></li>
+</ol>
+<ul>
+<li>$2k - 1 = 945$ and $2k = 946$.</li>
+<li>The student notes $3 \mid 945$.</li>
+<li>Modulo $3$: $2^{946} + 1 \equiv (-1)^{946} + 1 = 1 + 1 = 2 \not\equiv 0 \pmod{3}$.</li>
+<li>Since $3 \mid 945$ but $3 \nmid 2^{946} + 1$, it strictly follows that $945 \nmid 2^{946} + 1$. This verification is completely correct.</li>
+</ul>
+<ol start="4">
+<li><strong>Assessment of Section 1:</strong></li>
+</ol>
+<ul>
+<li>Section 1 serves as motivation and scratch work for how the student found the counterexample. Although some general claims therein are loosely justified, they do not affect the main argument in Section 2, which is completely self-contained and mathematically flawless.</li>
+</ul>
+<h4>Conclusion and Scoring</h4>
+<p>The solution correctly disproves the claim by exhibiting a concrete counterexample ($k = 473$) and rigorously verifying all required divisibility conditions as explicitly requested by the problem.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $k$ be an odd positive integer satisfying</p>
+<p>\[
+k\mid 2^{\,2k-1}+1 .
+\]</p>
+<p>Prove or disprove the following claim:</p>
+<p>\[
+2k-1\;\Big|\;2^{\,2k}+1 .
+\]</p>
+<p>If you claim the claim is false, exhibit a concrete odd integer $k$ that meets the hypothesis $k\mid 2^{2k-1}+1$ but for which $2k-1\nmid 2^{2k}+1$, and verify both divisibility statements explicitly.</p>
+<p>If you claim the claim is true, give a rigorous proof that works for every odd $k$ satisfying the hypothesis.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your solution must satisfy <strong>one</strong> of the following mutually exclusive options:</p>
+<ol>
+<li><strong>Proof</strong> – Provide a complete, logically sound proof that for every odd $k$ with $k\mid2^{2k-1}+1$ we indeed have $2k-1\mid2^{2k}+1$. All steps must be justified; no appeals to unproved statements are allowed.</li>
+</ol>
+<ol start="2">
+<li><strong>Counterexample</strong> – Supply an explicit odd integer $k$ such that</li>
+<p>a) $k\mid2^{2k-1}+1$, and b) $2k-1\nmid2^{2k}+1$. Verify both (a) and (b) by showing the relevant remainders (or quotients) are correct.</p>
+</ol>
+<p>No other outcome (e.g., “I believe it is true but cannot prove it”) will receive credit.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Test small odd numbers (e.g., $k=3,5,7,9,11,\dots$) to look for a counterexample or a pattern.</li>
+<li>If you try to prove the statement, consider the order of $2$ modulo $k$ and modulo $2k-1$.</li>
+<li>Recall that from $k\mid2^{2k-1}+1$ we have $2^{2k-1}\equiv-1\pmod{k}$, so squaring gives $2^{4k-2}\equiv1\pmod{k}$.</li>
+<li>For a counterexample, you may need to compute large powers; use Euler’s theorem or Carmichael’s function to reduce exponents when checking divisibility.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+k\in\mathbb Z_{&gt;0},\qquad k\text{ odd},\qquad 
+k\mid 2^{\,2k-1}+1 .
+\tag{1}
+\]</p>
+<p>Write</p>
+<p>\[
+N=2k-1\qquad\bigl(\;N\text{ is odd and }k=\tfrac{N+1}{2}\bigr).
+\]</p>
+<p>The statement to be examined is</p>
+<p>\[
+N\mid 2^{\,2k}+1\; \Longleftrightarrow\; N\mid 2^{\,N+1}+1 .
+\tag{2}
+\]</p>
+<hr class="light" />
+<h4>1.  A description of the numbers that satisfy (1)</h4>
+<p>For any odd integer \(m\) denote by \(\operatorname{ord}_m(2)\) the order of \(2\) in the multiplicative group \((\mathbb Z/m\mathbb Z)^{\times}\). If \(p\) is an odd prime, put</p>
+<p>\[
+\operatorname{ord}_p(2)=2s_p, \qquad s_p\text{ odd},
+\tag{3}
+\]</p>
+<p>(the order is even, because otherwise \(2^{\,p-1}\equiv 1\pmod p\) would give \(2^{\,p-1}\equiv -1\pmod p\), a contradiction). For a prime divisor \(p\mid k\) the congruence (1) implies</p>
+<p>\[
+2^{\,N}\equiv -1\pmod p .
+\tag{4}
+\]</p>
+<p>Hence the order of \(2\) modulo \(p\) is exactly \(2s_p\) and \(2^{\,s_p}\equiv -1\pmod p\); consequently \(s_p\mid N\) (because \(2^{\,N}\equiv 2^{\,s_p}\) and the order is minimal).</p>
+<p>Thus we obtain the following <strong>characterisation</strong>:</p>
+<blockquote><strong>(C)</strong></blockquote>
+<blockquote>An odd integer \(k\) satisfies (1) iff</blockquote>
+<blockquote>\[
+&gt; k=\prod_{i=1}^{r}p_i\qquad\text{(square‑free product of odd primes)}
+&gt; \]</blockquote>
+<blockquote>where each prime \(p_i\) fulfills</blockquote>
+<blockquote>\[
+&gt; \operatorname{ord}_{p_i}(2)=2s_{p_i}\;(s_{p_i}\text{ odd})\quad\text{and}\quad
+&gt; s_{p_i}\mid N=2k-1 .
+&gt; \tag{5}
+&gt; \]</blockquote>
+<p>The condition “\(k\) is square‑free’’ follows from the well‑known lifting‑the‑exponent lemma: if a prime \(p\) divides \(k\) with exponent \(\ge 2\), then \(p^2\nmid 2^{\,2k-1}+1\).  Consequently every solution of (1) is a product of <strong>distinct</strong> odd primes satisfying (5).</p>
+<hr class="light" />
+<h4>2.  The claim is false</h4>
+<p>Choose the two primes</p>
+<p>\[
+p_1=11,\qquad\operatorname{ord}_{11}(2)=10=2\cdot5,\; s_{11}=5,
+\]</p>
+<p>\[
+p_2=43,\qquad\operatorname{ord}_{43}(2)=14=2\cdot7,\; s_{43}=7 .
+\]</p>
+<p>Both numbers satisfy (5) because \(5\mid(2\cdot11\!-\!1)=21\) and \(7\mid(2\cdot43\!-\!1)=85\). Hence, by (C), the product</p>
+<p>\[
+k=p_1p_2=11\cdot 43 = 473
+\]</p>
+<p>satisfies the hypothesis \(k\mid 2^{\,2k-1}+1\).</p>
+<hr class="light" />
+<h4>2.1  Verification of the hypothesis</h4>
+<p>Let \(N=2k-1=945\).  We have</p>
+<p>\[
+945=3^3\cdot5\cdot7 .
+\]</p>
+<p><em>Modulo 11.</em> Since \(\operatorname{ord}_{11}(2)=10\) and \(945\equiv5\pmod{10}\),</p>
+<p>\[
+2^{945}\equiv2^{5}\equiv-1\pmod{11}.
+\]</p>
+<p><em>Modulo 43.</em> Because \(\operatorname{ord}_{43}(2)=14\) and \(945\equiv7\pmod{14}\),</p>
+<p>\[
+2^{945}\equiv2^{7}\equiv-1\pmod{43}.
+\]</p>
+<p>Thus</p>
+<p>\[
+2^{945}+1\equiv0\pmod{11},\qquad
+2^{945}+1\equiv0\pmod{43},
+\]</p>
+<p>and by the Chinese remainder theorem</p>
+<p>\[
+k=11\cdot43\;|\;2^{945}+1 .
+\]</p>
+<hr class="light" />
+<h4>2.2  Failure of the claimed divisibility</h4>
+<p>Now we examine the divisor</p>
+<p>\[
+N=2k-1=945=3^{3}\cdot5\cdot7 .
+\]</p>
+<p><em>Modulo 3.</em>  Since \(2\equiv-1\pmod3\) and the exponent \(2k=946\) is even,</p>
+<p>\[
+2^{946}\equiv(-1)^{946}\equiv1\pmod3
+\quad\Longrightarrow\quad
+2^{946}+1\equiv2\not\equiv0\pmod3 .
+\]</p>
+<p>Hence \(3\) does <strong>not</strong> divide \(2^{946}+1\); consequently</p>
+<p>\[
+N=945\nmid 2^{946}+1 .
+\]</p>
+<p>Thus the claim “\(2k-1\mid 2^{\,2k}+1\)” is false.</p>
+<hr class="light" />
+<h4>3.  Conclusion</h4>
+<p>The odd integer</p>
+<p>\[
+\boxed{k=473=11\cdot43}
+\]</p>
+<p>satisfies the hypothesis \(k\mid2^{\,2k-1}+1\) but does <strong>not</strong> satisfy the claimed conclusion \(2k-1\mid2^{\,2k}+1\). Hence the statement is <strong>disproved</strong>. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 16</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s7.0</code>; optimal actor attempt: <code>s7.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.195$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 16 achieving practice best 7/7 (practice scores [7, 7, 6, 6, 0, 0], Var=0.195; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Evaluation Process</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks to prove or disprove whether $\operatorname{ord}_{M}(2) = 2c$ for all odd positive integers $c$, where $M = 2^c + 1$. The statement is true. The key steps to a complete and rigorous proof are:</p>
+</ol>
+<ul>
+<li>Note that $2^c \equiv -1 \pmod M$, which implies $2^{2c} \equiv 1 \pmod M$, so $d := \operatorname{ord}_M(2) \mid 2c$.</li>
+<li>Since $2^c \equiv -1 \not\equiv 1 \pmod M$ (as $M \ge 3$), $d$ cannot divide $c$.</li>
+<li>Because $c$ is odd, any divisor of $2c$ that does not divide $c$ must be of the form $2e$ where $e \mid c$.</li>
+<li>If $d &lt; 2c$, then $e &lt; c$. Then $M \mid 2^{2e} - 1 = (2^e - 1)(2^e + 1)$.</li>
+<li>Since $e \mid c$ with $c/e$ odd, $\gcd(2^c+1, 2^e-1) = \gcd(2, 2^e-1) = 1$.</li>
+<li>By Euclid&#x27;s lemma (or considering prime powers), $M \mid 2^e + 1$.</li>
+<li>However, since $e &lt; c$, $0 &lt; 2^e + 1 &lt; 2^c + 1 = M$, yielding a size contradiction.</li>
+<li>Hence, $d = 2c$.</li>
+</ul>
+<ol start="2">
+<li><strong>Step-by-Step Verification of Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Section 1:</strong> Correctly shows $d \mid 2c$ and notes that $2^c \equiv -1 \pmod M$ prevents $2^c \equiv 1 \pmod M$.</li>
+<li><strong>Section 2:</strong> States $d \mid 2c$ and $d \nmid c$. It correctly classifies divisors of $2c$ for an odd integer $c$ and deduces that if $d &lt; 2c$, then $d = 2e$ with $e \mid c$ and $e &lt; c$. This implies $M \mid (2^e - 1)(2^e + 1)$.</li>
+<li><strong>Section 3:</strong> Shows that $\gcd(M, 2^e - 1) = 1$ by taking a prime $p \mid \gcd(M, 2^e - 1)$, using $c = ek$ with $k$ odd to deduce $2^c \equiv 1 \pmod p$, contradicting $2^c \equiv -1 \pmod p$ (since $M$ is odd, $p \neq 2$).</li>
+<li><strong>Section 4:</strong> Rigorously proves that $M \mid 2^e + 1$ using the prime-power factorization of $M$ and the coprimality established in Section 3.</li>
+<li><strong>Section 5:</strong> Concludes that $M \mid 2^e + 1$ is impossible because $0 &lt; 2^e + 1 &lt; M$, establishing $\operatorname{ord}_M(2) = 2c$.</li>
+<li><strong>Section 6:</strong> Explicitly verifies the edge case $c=1$ where there are no proper divisors $e &lt; c$.</li>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The argument is fully sound, comprehensive, and meets the highest standards of mathematical rigor.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $c$ be an odd positive integer and set</p>
+<p>\[
+M=2^{c}+1 .
+\]</p>
+<p>For an integer $a$ coprime to $M$, the <em>multiplicative order</em> of $a$ modulo $M$, denoted $\operatorname{ord}_{M}(a)$, is the smallest positive integer $t$ such that $a^{t}\equiv1\pmod M$.</p>
+<p>Prove or disprove the following statement:</p>
+<blockquote>For every odd $c$, the multiplicative order of $2$ modulo $M$ satisfies</blockquote>
+<blockquote>\[
+&gt; \operatorname{ord}_{M}(2)=2c .
+&gt; \]</blockquote>
+<p>If you assert the statement is true, give a rigorous proof that works for all odd $c$. If you assert the statement is false, exhibit a concrete odd integer $c$ for which $\operatorname{ord}_{M}(2)\neq2c$ and compute the exact value of $\operatorname{ord}_{M}(2)$ for that $c$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ol>
+<li>Show first that $2^{c}\equiv-1\pmod{M}$, so $2^{2c}\equiv1\pmod{M}$; therefore $\operatorname{ord}_{M}(2)$ divides $2c$.</li>
+<li>Use the factorisation $2^{ab}+1=(2^{a}+1)(2^{a(b-1)}-2^{a(b-2)}+\cdots-2^{a}+1)$, which holds when $b$ is odd, to analyse possible proper divisors of $2c$.</li>
+<li>If you look for a counterexample, test small odd $c$ (e.g., $c=9,15,21$) by factoring $M$ and computing the order of $2$ modulo each prime factor; the overall order is the least common multiple of those orders.</li>
+</ol>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+c\in \mathbb Z_{&gt;0}\qquad\text{odd},\qquad 
+M=2^{c}+1 .
+\]</p>
+<p>Since \(\gcd (2,M)=1\) the multiplicative order \(\operatorname{ord}_{M}(2)\) is well defined. We prove that</p>
+<p>\[
+\operatorname{ord}_{M}(2)=2c\qquad\text{for every odd }c .
+\]</p>
+<hr class="light" />
+<h4>1.  A first bound</h4>
+<p>Because</p>
+<p>\[
+2^{c}\equiv -1\pmod {M},
+\]</p>
+<p>squaring gives \(2^{2c}\equiv 1\pmod{M}\); hence</p>
+<p>\[
+\operatorname{ord}_{M}(2)\mid 2c. \tag{1}
+\]</p>
+<p>Moreover \(\operatorname{ord}_{M}(2)\neq c\), for otherwise we would have \(2^{c}\equiv 1\pmod M\) contradicting \(2^{c}\equiv-1\pmod M\).</p>
+<hr class="light" />
+<h4>2.  If the order were smaller than \(2c\)</h4>
+<p>Assume, for a contradiction, that</p>
+<p>\[
+d:=\operatorname{ord}_{M}(2) &lt; 2c .
+\]</p>
+<p>From (1) we have \(d\mid2c\) and \(d\nmid c\). Since \(c\) is odd, every divisor of \(2c\) is either an odd divisor of \(c\) or an even divisor of the form \(2e\) with \(e\mid c\). Because \(d\) is not odd, we must have</p>
+<p>\[
+d=2e\qquad\text{with }e\mid c\text{ and }e&lt;c. \tag{2}
+\]</p>
+<p>From the definition of order, \(2^{d}\equiv1\pmod M\); using (2),</p>
+<p>\[
+2^{2e}\equiv1\pmod M\Longrightarrow M\mid 2^{2e}-1=(2^{e}-1)(2^{e}+1). \tag{3}
+\]</p>
+<hr class="light" />
+<h4>3.  The factor \(2^{e}-1\) is coprime to \(M\)</h4>
+<p>Let \(p\) be a prime divisor of both \(M\) and \(2^{e}-1\). Then</p>
+<p>\[
+2^{c}\equiv-1\pmod p ,\qquad   2^{e}\equiv1\pmod p .
+\]</p>
+<p>Since \(e\mid c\), write \(c=e\cdot k\) with \(k\) odd (because both \(c\) and \(e\) are odd). Raising the second congruence to the power \(k\) gives</p>
+<p>\[
+2^{c}= (2^{e})^{k}\equiv 1^{k}\equiv1\pmod p ,
+\]</p>
+<p>which contradicts \(2^{c}\equiv-1\pmod p\). Hence such a prime cannot exist and</p>
+<p>\[
+\gcd\!\bigl(M,\,2^{e}-1\bigr)=1. \tag{4}
+\]</p>
+<hr class="light" />
+<h4>4.  Consequence of the coprimality</h4>
+<p>From (3) and (4) the whole modulus \(M\) must divide the other factor:</p>
+<p>\[
+M\mid 2^{e}+1. \tag{5}
+\]</p>
+<p>Indeed, write \(M=\prod p^{\alpha _p}\) as its prime–power factorisation. For each prime \(p\mid M\) we have \(p\!\mid\!(2^{e}-1)(2^{e}+1)\) and, by (4), \(p\!\nmid\!2^{e}-1\); therefore \(p^{\alpha _p}\mid 2^{e}+1\), whence (5).</p>
+<hr class="light" />
+<h4>5.  A size contradiction</h4>
+<p>Because \(e&lt;c\) we have \(2^{e}+1 &lt; 2^{c}+1 = M\). Equation (5) would then force a larger positive integer \(M\) to divide a smaller one, which is impossible.  This contradiction shows that our assumption \(d&lt;2c\) cannot hold.</p>
+<p>Consequently</p>
+<p>\[
+\operatorname{ord}_{M}(2)=2c .
+\]</p>
+<hr class="light" />
+<h4>6.  The case \(c=1\)</h4>
+<p>When \(c=1\) we have \(M=2^{1}+1=3\) and \(2^{2}=4\equiv1\pmod3\); thus \(\operatorname{ord}_{3}(2)=2=2c\). Hence the formula also holds for the smallest odd exponent.</p>
+<hr class="light" />
+<p>Since the argument applies to every odd positive integer \(c\), the statement is <strong>true</strong>:</p>
+<p>\[
+\boxed{\;\operatorname{ord}_{\,2^{c}+1}(2)=2c\qquad\text{for all odd }c\; } .
+\]</p>
+<p>∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-009.html">&larr; PB-Basic-009</a> &nbsp;|&nbsp; <a href="PB-Basic-027.html">PB-Basic-027 &rarr;</a></div>
+
+</body>
+</html>

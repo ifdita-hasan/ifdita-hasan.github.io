@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-020 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-014.html">&larr; PB-Advanced-014</a> &nbsp;|&nbsp; <a href="PB-Advanced-026.html">PB-Advanced-026 &rarr;</a></div>
+<h1>PB-Advanced-020 <span class="note">(IMO-medium, Number theory)</span></h1>
+<p class="note">Source: (Modified) IMO 2024 P2 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-020</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Number theory</td></tr>
+    <tr><th>Source</th><td>(Modified) IMO 2024 P2</td></tr>
+    <tr><th>Confirmed in</th><td>Round 13 (arm: <code>retry</code>, internal attempt ID: <code>retry.s26.1.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An analysis of the proposed solution step-by-step:</p>
+<ol>
+<li><strong>Simplification of the Sequence:</strong></li>
+<p>The solution correctly simplifies the second argument:</p>
+</ol>
+<p>$$(y-x)\left(\sum_{i=0}^{n-1} y^i x^{n-i-1} - 1\right) = y^n - x^n - (y-x)$$</p>
+<p>and deduces that for $x \neq y$,</p>
+<p>$$a_n = \gcd(x^n+y, y^n-x^n-(y-x)) = \gcd(x^n+y, y^n+x).$$</p>
+<p>The diagonal case $x=y$ is also properly addressed ($a_n = x^n+x$, which is constant if and only if $x=y=1$).</p>
+<ol start="2">
+<li><strong>Criterion for Convergence:</strong></li>
+<p>The solution notes that an integer sequence converges if and only if it is eventually constant.</p>
+</ol>
+<ol start="3">
+<li><strong>Odd Prime Factors of $xy+1$:</strong></li>
+<p>Assuming an odd prime $p \mid xy+1$, the solution shows:</p>
+</ol>
+<ul>
+<li>$p \nmid g_n$ for all even $n$.</li>
+<li>$p \mid g_n$ for all odd $n$ satisfying $\operatorname{ord}_p(x) \mid (n+1)$, which occurs for infinitely many odd $n$.</li>
+<p>Thus, $(a_n)$ cannot be eventually constant if $xy+1$ has an odd prime divisor.</p>
+</ul>
+<ol start="4">
+<li><strong>Powers of 2 Case ($xy+1 = 2^k$):</strong></li>
+</ol>
+<ul>
+<li>For $k=1$, $xy=1 \implies (x,y)=(1,1)$, which yields the constant sequence $a_n = 2$.</li>
+<li>For $k \ge 2$, $xy \equiv 3 \pmod 4$, so WLOG $x \equiv 1 \pmod 4$ and $y \equiv 3 \pmod 4$. The 2-adic valuation of $g_n$ is shown to be $\ge 2$ for all odd $n$ and strictly equal to $1$ for all even $n$, preventing eventual constancy.</li>
+</ul>
+<p>The argument is complete, rigorous, and addresses every case with full precision.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>For given positive integers $x$ and $y$, we define a sequence $(a_n)_{n \ge 1}$ as</p>
+<p>$$
+ a_n = \gcd \left( x^n +y , \, (y-x)\left(\sum_{i=0}^{n-1} y^i x^{n-i-1} - 1\right) \right)
+ $$</p>
+<p>for all $n\in \mathbb{N}$. Find all pairs $(x,y)$ of positive integers such that the limit of the sequence $(a_n)$ exists.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+a_n=\gcd\Bigl(x^{\,n}+y,\;(y-x)\Bigl(\sum_{i=0}^{n-1}y^{i}x^{\,n-i-1}-1\Bigr)\Bigr),\qquad n\ge 1,
+\]
+
+where \(x,y\in\mathbb Z_{&gt;0}\).  
+We shall determine all pairs \((x,y)\) for which the sequence \((a_n)_{n\ge 1}\) has a (finite) limit.
+
+--------------------------------------------------------------------
+### 1.  A simplification of the second argument  
+
+For \(x\neq y\) the geometric‑series formula gives  
+
+\[
+\sum_{i=0}^{n-1}y^{i}x^{\,n-i-1}
+   =\frac{x^{\,n}-y^{\,n}}{x-y}.
+\]
+
+Hence, for \(x\neq y\),
+
+\[
+\begin{aligned}
+(y-x)\Bigl(\sum_{i=0}^{n-1}y^{i}x^{\,n-i-1}-1\Bigr)
+&amp;=(y-x)\Bigl(\frac{x^{\,n}-y^{\,n}}{x-y}-1\Bigr) \\[2mm]
+&amp;=-(x^{\,n}-y^{\,n})-(y-x)\\[2mm]
+&amp;=y^{\,n}-x^{\,n}-(y-x).
+\end{aligned}
+\tag{1}
+\]
+
+Consequently, letting  
+
+\[
+A_n:=x^{\,n}+y,\qquad B_n:=y^{\,n}-x^{\,n}-(y-x),
+\]
+
+we have  
+
+\[
+a_n=\gcd(A_n,B_n)\qquad (x\neq y).
+\tag{2}
+\]
+
+Adding the two numbers in (2) we obtain  
+
+\[
+A_n+B_n=y^{\,n}+x.
+\]
+
+Since a common divisor of two integers also divides any of their integer
+linear combinations,  
+
+\[
+\gcd(A_n,B_n)=\gcd(A_n,A_n+B_n)=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\tag{3}
+\]
+
+Thus for \(x\neq y\)
+
+\[
+\boxed{\,a_n=g_n:=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr)\, } .
+\]
+
+If \(x=y\) then the second argument of the original definition is
+\(0\) and therefore  
+
+\[
+a_n=\gcd(x^{\,n}+x,0)=x^{\,n}+x .
+\tag{4}
+\]
+
+--------------------------------------------------------------------
+### 2.  “Limit’’ means eventual constancy  
+
+All terms \(a_n\) are positive integers.  If a sequence of integers
+converges in \(\mathbb R\), then from some index on it must be constant:
+choose \(\varepsilon=\frac12\); eventually \(|a_n-L|&lt;\frac12\) forces
+\(a_n=L\).  Hence  
+
+\[
+\text{the limit of }(a_n)\text{ exists }\Longleftrightarrow
+(a_n)\text{ is eventually constant}.
+\tag{5}
+\]
+
+--------------------------------------------------------------------
+### 3.  The case \(x=y\)
+
+From (4) we have \(a_n=x^{\,n}+x\).  This sequence is unbounded when
+\(x&gt;1\); it does not become constant, so no limit exists.
+For \(x=y=1\) we obtain \(a_n=2\) for every \(n\), which clearly converges.
+Thus the pair \((1,1)\) is a solution; all other diagonal pairs are not.
+
+Henceforth we assume \(x\neq y\) and work with the reduced form
+\(g_n=\gcd(x^{\,n}+y,\;y^{\,n}+x)\).
+
+--------------------------------------------------------------------
+### 4.  An odd prime divisor of \(xy+1\) forces non‑convergence  
+
+Assume that an odd prime \(p\) satisfies  
+
+\[
+p\mid xy+1 . \tag{6}
+\]
+
+Because \(p\mid xy+1\) we have \(xy\equiv -1\pmod p\) and, since
+\(p\nmid x,y\), both numbers are invertible modulo \(p\).
+Multiplying (6) by the inverse of \(x\) gives
+
+\[
+y\equiv -x^{-1}\pmod p . \tag{7}
+\]
+
+Using (7) one obtains the congruences (valid for every \(n\ge 1\))
+
+\[
+\begin{aligned}
+x^{\,n}+y &amp;\equiv x^{\,n}-x^{-1}
+          =x^{-1}\bigl(x^{\,n+1}-1\bigr)
+          \equiv\frac{x^{\,n+1}-1}{x}\pmod p,\\[2mm]
+y^{\,n}+x &amp;\equiv (-1)^{n}x^{-n}+x
+          =\begin{cases}
+            \displaystyle\frac{x^{\,n+1}-1}{x^{\,n}}, &amp; n\text{ odd},\\[4pt]
+            \displaystyle\frac{x^{\,n+1}+1}{x^{\,n}}, &amp; n\text{ even}.
+           \end{cases}
+\end{aligned}
+\tag{8}
+\]
+
+Let \(r=\operatorname{ord}_p(x)\), i.e. the smallest positive integer with
+\(x^{\,r}\equiv1\pmod p\).  Since the units modulo an odd prime form a
+group of order \(p-1\), we have \(r\mid p-1\).
+
+From (8) we see that
+
+\[
+p\mid x^{\,n}+y\iff p\mid x^{\,n+1}-1 , \tag{9}
+\]
+
+and
+
+\[
+p\mid y^{\,n}+x\iff
+\begin{cases}
+p\mid x^{\,n+1}-1, &amp; n\text{ odd},\\
+p\mid x^{\,n+1}+1, &amp; n\text{ even}.
+\end{cases}
+\tag{10}
+\]
+
+If \(n\) is **even**, (9) demands \(x^{\,n+1}\equiv1\pmod p\) whereas the
+second line of (10) demands \(x^{\,n+1}\equiv-1\pmod p\); these are
+incompatible because \(p\) is odd.  Thus
+
+\[
+p\nmid g_n\qquad\text{for every even }n . \tag{11}
+\]
+
+If \(n\) is **odd**, both (9) and (10) reduce to the same condition
+
+\[
+p\mid x^{\,n+1}-1 . \tag{12}
+\]
+
+Condition (12) holds exactly when \(r\mid n+1\).  Consequently
+
+\[
+\boxed{\,p\mid g_n \iff n\text{ is odd and }r\mid(n+1).\;}
+\tag{13}
+\]
+
+Because the arithmetic progression \(n=rk-1\;(k=1,2,\dots )\) contains
+infinitely many odd numbers, (13) shows that \(p\) divides
+infinitely many terms of the sequence \((g_n)\).  Together with (11) we
+see that \(p\) fails to divide infinitely many other terms.  Hence
+\((g_n)\) cannot be eventually constant.
+
+&gt; **Conclusion.**  
+&gt; If an odd prime divides \(xy+1\) then the sequence \((a_n)\) does not
+&gt; have a limit.
+
+Therefore a necessary condition for the existence of a limit is
+
+\[
+xy+1\ \text{has no odd prime divisor, i.e.}\qquad xy+1=2^{k}
+\text{ for some }k\ge1 . \tag{14}
+\]
+
+--------------------------------------------------------------------
+### 5.  The case \(xy+1=2^{k}\)  
+
+Assume (14).  Since \(2^{k}\) is even, \(xy=2^{k}-1\) is odd; consequently
+both \(x\) and \(y\) are odd.
+
+*If \(k=1\)* then \(xy=1\) and necessarily \(x=y=1\).  We have already
+seen that this pair yields the constant sequence \(a_n\equiv2\).
+
+*Now suppose \(k\ge2\).*  
+Then \(2^{k}\equiv0\pmod4\), whence \(xy\equiv-1\equiv3\pmod4\).
+Because \(x\) and \(y\) are odd, exactly one of them is \(\equiv1\pmod4\)
+and the other \(\equiv3\pmod4\).  Relabel if necessary and assume
+
+\[
+x\equiv1\pmod4,\qquad y\equiv3\pmod4 . \tag{15}
+\]
+
+---
+
+#### 5.1  2‑adic valuations of the two summands  
+
+For any \(n\ge1\),
+
+\[
+x^{\,n}+y\equiv 1+3\equiv0\pmod4,
+\qquad\text{so}\qquad v_2(x^{\,n}+y)\ge2 . \tag{16}
+\]
+
+For the second summand we distinguish the parity of \(n\).
+
+*If \(n\) is **odd**, then \(y^{\,n}\equiv3\pmod4\); using (15),
+
+\[
+y^{\,n}+x\equiv3+1\equiv0\pmod4,
+\qquad\text{hence }v_2(y^{\,n}+x)\ge2 . \tag{17}
+\]
+
+*If \(n\) is **even**, then \(y^{\,n}\equiv1\pmod4\); consequently
+
+\[
+y^{\,n}+x\equiv1+1\equiv2\pmod4,
+\qquad\text{so }v_2(y^{\,n}+x)=1 . \tag{18}
+\]
+
+From (16)–(18) we obtain for the greatest common divisor
+
+\[
+v_2(g_n)=\min\bigl\{v_2(x^{\,n}+y),\,v_2(y^{\,n}+x)\bigr\}
+=
+\begin{cases}
+\ge 2, &amp; n\text{ odd},\\[2pt]
+1,     &amp; n\text{ even}.
+\end{cases}
+\tag{19}
+\]
+
+Thus \(g_n\) is divisible by \(4\) for all odd \(n\) whereas it is
+divisible only by \(2\) for all even \(n\).  Hence the sequence
+\((g_n)\) (and therefore \((a_n)\)) cannot be eventually constant.
+
+Consequently the case \(k\ge2\) is impossible.
+
+--------------------------------------------------------------------
+### 6.  Final answer  
+
+The only possibility left is \(k=1\), i.e. \(xy+1=2\).  This forces
+\(xy=1\) and therefore \(x=y=1\).  For this pair the original definition
+gives
+
+\[
+a_n=\gcd(1^{\,n}+1,\;0)=2\qquad\text{for all }n,
+\]
+
+so the limit exists (and equals \(2\)).
+
+--------------------------------------------------------------------
+### 7.  Summary  
+
+* If \(x=y=1\) the sequence \((a_n)\) is constantly equal to \(2\) and
+  therefore converges.
+* If \(x=y&gt;1\) the terms are \(a_n=x^{\,n}+x\to\infty\); no limit.
+* If \(x\neq y\) and \(xy+1\) possesses an odd prime divisor, Lemma 3
+  shows that the sequence cannot be eventually constant.
+* If \(x\neq y\) and \(xy+1=2^{k}\) with \(k\ge2\), Lemma 5 shows that the
+  2‑adic valuation of \(a_n\) alternates between \(1\) and at least
+  \(2\); again the sequence does not stabilise.
+
+Hence **the unique pair of positive integers \((x,y)\) for which the limit
+\(\displaystyle\lim_{n\to\infty}a_n\) exists is \((x,y)=(1,1)\).** ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+a_n=\gcd\Bigl(x^{\,n}+y,\;(y-x)\Bigl(\sum_{i=0}^{n-1}y^{i}x^{\,n-i-1}-1\Bigr)\Bigr),\qquad n\ge 1,
+\]</p>
+<p>where \(x,y\in\mathbb Z_{&gt;0}\). We shall determine all pairs \((x,y)\) for which the sequence \((a_n)_{n\ge 1}\) has a (finite) limit.</p>
+<hr class="light" />
+<h4>1.  A simplification of the second argument</h4>
+<p>For \(x\neq y\) the geometric‑series formula gives</p>
+<p>\[
+\sum_{i=0}^{n-1}y^{i}x^{\,n-i-1}
+   =\frac{x^{\,n}-y^{\,n}}{x-y}.
+\]</p>
+<p>Hence, for \(x\neq y\),</p>
+<p>\[
+@@MATH_0@@
+\tag{1}
+\]</p>
+<p>Consequently, letting</p>
+<p>\[
+A_n:=x^{\,n}+y,\qquad B_n:=y^{\,n}-x^{\,n}-(y-x),
+\]</p>
+<p>we have</p>
+<p>\[
+a_n=\gcd(A_n,B_n)\qquad (x\neq y).
+\tag{2}
+\]</p>
+<p>Adding the two numbers in (2) we obtain</p>
+<p>\[
+A_n+B_n=y^{\,n}+x.
+\]</p>
+<p>Since a common divisor of two integers also divides any of their integer linear combinations,</p>
+<p>\[
+\gcd(A_n,B_n)=\gcd(A_n,A_n+B_n)=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\tag{3}
+\]</p>
+<p>Thus for \(x\neq y\)</p>
+<p>\[
+\boxed{\,a_n=g_n:=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr)\, } .
+\]</p>
+<p>If \(x=y\) then the second argument of the original definition is \(0\) and therefore</p>
+<p>\[
+a_n=\gcd(x^{\,n}+x,0)=x^{\,n}+x .
+\tag{4}
+\]</p>
+<hr class="light" />
+<h4>2.  “Limit’’ means eventual constancy</h4>
+<p>All terms \(a_n\) are positive integers.  If a sequence of integers converges in \(\mathbb R\), then from some index on it must be constant: choose \(\varepsilon=\frac12\); eventually \(|a_n-L|&lt;\frac12\) forces \(a_n=L\).  Hence</p>
+<p>\[
+\text{the limit of }(a_n)\text{ exists }\Longleftrightarrow
+(a_n)\text{ is eventually constant}.
+\tag{5}
+\]</p>
+<hr class="light" />
+<h4>3.  The case \(x=y\)</h4>
+<p>From (4) we have \(a_n=x^{\,n}+x\).  This sequence is unbounded when \(x&gt;1\); it does not become constant, so no limit exists. For \(x=y=1\) we obtain \(a_n=2\) for every \(n\), which clearly converges. Thus the pair \((1,1)\) is a solution; all other diagonal pairs are not.</p>
+<p>Henceforth we assume \(x\neq y\) and work with the reduced form \(g_n=\gcd(x^{\,n}+y,\;y^{\,n}+x)\).</p>
+<hr class="light" />
+<h4>4.  An odd prime divisor of \(xy+1\) forces non‑convergence</h4>
+<p>Assume that an odd prime \(p\) satisfies</p>
+<p>\[
+p\mid xy+1 . \tag{6}
+\]</p>
+<p>Because \(p\mid xy+1\) we have \(xy\equiv -1\pmod p\) and, since \(p\nmid x,y\), both numbers are invertible modulo \(p\). Multiplying (6) by the inverse of \(x\) gives</p>
+<p>\[
+y\equiv -x^{-1}\pmod p . \tag{7}
+\]</p>
+<p>Using (7) one obtains the congruences (valid for every \(n\ge 1\))</p>
+<p>\[
+@@MATH_1@@
+\tag{8}
+\]</p>
+<p>Let \(r=\operatorname{ord}_p(x)\), i.e. the smallest positive integer with \(x^{\,r}\equiv1\pmod p\).  Since the units modulo an odd prime form a group of order \(p-1\), we have \(r\mid p-1\).</p>
+<p>From (8) we see that</p>
+<p>\[
+p\mid x^{\,n}+y\iff p\mid x^{\,n+1}-1 , \tag{9}
+\]</p>
+<p>and</p>
+<p>\[
+p\mid y^{\,n}+x\iff
+@@MATH_2@@
+\tag{10}
+\]</p>
+<p>If \(n\) is <strong>even</strong>, (9) demands \(x^{\,n+1}\equiv1\pmod p\) whereas the second line of (10) demands \(x^{\,n+1}\equiv-1\pmod p\); these are incompatible because \(p\) is odd.  Thus</p>
+<p>\[
+p\nmid g_n\qquad\text{for every even }n . \tag{11}
+\]</p>
+<p>If \(n\) is <strong>odd</strong>, both (9) and (10) reduce to the same condition</p>
+<p>\[
+p\mid x^{\,n+1}-1 . \tag{12}
+\]</p>
+<p>Condition (12) holds exactly when \(r\mid n+1\).  Consequently</p>
+<p>\[
+\boxed{\,p\mid g_n \iff n\text{ is odd and }r\mid(n+1).\;}
+\tag{13}
+\]</p>
+<p>Because the arithmetic progression \(n=rk-1\;(k=1,2,\dots )\) contains infinitely many odd numbers, (13) shows that \(p\) divides infinitely many terms of the sequence \((g_n)\).  Together with (11) we see that \(p\) fails to divide infinitely many other terms.  Hence \((g_n)\) cannot be eventually constant.</p>
+<blockquote><strong>Conclusion.</strong></blockquote>
+<blockquote>If an odd prime divides \(xy+1\) then the sequence \((a_n)\) does not</blockquote>
+<blockquote>have a limit.</blockquote>
+<p>Therefore a necessary condition for the existence of a limit is</p>
+<p>\[
+xy+1\ \text{has no odd prime divisor, i.e.}\qquad xy+1=2^{k}
+\text{ for some }k\ge1 . \tag{14}
+\]</p>
+<hr class="light" />
+<h4>5.  The case \(xy+1=2^{k}\)</h4>
+<p>Assume (14).  Since \(2^{k}\) is even, \(xy=2^{k}-1\) is odd; consequently both \(x\) and \(y\) are odd.</p>
+<p><em>If \(k=1\)</em> then \(xy=1\) and necessarily \(x=y=1\).  We have already seen that this pair yields the constant sequence \(a_n\equiv2\).</p>
+<p><em>Now suppose \(k\ge2\).</em> Then \(2^{k}\equiv0\pmod4\), whence \(xy\equiv-1\equiv3\pmod4\). Because \(x\) and \(y\) are odd, exactly one of them is \(\equiv1\pmod4\) and the other \(\equiv3\pmod4\).  Relabel if necessary and assume</p>
+<p>\[
+x\equiv1\pmod4,\qquad y\equiv3\pmod4 . \tag{15}
+\]</p>
+<hr class="light" />
+<h4>5.1  2‑adic valuations of the two summands</h4>
+<p>For any \(n\ge1\),</p>
+<p>\[
+x^{\,n}+y\equiv 1+3\equiv0\pmod4,
+\qquad\text{so}\qquad v_2(x^{\,n}+y)\ge2 . \tag{16}
+\]</p>
+<p>For the second summand we distinguish the parity of \(n\).</p>
+<p>*If \(n\) is <strong>odd</strong>, then \(y^{\,n}\equiv3\pmod4\); using (15),</p>
+<p>\[
+y^{\,n}+x\equiv3+1\equiv0\pmod4,
+\qquad\text{hence }v_2(y^{\,n}+x)\ge2 . \tag{17}
+\]</p>
+<p>*If \(n\) is <strong>even</strong>, then \(y^{\,n}\equiv1\pmod4\); consequently</p>
+<p>\[
+y^{\,n}+x\equiv1+1\equiv2\pmod4,
+\qquad\text{so }v_2(y^{\,n}+x)=1 . \tag{18}
+\]</p>
+<p>From (16)–(18) we obtain for the greatest common divisor</p>
+<p>\[
+v_2(g_n)=\min\bigl\{v_2(x^{\,n}+y),\,v_2(y^{\,n}+x)\bigr\}
+=
+@@MATH_3@@
+\tag{19}
+\]</p>
+<p>Thus \(g_n\) is divisible by \(4\) for all odd \(n\) whereas it is divisible only by \(2\) for all even \(n\).  Hence the sequence \((g_n)\) (and therefore \((a_n)\)) cannot be eventually constant.</p>
+<p>Consequently the case \(k\ge2\) is impossible.</p>
+<hr class="light" />
+<h4>6.  Final answer</h4>
+<p>The only possibility left is \(k=1\), i.e. \(xy+1=2\).  This forces \(xy=1\) and therefore \(x=y=1\).  For this pair the original definition gives</p>
+<p>\[
+a_n=\gcd(1^{\,n}+1,\;0)=2\qquad\text{for all }n,
+\]</p>
+<p>so the limit exists (and equals \(2\)).</p>
+<hr class="light" />
+<h4>7.  Summary</h4>
+<ul>
+<li>If \(x=y=1\) the sequence \((a_n)\) is constantly equal to \(2\) and</li>
+<p>therefore converges.</p>
+<li>If \(x=y&gt;1\) the terms are \(a_n=x^{\,n}+x\to\infty\); no limit.</li>
+<li>If \(x\neq y\) and \(xy+1\) possesses an odd prime divisor, Lemma 3</li>
+<p>shows that the sequence cannot be eventually constant.</p>
+<li>If \(x\neq y\) and \(xy+1=2^{k}\) with \(k\ge2\), Lemma 5 shows that the</li>
+<p>2‑adic valuation of \(a_n\) alternates between \(1\) and at least \(2\); again the sequence does not stabilise.</p>
+</ul>
+<p>Hence <strong>the unique pair of positive integers \((x,y)\) for which the limit \(\displaystyle\lim_{n\to\infty}a_n\) exists is \((x,y)=(1,1)\).</strong> ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-020, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 13</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s26.1</code>; optimal actor attempt: <code>s26.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 6]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 13 (retry 7/7 vs. control 6/7, baseline 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Evaluation</h4>
+<p>The problem asks to prove three statements concerning the sequence $g_n = \gcd(x^n+y, y^n+x)$, where $p$ is an odd prime and $x, y \in \mathbb{Z}_{&gt;0}$ satisfy $p \mid xy+1$:</p>
+<ol>
+<li>$y \equiv -x^{-1} \pmod p$ and the specific modular expressions for $x^n + y$ and $y^n + x \pmod p$.</li>
+<li>The equivalence $p \mid g_n \iff n \text{ is odd and } r \mid n+1$, where $r = \operatorname{ord}_p(x)$.</li>
+<li>The infinitude of the sets $\{n \in \mathbb{N} : p \mid g_n\}$ and $\{n \in \mathbb{N} : p \nmid g_n\}$, and the conclusion that $(g_n)_{n \ge 1}$ is not eventually constant.</li>
+</ol>
+<hr class="light" />
+<h4>Step-by-Step Verification of Proposed Solution</h4>
+<ol>
+<li><strong>Part 1:</strong></li>
+</ol>
+<ul>
+<li>The student notes $p \mid xy+1 \implies xy \equiv -1 \pmod p$, implying $\gcd(x, p) = \gcd(y, p) = 1$.</li>
+<li>Multiplying by $x^{-1}$ gives $y \equiv -x^{-1} \pmod p$.</li>
+<li>The deduction $x^n + y \equiv x^n - x^{-1} = x^{-1}(x^{n+1}-1) \pmod p$ is correct.</li>
+<li>For $y^n + x$, writing $y^n \equiv (-1)^n x^{-n} \pmod p$ and splitting into cases depending on the parity of $n$ yields:</li>
+<li>For $n$ odd: $x - x^{-n} = x^{-n}(x^{n+1}-1) \pmod p$.</li>
+<li>For $n$ even: $x + x^{-n} = x^{-n}(x^{n+1}+1) \pmod p$.</li>
+<li>This completely and rigorously establishes Part 1.</li>
+</ul>
+<ol start="2">
+<li><strong>Part 2:</strong></li>
+</ol>
+<ul>
+<li>$p \mid g_n \iff p \mid (x^n+y)$ and $p \mid (y^n+x)$.</li>
+<li>Since $\gcd(x, p) = 1$, the denominators $x$ and $x^n$ can be cleared modulo $p$.</li>
+<li>If $n$ is even, $p \mid (x^{n+1}-1)$ and $p \mid (x^{n+1}+1) \implies p \mid 2$, which is impossible since $p$ is odd. Hence $p \nmid g_n$ for all even $n$.</li>
+<li>If $n$ is odd, both conditions simplify to $x^{n+1} \equiv 1 \pmod p$, which holds if and only if $r \mid n+1$.</li>
+<li>This completely and rigorously establishes Part 2.</li>
+</ul>
+<ol start="3">
+<li><strong>Part 3:</strong></li>
+</ol>
+<ul>
+<li>The student constructs infinitely many values of $n$ such that $p \mid g_n$: setting $n = kr - 1$, they correctly analyze the parity of $r$ to ensure $n$ can be chosen to be odd for infinitely many values of $k$ (any $k$ if $r$ is even, and even $k$ if $r$ is odd).</li>
+<li>For $p \nmid g_n$, all even numbers $n$ satisfy this, which is an infinite set.</li>
+<li>The argument that $(g_n)$ cannot be eventually constant is completely sound: if $g_n = C$ for large $n$, then $p \mid C$ and $p \nmid C$ simultaneously, which is a contradiction.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>The proof is thorough, logically sound, elegant, and completely correct in every detail.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $p$ be an odd prime and let $x,y\in\mathbb Z_{&gt;0}$ satisfy $p\mid xy+1$. For each $n\ge1$ define</p>
+<p>\[
+g_n=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\]</p>
+<ol>
+<li>Prove that $y\equiv -x^{-1}\pmod p$ and that for every $n$</li>
+</ol>
+<p>\[
+x^{\,n}+y\equiv\frac{x^{\,n+1}-1}{x}\pmod p,\qquad 
+y^{\,n}+x\equiv
+@@MATH_0@@
+\]</p>
+<ol start="2">
+<li>Let $r=\operatorname{ord}_p(x)$ be the multiplicative order of $x$ modulo $p$.</li>
+<p>Show that</p>
+</ol>
+<p>\[
+p\mid g_n\iff n\text{ is odd and }r\mid n+1 .
+\]</p>
+<ol start="3">
+<li>Conclude that both sets</li>
+</ol>
+<p>\[
+\{\,n\in\mathbb N : p\mid g_n\,\}\qquad\text{and}\qquad
+\{\,n\in\mathbb N : p\nmid g_n\,\}
+\]</p>
+<p>are infinite. Hence the sequence $(g_n)_{n\ge1}$ cannot be eventually constant when $p\mid xy+1$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> A correct solution must:</p>
+<ul>
+<li>Derive the congruences in part 1 using the fact that $x$ is invertible modulo $p$.</li>
+<li>Define the order $r$ and use the basic property that $x^{\,r}\equiv1\pmod p$ and $r\mid p-1$.</li>
+<li>Prove the equivalence in part 2, treating odd and even $n$ separately and showing why both conditions are necessary for $p$ to divide the two arguments of the gcd.</li>
+<li>Argue that the arithmetic progression $n\equiv -1\pmod r$ yields infinitely many odd $n$, and that even $n$ (or odd $n$ with $r\nmid n+1$ when $r&gt;2$) give infinitely many indices where $p\nmid g_n$.</li>
+<li>No other results may be invoked without proof.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Since $p\mid xy+1$, write $xy\equiv-1\pmod p$ to obtain $y\equiv -x^{-1}$.</li>
+<li>Use the fact that $x$ is odd (hence invertible) modulo any odd prime.</li>
+<li>Recall that for a unit $u$ modulo $p$, $u$ divides a fraction $a/u$ iff $p\mid a$.</li>
+<li>The set $\{\,kr-1 : k\in\mathbb N\,\}$ gives all $n$ with $r\mid n+1$; check parity of $kr-1$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+p\ \text{be an odd prime},\qquad x,y\in\mathbb Z_{&gt;0},\qquad p\mid xy+1
+\]</p>
+<p>and for every integer \(n\ge 1\) put</p>
+<p>\[
+g_n=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\]</p>
+<hr class="light" />
+<h4>1.  Congruences modulo \(p\)</h4>
+<p>Because \(p\mid xy+1\) we have</p>
+<p>\[
+xy\equiv-1\pmod p . \tag{1}
+\]</p>
+<p>Since \(p\) does not divide the product \(xy\), it cannot divide either factor; hence</p>
+<p>\[
+p\nmid x,\qquad p\nmid y .
+\]</p>
+<p>Thus both \(x\) and \(y\) are <em>units</em> modulo \(p\); let \(x^{-1}\) (resp. \(y^{-1}\)) denote the unique inverse of \(x\) (resp. \(y\)) modulo \(p\). Multiplying (1) by \(x^{-1}\) gives</p>
+<p>\[
+y\equiv -x^{-1}\pmod p. \tag{2}
+\]</p>
+<hr class="light" />
+<p><strong>The first congruence.</strong> From (2),</p>
+<p>\[
+x^{\,n}+y\equiv x^{\,n}-x^{-1}
+          =x^{-1}\bigl(x^{\,n+1}-1\bigr)\pmod p .
+\]</p>
+<p>Since \(x^{-1}\) exists, multiplication by it is a bijection modulo \(p\); we may write the right‑hand side as a “fraction’’:</p>
+<p>\[
+x^{\,n}+y\equiv\frac{x^{\,n+1}-1}{x}\pmod p . \tag{3}
+\]</p>
+<hr class="light" />
+<p><strong>The second congruence.</strong> Again by (2),</p>
+<p>\[
+y^{\,n}\equiv (-x^{-1})^{\,n}=(-1)^{n}x^{-n}\pmod p .
+\]</p>
+<p>Hence</p>
+<p>\[
+y^{\,n}+x\equiv (-1)^{n}x^{-n}+x=
+@@MATH_0@@
+\]</p>
+<p>Now</p>
+<p>\[
+x-x^{-n}= \frac{x^{\,n+1}-1}{x^{\,n}},\qquad 
+x+x^{-n}= \frac{x^{\,n+1}+1}{x^{\,n}},
+\]</p>
+<p>so that</p>
+<p>\[
+y^{\,n}+x\equiv
+@@MATH_1@@
+\qquad\pmod p . \tag{4}
+\]</p>
+<p>Equations (3) and (4) are exactly the congruences required in part 1.</p>
+<hr class="light" />
+<h4>2.  When does \(p\) divide \(g_n\)?</h4>
+<p>Define the <em>order</em> of \(x\) modulo \(p\) by</p>
+<p>\[
+r=\operatorname{ord}_p(x)=\min\{m\ge1\mid x^{\,m}\equiv1\pmod p\}.
+\]</p>
+<p>The residues coprime to \(p\) form a multiplicative group of order \(p-1\); consequently such a minimal exponent exists and, by Lagrange’s theorem,</p>
+<p>\[
+x^{\,r}\equiv1\pmod p,\qquad r\mid(p-1). \tag{5}
+\]</p>
+<p>For a fixed \(n\ge1\) we examine the two numbers whose gcd is \(g_n\).</p>
+<p>From (3) we obtain</p>
+<p>\[
+p\mid\bigl(x^{\,n}+y\bigr)\iff p\mid\bigl(x^{\,n+1}-1\bigr). \tag{6}
+\]</p>
+<p>From (4) we obtain</p>
+<p>\[
+p\mid\bigl(y^{\,n}+x\bigr)\iff
+@@MATH_2@@ \tag{7}
+\]</p>
+<p>Because \(g_n\) is the greatest common divisor of the two numbers, the prime \(p\) divides \(g_n\) iff it divides <em>both</em> of them.</p>
+<p><em>If \(n\) is even</em>, (6) forces \(x^{\,n+1}\equiv1\pmod p\) while (7) forces \(x^{\,n+1}\equiv-1\pmod p\). Subtracting gives \(2\equiv0\pmod p\), impossible because \(p\) is odd. Hence</p>
+<p>\[
+p\nmid g_n\qquad\text{for every even }n. \tag{8}
+\]</p>
+<p><em>If \(n\) is odd</em>, both (6) and (7) reduce to the single condition</p>
+<p>\[
+p\mid\bigl(x^{\,n+1}-1\bigr). \tag{9}
+\]</p>
+<p>By the definition of the order (5), (9) holds precisely when \(r\mid(n+1)\). Consequently</p>
+<p>\[
+\boxed{\,p\mid g_n\iff n\text{ is odd and }r\mid(n+1)\,}. \tag{10}
+\]</p>
+<p>This proves part 2.</p>
+<hr class="light" />
+<h4>3.  Infinitude of the two index sets</h4>
+<p>Consider the arithmetic progression</p>
+<p>\[
+n=kr-1\qquad(k=1,2,3,\dots). \tag{11}
+\]</p>
+<p>Every integer of the form (11) satisfies \(r\mid n+1\). If \(r\) is even, then \(kr\) is even for any \(k\), so \(kr-1\) is odd for <strong>all</strong> \(k\). If \(r\) is odd, then \(kr\) has the same parity as \(k\); therefore \(kr-1\) is odd exactly when \(k\) is even. In either case there are infinitely many <em>odd</em> integers of the shape (11).</p>
+<p>For each such odd \(n\) we have \(r\mid n+1\), and by (10) we obtain \(p\mid g_n\). Hence the set</p>
+<p>\[
+\{\,n\in\mathbb N\;:\;p\mid g_n\,\}
+\]</p>
+<p>is infinite.</p>
+<p>From (8) we already know that <strong>every even</strong> integer \(n\) satisfies \(p\nmid g_n\); there are infinitely many even numbers, so the complementary set</p>
+<p>\[
+\{\,n\in\mathbb N\;:\;p\nmid g_n\,\}
+\]</p>
+<p>is also infinite. (Alternatively, among the odd integers only one residue class modulo \(r\) makes \(r\mid n+1\); all the remaining odd residue classes give \(p\nmid g_n\), providing infinitely many odd indices as well.)</p>
+<p>Because the prime divisor \(p\) appears in the factorisation of \(g_n\) for infinitely many indices and is absent for infinitely many other indices, the sequence \((g_n)_{n\ge1}\) cannot become constant from some point onward: if it were eventually constant, say \(g_n=C\) for all \(n\ge N\), then the infinite occurrence of both \(p\mid g_n\) and \(p\nmid g_n\) would force simultaneously \(p\mid C\) and \(p\nmid C\), an impossibility.</p>
+<p>Thus both required sets are infinite, and the sequence \((g_n)\) is not eventually constant under the hypothesis \(p\mid xy+1\).</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 13</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s27.3</code>; optimal actor attempt: <code>s27.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 7]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 13 while direct-reflection control stayed at 0/7.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Detailed Evaluation</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks to either prove or disprove the claim:</p>
+</ol>
+<p>\[
+   p \mid g_n \text{ for some } n \in \mathbb{N} \iff p \mid x+y
+   \]</p>
+<p>for $x, y \in \mathbb{N}$, $g = \gcd(x, y)$, and an odd prime $p$ with $p \nmid g$, where $g_n = \gcd(x^n+y, y^n+x)$. To disprove the claim, the solver must provide a valid counterexample by specifying positive integers $x, y$, an odd prime $p$ with $p \nmid g$, and an integer $n \ge 1$ such that one side of the equivalence holds and the other fails, along with all explicit divisibility checks.</p>
+<ol start="2">
+<li><strong>Step-by-Step Verification:</strong></li>
+</ol>
+<ul>
+<li><strong>Counterexample Specification:</strong></li>
+<li>$x = 2$, $y = 3$, $p = 7$, $n = 5$.</li>
+<li>$x, y \in \mathbb{N}$ and $p = 7$ is an odd prime.</li>
+<li>$g = \gcd(2, 3) = 1$, so $p \nmid g$ ($7 \nmid 1$) holds.</li>
+<li>$n = 5 \ge 1$ is an integer.</li>
+<li><strong>Divisibility Calculations:</strong></li>
+<li>$x^5 + y = 2^5 + 3 = 32 + 3 = 35 = 7 \times 5$, which is divisible by $7$.</li>
+<li>$y^5 + x = 3^5 + 2 = 243 + 2 = 245 = 7 \times 35$, which is divisible by $7$.</li>
+<li>Thus, $7 \mid \gcd(x^5+y, y^5+x) = g_5$.</li>
+<li>On the other hand, $x + y = 2 + 3 = 5$, and $7 \nmid 5$.</li>
+<li><strong>Conclusion:</strong></li>
+<li>Since $p \mid g_5$ but $p \nmid x+y$, the reverse implication of the equivalence fails, completely disproving the claim.</li>
+<li>The proposed solution also correctly proves the &quot;if&quot; direction and accurately analyzes where the flawed &quot;starting proof&quot; broke down.</li>
+</ul>
+<ol start="3">
+<li><strong>Rubric Assessment:</strong></li>
+<p>The solution completely and correctly fulfills all instructions of the prompt with complete rigor, verified calculations, and a fully valid counterexample.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(x,y\in\mathbb N\) and put \(g=\gcd(x,y)\). For each \(n\ge 1\) define</p>
+<p>\[
+g_n=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\]</p>
+<p>Consider an odd prime \(p\) with \(p\nmid g\). In the attached starting proof the following claim (labelled (12)) was made:</p>
+<p>\[
+\boxed{\;p\mid g_n\text{ for some }n\in\mathbb N\iff p\mid x+y.\;}
+\]</p>
+<p>Your task is to <strong>prove</strong> this claim for all admissible triples \((x,y,p)\), <strong>or</strong> to <strong>disprove</strong> it by exhibiting a concrete counterexample. If you give a counterexample, you must specify positive integers \(x,y\), an odd prime \(p\) with \(p\nmid g\), and an integer \(n\ge1\) such that the left‑hand side holds while the right‑hand side fails (or vice‑versa).  Show all required divisibility checks explicitly (e.g. compute \(g_n\) and verify \(p\mid g_n\) and \(p\nmid x+y\), or the opposite).  Any standard facts from elementary number theory may be used, but you may not assume the claim itself without justification.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Provide <strong>either</strong></p>
+<ol>
+<li>a complete, rigorous proof that for every pair of positive integers \(x,y\) and every odd prime \(p\nmid\gcd(x,y)\) the equivalence above holds; the proof must treat both directions and may only use proved results, <strong>or</strong></li>
+</ol>
+<ol start="2">
+<li>a concrete counterexample \((x,y,p,n)\) with \(p\) odd, \(p\nmid\gcd(x,y)\), and a full verification that the claimed equivalence fails (i.e. \(p\mid g_n\) but \(p\nmid x+y\), or \(p\mid x+y\) but \(p\nmid g_n\) for all \(n\)).  All calculations and modular arguments must be displayed.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Compute \(g_n\) for small coprime pairs, e.g. \((x,y)=(3,5),(5,7),(2,3)\), and for the first few values of \(n\).</li>
+<li>Use the congruences derived from the definition: \(p\mid g_n\) iff \(x^{\,n}\equiv -y\pmod p\) and \(y^{\,n}\equiv -x\pmod p\).</li>
+<li>Check whether an odd prime dividing \(x+y\) always satisfies these congruences, and look for primes that satisfy them without dividing \(x+y\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+g=\gcd (x,y),\qquad 
+g_{n}=\gcd\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr)\qquad (n\ge 1),
+\]</p>
+<p>and let \(p\) be an odd prime with \(p\nmid g\). From the definition we have</p>
+<p>\[
+p\mid g_{n}\iff 
+@@MATH_0@@\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  The “if’’ part of (12) is true</h4>
+<p>Assume that \(p\mid x+y\). Because \(p\nmid g\), we have \(p\nmid x\) and \(p\nmid y\); therefore \(x\equiv -y\pmod p\). By Fermat’s little theorem \(a^{p}\equiv a\pmod p\) for every \(a\not\equiv0\pmod p\).  Taking \(n=p\) we obtain</p>
+<p>\[
+x^{p}+y\equiv (-y)^{p}+y\equiv -y^{p}+y\equiv -y+y\equiv0\pmod p,
+\]</p>
+<p>\[
+y^{p}+x\equiv y^{p}+(-y)\equiv y-y\equiv0\pmod p .
+\]</p>
+<p>Hence \(p\mid g_{p}\).  Consequently</p>
+<p>\[
+p\mid x+y\ \Longrightarrow\ p\mid g_{n}\text{ for some }n\;(n=p).
+\tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  The converse of (12) is <strong>false</strong></h4>
+<p>We exhibit a concrete triple \((x,y,p)\) and a value of \(n\) for which the left–hand side of (12) holds while the right–hand side does not.</p>
+<p>Take</p>
+<p>\[
+x=2,\qquad y=3,\qquad p=7 .
+\]</p>
+<ul>
+<li>\(p\) is an odd prime;</li>
+<li>\(\gcd (x,y)=\gcd(2,3)=1\), so \(p\nmid g\);</li>
+<li>\(x+y=5\), and \(7\nmid5\); therefore \(p\nmid x+y\).</li>
+</ul>
+<p>Now compute \(g_{n}\) for \(n=5\):</p>
+<p>\[
+x^{5}+y=2^{5}+3=32+3=35=7\cdot5,
+\]</p>
+<p>\[
+y^{5}+x=3^{5}+2=243+2=245=7\cdot35 .
+\]</p>
+<p>Both numbers are divisible by \(7\); consequently</p>
+<p>\[
+7\mid g_{5}\quad\text{(indeed }g_{5}=35\text{)} .
+\]</p>
+<p>Thus</p>
+<p>\[
+p\mid g_{n}\text{ for }n=5\quad\text{but}\quad p\nmid x+y .
+\]</p>
+<p>This contradicts the claimed equivalence</p>
+<p>\[
+p\mid g_{n}\text{ for some }n\in\mathbb N\iff p\mid x+y .
+\]</p>
+<p>Hence the statement (12) is <strong>false</strong>.</p>
+<hr class="light" />
+<h4>3.  Why the proof in the statement fails</h4>
+<p>From (1) we get, after eliminating the minus signs,</p>
+<p>\[
+x^{\,n}y^{\,n}\equiv xy\pmod p\quad\Longrightarrow\quad (xy)^{\,n-1}
+\equiv1\pmod p.
+\tag{3}
+\]</p>
+<p>Let \(t=\operatorname{ord}_{p}(xy)\) be the multiplicative order of \(xy\) modulo \(p\); then (3) forces \(n\equiv1\pmod t\). Writing \(n=1+kt\) and substituting in the first congruence of (1) gives</p>
+<p>\[
+x\equiv -y\,(xy)^{-k}\pmod p .
+\tag{4}
+\]</p>
+<p>Equation (4) is satisfied <strong>iff</strong> the residue \(-y\,x^{-1}\) lies in the cyclic subgroup generated by \((xy)^{\,1}\) of the multiplicative group \((\mathbb Z/p\mathbb Z)^{\times}\). A sufficient (but not necessary) condition is</p>
+<p>\[
+xy\equiv-1\pmod p ,
+\tag{5}
+\]</p>
+<p>because then \((xy)^{k}=(-1)^{k}\) and (4) reduces to either \(x\equiv -y\) (for even \(k\)) or \(x\equiv y\) (for odd \(k\)). In the example \(x=2,\;y=3,\;p=7\) we have \(xy=6\equiv-1\pmod7\); the order \(t=\operatorname{ord}_{7}(6)=2\), and choosing \(k=2\) (because \(n=1+kt=5\)) makes (4) hold, giving the divisibility observed above.</p>
+<p>The original proof mistakenly identified the condition (5) with \(x+y\equiv0\pmod p\); the two congruences are unrelated for odd primes.  Consequently the equivalence (12) does not hold in general.</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The direction</p>
+<p>\[
+p\mid x+y\;\Longrightarrow\;p\mid g_{n}\text{ for some }n
+\]</p>
+<p>is true (choose \(n=p\)). The converse direction is false; a counterexample is</p>
+<p>\[
+(x,y,p,n)=(2,3,7,5).
+\]</p>
+<p>Therefore the claim</p>
+<p>\[
+p\mid g_{n}\text{ for some }n\in\mathbb N\iff p\mid x+y
+\]</p>
+<p>is <strong>disproved</strong>. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 6</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s28.3</code>; optimal actor attempt: <code>s28.3.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.250$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 6 achieving practice best 7/7 (practice scores [7, 7, 0, 0, 0, 0], Var=0.250; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks whether for any positive integers $x, y$ with $\gcd(x, y) = 1$, integer $n \ge 1$, and odd prime $p$ dividing $g_n = \gcd(x^n+y, y^n+x)$, the prime $p$ must divide at least one of $x+y$, $xy-1$, or $xy+1$. If the statement is false, we are required to exhibit a concrete counterexample $(x, y, n, p)$ and verify all conditions.</p>
+<h4>Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Logical Reasoning &amp; General Construction:</strong></li>
+</ol>
+<ul>
+<li>The student correctly analyzes the congruences:</li>
+</ul>
+<p>$$x^n \equiv -y \pmod p \quad \text{and} \quad y^n \equiv -x \pmod p.$$</p>
+<ul>
+<li>The student identifies that when $x \equiv y \pmod p$, these reduce to $x(x^{n-1}+1) \equiv 0 \pmod p$, or $x^{n-1} \equiv -1 \pmod p$ since $\gcd(x, y) = 1 \implies p \nmid x$.</li>
+<li>Under this condition, $x+y \equiv 2x \not\equiv 0 \pmod p$ (as $p$ is odd), $xy-1 \equiv x^2-1 \pmod p$, and $xy+1 \equiv x^2+1 \pmod p$.</li>
+<li>For any prime $p \ge 7$, choosing a primitive root $g \pmod p$, setting $x = g$, $y = g+p$, and $n = \frac{p+1}{2}$ ensures:</li>
+<li>$x, y \in \mathbb{Z}_{&gt;0}$ and $\gcd(x, y) = \gcd(g, g+p) = \gcd(g, p) = 1$.</li>
+<li>$n-1 = \frac{p-1}{2}$, so $x^{n-1} \equiv g^{(p-1)/2} \equiv -1 \pmod p$ by Euler&#x27;s criterion.</li>
+<li>Consequently, $x^n + y \equiv 0 \pmod p$ and $y^n + x \equiv 0 \pmod p$, so $p \mid g_n$.</li>
+<li>$x+y \equiv 2g \not\equiv 0 \pmod p$.</li>
+<li>$xy \equiv g^2 \pmod p$. Since $g$ is a primitive root, its order modulo $p$ is $p-1 \ge 6$. Thus, $g^2 \not\equiv 1 \pmod p$ and $g^2 \not\equiv -1 \pmod p$ (since $g^4 \not\equiv 1 \pmod p$).</li>
+<li>Therefore, $p$ divides none of $x+y$, $xy-1$, or $xy+1$.</li>
+</ul>
+<ol start="2">
+<li><strong>Verification of the Concrete Counterexample:</strong></li>
+</ol>
+<ul>
+<li>The student provides the specific quadruple $(x, y, n, p) = (3, 10, 4, 7)$:</li>
+<li>$x = 3, y = 10$ are positive integers with $\gcd(3, 10) = 1$.</li>
+<li>$n = 4 \ge 1$.</li>
+<li>$p = 7$ is an odd prime.</li>
+<li>$x^4 + y = 3^4 + 10 = 81 + 10 = 91 = 7 \times 13$, so $7 \mid (x^4 + y)$.</li>
+<li>$y^4 + x = 10^4 + 3 = 10000 + 3 = 10003 = 7 \times 1429$, so $7 \mid (y^4 + x)$.</li>
+<li>Thus $7 \mid \gcd(91, 10003) = g_4$.</li>
+<li>$x+y = 13$, which is not divisible by $7$ ($13 \equiv 6 \pmod 7$).</li>
+<li>$xy-1 = 29$, which is not divisible by $7$ ($29 \equiv 1 \pmod 7$).</li>
+<li>$xy+1 = 31$, which is not divisible by $7$ ($31 \equiv 3 \pmod 7$).</li>
+</ul>
+<p>All calculations, conditions, and logical steps are completely sound, fully rigorous, and precisely verified.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(x,y\) be positive integers with \(\gcd(x,y)=1\). For each integer \(n\ge 1\) define</p>
+<p>\[
+g_n=\gcd\!\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr).
+\]</p>
+<p>Let \(p\) be an odd prime such that \(p\mid g_n\) for some \(n\).</p>
+<p><strong>Prove or disprove:</strong></p>
+<p>\[
+p \text{ divides at least one of } \;x+y,\;xy-1,\;xy+1 .
+\]</p>
+<p>In other words, show that if an odd prime divides the common divisor of \(x^{\,n}+y\) and \(y^{\,n}+x\), then it must also divide one of the three integers \(x+y\), \(xy-1\) or \(xy+1\).  If the statement is false, exhibit a concrete counter‑example \((x,y,n,p)\) together with a verification that \(p\mid g_n\) but \(p\) divides none of \(x+y\), \(xy-1\) and \(xy+1\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your submission must contain <strong>either</strong></p>
+<ol>
+<li>a complete, rigorous proof that the claim holds for <em>all</em> coprime positive integers \(x,y\) and all integers \(n\ge1\) (clearly stating each step and justifying the use of any number‑theoretic facts), <strong>or</strong></li>
+</ol>
+<ol start="2">
+<li>an explicit counterexample: a specific quadruple \((x,y,n,p)\) with \(\gcd(x,y)=1\), \(p\) an odd prime, \(p\mid\gcd(x^{\,n}+y,\,y^{\,n}+x)\) and \(p\nmid x+y\), \(p\nmid xy-1\), \(p\nmid xy+1\).  You must show the divisibility and non‑divisibility statements by direct calculation or clear modular arguments.</li>
+</ol>
+<p>No other conclusion will receive credit.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write the conditions \(p\mid x^{\,n}+y\) and \(p\mid y^{\,n}+x\) as congruences.</li>
+<li>Since \(\gcd(x,y)=1\), you have \(p\nmid x\) and \(p\nmid y\); you may invert \(x\) and \(y\) modulo \(p\).</li>
+<li>Multiply the two congruences to obtain \((xy)^{\,n-1}\equiv1\pmod p\); let \(t=\operatorname{ord}_p(xy)\).</li>
+<li>Use the relation \(x^{\,n}\equiv -y\) (or equivalently \(x^{\,n+1}\equiv -1\pmod p\) after substituting \(y\equiv (xy)x^{-1}\)) to restrict the possible residues of \(x\) modulo \(p\).</li>
+<li>Consider separately the cases \(x\equiv -y\pmod p\), \(xy\equiv1\pmod p\) and \(xy\equiv-1\pmod p\); each leads to one of the three numbers being divisible by \(p\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+g_{n}= \gcd\!\bigl(x^{n}+y,\;y^{n}+x\bigr) ,
+\qquad x,\;y\in\mathbb Z_{&gt;0},\; \gcd (x,y)=1 ,\; n\ge 1 .
+\]</p>
+<p>The statement to be proved was:</p>
+<blockquote><strong>Claim.</strong></blockquote>
+<blockquote>If an odd prime \(p\) divides \(g_{n}\) then</blockquote>
+<blockquote>\[
+&gt; p\mid x+y\quad\text{or}\quad p\mid xy-1\quad\text{or}\quad p\mid xy+1 .
+&gt; \tag{1}
+&gt; \]</blockquote>
+<p>We show that the claim is <strong>false</strong> by exhibiting an infinite family of counter‑examples; a concrete one is given explicitly at the end.</p>
+<hr class="light" />
+<h4>1.  What the congruences imply</h4>
+<p>Assume that an odd prime \(p\) divides \(g_{n}\). Then</p>
+<p>\[
+x^{n}+y\equiv0\pmod p,\qquad y^{n}+x\equiv0\pmod p. \tag{2}
+\]</p>
+<p>Because \(\gcd(x,y)=1\), the prime \(p\) cannot divide \(x\) or \(y\); hence \(x\) and \(y\) are invertible modulo \(p\).</p>
+<p>From (2) we obtain</p>
+<p>\[
+x^{n}\equiv -y,\qquad y^{n}\equiv -x \pmod p. \tag{3}
+\]</p>
+<p>Multiplying the two equalities gives</p>
+<p>\[
+(xy)^{n}\equiv xy\pmod p\;\Longrightarrow\;(xy)^{\,n-1}\equiv1\pmod p .
+\tag{4}
+\]</p>
+<p>Dividing the first congruence in (3) by the second (which is allowed because \(y\) is invertible) yields</p>
+<p>\[
+\Bigl(\frac{x}{y}\Bigr)^{\,n}\equiv\frac{y}{x}\pmod p
+\;\Longrightarrow\;
+\Bigl(\frac{x}{y}\Bigr)^{\,n+1}\equiv1\pmod p . \tag{5}
+\]</p>
+<p>Thus the element</p>
+<p>\[
+a:=xy\in\mathbb F_{p}^{\times}
+\qquad\text{satisfies}\qquad a^{\,n-1}=1,
+\tag{6}
+\]</p>
+<p>and</p>
+<p>\[
+b:=\frac{x}{y}\in\mathbb F_{p}^{\times}
+\qquad\text{satisfies}\qquad b^{\,n+1}=1 .
+\tag{7}
+\]</p>
+<hr class="light" />
+<h4>2.  A further possibility:  \(x\equiv y\pmod p\)</h4>
+<p>Write the residues of \(x\) and \(y\) modulo \(p\) as \(A,B\in\mathbb
+F_{p}^{\times}\).  From (3) we have</p>
+<p>\[
+A^{n}=-B,\qquad B^{n}=-A .
+\tag{8}
+\]</p>
+<p>If \(A\equiv B\pmod p\) then (8) becomes</p>
+<p>\[
+A^{n}+A\equiv0\pmod p
+\;\Longleftrightarrow\;
+A^{\,n-1}\equiv-1\pmod p . \tag{9}
+\]</p>
+<p>Hence any residue \(A\) for which \(A^{\,n-1}\equiv-1\) gives a solution of (2) with \(A\equiv B\) (i.e. \(x\equiv y\pmod p\)). The conditions (6)–(7) do <strong>not</strong> force \(a=xy\) to be \(\pm1\) in this situation, nor do they force \(A+B\equiv0\).  Consequently the three possibilities listed in (1) are not exhaustive – the case \(x\equiv y\) must be added.</p>
+<hr class="light" />
+<h4>3.  Construction of counter‑examples</h4>
+<p>Let \(p\ge7\) be an odd prime and let \(g\) be a primitive root modulo \(p\); thus \(g\) has order \(p-1\) in \(\mathbb F_{p}^{\times}\). Put</p>
+<p>\[
+x:=g ,\qquad y:=g+p .
+\tag{10}
+\]</p>
+<p>Because \(p\nmid g\) we have \(\gcd(x,y)=\gcd(g,g+p)=1\).</p>
+<p>Choose</p>
+<p>\[
+n:=\frac{p+1}{2}\; .
+\tag{11}
+\]</p>
+<p>Since \(g^{\,(p-1)/2}\equiv-1\pmod p\) (Euler’s criterion) we obtain</p>
+<p>\[
+x^{\,n}+y\equiv g^{\,(p+1)/2}+g\equiv
+g\Bigl(g^{\,(p-1)/2}+1\Bigr)\equiv g(-1+1)\equiv0\pmod p ,
+\]</p>
+<p>and similarly</p>
+<p>\[
+y^{\,n}+x\equiv(g)^{\,(p+1)/2}+g\equiv0\pmod p .
+\]</p>
+<p>Thus \(p\mid\bigl(x^{n}+y,\;y^{n}+x\bigr)\); in particular \(p\mid g_{n}\).</p>
+<p>Now we check the three numbers appearing in (1).</p>
+<ul>
+<li><strong>\(x+y\).</strong></li>
+<p>Modulo \(p\), \(x+y\equiv g+g\equiv2g\not\equiv0\) because \(g\not\equiv0\) and \(p\) is odd; hence \(p\nmid x+y\).</p>
+</ul>
+<ul>
+<li><strong>\(xy-1\).</strong></li>
+<p>\(xy\equiv g^{2}\pmod p\).  Since \(g\) has order \(p-1\ge6\), the element \(g^{2}\) cannot be \(1\) (otherwise the order of \(g\) would divide \(2\)).  Hence \(xy\not\equiv1\pmod p\) and \(p\nmid xy-1\).</p>
+</ul>
+<ul>
+<li><strong>\(xy+1\).</strong></li>
+<p>Likewise \(g^{2}\neq -1\) because \(-1\) has order \(2\) while \(g^{2}\) has order \((p-1)/\gcd(2,p-1)\ge3\) for \(p\ge7\).  Consequently \(xy\not\equiv-1\pmod p\) and \(p\nmid xy+1\).</p>
+</ul>
+<p>Thus for every odd prime \(p\ge7\) the quadruple \((x,y,n,p)\) defined by (10)–(11) satisfies</p>
+<p>\[
+p\mid g_{n}\quad\text{but}\quad p\nmid x+y,\;p\nmid xy-1,\;p\nmid xy+1 .
+\]</p>
+<hr class="light" />
+<h4>4.  A concrete example</h4>
+<p>Take \(p=7\).  A primitive root modulo \(7\) is \(g=3\). Using (10)–(11) we obtain</p>
+<p>\[
+x=3,\qquad y=3+7=10,\qquad n=\frac{7+1}{2}=4 .
+\]</p>
+<p>A direct calculation gives</p>
+<p>\[
+x^{4}+y = 3^{4}+10 = 81+10 = 91 = 7\cdot13,
+\]</p>
+<p>\[
+y^{4}+x = 10^{4}+3 = 10000+3 = 10003 = 7\cdot1429 .
+\]</p>
+<p>Hence \(g_{4}= \gcd(91,10003)=7\) and the odd prime \(p=7\) divides \(g_{4}\).</p>
+<p>Finally</p>
+<p>\[
+x+y = 13,\qquad xy-1 = 30-1 = 29,\qquad xy+1 = 30+1 = 31 ,
+\]</p>
+<p>none of which is divisible by \(7\).  Therefore this explicit quadruple \((x,y,n,p)=(3,10,4,7)\) disproves the claim.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>The statement “if an odd prime \(p\) divides \(g_{n}\) then \(p\) divides at least one of \(x+y,\;xy-1,\;xy+1\)” is <strong>false</strong>.  The family of counter‑examples described above (and the specific example \((3,10,4,7)\)) shows that the three numbers listed are not the only possibilities; the additional case \(x\equiv y\pmod p\) (which forces \(p\mid x^{\,n-1}+1\)) provides infinitely many violations of the proposed divisibility condition. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 3</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s4.1</code>; optimal actor attempt: <code>s4.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.222$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 3 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 0, 0], Var=0.222; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>To evaluate the proposed solution, we perform a step-by-step verification according to the IMO standards.</p>
+<h4>1. Problem Understanding and Strategy Verification</h4>
+<p>The problem asks whether the following claim (★) is true or false:</p>
+<blockquote>If there exists an odd prime $p$ such that $p \mid (x+y)$ but $p$ does not divide both $x$ and $y$, then the sequence $a_n = \gcd(x^n+y, y^n+x)$ does not converge (i.e. is not eventually constant).</blockquote>
+<p>The proposed solution aims to <strong>prove</strong> claim (★) by analyzing the divisibility of $a_n$ by the odd prime $p$:</p>
+<ul>
+<li>Show that for all even $n$, $p \nmid a_n$.</li>
+<li>Show that there are infinitely many odd indices $n$ such that $p \mid a_n$.</li>
+<li>Deduce that $(a_n)$ can neither be eventually constant with a value divisible by $p$, nor with a value not divisible by $p$. Hence, $(a_n)$ cannot be eventually constant.</li>
+</ul>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Equivalence of the condition on $p$:</strong></li>
+<p>Since $p \mid (x+y)$, we have $p \mid x \iff p \mid y$. Thus, the condition &quot;$p$ does not divide both $x$ and $y$&quot; is logically equivalent to $p \nmid x$ and $p \nmid y$. The student notes this correctly.</p>
+</ol>
+<ol start="2">
+<li><strong>Divisibility of $x^n+y$ modulo $p$ (Section 2.1):</strong></li>
+<p>Using $y \equiv -x \pmod p$,</p>
+</ol>
+<p>\[
+   x^n + y \equiv x^n - x = x(x^{n-1} - 1) \pmod p.
+   \]</p>
+<p>Since $p \nmid x$, $p \mid (x^n+y) \iff x^{n-1} \equiv 1 \pmod p \iff d \mid (n-1)$, where $d = \operatorname{ord}_p(x)$. This is completely correct.</p>
+<ol start="3">
+<li><strong>Divisibility of $y^n+x$ modulo $p$ (Section 2.2):</strong></li>
+<p>Using $y \equiv -x \pmod p$,</p>
+</ol>
+<p>\[
+   y^n + x \equiv (-x)^n + x = x\left((-1)^n x^{n-1} + 1\right) \pmod p.
+   \]</p>
+<p>Since $p \nmid x$:</p>
+<ul>
+<li>For odd $n$, this holds iff $x^{n-1} \equiv 1 \pmod p \iff d \mid (n-1)$.</li>
+<li>For even $n$, this holds iff $x^{n-1} \equiv -1 \pmod p$.</li>
+<p>This is completely correct.</p>
+</ul>
+<ol start="4">
+<li><strong>Divisibility of $a_n$ by $p$ (Section 3):</strong></li>
+<p>Since $p \mid a_n \iff (p \mid x^n+y \text{ and } p \mid y^n+x)$:</p>
+</ol>
+<ul>
+<li>For even $n$: $p \mid a_n$ requires $x^{n-1} \equiv 1 \pmod p$ and $x^{n-1} \equiv -1 \pmod p$, implying $1 \equiv -1 \pmod p$, or $p \mid 2$. Since $p$ is an odd prime, this is impossible. Thus, $p \nmid a_n$ for all even $n$.</li>
+<li>For odd $n$: Both conditions coincide and are equivalent to $d \mid (n-1)$.</li>
+<li>Setting $n = 1 + 2kd$ gives an infinite sequence of odd integers with $n \equiv 1 \pmod d$, so there are infinitely many odd $n$ with $p \mid a_n$.</li>
+<p>Every deduction in this section is completely correct and rigorous.</p>
+</ul>
+<ol start="5">
+<li><strong>Contradiction with Eventual Constancy (Section 4):</strong></li>
+<p>If $a_n = L$ for all $n \ge N$:</p>
+</ol>
+<ul>
+<li>If $p \mid L$, this contradicts $p \nmid a_n$ for all even $n \ge N$.</li>
+<li>If $p \nmid L$, this contradicts $p \mid a_n$ for infinitely many odd $n \ge N$.</li>
+<p>Both cases lead to an immediate contradiction, so $(a_n)$ cannot be eventually constant, meaning it does not converge.</p>
+</ul>
+<h4>Conclusion</h4>
+<p>The solution is elegant, fully rigorous, complete, and free of any gaps or errors.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $x,y\in\mathbb Z_{&gt;0}$ and define</p>
+<p>\[
+a_n=\gcd\!\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr)\qquad (n\ge 1).
+\]</p>
+<p>Recall that a sequence of integers converges if and only if it is eventually constant. Consider the following claim:</p>
+<blockquote><strong>(★)</strong> If there exists an odd prime $p$ such that $p\mid(x+y)$ but $p$ does <strong>not</strong> divide both $x$ and $y$, then the sequence $(a_n)$ does <strong>not</strong> converge.</blockquote>
+<p><em>Prove or disprove claim (★).</em> In other words, either show that for every pair $(x,y)$ satisfying the hypothesis the sequence $(a_n)$ can never become eventually constant, <strong>or</strong> exhibit a specific pair $(x,y)$ for which the hypothesis holds and yet $(a_n)$ does converge (i.e. becomes constant from some index onward).  In the latter case you must justify the convergence by an explicit computation or a general argument that $a_n$ is constant for all sufficiently large $n$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your solution must satisfy <strong>one</strong> of the following mutually exclusive options, and the corresponding requirement must be fully met in the text of your proof:</p>
+<ol>
+<li><strong>Proof of (★).</strong></li>
+</ol>
+<ul>
+<li>Give a rigorous, step‑by‑step argument that for an arbitrary pair $(x,y)$ with an odd prime $p$ as in (★) the sequence $(a_n)$ cannot be eventually constant.</li>
+<li>All uses of modular arithmetic, properties of the greatest common divisor, and any lemmas you invoke must be clearly stated and proved or cited.</li>
+<li>Conclude explicitly that the limit $\displaystyle\lim_{n\to\infty}a_n$ does not exist.</li>
+</ul>
+<ol start="2">
+<li><strong>Counterexample to (★).</strong></li>
+</ol>
+<ul>
+<li>Provide a concrete pair of positive integers $(x,y)$ satisfying $p\mid(x+y)$ for some odd prime $p$ while $p\nmid x$ or $p\nmid y$ (i.e. $p$ does not divide both).</li>
+<li>Compute $a_n$ for enough values of $n$ to exhibit a pattern, and then prove that there exists an integer $N$ such that $a_n$ equals a fixed integer $L$ for all $n\ge N$.</li>
+<li>Justify every computation (e.g. by showing the gcd’s directly or by an argument that forces the gcd to stay constant).</li>
+<li>State clearly that the limit exists and equals $L$.</li>
+</ul>
+<p><em>Any solution that does not meet the full requirements of the chosen option will receive zero points.</em></p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Use the identity $a_n=\gcd(x^{\,n}+y,\;y^{\,n}+x)$ (it follows from the original definition after simplifying the second argument).</li>
+<li>For a potential counterexample try small odd coprime pairs such as $(5,9)$, $(1,7)$, $(3,5)$, etc.  Compute $a_1,a_2,a_3$ and look for a stabilization.</li>
+<li>When attempting a proof of (★), examine the congruences $x\equiv -y\pmod p$ and study $x^{\,n}+y\equiv (-y)^{\,n}+y$ modulo $p$.  Pay attention to the extra factor $y^{\,n-1}$ that appears in the expansion.</li>
+<li>Remember that $\gcd(kA,kB)=k\gcd(A,B)$ for any integer $k\ge1$; this may help to isolate common factors.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+a_n=\gcd\!\bigl(x^{\,n}+y,\;y^{\,n}+x\bigr)\qquad(n\ge 1),\qquad   
+x,y\in\mathbb Z_{&gt;0}.
+\]</p>
+<p>Assume that there is an <strong>odd</strong> prime \(p\) such that</p>
+<p>\[
+p\mid x+y\qquad\text{and}\qquad p\nmid x\ \text{or}\ p\nmid y .
+\tag{1}
+\]</p>
+<p>(If \(p\mid x\) then from \(p\mid x+y\) we would get \(p\mid y\); thus (1) is equivalent to</p>
+<p>\[
+p\mid x+y\ \text{and}\ p\nmid x,\;p\nmid y .
+\tag{2}
+\])</p>
+<p>We shall prove that the sequence \((a_n)_{n\ge1}\) is <strong>not</strong> eventually constant; consequently it does not converge.</p>
+<hr class="light" />
+<h4>1.   Preliminary lemmas</h4>
+<p><strong>Lemma 1.</strong>  For any integers \(A,B\) and any non‑zero integer \(k\),</p>
+<p>\[
+\gcd(kA,kB)=|k|\,\gcd(A,B).
+\]</p>
+<p><em>Proof.</em>  Apply the Euclidean algorithm to the pair \((kA,kB)\) and use that \(\gcd(A,B)\) is the smallest positive integer representable as \(uA+vB\).  ∎</p>
+<p><strong>Lemma 2 (Multiplicative order).</strong> If \(p\) is a prime and \(c\) an integer with \(\gcd(c,p)=1\), then there exists a unique smallest positive integer</p>
+<p>\[
+\operatorname{ord}_p(c)=d
+\]</p>
+<p>such that \(c^{\,d}\equiv1\pmod p\).  Moreover \(d\mid(p-1)\).</p>
+<p><em>Proof.</em>  The non‑zero residues modulo \(p\) form a cyclic group of order \(p-1\); the order of an element of a finite group always divides the order of the group. ∎</p>
+<hr class="light" />
+<h4>2.   Behaviour of the prime \(p\) in the two numbers</h4>
+<p>From (2) we have</p>
+<p>\[
+x\equiv-y\pmod p,\qquad y\equiv -x\pmod p,
+\qquad p\nmid x,\ p\nmid y .
+\tag{3}
+\]</p>
+<p>Let</p>
+<p>\[
+d:=\operatorname{ord}_p(x).
+\]</p>
+<p>Because \(p\nmid x\), \(d\) is well defined and \(d\mid(p-1)\).</p>
+<hr class="light" />
+<h4>2.1  When does \(p\) divide \(x^{\,n}+y\)?</h4>
+<p>Using (3),</p>
+<p>\[
+x^{\,n}+y\equiv x^{\,n}-x
+       =x\bigl(x^{\,n-1}-1\bigr)\pmod p .
+\]</p>
+<p>Since \(p\nmid x\), the factor \(x\) is invertible modulo \(p\); therefore</p>
+<p>\[
+p\mid x^{\,n}+y\iff x^{\,n-1}\equiv1\pmod p\iff d\mid(n-1).
+\tag{4}
+\]</p>
+<hr class="light" />
+<h4>2.2  When does \(p\) divide \(y^{\,n}+x\)?</h4>
+<p>From (3),</p>
+<p>\[
+y^{\,n}+x\equiv(-x)^{\,n}+x
+            =x\bigl((-1)^{\,n}x^{\,n-1}+1\bigr)\pmod p .
+\]</p>
+<p>Again \(p\nmid x\).  Hence</p>
+<p>\[
+p\mid y^{\,n}+x\iff
+@@MATH_0@@
+\tag{5}
+\]</p>
+<p>Consequently</p>
+<ul>
+<li>if \(n\) is <strong>odd</strong>, then</li>
+<p>\(\displaystyle p\mid y^{\,n}+x \iff x^{\,n-1}\equiv1\pmod p\iff d\mid(n-1)\);</p>
+<li>if \(n\) is <strong>even</strong>, then</li>
+<p>\(\displaystyle p\mid y^{\,n}+x \iff x^{\,n-1}\equiv-1\pmod p\).</p>
+</ul>
+<hr class="light" />
+<h4>3.   The set of indices for which \(p\mid a_n\)</h4>
+<p>Recall that</p>
+<p>\[
+a_n=\gcd(x^{\,n}+y,\;y^{\,n}+x).
+\]</p>
+<p>Because a prime divides a gcd iff it divides <em>both</em> arguments, from (4) and (5) we obtain</p>
+<p>\[
+p\mid a_n\iff
+@@MATH_1@@
+\tag{6}
+\]</p>
+<p>Thus:</p>
+<ul>
+<li><strong>No even index ever yields \(p\mid a_n\).</strong></li>
+<p>Indeed, for even \(n\) the two conditions \(d\mid(n-1)\) (coming from \(p\mid x^{\,n}+y\)) and \(x^{\,n-1}\equiv-1\pmod p\) (coming from \(p\mid y^{\,n}+x\)) cannot hold simultaneously, because the former forces \(x^{\,n-1}\equiv1\pmod p\) while the latter forces \(x^{\,n-1}\equiv-1\pmod p\), and \(p\) is odd.</p>
+</ul>
+<ul>
+<li>For odd \(n\) we have \(p\mid a_n\) exactly when \(n\equiv1\pmod d\).</li>
+</ul>
+<p>Since the arithmetic progression</p>
+<p>\[
+\{\,1+d k\mid k\in\mathbb N\,\}
+\]</p>
+<p>contains infinitely many odd numbers (take \(k\) even if \(d\) is odd, or any \(k\) if \(d\) is even), (6) provides <strong>infinitely many odd indices</strong> with \(p\mid a_n\).</p>
+<p>Therefore</p>
+<ul>
+<li>there are infinitely many indices \(n\) with \(p\mid a_n\);</li>
+<li>there are infinitely many indices \(n\) (all even ones) with</li>
+<p>\(p\nmid a_n\).</p>
+</ul>
+<hr class="light" />
+<h4>4.   Consequence for eventual constancy</h4>
+<p>Assume, towards a contradiction, that \((a_n)\) is eventually constant. Thus there exist an integer \(N\ge1\) and a positive integer \(L\) such that</p>
+<p>\[
+a_n=L\qquad\text{for all }n\ge N .
+\tag{7}
+\]</p>
+<p>Two cases are possible.</p>
+<ul>
+<li><strong>Case 1.</strong> \(p\nmid L\).</li>
+<p>Then by (7) we would have \(p\nmid a_n\) for every \(n\ge N\). But by the previous paragraph there are infinitely many odd indices \(n\ge N\) with \(p\mid a_n\); a contradiction.</p>
+</ul>
+<ul>
+<li><strong>Case 2.</strong> \(p\mid L\).</li>
+<p>Then (7) forces \(p\mid a_n\) for all \(n\ge N\).  This contradicts the fact proved in §3 that <strong>no even index</strong> ever yields \(p\mid a_n\).  Since there are infinitely many even numbers \(n\ge
+  N\), we obtain another contradiction.</p>
+</ul>
+<p>In both cases the assumption (7) leads to an impossibility; hence the sequence \((a_n)\) cannot be eventually constant.</p>
+<hr class="light" />
+<h4>5.   Conclusion</h4>
+<p>Because a sequence of integers converges precisely when it is eventually constant, the non‑existence of an eventual constant implies that</p>
+<p>\[
+\lim_{n\to\infty}a_n\ \text{does not exist}.
+\]</p>
+<p>Thus the claim (★) is <strong>true</strong>:</p>
+<blockquote>If an odd prime \(p\) divides \(x+y\) but does not divide both \(x\) and</blockquote>
+<blockquote>\(y\), then the sequence \(a_n=\gcd(x^{\,n}+y,\;y^{\,n}+x)\) does not</blockquote>
+<blockquote>converge.</blockquote>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-014.html">&larr; PB-Advanced-014</a> &nbsp;|&nbsp; <a href="PB-Advanced-026.html">PB-Advanced-026 &rarr;</a></div>
+
+</body>
+</html>

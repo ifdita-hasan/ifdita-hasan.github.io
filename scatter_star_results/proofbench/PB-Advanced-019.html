@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-019 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-017.html">&larr; PB-Advanced-017</a> &nbsp;|&nbsp; <a href="PB-Advanced-022.html">PB-Advanced-022 &rarr;</a></div>
+<h1>PB-Advanced-019 <span class="note">(IMO-easy, Algebra)</span></h1>
+<p class="note">Source: (Modified) IMO 2024 P1 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-019</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Algebra</td></tr>
+    <tr><th>Source</th><td>(Modified) IMO 2024 P1</td></tr>
+    <tr><th>Confirmed in</th><td>Round 2 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-019/x1.2</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>To evaluate the proposed solution, we perform a step-by-step verification:</p>
+<ol>
+<li><strong>Representation and Reduction to Fractional Part:</strong></li>
+<p>The solution writes $r = m + \alpha$ where $m \in \mathbb{Z}$ and $\alpha \in [0, 1)$. Since $2km$ is an integer, $\{2kr\} = \{2k\alpha\}$, and $n(n+1)m$ is an integer multiple of $n$. Thus, $n(n+1)r - B(n, r)$ is a multiple of $n$ for all $n \ge 1$ if and only if</p>
+</ol>
+<p>$$n(n+1)\alpha - \sum_{k=1}^n \{2k\alpha\}$$</p>
+<p>is a multiple of $n$. This step is completely valid.</p>
+<ol start="2">
+<li><strong>Equivalence (1):</strong></li>
+<p>Dividing the condition by $n$ gives $(n+1)\alpha - \frac{1}{n}\sum_{k=1}^n \{2k\alpha\} \in \mathbb{Z}$, which is equivalent to</p>
+</ol>
+<p>$$\{(n+1)\alpha\} - \frac{1}{n}\sum_{k=1}^n \{2k\alpha\} \in \mathbb{Z}.$$</p>
+<p>Since $\{(n+1)\alpha\} \in [0, 1)$ and $\frac{1}{n}\sum_{k=1}^n \{2k\alpha\} \in [0, 1)$, their difference lies strictly in the interval $(-1, 1)$. The only integer in this interval is $0$, which rigorously yields</p>
+<p>$$\frac{1}{n}\sum_{k=1}^n \{2k\alpha\} = \{(n+1)\alpha\}.$$</p>
+<ol start="3">
+<li><strong>Derivation of Floor Relation (2):</strong></li>
+<p>Using $\{x\} = x - \lfloor x \rfloor$ and the identity $\sum_{k=1}^n 2k\alpha = n(n+1)\alpha$, the $(n+1)\alpha$ terms cancel, correctly leaving:</p>
+</ol>
+<p>$$\frac{1}{n}\sum_{k=1}^n \lfloor 2k\alpha \rfloor = \lfloor (n+1)\alpha \rfloor.$$</p>
+<ol start="4">
+<li><strong>Recurrence Relation (3) and (4):</strong></li>
+<p>Subtracting the equality for $n-1$ from the equality for $n$ gives:</p>
+</ol>
+<p>$$\lfloor 2n\alpha \rfloor = n L_{n+1} - (n-1) L_n.$$</p>
+<p>Using $\lfloor 2n\alpha \rfloor = 2L_n + \varepsilon_n$ where $\varepsilon_n \in \{0, 1\}$, this rearranges precisely to:</p>
+<p>$$n L_{n+1} = (n+1)L_n + \varepsilon_n \implies L_{n+1} - L_n = \frac{L_n + \varepsilon_n}{n}.$$</p>
+<p>This holds for all $n \ge 1$.</p>
+<ol start="5">
+<li><strong>Limit and Squeeze Theorem (5) and (6):</strong></li>
+<p>From $n\alpha - 1 &lt; L_n \le n\alpha$, it bounds $L_{n+1} - L_n$ tightly enough to apply the Squeeze Theorem, concluding:</p>
+</ol>
+<p>$$\lim_{n\to\infty} (L_{n+1} - L_n) = \alpha.$$</p>
+<ol start="6">
+<li><strong>Conclusion and Verification:</strong></li>
+<p>Since $L_{n+1} - L_n \in \{0, 1\}$ is an integer for every $n$, any limit of this sequence must belong to $\{0, 1\}$. Because $\alpha \in [0, 1)$, it forces $\alpha = 0$, meaning $r$ must be an integer. Since $r &gt; 0$, $r \in \mathbb{Z}_{&gt;0}$. Finally, the solution explicitly verifies that every positive integer $r$ satisfies the problem condition.</p>
+</ol>
+<p>The argument is complete, elegant, and fully rigorous at every step.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>For a real number $r$, let $A(r)$ denote the fractional part of $2r$ in its decimal representation. For a real number $r$ and a positive integer $n$, define $B(n,r)$ as</p>
+<p>$$
+ B(n,r)=\sum_{k=1}^n A(kr).
+ $$</p>
+<p>Find all positive real numbers $r$ such that $n(n+1)r - B(n,r)$ is a multiple of $n$ for all positive integers $n$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+A(r)=\{2r\},\qquad B(n,r)=\sum_{k=1}^{n}A(kr)=\sum_{k=1}^{n}\{2kr\}.
+\]
+
+Write a positive real number \(r\) as \(r=m+\alpha\) with \(m\in\mathbb Z\) and
+\(0\le\alpha&lt;1\).  
+Since \(\{2(km+\alpha k)\}=\{2km+2k\alpha\}=\{2k\alpha\}\),
+
+\[
+B(n,r)=\sum_{k=1}^{n}\{2k\alpha\}.
+\]
+
+Moreover  
+
+\[
+n(n+1)r=n(n+1)m+n(n+1)\alpha .
+\]
+
+The term \(n(n+1)m=n\big((n+1)m\big)\) is a multiple of \(n\); therefore  
+
+\[
+n(n+1)r-B(n,r)\equiv0\pmod n
+\Longleftrightarrow
+n(n+1)\alpha-\sum_{k=1}^{n}\{2k\alpha\}\equiv0\pmod n .
+\]
+
+Dividing by \(n\) we obtain the equivalent condition  
+
+\[
+\frac1n\sum_{k=1}^{n}\{2k\alpha\}= \{(n+1)\alpha\}\qquad\forall n\ge1. \tag{1}
+\]
+
+Writing each fractional part as \(x-\lfloor x\rfloor\) gives  
+
+\[
+\frac1n\sum_{k=1}^{n}\bigl(2k\alpha-\lfloor2k\alpha\rfloor\bigr)
+    =(n+1)\alpha-\lfloor (n+1)\alpha\rfloor .
+\]
+
+Since the sum of the terms \(2k\alpha\) equals \(n(n+1)\alpha\), (1) is
+equivalent to  
+
+\[
+\frac1n\sum_{k=1}^{n}\lfloor2k\alpha\rfloor
+   =\lfloor (n+1)\alpha\rfloor\qquad\forall n\ge1. \tag{2}
+\]
+
+Denote  
+
+\[
+L_n:=\lfloor n\alpha\rfloor ,\qquad n\ge1 .
+\]
+
+Because \(\lfloor2n\alpha\rfloor=2L_n+\varepsilon_n\) with  
+
+\[
+\varepsilon_n=
+\begin{cases}
+0,&amp;\{n\alpha\}&lt;\frac12,\\[2pt]
+1,&amp;\{n\alpha\}\ge\frac12,
+\end{cases}
+\qquad\varepsilon_n\in\{0,1\},
+\]
+
+applying (2) for \(n\) and for \(n-1\) and subtracting yields  
+
+\[
+nL_{\,n+1}=(n+1)L_n+\varepsilon_n\qquad\forall n\ge1. \tag{3}
+\]
+
+Hence  
+
+\[
+L_{\,n+1}-L_n=\frac{L_n+\varepsilon_n}{n}.\tag{4}
+\]
+
+Since \(0\le\varepsilon_n\le1\),
+
+\[
+\frac{L_n}{n}\le L_{\,n+1}-L_n\le\frac{L_n+1}{n}. \tag{5}
+\]
+
+From \(L_n=\lfloor n\alpha\rfloor\) we have  
+
+\[
+n\alpha-1&lt;L_n\le n\alpha,
+\qquad\text{so}\qquad
+\alpha-\frac1n&lt;\frac{L_n}{n}\le\alpha .
+\]
+
+Inserting this into (5) gives  
+
+\[
+\alpha-\frac{2}{n}&lt;L_{\,n+1}-L_n&lt;\alpha+\frac1n \qquad\forall n. \tag{6}
+\]
+
+Thus \(\displaystyle\lim_{n\to\infty}(L_{\,n+1}-L_n)=\alpha\).
+
+But \(L_{\,n+1}-L_n\) is an integer (difference of two integers), so
+\(L_{\,n+1}-L_n\in\{0,1\}\) for every \(n\).  A sequence taking only the
+values \(0\) and \(1\) can have a limit only equal to \(0\) or to \(1\);
+consequently \(\alpha\) equals \(0\) or \(1\).  Because \(\alpha&lt;1\), we must
+have \(\alpha=0\).
+
+Hence the fractional part of \(r\) is zero; that is, \(r\) is an integer.
+Since the problem asks for positive numbers, \(r\in\mathbb Z_{&gt;0}\).
+
+--------------------------------------------------------------------
+**Verification.**  
+For an integer \(r\) we have \(\{2kr\}=0\) for all \(k\), so \(B(n,r)=0\).
+Then  
+
+\[
+n(n+1)r-B(n,r)=n(n+1)r=n\big((n+1)r\big),
+\]
+
+and \((n+1)r\) is an integer, making the right‑hand side a multiple of \(n\).
+Thus every positive integer satisfies the required property.
+
+--------------------------------------------------------------------
+\[
+\boxed{\text{All positive integers }r\text{ (and only them) satisfy the condition.}}
+\]" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+A(r)=\{2r\},\qquad B(n,r)=\sum_{k=1}^{n}A(kr)=\sum_{k=1}^{n}\{2kr\}.
+\]</p>
+<p>Write a positive real number \(r\) as \(r=m+\alpha\) with \(m\in\mathbb Z\) and \(0\le\alpha&lt;1\). Since \(\{2(km+\alpha k)\}=\{2km+2k\alpha\}=\{2k\alpha\}\),</p>
+<p>\[
+B(n,r)=\sum_{k=1}^{n}\{2k\alpha\}.
+\]</p>
+<p>Moreover</p>
+<p>\[
+n(n+1)r=n(n+1)m+n(n+1)\alpha .
+\]</p>
+<p>The term \(n(n+1)m=n\big((n+1)m\big)\) is a multiple of \(n\); therefore</p>
+<p>\[
+n(n+1)r-B(n,r)\equiv0\pmod n
+\Longleftrightarrow
+n(n+1)\alpha-\sum_{k=1}^{n}\{2k\alpha\}\equiv0\pmod n .
+\]</p>
+<p>Dividing by \(n\) we obtain the equivalent condition</p>
+<p>\[
+\frac1n\sum_{k=1}^{n}\{2k\alpha\}= \{(n+1)\alpha\}\qquad\forall n\ge1. \tag{1}
+\]</p>
+<p>Writing each fractional part as \(x-\lfloor x\rfloor\) gives</p>
+<p>\[
+\frac1n\sum_{k=1}^{n}\bigl(2k\alpha-\lfloor2k\alpha\rfloor\bigr)
+    =(n+1)\alpha-\lfloor (n+1)\alpha\rfloor .
+\]</p>
+<p>Since the sum of the terms \(2k\alpha\) equals \(n(n+1)\alpha\), (1) is equivalent to</p>
+<p>\[
+\frac1n\sum_{k=1}^{n}\lfloor2k\alpha\rfloor
+   =\lfloor (n+1)\alpha\rfloor\qquad\forall n\ge1. \tag{2}
+\]</p>
+<p>Denote</p>
+<p>\[
+L_n:=\lfloor n\alpha\rfloor ,\qquad n\ge1 .
+\]</p>
+<p>Because \(\lfloor2n\alpha\rfloor=2L_n+\varepsilon_n\) with</p>
+<p>\[
+\varepsilon_n=
+@@MATH_0@@
+\qquad\varepsilon_n\in\{0,1\},
+\]</p>
+<p>applying (2) for \(n\) and for \(n-1\) and subtracting yields</p>
+<p>\[
+nL_{\,n+1}=(n+1)L_n+\varepsilon_n\qquad\forall n\ge1. \tag{3}
+\]</p>
+<p>Hence</p>
+<p>\[
+L_{\,n+1}-L_n=\frac{L_n+\varepsilon_n}{n}.\tag{4}
+\]</p>
+<p>Since \(0\le\varepsilon_n\le1\),</p>
+<p>\[
+\frac{L_n}{n}\le L_{\,n+1}-L_n\le\frac{L_n+1}{n}. \tag{5}
+\]</p>
+<p>From \(L_n=\lfloor n\alpha\rfloor\) we have</p>
+<p>\[
+n\alpha-1&lt;L_n\le n\alpha,
+\qquad\text{so}\qquad
+\alpha-\frac1n&lt;\frac{L_n}{n}\le\alpha .
+\]</p>
+<p>Inserting this into (5) gives</p>
+<p>\[
+\alpha-\frac{2}{n}&lt;L_{\,n+1}-L_n&lt;\alpha+\frac1n \qquad\forall n. \tag{6}
+\]</p>
+<p>Thus \(\displaystyle\lim_{n\to\infty}(L_{\,n+1}-L_n)=\alpha\).</p>
+<p>But \(L_{\,n+1}-L_n\) is an integer (difference of two integers), so \(L_{\,n+1}-L_n\in\{0,1\}\) for every \(n\).  A sequence taking only the values \(0\) and \(1\) can have a limit only equal to \(0\) or to \(1\); consequently \(\alpha\) equals \(0\) or \(1\).  Because \(\alpha&lt;1\), we must have \(\alpha=0\).</p>
+<p>Hence the fractional part of \(r\) is zero; that is, \(r\) is an integer. Since the problem asks for positive numbers, \(r\in\mathbb Z_{&gt;0}\).</p>
+<hr class="light" />
+<p><strong>Verification.</strong> For an integer \(r\) we have \(\{2kr\}=0\) for all \(k\), so \(B(n,r)=0\). Then</p>
+<p>\[
+n(n+1)r-B(n,r)=n(n+1)r=n\big((n+1)r\big),
+\]</p>
+<p>and \((n+1)r\) is an integer, making the right‑hand side a multiple of \(n\). Thus every positive integer satisfies the required property.</p>
+<hr class="light" />
+<p>\[
+\boxed{\text{All positive integers }r\text{ (and only them) satisfy the condition.}}
+\]</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-019, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s12.1</code>; optimal actor attempt: <code>s12.1.5</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 6, 6, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.207$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Achieved 7/7 on target retry in Round 2 (practice best 7/7, Var=0.207).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks for all $\alpha \in [0, 1)$ such that for some integer $N \ge 1$, the inequality</p>
+<p>\[
+\{n\alpha\} &lt; 1 - \alpha
+\]</p>
+<p>holds for all integers $n \ge N$.</p>
+<ul>
+<li>For $\alpha = 0$, $\{n \cdot 0\} = 0 &lt; 1 - 0 = 1$ for all $n \ge 1$, so $\alpha = 0$ is a valid solution.</li>
+<li>For any $\alpha \in (0, 1)$:</li>
+<li>Alternatively, one could note that $\{n\alpha\} + \alpha &lt; 1$ implies $\{(n+1)\alpha\} = \{n\alpha\} + \alpha$, meaning that $\{n\alpha\}$ would grow unbounded by $\alpha$ each step, which is impossible since $\{n\alpha\} \in [0, 1)$.</li>
+<li>The proposed solution splits into irrational and rational cases:</li>
+<li>If $\alpha$ is irrational, by density (Kronecker&#x27;s Theorem), $\{n\alpha\}$ enters the open interval $(1-\alpha, 1)$ infinitely many times, violating the inequality infinitely often.</li>
+<li>If $\alpha = p/q$ is rational with $\gcd(p, q) = 1$ and $0 &lt; p &lt; q$, the fractional parts $\{n\alpha\}$ take all values in $\{0, 1/q, \dots, (q-1)/q\}$. In particular, there exist infinitely many $n$ for which $\{n\alpha\} = 1 - \alpha$, violating the strict inequality $\{n\alpha\} &lt; 1 - \alpha$.</li>
+</ul>
+<p>Hence, the only solution is $\alpha = 0$.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of Proposed Solution</h4>
+<ol>
+<li><strong>The case $\alpha = 0$:</strong></li>
+</ol>
+<ul>
+<li>The student correctly shows that $\{n \cdot 0\} = 0 &lt; 1$ for all $n \ge 1$, which satisfies $(*)$ with $N = 1$. This is completely sound.</li>
+</ul>
+<ol start="2">
+<li><strong>The irrational case $\alpha \in (0, 1)$:</strong></li>
+</ol>
+<ul>
+<li>The student invokes the standard density of $\{\{n\alpha\} : n \in \mathbb{N}\}$ in $[0, 1]$ (Kronecker&#x27;s Theorem / Dirichlet&#x27;s Approximation Theorem), which is a well-known result accepted without proof at the IMO level.</li>
+<li>The open interval $I = (1-\alpha, 1)$ has length $\alpha &gt; 0$. Density ensures infinitely many $n$ with $\{n\alpha\} \in I$, meaning $\{n\alpha\} &gt; 1-\alpha$.</li>
+<li>This invalidates the existence of any threshold $N$. The reasoning is completely sound and rigorous.</li>
+</ul>
+<ol start="3">
+<li><strong>The rational case $\alpha \in (0, 1)$:</strong></li>
+</ol>
+<ul>
+<li>The student writes $\alpha = p/q$ in lowest terms with $0 &lt; p &lt; q$.</li>
+<li>Since $\gcd(p, q) = 1$, $\{np \bmod q : n = 0, \dots, q-1\} = \{0, \dots, q-1\}$.</li>
+<li>The student specifically finds $n_0$ such that $n_0 p \equiv q - p \pmod q$, showing that $\{n_0 \alpha\} = \frac{q-p}{q} = 1 - \alpha$.</li>
+<li>By periodicity modulo $q$, for all $n = n_0 + kq$ ($k \ge 0$), $\{n\alpha\} = 1 - \alpha$, which violates the strict inequality $\{n\alpha\} &lt; 1 - \alpha$ for infinitely many positive integers $n$.</li>
+<li>Thus, no rational $\alpha \in (0, 1)$ satisfies $(*)$. The reasoning is fully correct and rigorous.</li>
+</ul>
+<ol start="4">
+<li><strong>Conclusion:</strong></li>
+</ol>
+<ul>
+<li>The student concludes that $\alpha = 0$ is the unique solution.</li>
+</ul>
+<hr class="light" />
+<h4>Final Assessment</h4>
+<p>The proposed solution is complete, logically sound, and fully rigorous in every step.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> For a real number $x$ denote its fractional part by</p>
+<p>\[
+\{x\}=x-\lfloor x\rfloor,\qquad 0\le \{x\}&lt;1 .
+\]</p>
+<p>Let $\alpha\in[0,1)$. Determine all $\alpha$ for which there exists an integer $N\ge1$ such that</p>
+<p>\[
+\{n\alpha\}&lt;1-\alpha\qquad\text{for every integer }n\ge N. \tag{∗}
+\]</p>
+<p>In other words, find all $\alpha$ for which the inequality $\{n\alpha\}+\alpha&lt;1$ holds for all sufficiently large $n$.  Provide a complete proof that your answer includes all such $\alpha$ and no others.</p>
+<p><strong>Mandatory requirements</strong> The solution must:</p>
+<ol>
+<li>Identify every real number $\alpha\in[0,1)$ satisfying property (∗).</li>
+<li>Prove rigorously that each identified $\alpha$ indeed fulfills (∗).</li>
+<li>Prove that no other $\alpha\in[0,1)$ can satisfy (∗).</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Separate the cases $\alpha$ rational and $\alpha$ irrational.</li>
+<li>For rational $\alpha=p/q$ (with $p,q$ coprime) examine the finite set $\{\{k\alpha\}:k=1,\dots,q\}$ and determine its maximal element.</li>
+<li>For irrational $\alpha$, use the density of $\{n\alpha\}$ in $[0,1]$ (e.g., Dirichlet’s approximation theorem) to produce infinitely many $n$ with $\{n\alpha\}&gt;1-\alpha$.</li>
+<li>Remember that $\alpha=0$ trivially satisfies (∗).</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+\{x\}=x-\lfloor x\rfloor ,\qquad 0\le \{x\}&lt;1 .
+\]</p>
+<p>For a fixed \(\alpha\in[0,1)\) we ask whether there is an integer \(N\ge 1\) such that</p>
+<p>\[
+\{n\alpha\}&lt;1-\alpha \qquad\text{for all }n\ge N. \tag{∗}
+\]</p>
+<hr class="light" />
+<h4>1.  The trivial case \(\alpha=0\)</h4>
+<p>If \(\alpha=0\) then \(\{n\alpha\}=0\) for every integer \(n\).  Since \(0&lt;1\) we have \(\{n\alpha\}&lt;1-\alpha=1\) for all \(n\).  Hence \((∗)\) holds (e.g. with \(N=1\)).</p>
+<hr class="light" />
+<h4>2.  The irrational case</h4>
+<p>Assume \(\alpha\in(0,1)\) is irrational. A standard theorem in elementary number theory (Kronecker’s theorem, or a consequence of Dirichlet’s approximation theorem) states that the set</p>
+<p>\[
+\mathcal S_\alpha=\{\{n\alpha\}:n\in\mathbb N\}
+\]</p>
+<p>is dense in the whole interval \([0,1]\).  Consequently every open sub‑interval of \([0,1]\) contains infinitely many elements of \(\mathcal S_\alpha\).</p>
+<p>Since \(\alpha&gt;0\) the interval</p>
+<p>\[
+I:=\bigl(1-\alpha,\,1\bigr)
+\]</p>
+<p>has positive length \(\alpha\).  By density, there exist infinitely many \(n\) with \(\{n\alpha\}\in I\); i.e. \(\{n\alpha\}&gt;1-\alpha\). For each such \(n\) the inequality \(\{n\alpha\}&lt;1-\alpha\) fails, and because there are infinitely many of them, no integer \(N\) can make \((∗)\) true for all \(n\ge N\).</p>
+<p>Hence <strong>no irrational \(\alpha\in(0,1)\) satisfies \((∗)\).</strong></p>
+<hr class="light" />
+<h4>3.  The rational case</h4>
+<p>Now let \(\alpha\in (0,1)\) be rational.  Write \(\alpha=\dfrac pq\) with \(p,q\in\mathbb N\), \(0&lt;p&lt;q\) and \(\gcd(p,q)=1\). For any integer \(n\),</p>
+<p>\[
+\{n\alpha\}=\Bigl\{\frac{np}{q}\Bigr\}
+          =\frac{(np\bmod q)}{q},
+\tag{1}
+\]</p>
+<p>where \((np\bmod q)\) denotes the remainder of \(np\) upon division by \(q\).</p>
+<p>Because \(\gcd(p,q)=1\), multiplication by \(p\) induces a permutation of the residue classes \(\{0,1,\dots ,q-1\}\) modulo \(q\).  Hence, as \(n\) runs through \(0,1,\dots ,q-1\), the set of residues \((np\bmod q)\) equals the entire set \(\{0,1,\dots ,q-1\}\).  By (1) we obtain</p>
+<p>\[
+\bigl\{\{n\alpha\}:n=0,1,\dots ,q-1\bigr\}
+   =\Bigl\{\,\frac{k}{q}:k=0,1,\dots ,q-1\,\Bigr\}.
+\tag{2}
+\]</p>
+<p>In particular the maximal fractional part equals \((q-1)/q\).</p>
+<p>On the other hand</p>
+<p>\[
+1-\alpha = 1-\frac pq = \frac{q-p}{q}.
+\]</p>
+<p>Since \(p\ge1\) we have \(q-p\le q-1\), and because the residue \(q-1\) appears in the set (2) we obtain</p>
+<p>\[
+\max_{n\ge 1}\{n\alpha\}=\frac{q-1}{q}\ge\frac{q-p}{q}=1-\alpha .
+\]</p>
+<p>In fact equality can be achieved: because \(p\) is invertible modulo \(q\), let \(u\) be the integer satisfying \(up\equiv 1\pmod q\).  Then</p>
+<p>\[
+n_0:=u\,(q-p)      \qquad(\text{taken modulo }q\text{ and }0&lt;n_0&lt;q)
+\]</p>
+<p>fulfils \(n_0p\equiv q-p\pmod q\); consequently by (1)</p>
+<p>\[
+\{n_0\alpha\}= \frac{q-p}{q}=1-\alpha .
+\]</p>
+<p>Thus for this rational \(\alpha\) there exist infinitely many integers \(n\) (namely \(n=n_0+ kq\), \(k\ge 0\)) for which \(\{n\alpha\}=1-\alpha\), and the inequality in \((∗)\) is violated at each such \(n\). Hence <strong>no rational \(\alpha\in(0,1)\) satisfies \((∗)\).</strong></p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The only \(\alpha\in[0,1)\) for which a number \(N\) with property \((∗)\) exists is \(\alpha=0\).</p>
+<p>Indeed,</p>
+<ul>
+<li>for \(\alpha=0\) the inequality \(\{n\alpha\}&lt;1-\alpha\) holds for every</li>
+<p>\(n\) (choose any \(N\));</p>
+<li>for every \(\alpha\in(0,1)\) whether rational or irrational the</li>
+<p>inequality fails for infinitely many \(n\), so no such \(N\) can exist.</p>
+</ul>
+<p>\[
+\boxed{\;\alpha=0\;}
+\]</p>
+<p>Thus the set of all \(\alpha\) satisfying the required property is precisely \(\{0\}\).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s13.2</code>; optimal actor attempt: <code>s13.2.4</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 1, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.189$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>High-variance synthetic exploration (Var=0.189, practice 7/7) reaching 7/7 on target retry in Round 2.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks for all $\alpha \in [0, 1)$ such that for every positive integer $n$,</p>
+<p>\[
+\frac{1}{n}\sum_{k=1}^n \{2k\alpha\} = \{(n+1)\alpha\},
+\]</p>
+<p>or equivalently,</p>
+<p>\[
+\sum_{k=1}^n \lfloor 2k\alpha \rfloor = n\lfloor (n+1)\alpha \rfloor.
+\]</p>
+<p>We are asked to prove that the only solution is $\alpha = 0$.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Setup and Recurrence Relation:</strong></li>
+</ol>
+<ul>
+<li>Setting $L_n = \lfloor n\alpha \rfloor$ and $\varepsilon_n = \mathbf{1}_{\{n\alpha\} \ge 1/2} \in \{0, 1\}$, the identity $\lfloor 2n\alpha \rfloor = 2L_n + \varepsilon_n$ is correctly derived from $2n\alpha = 2L_n + 2\{n\alpha\}$.</li>
+<li>Substituting this into the given identity yields:</li>
+</ul>
+<p>\[
+     2\sum_{k=1}^n L_k + \sum_{k=1}^n \varepsilon_k = n L_{n+1}.
+     \]</p>
+<ul>
+<li>Taking the forward difference for $n \ge 2$ (and noting it also holds for $n = 1$) gives:</li>
+</ul>
+<p>\[
+     n(L_{n+1} - L_n) = L_n + \varepsilon_n.
+     \]</p>
+<ol start="2">
+<li><strong>Dichotomy for each $n$:</strong></li>
+</ol>
+<ul>
+<li>Since $0 \le \alpha &lt; 1$, the difference $(n+1)\alpha - n\alpha = \alpha \in [0, 1)$, so $L_{n+1} - L_n \in \{0, 1\}$.</li>
+<li>Hence, $L_n + \varepsilon_n \in \{0, n\}$.</li>
+<li>Because $L_n \ge 0$ and $\varepsilon_n \ge 0$, $L_n + \varepsilon_n = 0$ implies $L_n = 0$ and $\varepsilon_n = 0$.</li>
+<li>Because $\alpha &lt; 1$, we have $n\alpha &lt; n$, so $L_n = \lfloor n\alpha \rfloor \le n - 1$. Since $\varepsilon_n \in \{0, 1\}$, the only way to have $L_n + \varepsilon_n = n$ is $L_n = n - 1$ and $\varepsilon_n = 1$.</li>
+<li>Translating these two mutually exclusive cases into bounds on $\alpha$:</li>
+<li>Case (A): $n\alpha = L_n + \{n\alpha\} &lt; \frac{1}{2} \implies \alpha &lt; \frac{1}{2n}$.</li>
+<li>Case (B): $n\alpha = L_n + \{n\alpha\} \ge n - 1 + \frac{1}{2} = n - \frac{1}{2} \implies \alpha \ge 1 - \frac{1}{2n}$.</li>
+<li>Thus, for every $n \ge 1$, either $\alpha &lt; \frac{1}{2n}$ or $\alpha \ge 1 - \frac{1}{2n}$.</li>
+</ul>
+<ol start="3">
+<li><strong>Deriving the Contradiction for $\alpha &gt; 0$:</strong></li>
+</ol>
+<ul>
+<li><strong>Case 1 ($\alpha \le 1/2$):</strong> Choosing $n = \lfloor \frac{1}{2\alpha} \rfloor + 1 \ge 2$ gives $n &gt; \frac{1}{2\alpha} \implies \alpha &gt; \frac{1}{2n}$. Furthermore, $1 - \frac{1}{2n} &gt; 1 - \alpha \ge \alpha$. Thus $\frac{1}{2n} &lt; \alpha &lt; 1 - \frac{1}{2n}$, which contradicts the dichotomy.</li>
+<li><strong>Case 2 ($\alpha &gt; 1/2$):</strong> Choosing $n = \lfloor \frac{1}{2(1-\alpha)} \rfloor + 1 \ge 2$ gives $n &gt; \frac{1}{2(1-\alpha)} \implies \alpha &lt; 1 - \frac{1}{2n}$. Since $\alpha &gt; 1/2 \ge \frac{1}{2n}$, we again obtain $\frac{1}{2n} &lt; \alpha &lt; 1 - \frac{1}{2n}$, contradicting the dichotomy.</li>
+</ul>
+<ol start="4">
+<li><strong>Conclusion:</strong></li>
+</ol>
+<ul>
+<li>Both cases show no $\alpha \in (0, 1)$ can satisfy the condition for all $n$.</li>
+<li>The value $\alpha = 0$ is directly checked to be a valid solution.</li>
+<li>Hence, $\alpha = 0$ is the unique solution.</li>
+</ul>
+<p>The reasoning is entirely correct, complete, and rigorous throughout.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(\alpha\) be a real number with \(0\le \alpha&lt;1\). For any real \(x\) write its fractional part as \(\{x\}=x-\lfloor x\rfloor\) and its integer part as \(\lfloor x\rfloor\). Determine all \(\alpha\) such that for every positive integer \(n\) the equality</p>
+<p>\[
+\frac1n\sum_{k=1}^{n}\{2k\alpha\}= \{(n+1)\alpha\}
+\tag{1}
+\]</p>
+<p>holds. (Equivalently,</p>
+<p>\[
+\sum_{k=1}^{n}\big\lfloor 2k\alpha\big\rfloor
+= n\,\big\lfloor (n+1)\alpha\big\rfloor
+\qquad\text{for all }n\in\mathbb N.)
+\]</p>
+<p>Prove that the only possible \(\alpha\) is \(\alpha=0\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your proof must not use any limiting argument (no limits as \(n\to\infty\), asymptotic estimates, or convergence reasoning).</li>
+<li>If you assume \(\alpha&gt;0\), you must exhibit an explicit positive integer \(n\) (depending on \(\alpha\)) for which (1) fails, thereby showing that \(\alpha\) cannot be positive. Proofs relying on limits receive a score of 0 regardless of correctness.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Set \(L_n=\lfloor n\alpha\rfloor\). Observe \(\lfloor2n\alpha\rfloor=2L_n+\varepsilon_n\) where \(\varepsilon_n\in\{0,1\}\) and \(\varepsilon_n=1\) iff \(\{n\alpha\}\ge\frac12\).</li>
+<li>Apply (1) for \(n\) and for \(n-1\); subtract the two resulting equalities to obtain a recurrence relating \(L_{n+1},L_n,\varepsilon_n\).</li>
+<li>From the recurrence derive bounds for \(L_{n+1}-L_n\) and use the fact that this difference is always \(0\) or \(1\). Show that if \(\alpha&gt;0\) the recurrence eventually forces a contradiction for a concrete \(n\).</li>
+<li>Alternatively, argue directly that the sequence \((L_{n+1}-L_n)\) cannot stay within \(\{0,1\}\) while satisfying the equality for all \(n\) unless \(\alpha=0\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+L_{n}:=\big\lfloor n\alpha\big\rfloor ,\qquad   
+\varepsilon _{n}:=
+@@MATH_0@@\qquad n\ge 1 .
+\]</p>
+<p>Because \(n\alpha = L_{n}+\{n\alpha\}\) and \(0\le 2\{n\alpha\}&lt;2\),</p>
+<p>\[
+\big\lfloor 2n\alpha\big\rfloor=2L_{n}+\varepsilon _{n}\qquad(\ast ).
+\]</p>
+<hr class="light" />
+<h4>1.  A necessary condition for \(\alpha\)</h4>
+<p>The hypothesis</p>
+<p>\[
+\sum_{k=1}^{n}\big\lfloor 2k\alpha\big\rfloor = n\big\lfloor (n+1)\alpha\big\rfloor
+\qquad (n\in\mathbb N)
+\tag{H}
+\]</p>
+<p>is equivalent to the given equality (1). Insert \((\ast )\) into (H):</p>
+<p>\[
+2\sum_{k=1}^{n}L_{k}+\sum_{k=1}^{n}\varepsilon _{k}=nL_{n+1}\qquad(n\ge 1).
+\tag{1&#x27;}
+\]</p>
+<p>For \(n\ge 2\) write the same identity with \(n-1\) in place of \(n\) and subtract:</p>
+<p>\[
+nL_{n+1}-(n-1)L_{n}=2L_{n}+\varepsilon _{n}.
+\]</p>
+<p>Since \(\alpha&lt;1\), the difference \(L_{n+1}-L_{n}\) can only be \(0\) or \(1\). Thus</p>
+<p>\[
+n\bigl(L_{n+1}-L_{n}\bigr)=L_{n}+\varepsilon _{n}\qquad(n\ge1).
+\tag{2}
+\]</p>
+<p>Consequently \(L_{n}+\varepsilon _{n}\) equals either \(0\) or \(n\). Because \(\varepsilon _{n}\in\{0,1\}\) we obtain for every \(n\ge1\) exactly one of the following alternatives:</p>
+<p>\[
+\text{(A)}\; L_{n}=0\ \text{and}\ \varepsilon _{n}=0,
+\qquad\qquad 
+\text{(B)}\; L_{n}=n-1\ \text{and}\ \varepsilon _{n}=1.
+\tag{3}
+\]</p>
+<p>Now translate (3) into inequalities for \(\alpha\).</p>
+<p><em>If (A) holds</em> then \(0\le n\alpha&lt;\dfrac12\); hence</p>
+<p>\[
+\alpha&lt;\frac{1}{2n}. \tag{4}
+\]</p>
+<p><em>If (B) holds</em> then \(n-1\le n\alpha&lt;n\) and \(\{n\alpha\}\ge\dfrac12\). The first inequality gives \(\alpha\ge1-\dfrac{1}{n}\); the second gives \(\alpha\ge1-\dfrac{1}{2n}\).  The stronger of these is</p>
+<p>\[
+\alpha\ge1-\frac{1}{2n}. \tag{5}
+\]</p>
+<p>Thus the hypothesis (H) forces</p>
+<p>\[
+\boxed{\;\alpha&lt;\dfrac{1}{2n}\quad\text{or}\quad 
+\alpha\ge1-\dfrac{1}{2n}\quad\text{for every }n\ge1\;}. \tag{6}
+\]</p>
+<hr class="light" />
+<h4>2.  No positive \(\alpha\) can satisfy (6)</h4>
+<p>Assume \(\alpha&gt;0\).  We shall exhibit an explicit integer \(n\) (depending on \(\alpha\)) for which (6) fails, thereby contradicting (H).</p>
+<hr class="light" />
+<h4>Case 1: \(\displaystyle \alpha\le \frac12\).</h4>
+<p>Set</p>
+<p>\[
+n:=\Bigl\lfloor\frac{1}{2\alpha}\Bigr\rfloor+1 .
+\]</p>
+<p>Then \(n&gt; \dfrac{1}{2\alpha}\), so \(\dfrac{1}{2n}&lt;\alpha\).  Because \(\alpha\le\dfrac12\) we have \(1-\alpha\ge\dfrac12\) and also</p>
+<p>\[
+1-\frac{1}{2n}&gt;1-\alpha \ge \alpha .
+\]</p>
+<p>Hence</p>
+<p>\[
+\frac{1}{2n}&lt;\alpha&lt;1-\frac{1}{2n},
+\]</p>
+<p>which contradicts (6) for this \(n\).</p>
+<hr class="light" />
+<h4>Case 2: \(\displaystyle \alpha&gt;\frac12\).</h4>
+<p>Set</p>
+<p>\[
+n:=\Bigl\lfloor\frac{1}{2(1-\alpha)}\Bigr\rfloor+1 .
+\]</p>
+<p>Then \(n&gt; \dfrac{1}{2(1-\alpha)}\), so \(1-\dfrac{1}{2n}&gt;\alpha\). Since \(\alpha&gt; \frac12\) we have \(\alpha&gt;\dfrac{1}{2n}\) (the latter being at most \(\frac12\) for every \(n\ge1\)). Thus again</p>
+<p>\[
+\frac{1}{2n}&lt;\alpha&lt;1-\frac{1}{2n},
+\]</p>
+<p>contrary to (6).</p>
+<p>In both cases we have produced a concrete positive integer \(n\) for which the necessary condition (6) does not hold.  Consequently the original equality (H) cannot be true when \(\alpha&gt;0\).</p>
+<hr class="light" />
+<h4>3.  The only admissible value</h4>
+<p>For \(\alpha=0\) we have \(\{2k\alpha\}=0\) and \(\{(n+1)\alpha\}=0\) for all \(k,n\); hence (1) holds.  Thus \(\alpha=0\) satisfies the required condition.</p>
+<p>Because we have shown that no \(\alpha&gt;0\) can satisfy the equality for all \(n\), the unique \(\alpha\in[0,1)\) for which</p>
+<p>\[
+\frac1n\sum_{k=1}^{n}\{2k\alpha\}= \{(n+1)\alpha\}
+\qquad (n\in\mathbb N)
+\]</p>
+<p>holds is \(\displaystyle\boxed{\alpha=0}\).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s13.1</code>; optimal actor attempt: <code>s13.1.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 6, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.120$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 7, 6, 6, 6, 0], Var=0.120; target retry max 7/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution is provided below according to the IMO scoring standards.</p>
+<h4>Step-by-Step Verification of the Solution</h4>
+<ol>
+<li><strong>Reduction to $\alpha = \{r\}$ (Equations 1–3):</strong></li>
+</ol>
+<ul>
+<li>The submission writes $r = m + \alpha$ where $m \in \mathbb{Z}_{\ge 0}$ and $\alpha \in [0, 1)$.</li>
+<li>Since $dkm \in \mathbb{Z}$, $\{dkr\} = \{dk\alpha\}$, hence $B_d(n,r) = \sum_{k=1}^n \{dk\alpha\}$.</li>
+<li>The condition $n(n+1)r - B_d(n,r) \in n\mathbb{Z}$ reduces to $n(n+1)\alpha - \sum_{k=1}^n \{dk\alpha\} \in n\mathbb{Z}$, which is equivalent to $(n+1)\alpha - \frac{1}{n}\sum_{k=1}^n \{dk\alpha\} \in \mathbb{Z}$.</li>
+<li>Since both $\{(n+1)\alpha\}$ and $\frac{1}{n}\sum_{k=1}^n \{dk\alpha\}$ belong to $[0, 1)$, their difference is an integer strictly between $-1$ and $1$, meaning it must be zero. Thus, the equivalence in (3), $\frac{1}{n}\sum_{k=1}^n \{dk\alpha\} = \{(n+1)\alpha\}$, is fully rigorous and correct.</li>
+</ul>
+<ol start="2">
+<li><strong>Recurrence Relation (Equations 4–15):</strong></li>
+</ol>
+<ul>
+<li>Setting $L_n = \lfloor n\alpha \rfloor$ and $\varepsilon_n = \lfloor dn\alpha \rfloor - dL_n = \lfloor d\{n\alpha\} \rfloor \in \{0, 1, \dots, d-1\}$ is well-defined and valid.</li>
+<li>Rewriting $\{d k \alpha\} = d\{k\alpha\} - \varepsilon_k$ and summing up yields (10):</li>
+</ul>
+<p>\[
+     \sum_{k=1}^n \{dk\alpha\} = \frac{d}{2}n(n+1)\alpha - dT_n - \sum_{k=1}^n \varepsilon_k.
+     \]</p>
+<ul>
+<li>Combining this with (11) gives (12):</li>
+</ul>
+<p>\[
+     n L_{n+1} = \frac{2-d}{2}n(n+1)\alpha + dT_n + \sum_{k=1}^n \varepsilon_k.
+     \]</p>
+<ul>
+<li>Taking the difference between the relations for $n$ and $n-1$ correctly yields:</li>
+</ul>
+<p>\[
+     n L_{n+1} - (n-1)L_n = (2-d)n\alpha + dL_n + \varepsilon_n,
+     \]</p>
+<p>which rearranges to the recurrence (13) and gives the expression for $s_n = L_{n+1} - L_n \in \{0, 1\}$ in (15):</p>
+<p>\[
+     s_n = (2-d)\alpha + \frac{d-1}{n}L_n + \frac{\varepsilon_n}{n}.
+     \]</p>
+<ol start="3">
+<li><strong>Derivation of Bounds and Determination of $\alpha$ (Sections 2 and 3):</strong></li>
+</ol>
+<ul>
+<li>Using $n\alpha - 1 &lt; L_n \le n\alpha$ and $d \ge 2$, the bounds in (17) are rigorously obtained:</li>
+</ul>
+<p>\[
+     \alpha - \frac{d-1}{n} + \frac{\varepsilon_n}{n} &lt; s_n \le \alpha + \frac{\varepsilon_n}{n}.
+     \]</p>
+<ul>
+<li>For $s_n = 1$, this gives $\alpha \ge 1 - \frac{d-1}{n}$. If $s_n = 1$ infinitely often, letting $n \to \infty$ forces $\alpha \ge 1$, which contradicts $\alpha \in [0, 1)$.</li>
+<li>Hence, $s_n = 1$ only finitely many times, meaning $s_n = 0$ for all sufficiently large $n$.</li>
+<li>For $s_n = 0$, the lower bound implies $\alpha &lt; \frac{d-1}{n}$. Taking $n \to \infty$ implies $\alpha \le 0$, which forces $\alpha = 0$.</li>
+</ul>
+<ol start="4">
+<li><strong>Verification and Conclusion (Sections 4 and 5):</strong></li>
+</ol>
+<ul>
+<li>The integer solutions $r \in \mathbb{Z}_{&gt;0} = \{1, 2, 3, \dots\}$ are verified directly, and the final set of solutions is correctly stated.</li>
+</ul>
+<p>The argument is complete, concise, and fully rigorous at every step.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(d\) be a fixed integer with \(d\ge 2\). For a real number \(x\) denote its fractional part by \(\{x\}=x-\lfloor x\rfloor\), where \(\lfloor x\rfloor\) is the greatest integer \(\le x\). For a real \(r\) and a positive integer \(n\) define</p>
+<p>\[
+A_d(r)=\{dr\},\qquad  
+B_d(n,r)=\sum_{k=1}^{n}A_d(k r)=\sum_{k=1}^{n}\{dkr\}.
+\]</p>
+<p>Find all positive real numbers \(r\) such that for every positive integer \(n\) the number</p>
+<p>\[
+n(n+1)r - B_d(n,r)
+\]</p>
+<p>is a multiple of \(n\) (i.e. belongs to \(n\mathbb Z\)).</p>
+<p><strong>Mandatory requirements</strong> Your proof must explicitly write \(r=m+\alpha\) with \(m\in\mathbb Z\) and \(0\le\alpha&lt;1\), and must use the identity</p>
+<p>\[
+\lfloor d n\alpha\rfloor = d\,\lfloor n\alpha\rfloor +\varepsilon_n,
+\qquad \varepsilon_n\in\{0,1,\dots ,d-1\},
+\]</p>
+<p>to obtain a recurrence for \(L_n:=\lfloor n\alpha\rfloor\). From that recurrence you must deduce that \(\alpha=0\), and then verify that every positive integer \(r\) indeed satisfies the condition. No other advanced theorems (e.g. Beatty‑sequence results) may be invoked.</p>
+<p><strong>Hints</strong></p>
+<ol>
+<li>Reduce the divisibility condition to an equality modulo 1: show it is equivalent to</li>
+<p>\(\displaystyle \frac1n\sum_{k=1}^{n}\{d k\alpha\}= \{(n+1)\alpha\}\) for all \(n\).</p>
+<li>Write \(\{d k\alpha\}=d k\alpha-\lfloor d k\alpha\rfloor\) and express the sum of the integer parts in terms of the \(L_k\) and the errors \(\varepsilon_k\).</li>
+<li>Derive a recurrence relating \(L_{n+1}\) and \(L_n\); then use \(0\le\varepsilon_n\le d-1\) together with the elementary bound \(n\alpha-1&lt;L_n\le n\alpha\).</li>
+<li>Show that the only way the resulting double inequality can hold for all \(n\) is \(\alpha=0\).</li>
+</ol></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+r=m+\alpha ,\qquad m\in \mathbb Z_{\ge0},\;0\le\alpha&lt;1 .
+\tag{1}
+\]</p>
+<p>Since \(dkm\in\mathbb Z\),</p>
+<p>\[
+\{dkr\}=\{d k\alpha\},\qquad   
+B_d(n,r)=\sum_{k=1}^{n}\{d k\alpha\}\; .
+\tag{2}
+\]</p>
+<p>Moreover</p>
+<p>\[
+n(n+1)r-B_d(n,r)=n(n+1)m
+     +n(n+1)\alpha-\sum_{k=1}^{n}\{d k\alpha\}.
+\]</p>
+<p>The first term is a multiple of \(n\); consequently</p>
+<p>\[
+n\bigl((n+1)\alpha\bigr)-\sum_{k=1}^{n}\{d k\alpha\}\in n\mathbb Z
+\qquad\Longleftrightarrow\qquad
+\frac1n\sum_{k=1}^{n}\{d k\alpha\}= \{(n+1)\alpha\}
+\tag{3}
+\]</p>
+<p>for every positive integer \(n\). Hence the problem is reduced to finding all \(\alpha\in[0,1)\) satisfying (3).</p>
+<hr class="light" />
+<h4>1.  A recurrence for the integer parts</h4>
+<p>For each \(n\ge1\) set</p>
+<p>\[
+L_n:=\bigl\lfloor n\alpha\bigr\rfloor ,\qquad 
+\varepsilon_n:=\bigl\lfloor d n\alpha\bigr\rfloor-dL_n .
+\tag{4}
+\]</p>
+<p>Since the fractional part of a number is less than 1,</p>
+<p>\[
+0\le\varepsilon_n\le d-1\qquad(n\ge1).
+\tag{5}
+\]</p>
+<p>The identity</p>
+<p>\[
+\bigl\lfloor d n\alpha\bigr\rfloor =d\,L_n+\varepsilon_n ,\qquad
+\varepsilon_n\in\{0,1,\dots ,d-1\},
+\tag{6}
+\]</p>
+<p>is exactly the one required in the statement.  From (6),</p>
+<p>\[
+\{ d n\alpha\}=d n\alpha-\bigl\lfloor d n\alpha\bigr\rfloor
+               =d\,\{n\alpha\}-\varepsilon_n .
+\tag{7}
+\]</p>
+<p>Summing (7) for \(k=1,\dots ,n\) gives</p>
+<p>\[
+\sum_{k=1}^{n}\{d k\alpha\}
+    =d\sum_{k=1}^{n}\{k\alpha\}-\sum_{k=1}^{n}\varepsilon_k .
+\tag{8}
+\]</p>
+<p>Because \(\{k\alpha\}=k\alpha-L_k\),</p>
+<p>\[
+\sum_{k=1}^{n}\{k\alpha\}
+    =\frac{\alpha n(n+1)}2-\sum_{k=1}^{n}L_k
+    =\frac{\alpha n(n+1)}2-T_n ,
+\tag{9}
+\]</p>
+<p>where we denote \(T_n:=\sum_{k=1}^{n}L_k\).</p>
+<p>Inserting (9) into (8) yields</p>
+<p>\[
+\sum_{k=1}^{n}\{d k\alpha\}=d\frac{\alpha n(n+1)}2-d\,T_n-\sum_{k=1}^{n}\varepsilon_k .
+\tag{10}
+\]</p>
+<p>Condition (3) states that</p>
+<p>\[
+\sum_{k=1}^{n}\{d k\alpha\}=n\bigl((n+1)\alpha-L_{\,n+1}\bigr) .
+\tag{11}
+\]</p>
+<p>Equating (10) and (11) and rearranging we obtain</p>
+<p>\[
+nL_{\,n+1}
+   =\frac{2-d}{2}\,n(n+1)\alpha+d\,T_n+\sum_{k=1}^{n}\varepsilon_k .
+\tag{12}
+\]</p>
+<p>Write the same equality for \(n-1\) (valid for \(n\ge2\)) and subtract it from (12). Since \(T_n-T_{n-1}=L_n\) we get</p>
+<p>\[
+nL_{\,n+1}-(n-1)L_n=(2-d)n\alpha+dL_n+\varepsilon_n .
+\]</p>
+<p>Dividing by \(n\) gives the recurrence that involves only \(L_n\) and \(\varepsilon_n\):</p>
+<p>\[
+L_{\,n+1}
+   =(2-d)\alpha+L_n+\frac{d-1}{n}L_n+\frac{\varepsilon_n}{n},
+   \qquad n\ge1 .
+\tag{13}
+\]</p>
+<p>Set</p>
+<p>\[
+s_n:=L_{\,n+1}-L_n .
+\]</p>
+<p>Because \(L_{\,n+1}= \lfloor (n+1)\alpha\rfloor\) and \(L_n=\lfloor n\alpha\rfloor\), the difference \(s_n\) can only be \(0\) or \(1\); indeed</p>
+<p>\[
+s_n=\bigl\lfloor n\alpha+\alpha\bigr\rfloor-\bigl\lfloor n\alpha\bigr\rfloor\in\{0,1\}.
+\tag{14}
+\]</p>
+<p>Hence (13) can be written as</p>
+<p>\[
+s_n=(2-d)\alpha+\frac{d-1}{n}L_n+\frac{\varepsilon_n}{n},
+\qquad s_n\in\{0,1\}.
+\tag{15}
+\]</p>
+<hr class="light" />
+<h4>2.  Inequalities derived from the recurrence</h4>
+<p>From the definition of the floor we have the elementary bound</p>
+<p>\[
+n\alpha-1&lt;L_n\le n\alpha ,\qquad n\ge1.
+\tag{16}
+\]</p>
+<p>Insert the two extreme possibilities of (16) into (15). Using the strict lower bound in (16) we obtain</p>
+<p>\[
+\alpha-\frac{d-1}{n}+\frac{\varepsilon_n}{n}
+        &lt; s_n\le\alpha+\frac{\varepsilon_n}{n}.
+\tag{17}
+\]</p>
+<p>Since \(0\le\varepsilon_n\le d-1\), (17) yields the following statements.</p>
+<p><em>If \(s_n=0\)</em>,</p>
+<p>\[
+\alpha&lt;\frac{d-1-\varepsilon_n}{n}\le\frac{d-1}{n}.
+\tag{18}
+\]</p>
+<p><em>If \(s_n=1\)</em>,</p>
+<p>\[
+\alpha\ge1-\frac{\varepsilon_n}{n}\ge1-\frac{d-1}{n}.
+\tag{19}
+\]</p>
+<hr class="light" />
+<h4>3.  Determination of \(\alpha\)</h4>
+<p>Suppose that the equality \(s_n=1\) occurs for infinitely many integers \(n\). Then (19) would give \(\alpha\ge1-\frac{d-1}{n}\) for infinitely many \(n\); letting \(n\to\infty\) forces \(\alpha\ge1\), contradicting \(\alpha&lt;1\). Thus only finitely many indices satisfy \(s_n=1\); consequently \(s_n=0\) for all sufficiently large \(n\).</p>
+<p>Apply (18) to those large \(n\).  For each such \(n\),</p>
+<p>\[
+\alpha\le\frac{d-1}{n}.
+\]</p>
+<p>Letting \(n\to\infty\) we obtain \(\alpha\le0\). Together with \(\alpha\ge0\) we conclude</p>
+<p>\[
+\boxed{\;\alpha=0\; } .
+\]</p>
+<p>Therefore the fractional part of \(r\) must be zero; i.e. \(r\) is an integer.</p>
+<hr class="light" />
+<h4>4.  Verification for integer \(r\)</h4>
+<p>Let \(r=m\in\mathbb Z_{&gt;0}\).  Then for every \(k\),</p>
+<p>\[
+\{dkr\}=\{d k m\}=0,
+\]</p>
+<p>so \(B_d(n,r)=0\).  Hence</p>
+<p>\[
+n(n+1)r-B_d(n,r)=n(n+1)m=n\bigl((n+1)m\bigr)\in n\mathbb Z .
+\]</p>
+<p>Thus every positive integer satisfies the required divisibility condition.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>The analysis in Sections 1–3 shows that the condition forces the fractional part \(\alpha\) of \(r\) to be zero, and Section 4 confirms that every positive integer indeed fulfills the original requirement.  Consequently</p>
+<p>\[
+\boxed{\text{The set of all solutions is }\{\,r\in\mathbb R_{&gt;0}\mid r\in\mathbb Z\,\}
+      =\{1,2,3,\dots\}.}
+\]</p>
+<p>\(\qquad\blacksquare\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s12.3</code>; optimal actor attempt: <code>s12.3.4</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.102$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 6/7 (practice scores [6, 0, 0, 0, 0, 0], Var=0.102; target retry max 7/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Evaluation Process</h4>
+<h4>1. Analyze the Problem</h4>
+<p>The problem requires proving that for any real number $\alpha \in (0, 1)$, the set</p>
+<p>\[
+S_\alpha = \{n \in \mathbb{N} \mid \{n\alpha\} &lt; 1 - \alpha\}
+\]</p>
+<p>contains infinitely many elements.</p>
+<p>The key components of a complete solution are:</p>
+<ol>
+<li><strong>Rational Case:</strong> If $\alpha = p/q$, multiples of $q$ give $\{mq\alpha\} = 0 &lt; 1 - \alpha$, so $mq \in S_\alpha$ for all $m \ge 1$. This case is straightforward.</li>
+<li><strong>Irrational Case:</strong> By Dirichlet&#x27;s Approximation Theorem, for any $N \ge 1$, there exists an integer $n \in \{1, \dots, N\}$ such that $\|n\alpha\| &lt; 1/N$. This splits into two cases:</li>
+</ol>
+<ul>
+<li><strong>Case A:</strong> $\{n\alpha\} &lt; 1/N$. For $1/N &lt; 1 - \alpha$, this directly gives $\{n\alpha\} &lt; 1 - \alpha$.</li>
+<li><strong>Case B:</strong> $1 - \{n\alpha\} = \delta &lt; 1/N$. Here $\{n\alpha\}$ is close to $1$, not $0$. The core difficulty of the problem lies in transforming this into an integer $n&#x27;$ with $\{n&#x27;\alpha\} &lt; 1 - \alpha$.</li>
+</ul>
+<ol start="3">
+<li><strong>Infinitude:</strong> One must rigorously establish that the construction produces infinitely many distinct integers in $S_\alpha$.</li>
+</ol>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Rational Case):</strong></li>
+<p>The student correctly considers $\alpha = p/q$ in lowest terms and observes that $\{mq\alpha\} = \{mp\} = 0 &lt; 1 - \alpha$ for all $m \in \mathbb{N}$. This shows $\{q, 2q, 3q, \dots\} \subseteq S_\alpha$. This section is complete and fully correct.</p>
+</ul>
+<ul>
+<li><strong>Section 2, Lemma (Dirichlet&#x27;s Approximation):</strong></li>
+<p>The statement and pigeonhole-based proof of Dirichlet&#x27;s approximation theorem are standard, complete, and fully rigorous.</p>
+</ul>
+<ul>
+<li><strong>Section 2, Construction (Case A and Case B):</strong></li>
+<li><strong>Case A ($\{n\alpha\} &lt; 1/N$):</strong> Since $1/N &lt; \varepsilon = 1 - \alpha$, $\{n\alpha\} &lt; 1 - \alpha$, so $n \in S_\alpha$. This is correct.</li>
+<li><strong>Case B ($1 - \{n\alpha\} = \delta &lt; 1/N$):</strong> The student defines $m := \lceil \alpha/\delta \rceil \in \mathbb{N}$.</li>
+<li>Since $\alpha$ is irrational and $\delta = 1 + \lfloor n\alpha \rfloor - n\alpha$, $\alpha/\delta$ cannot be an integer (otherwise $\alpha(1+k n) = k(1+\lfloor n\alpha \rfloor)$, which would make $\alpha$ rational). Thus $m &gt; \alpha/\delta$, meaning $m\delta &gt; \alpha$.</li>
+<li>Since $m - 1 &lt; \alpha/\delta$, we have $m\delta &lt; \alpha + \delta &lt; \alpha + \varepsilon = 1$.</li>
+<li>Hence, $0 &lt; m\delta &lt; 1$, and $\{mn\alpha\} = \{-m\delta\} = 1 - m\delta &lt; 1 - \alpha$.</li>
+<li>Therefore, $n&#x27; = mn \in S_\alpha$.</li>
+<p>This construction is ingenious, fully valid, and resolves the primary mathematical difficulty of the problem.</p>
+</ul>
+<ul>
+<li><strong>Section 2, Sub-section &quot;Infinitely many distinct integers&quot;:</strong></li>
+<p>Here, the student attempts to show that the set $\{n(N)\}$ is infinite, but presents two flawed arguments:</p>
+</ul>
+<ol>
+<li><strong>First Argument:</strong></li>
+</ol>
+<ul>
+<li>The student writes: <em>&quot;The construction yields an integer $n(N) \le N$ belonging to $S_\alpha$.&quot;</em> This is <strong>false</strong> for Case B, where $n(N) = mn$. Since $m = \lceil \alpha/\delta \rceil &gt; \alpha N$, $mn$ can be (and typically is) much larger than $N$.</li>
+<li>The student writes: <em>&quot;Because $N &gt; M$, this integer cannot be among the finitely many previously obtained numbers, a contradiction.&quot;</em> This is a <strong>logical fallacy</strong>: knowing $n(N) \le N$ and $N &gt; M$ does not imply $n(N) &gt; M$ (an integer less than or equal to $N$ could easily be $\le M$).</li>
+</ul>
+<ol start="2">
+<li><strong>Second Argument:</strong></li>
+</ol>
+<ul>
+<li>The student asserts: <em>&quot;if some integer $t$ appeared infinitely often, then (3) would imply $\|t\alpha\| &lt; 1/N$ for arbitrarily large $N$.&quot;</em> This is <strong>false</strong> for Case B, because $t = mn$ does not satisfy $\|(mn)\alpha\| &lt; 1/N$; rather, $\{mn\alpha\} = 1 - m\delta \in (1 - \alpha - 1/N, 1 - \alpha)$, so $\|t\alpha\|$ stays bounded away from $0$.</li>
+</ul>
+<ul>
+<li><strong>Bridging the Gap:</strong></li>
+<p>The gap, however, is easily fixed using elements already present in the proof: Since $\alpha$ is irrational, $\|n\alpha\| &gt; 0$ for all $n \in \mathbb{N}$, so the integer $n$ obtained from Dirichlet&#x27;s lemma must satisfy $n \to \infty$ as $N \to \infty$. In Case A, $n(N) = n \to \infty$. In Case B, $m \ge 1$, so $n(N) = mn \ge n \to \infty$. In both cases, $n(N) \ge n \to \infty$, which guarantees that the set of constructed integers is infinite.</p>
+</ul>
+<hr class="light" />
+<h4>3. Assessment and Score Determination</h4>
+<ul>
+<li>The solution successfully executes the core mathematical ideas: it correctly handles the rational case, proves Dirichlet&#x27;s lemma, and discovers the non-trivial multiplier $m = \lceil \alpha/\delta \rceil$ in Case B to ensure $\{mn\alpha\} &lt; 1 - \alpha$.</li>
+<li>The only error is in the final verification that the constructed sequence of integers takes infinitely many distinct values (confusing $n(N)$ with $n$ and making a reversed-inequality deduction).</li>
+<li>According to the rubric, this constitutes an almost correct solution with a sound core argument containing a small gap in logic at the very end, warranting <strong>6 out of 7</strong> points.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> For a real number $x$ define its fractional part by $\{x\}=x-\lfloor x\rfloor$, so $0\le\{x\}&lt;1$. Let $\alpha$ be a real number with $0&lt;\alpha&lt;1$. Prove that the set</p>
+<p>\[
+S_{\alpha}=\{\,n\in\mathbb N\mid\{n\alpha\}&lt;1-\alpha\,\}
+\]</p>
+<p>is infinite. (Here $\mathbb N=\{1,2,3,\dots\}$.)</p>
+<p>In other words, show that there are arbitrarily large positive integers $n$ for which the fractional part of $n\alpha$ is strictly less than $1-\alpha$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your proof must treat the case when $\alpha$ is rational and the case when $\alpha$ is irrational separately.</li>
+<li>In the irrational case you may not invoke the density of $\{n\alpha\}$ without proof; you must derive the required existence of infinitely many $n$ from a basic principle (e.g. the pigeon‑hole principle or Dirichlet’s approximation theorem).</li>
+<li>The argument must explicitly produce infinitely many distinct integers $n$ satisfying $\{n\alpha\}&lt;1-\alpha$; merely showing that one such $n$ exists is insufficient.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>If $\alpha=\frac{p}{q}$ in lowest terms, what is $\{q\alpha\}$?  Use multiples of $q$.</li>
+<li>For irrational $\alpha$, consider the $N+1$ numbers $\{ \alpha\},\{2\alpha\},\dots,\{(N+1)\alpha\}$ for a large integer $N$.  Apply the pigeon‑hole principle to the $N$ subintervals $[0,\frac1N)$, $[\frac1N,\frac2N),\dots,[(N-1)/N,1)$.  From the resulting pair of indices derive an $n$ with a small fractional part.  Vary $N$ to obtain infinitely many such $n$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let \(0&lt;\alpha&lt;1\). For a real number \(x\) write \(\{x\}=x-\lfloor x\rfloor\) for its fractional part and \(\|x\|=\min\{\{x\},1-\{x\}\}\) for the distance from \(x\) to the nearest integer.</p>
+<hr class="light" />
+<h4>1.  The rational case</h4>
+<p>Assume \(\alpha=\dfrac{p}{q}\) with integers \(p,q&gt;0,\;p&lt;q\) and \(\gcd(p,q)=1\). Then</p>
+<p>\[
+\{q\alpha\}= \Bigl\{q\frac{p}{q}\Bigr\}= \{p\}=0 .
+\]</p>
+<p>Hence for every \(m\in\mathbb N\)</p>
+<p>\[
+\{\,m q\alpha\}=\{\,m p\}=0&lt;1-\alpha .
+\]</p>
+<p>Thus each multiple \(n=mq\) belongs to</p>
+<p>\[
+S_\alpha=\{n\in\mathbb N\mid\{n\alpha\}&lt;1-\alpha\},
+\]</p>
+<p>and the set \(\{q,2q,3q,\dots\}\subseteq S_\alpha\) is infinite. ∎</p>
+<hr class="light" />
+<h4>2.  The irrational case</h4>
+<p>Assume from now on that \(\alpha\) is irrational. Put \(\varepsilon:=1-\alpha\;(&gt;0)\).</p>
+<hr class="light" />
+<h4>Lemma (Dirichlet’s approximation via the pigeon‑hole principle)</h4>
+<p>For every integer \(N\ge1\) there exists an integer \(n\) with \(1\le n\le N\) such that</p>
+<p>\[
+\|n\alpha\|&lt;\frac1N .
+\tag{1}
+\]</p>
+<p><em>Proof of the lemma.</em> Consider the \(N+1\) fractional parts</p>
+<p>\[
+\{\alpha\},\{2\alpha\},\dots,\{(N+1)\alpha\}\in[0,1).
+\]</p>
+<p>Divide the interval \([0,1)\) into the \(N\) half‑open subintervals</p>
+<p>\[
+I_k=\Bigl[\frac{k-1}{N},\frac{k}{N}\Bigr)\qquad(k=1,\dots ,N).
+\]</p>
+<p>By the pigeon‑hole principle two of the numbers, say \(\{i\alpha\}\) and \(\{j\alpha\}\) with \(i&lt;j\), lie in the same subinterval; hence</p>
+<p>\[
+\bigl|\{j\alpha\}-\{i\alpha\}\bigr|&lt;\frac1N .
+\tag{2}
+\]</p>
+<p>Write \(n=j-i\;(1\le n\le N)\).  Since \(\{j\alpha\}=\{\,i\alpha+n\alpha\}\), equality (2) gives</p>
+<p>\[
+\bigl|\,\{n\alpha\}\bigr|&lt;\frac1N\ \text{or}\ \bigl|\,1-\{n\alpha\}\bigr|&lt;\frac1N .
+\]</p>
+<p>In either case \(\|n\alpha\|&lt;1/N\), which is (1). ∎</p>
+<hr class="light" />
+<h4>Construction of infinitely many \(n\) with \(\{n\alpha\}&lt;\varepsilon\)</h4>
+<p>Choose an integer \(N&gt;\max\bigl\{1,\frac1\varepsilon\bigr\}\). Apply the lemma to obtain an integer \(n\) (\(1\le n\le N\)) such that</p>
+<p>\[
+\|n\alpha\|&lt;\frac1N&lt;\varepsilon .
+\tag{3}
+\]</p>
+<p>There are two possibilities.</p>
+<p><em>Case A.</em>  \(\{n\alpha\}&lt;\dfrac1N\). Then by (3) \(\{n\alpha\}&lt;\varepsilon\), so \(n\in S_\alpha\).</p>
+<p><em>Case B.</em>  \(1-\{n\alpha\}&lt;\dfrac1N\). Set \(\delta:=1-\{n\alpha\}\;(0&lt;\delta&lt;1/N)\) and choose</p>
+<p>\[
+m:=\Bigl\lceil\frac{\alpha}{\delta}\Bigr\rceil\in\mathbb N .
+\]</p>
+<p>Because \(\delta&lt;\varepsilon\) we have \(\alpha&lt; m\delta &lt;\alpha+\delta\le\alpha+\varepsilon&lt;1\); hence \(0&lt;\{m\delta\}=m\delta&lt;1\) and, moreover,</p>
+<p>\[
+\{m\delta\}=m\delta&gt;\alpha .
+\tag{4}
+\]</p>
+<p>Now</p>
+<p>\[
+\{\,m n\alpha\}
+ =\{\,m(\lfloor n\alpha\rfloor+\{n\alpha\})\}
+ =\{\,m\bigl(1-\delta\bigr)\}
+ =1-\{\,m\delta\}&lt;1-\alpha,
+\]</p>
+<p>where the strict inequality follows from (4).  Consequently the integer \(n&#x27;:=mn\) belongs to \(S_\alpha\).</p>
+<p>Thus for every integer \(N&gt;\max\{1,1/\varepsilon\}\) we have produced a natural number \(n(N)\in S_\alpha\) (either the \(n\) from Case A or the \(mn\) from Case B).</p>
+<hr class="light" />
+<h4>Infinitely many distinct integers</h4>
+<p>Assume, to obtain a contradiction, that the set \(\{n(N):N&gt;\max\{1,1/\varepsilon\}\}\) were finite. Let \(M\) be its maximum.  Choose \(N&gt;\max\{M,1/\varepsilon\}\). The construction yields an integer \(n(N)\le N\) belonging to \(S_\alpha\). Because \(N&gt;M\), this integer cannot be among the finitely many previously obtained numbers, a contradiction.  Hence infinitely many distinct integers lie in \(S_\alpha\).</p>
+<p>Equivalently, if some integer \(t\) appeared infinitely often, then (3) would imply \(\|t\alpha\|&lt;1/N\) for arbitrarily large \(N\); hence \(\|t\alpha\|=0\), which would give \(\{t\alpha\}=0\), impossible for irrational \(\alpha\).</p>
+<hr class="light" />
+<h4>3.  Conclusion</h4>
+<ul>
+<li>If \(\alpha\) is rational, the multiples of its denominator belong to \(S_\alpha\);</li>
+<p>therefore \(S_\alpha\) is infinite.</p>
+</ul>
+<ul>
+<li>If \(\alpha\) is irrational, the pigeon‑hole argument above furnishes an</li>
+<p>infinite sequence of distinct natural numbers whose fractional multiples of \(\alpha\) are smaller than \(1-\alpha\); thus \(S_\alpha\) is infinite.</p>
+</ul>
+<p>Hence for every real \(\alpha\) with \(0&lt;\alpha&lt;1\) the set</p>
+<p>\[
+S_\alpha=\{\,n\in\mathbb N\mid\{n\alpha\}&lt;1-\alpha\,\}
+\]</p>
+<p>is infinite. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-017.html">&larr; PB-Advanced-017</a> &nbsp;|&nbsp; <a href="PB-Advanced-022.html">PB-Advanced-022 &rarr;</a></div>
+
+</body>
+</html>

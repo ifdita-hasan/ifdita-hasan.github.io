@@ -1,0 +1,74 @@
+{
+  "task": "Single-Cell RNA Sequencing Denoising",
+  "base_model": "openai/gpt-oss-120b",
+  "corrected_openproblems": {
+    "scoring": "corrected (OpenProblems PR #37)",
+    "id": "x0.2",
+    "arm": "first_attempt",
+    "round": 10,
+    "sha256": "ca0e55634fec4e584aa5d1a5a66f06e3b5cb9dcc0785d95568abbccb5e98df3b",
+    "program_file": "corrected_openproblems_algorithm.py",
+    "train_inDrop1": {
+      "score": 0.5688345233063401,
+      "mse": 0.20490166564990783,
+      "poisson": 0.05460440439177771,
+      "mse_norm": 0.3275772595897788,
+      "poisson_norm": 0.8100917870229014
+    },
+    "heldout_pbmc": {
+      "heldout_score": 0.634431484049256,
+      "mse": 0.18951353183163036,
+      "poisson": 0.06525299245065275,
+      "mse_norm": 0.3006217138458616,
+      "poisson_norm": 0.9682412542526504,
+      "swapped_poisson": 0.24013495513731573,
+      "swapped_poisson_norm": 0.23709115981461779,
+      "reason": "",
+      "seconds": 248.50592589378357
+    },
+    "heldout_tabula": {
+      "heldout_score": 0.6166824222373577,
+      "mse": 0.1731697166428815,
+      "poisson": 0.05126351076839056,
+      "mse_norm": 0.33937884336036256,
+      "poisson_norm": 0.8939860011143528,
+      "swapped_poisson": 0.14806992711194308,
+      "swapped_poisson_norm": 0.3269560666373794,
+      "reason": "",
+      "seconds": 7038.422325134277
+    }
+  },
+  "original_openproblems": {
+    "scoring": "original OpenProblems",
+    "id": "x0.2",
+    "arm": "first_attempt",
+    "round": 12,
+    "sha256": "955858073e22a04bcb4f24bd0dcc2fd417e761d68c9fcc910a396e8cb88e9490",
+    "program_file": "original_openproblems_algorithm.py",
+    "train_inDrop1": {
+      "score": 0.7196138034423232,
+      "mse": 0.1640353987162022,
+      "poisson": 0.03681149560015495,
+      "mse_norm": 0.46168747833660384,
+      "poisson_norm": 0.9775401285480426
+    },
+    "heldout_pbmc": {
+      "heldout_score": 0.7126211969436765,
+      "mse": 0.14972888154260378,
+      "poisson": 0.04936220036225971,
+      "mse_norm": 0.4474424725825059,
+      "poisson_norm": 0.9777999213048472,
+      "reason": "",
+      "seconds": 424.32614850997925
+    },
+    "heldout_tabula": {
+      "heldout_score": 0.7370231599172273,
+      "mse": 0.13397251890079626,
+      "poisson": 0.02968471859550329,
+      "mse_norm": 0.4889113286667268,
+      "poisson_norm": 0.9851349911677278,
+      "reason": "",
+      "seconds": 820.4739470481873
+    }
+  }
+}

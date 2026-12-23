@@ -1,0 +1,11 @@
+{
+  "task": "Circle Packing in the Unit Square (N = 38)",
+  "base_model": "openai/gpt-oss-20b",
+  "num_circles": 38,
+  "sum_of_radii": 3.2059456279724277,
+  "found_in_round": 18,
+  "total_rounds": 60,
+  "program_file": "optimal_packing.py",
+  "circles_file": "optimal_circles.json",
+  "svg_file": "packing_38.svg"
+}

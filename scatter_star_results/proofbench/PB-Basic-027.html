@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-027 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-021.html">&larr; PB-Basic-021</a> &nbsp;|&nbsp; <a href="PB-Basic-030.html">PB-Basic-030 &rarr;</a></div>
+<h1>PB-Basic-027 <span class="note">(IMO-easy, Geometry)</span></h1>
+<p class="note">Source: (Modified) FKMO 2016 P1 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-027</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Geometry</td></tr>
+    <tr><th>Source</th><td>(Modified) FKMO 2016 P1</td></tr>
+    <tr><th>Confirmed in</th><td>Round 0 (arm: <code>retry</code>, internal attempt ID: <code>retry.s31.1.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the rubric and guidelines is detailed below:</p>
+<h4>1. Step-by-Step Verification</h4>
+<ul>
+<li><strong>Coordinate System and Setup:</strong></li>
+<p>The student places $C$ at the origin $(0,0)$, $A$ on the positive $x$-axis at $(a,0)$, and $B$ at $(d,b)$ with $0 &lt; d &lt; a$ and $b &gt; 0$, accurately reflecting the properties of an acute triangle. The altitude foot from $B$ to $AC$ is correctly identified as $D = (d,0)$.</p>
+</ul>
+<ul>
+<li><strong>Coordinates of $E$:</strong></li>
+<p>The direction vector $\mathbf{u} = B - A$ and the orthogonality condition $(E - C) \cdot \mathbf{u} = 0$ are set up correctly. The projection parameter $t$ and the resulting coordinates of $E = \left(\frac{ab^2}{\Delta}, \frac{a(a-d)b}{\Delta}\right)$ with $\Delta = (a-d)^2 + b^2$ are correctly computed.</p>
+</ul>
+<ul>
+<li><strong>Reflected Points $E_1$ and $E_2$:</strong></li>
+<li>$E_1$ is correctly obtained by reflecting across the $x$-axis: $(x_E, -y_E)$.</li>
+<li>The reflection formula across the line $BC$ spanned by $\mathbf{v} = (d,b)$ is properly stated and applied to obtain $E_2 = (2\lambda d - x_E, 2\lambda b - y_E)$ with $\lambda = \frac{E \cdot \mathbf{v}}{\mathbf{v} \cdot \mathbf{v}}$.</li>
+</ul>
+<ul>
+<li><strong>Circumcircle $\omega$ and Ratio $Q/P$:</strong></li>
+<li>Setting the circle equation as $x^2 + y^2 + Px + Qy = 0$, the student uses $|CE_1| = |CE_2| = |CE|$ to eliminate quadratic terms when subtracting the two incidence equations.</li>
+<li>The expression for $\frac{Q}{P} = \frac{x_E - x_2}{y_E + y_2} = \frac{bx_E - dy_E}{dx_E + by_E}$ is derived rigorously.</li>
+<li>Using the defining orthogonality $(d-a)x_E + by_E = 0$ along with $x_E^2 + y_E^2 = ax_E$, the ratio simplifies cleanly to $\frac{Q}{P} = \frac{b^2 + d^2 - ad}{ab}$.</li>
+</ul>
+<ul>
+<li><strong>Slope Computations and Orthogonality:</strong></li>
+<li>The slope of $DE$ is computed as $m_{DE} = \frac{ab}{b^2 + d^2 - ad}$. (Note that $b^2 + d^2 - ad = \vec{CB} \cdot \vec{AB} &gt; 0$ for an acute triangle, so the denominator never vanishes.)</li>
+<li>The intersection point $X = (-P, 0)$ and the circumcenter $O = \left(-\frac{P}{2}, -\frac{Q}{2}\right)$ are correctly determined, giving the slope of $XO$ as $m_{XO} = -\frac{Q}{P}$.</li>
+<li>The product of slopes is $m_{DE} \cdot m_{XO} = -1$, confirming that $XO \perp DE$.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The proof is completely correct, self-contained, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Given an acute triangle $ABC$, let $D$ and $E$ be the feet of the altitudes from $B$ to $AC$ and $C$ to $AB$, respectively. Let $E_{1}$ and $E_{2}$ be the reflections of $E$ with respect to $AC$ and $BC$, respectively. If $X$ (not equal to $C$) is an intersection point of the circumcircle of $\triangle CE_{1}E_{2}$ and $AC$, and $O$ is the circumcenter of $\triangle CE_{1}E_{2}$, prove that $XO$ is perpendicular to $DE$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+C=(0,0),\qquad A=(a,0)\;(a&gt;0),\qquad B=(d,b)\;(0&lt;d&lt;a,\;b&gt;0),
+\]
+
+so that the side \(AC\) is the \(x\)-axis.  
+Because the triangle is acute, the foot \(D\) of the altitude from \(B\) to
+\(AC\) lies on the segment \(AC\); hence  
+
+\[
+D=(d,0).
+\]
+
+--------------------------------------------------------------------
+### 1.  The foot \(E\) of the altitude from \(C\) to \(AB\)
+
+The line \(AB\) has direction vector  
+
+\[
+\mathbf u=B-A=(d-a,b)=\bigl(-(a-d),\,b\bigr).
+\]
+
+The foot \(E\) of the perpendicular from the origin onto the line through
+\(A\) with direction \(\mathbf u\) satisfies  
+
+\[
+E=A+t\mathbf u ,\qquad\text{with }(E- C)\cdot\mathbf u =0 .
+\]
+
+Thus  
+
+\[
+t=-\frac{A\cdot\mathbf u}{\mathbf u\!\cdot\!\mathbf u}
+  =\frac{a(a-d)}{(a-d)^{2}+b^{2}}
+   =\frac{a(a-d)}{\Delta},
+\qquad 
+\Delta:=(a-d)^{2}+b^{2}.
+\]
+
+Consequently  
+
+\[
+E=\Bigl(\frac{ab^{2}}{\Delta},
+          \frac{a(a-d)b}{\Delta}\Bigr)
+      =: (x_E,y_E).                                       \tag{1}
+\]
+
+--------------------------------------------------------------------
+### 2.  The reflected points \(E_{1}\) and \(E_{2}\)
+
+*Reflection in the \(x\)-axis* (the line \(AC\)) gives  
+
+\[
+E_{1}=(x_E,-y_E).                                          \tag{2}
+\]
+
+The line \(BC\) passes through the origin and has direction  
+\(\mathbf v=B=(d,b)\).  
+For a point \(P\) the reflection across the line spanned by \(\mathbf v\) is
+
+\[
+\rho_{\mathbf v}(P)=2\,\frac{P\!\cdot\!\mathbf v}{\mathbf v\!\cdot\!\mathbf v}\,
+                     \mathbf v-P .
+\]
+
+Applying this to \(E\) we obtain  
+
+\[
+\begin{aligned}
+\lambda&amp;=\frac{E\!\cdot\!\mathbf v}{\mathbf v\!\cdot\!\mathbf v}
+        =\frac{x_E d+y_E b}{d^{2}+b^{2}}
+        =\frac{a^{2}b^{2}}{\Delta\,(d^{2}+b^{2})},\\[1mm]
+E_{2}&amp;=2\lambda\mathbf v-E
+      =\Bigl(2\lambda d-x_E,\;2\lambda b-y_E\Bigr).      \tag{3}
+\end{aligned}
+\]
+
+--------------------------------------------------------------------
+### 3.  Equation of the circumcircle \(\omega\) of \(\triangle CE_{1}E_{2}\)
+
+Since \(C\) is the origin, the circle \(\omega\) has an equation  
+
+\[
+x^{2}+y^{2}+Px+Qy=0                     \qquad(P,Q\in\mathbb R). \tag{4}
+\]
+
+Points \(E_{1}\) and \(E_{2}\) satisfy (4); using (2) and (3),
+
+\[
+\begin{cases}
+x_E^{2}+y_E^{2}+Px_E-Qy_E=0,\\[1mm]
+x_{2}^{2}+y_{2}^{2}+Px_{2}+Qy_{2}=0 .
+\end{cases}                                          \tag{5}
+\]
+
+Because each of \(E,E_{1},E_{2}\) is a reflection of \(E\) in a line
+through the origin, they are equidistant from the origin; hence  
+
+\[
+x_E^{2}+y_E^{2}=x_{2}^{2}+y_{2}^{2}
+     =:R^{2}=|CE|^{2} =\frac{a^{2}b^{2}}{\Delta}.          \tag{6}
+\]
+
+Subtracting the two equations in (5) and using (6) eliminates the
+right–hand side and yields  
+
+\[
+P\,(x_E-x_{2})=Q\,(y_E+y_{2}) .                        \tag{7}
+\]
+
+Thus  
+
+\[
+\frac{Q}{P}= \frac{x_E-x_{2}}{\,y_E+y_{2}\,}.         \tag{8}
+\]
+
+--------------------------------------------------------------------
+### 4.  Computing \(\displaystyle\frac{Q}{P}\)
+
+From (3) we have  
+
+\[
+x_E-x_{2}=2\bigl(x_E-\lambda d\bigr),\qquad
+y_E+y_{2}=2\lambda b .
+\]
+
+Therefore  
+
+\[
+\frac{Q}{P}= \frac{x_E-\lambda d}{\lambda b}
+            =\frac{b\,x_E-d\,y_E}{d\,x_E+b\,y_E}.                \tag{9}
+\]
+
+Now use the orthogonality condition that defined \(E\):
+\( \ (E-C)\cdot (B-A)=0\).  Since \(C\) is the origin this is  
+
+\[
+(d-a)x_E+b\,y_E=0
+\qquad\Longrightarrow\qquad
+d\,x_E+b\,y_E=a\,x_E.                                     \tag{10}
+\]
+
+A direct computation from (1) gives  
+
+\[
+x_E^{2}+y_E^{2}=a\,x_E.                                   \tag{11}
+\]
+
+Combining (10) and (11) we obtain  
+
+\[
+d\,x_E+b\,y_E = x_E^{2}+y_E^{2}.                         \tag{12}
+\]
+
+Insert (12) into (9); the numerator simplifies with (11) and we obtain  
+
+\[
+\frac{Q}{P}= \frac{b^{2}+d^{2}-ad}{ab}.                 \tag{13}
+\]
+
+--------------------------------------------------------------------
+### 5.  The slope of \(DE\)
+
+From (1) and \(D=(d,0)\),
+
+\[
+m_{DE}= \frac{y_E-0}{x_E-d}
+      =\frac{\displaystyle\frac{a(a-d)b}{\Delta}}
+             {\displaystyle\frac{ab^{2}}{\Delta}-d}
+      =\frac{ab}{b^{2}+d^{2}-ad}.                        \tag{14}
+\]
+
+--------------------------------------------------------------------
+### 6.  The line \(XO\)
+
+The second intersection of \(\omega\) with the \(x\)-axis is obtained
+by putting \(y=0\) in (4):
+
+\[
+x^{2}+Px=0\;\Longrightarrow\;x=0\ {\rm or}\ x=-P .
+\]
+
+Hence  
+
+\[
+X=(-P,0)\neq C .
+\]
+
+The centre of \(\omega\) is the point
+
+\[
+O=\Bigl(-\frac{P}{2},-\frac{Q}{2}\Bigr).
+\]
+
+Consequently the slope of the line \(XO\) equals  
+
+\[
+m_{XO}= \frac{-Q/2-0}{-P/2-(-P)}=\frac{-Q}{P}.            \tag{15}
+\]
+
+--------------------------------------------------------------------
+### 7.  Orthogonality of \(XO\) and \(DE\)
+
+From (13) and (14),
+
+\[
+m_{DE}\;m_{XO}
+   =\frac{ab}{b^{2}+d^{2}-ad}\;
+     \Bigl(-\,\frac{Q}{P}\Bigr)
+   =\frac{ab}{b^{2}+d^{2}-ad}\;
+     \Bigl(-\,\frac{b^{2}+d^{2}-ad}{ab}\Bigr)
+   =-1 .
+\]
+
+Thus the product of the slopes of \(DE\) and \(XO\) is \(-1\); the two
+lines are perpendicular.
+
+Therefore \(XO\perp DE\), which is exactly the statement to be proved. ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+C=(0,0),\qquad A=(a,0)\;(a&gt;0),\qquad B=(d,b)\;(0&lt;d&lt;a,\;b&gt;0),
+\]</p>
+<p>so that the side \(AC\) is the \(x\)-axis. Because the triangle is acute, the foot \(D\) of the altitude from \(B\) to \(AC\) lies on the segment \(AC\); hence</p>
+<p>\[
+D=(d,0).
+\]</p>
+<hr class="light" />
+<h4>1.  The foot \(E\) of the altitude from \(C\) to \(AB\)</h4>
+<p>The line \(AB\) has direction vector</p>
+<p>\[
+\mathbf u=B-A=(d-a,b)=\bigl(-(a-d),\,b\bigr).
+\]</p>
+<p>The foot \(E\) of the perpendicular from the origin onto the line through \(A\) with direction \(\mathbf u\) satisfies</p>
+<p>\[
+E=A+t\mathbf u ,\qquad\text{with }(E- C)\cdot\mathbf u =0 .
+\]</p>
+<p>Thus</p>
+<p>\[
+t=-\frac{A\cdot\mathbf u}{\mathbf u\!\cdot\!\mathbf u}
+  =\frac{a(a-d)}{(a-d)^{2}+b^{2}}
+   =\frac{a(a-d)}{\Delta},
+\qquad 
+\Delta:=(a-d)^{2}+b^{2}.
+\]</p>
+<p>Consequently</p>
+<p>\[
+E=\Bigl(\frac{ab^{2}}{\Delta},
+          \frac{a(a-d)b}{\Delta}\Bigr)
+      =: (x_E,y_E).                                       \tag{1}
+\]</p>
+<hr class="light" />
+<h4>2.  The reflected points \(E_{1}\) and \(E_{2}\)</h4>
+<p><em>Reflection in the \(x\)-axis</em> (the line \(AC\)) gives</p>
+<p>\[
+E_{1}=(x_E,-y_E).                                          \tag{2}
+\]</p>
+<p>The line \(BC\) passes through the origin and has direction \(\mathbf v=B=(d,b)\). For a point \(P\) the reflection across the line spanned by \(\mathbf v\) is</p>
+<p>\[
+\rho_{\mathbf v}(P)=2\,\frac{P\!\cdot\!\mathbf v}{\mathbf v\!\cdot\!\mathbf v}\,
+                     \mathbf v-P .
+\]</p>
+<p>Applying this to \(E\) we obtain</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<hr class="light" />
+<h4>3.  Equation of the circumcircle \(\omega\) of \(\triangle CE_{1}E_{2}\)</h4>
+<p>Since \(C\) is the origin, the circle \(\omega\) has an equation</p>
+<p>\[
+x^{2}+y^{2}+Px+Qy=0                     \qquad(P,Q\in\mathbb R). \tag{4}
+\]</p>
+<p>Points \(E_{1}\) and \(E_{2}\) satisfy (4); using (2) and (3),</p>
+<p>\[
+@@MATH_1@@                                          \tag{5}
+\]</p>
+<p>Because each of \(E,E_{1},E_{2}\) is a reflection of \(E\) in a line through the origin, they are equidistant from the origin; hence</p>
+<p>\[
+x_E^{2}+y_E^{2}=x_{2}^{2}+y_{2}^{2}
+     =:R^{2}=|CE|^{2} =\frac{a^{2}b^{2}}{\Delta}.          \tag{6}
+\]</p>
+<p>Subtracting the two equations in (5) and using (6) eliminates the right–hand side and yields</p>
+<p>\[
+P\,(x_E-x_{2})=Q\,(y_E+y_{2}) .                        \tag{7}
+\]</p>
+<p>Thus</p>
+<p>\[
+\frac{Q}{P}= \frac{x_E-x_{2}}{\,y_E+y_{2}\,}.         \tag{8}
+\]</p>
+<hr class="light" />
+<h4>4.  Computing \(\displaystyle\frac{Q}{P}\)</h4>
+<p>From (3) we have</p>
+<p>\[
+x_E-x_{2}=2\bigl(x_E-\lambda d\bigr),\qquad
+y_E+y_{2}=2\lambda b .
+\]</p>
+<p>Therefore</p>
+<p>\[
+\frac{Q}{P}= \frac{x_E-\lambda d}{\lambda b}
+            =\frac{b\,x_E-d\,y_E}{d\,x_E+b\,y_E}.                \tag{9}
+\]</p>
+<p>Now use the orthogonality condition that defined \(E\): \( \ (E-C)\cdot (B-A)=0\).  Since \(C\) is the origin this is</p>
+<p>\[
+(d-a)x_E+b\,y_E=0
+\qquad\Longrightarrow\qquad
+d\,x_E+b\,y_E=a\,x_E.                                     \tag{10}
+\]</p>
+<p>A direct computation from (1) gives</p>
+<p>\[
+x_E^{2}+y_E^{2}=a\,x_E.                                   \tag{11}
+\]</p>
+<p>Combining (10) and (11) we obtain</p>
+<p>\[
+d\,x_E+b\,y_E = x_E^{2}+y_E^{2}.                         \tag{12}
+\]</p>
+<p>Insert (12) into (9); the numerator simplifies with (11) and we obtain</p>
+<p>\[
+\frac{Q}{P}= \frac{b^{2}+d^{2}-ad}{ab}.                 \tag{13}
+\]</p>
+<hr class="light" />
+<h4>5.  The slope of \(DE\)</h4>
+<p>From (1) and \(D=(d,0)\),</p>
+<p>\[
+m_{DE}= \frac{y_E-0}{x_E-d}
+      =\frac{\displaystyle\frac{a(a-d)b}{\Delta}}
+             {\displaystyle\frac{ab^{2}}{\Delta}-d}
+      =\frac{ab}{b^{2}+d^{2}-ad}.                        \tag{14}
+\]</p>
+<hr class="light" />
+<h4>6.  The line \(XO\)</h4>
+<p>The second intersection of \(\omega\) with the \(x\)-axis is obtained by putting \(y=0\) in (4):</p>
+<p>\[
+x^{2}+Px=0\;\Longrightarrow\;x=0\ {\rm or}\ x=-P .
+\]</p>
+<p>Hence</p>
+<p>\[
+X=(-P,0)\neq C .
+\]</p>
+<p>The centre of \(\omega\) is the point</p>
+<p>\[
+O=\Bigl(-\frac{P}{2},-\frac{Q}{2}\Bigr).
+\]</p>
+<p>Consequently the slope of the line \(XO\) equals</p>
+<p>\[
+m_{XO}= \frac{-Q/2-0}{-P/2-(-P)}=\frac{-Q}{P}.            \tag{15}
+\]</p>
+<hr class="light" />
+<h4>7.  Orthogonality of \(XO\) and \(DE\)</h4>
+<p>From (13) and (14),</p>
+<p>\[
+m_{DE}\;m_{XO}
+   =\frac{ab}{b^{2}+d^{2}-ad}\;
+     \Bigl(-\,\frac{Q}{P}\Bigr)
+   =\frac{ab}{b^{2}+d^{2}-ad}\;
+     \Bigl(-\,\frac{b^{2}+d^{2}-ad}{ab}\Bigr)
+   =-1 .
+\]</p>
+<p>Thus the product of the slopes of \(DE\) and \(XO\) is \(-1\); the two lines are perpendicular.</p>
+<p>Therefore \(XO\perp DE\), which is exactly the statement to be proved. ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-027, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s31.1</code>; optimal actor attempt: <code>s31.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 0 (retry 7/7 vs. control 7/7, baseline 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO scoring standards is presented below.</p>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks for an algebraic proof of the identity</p>
+<p>\[
+\frac{Q}{P} = \frac{b^2 + d^2 - ad}{ab},
+\]</p>
+<p>where $P$ and $Q$ are the linear coefficients in the equation of the circumcircle $\omega: x^2 + y^2 + Px + Qy = 0$ passing through $C=(0,0)$ and the reflections $E_1, E_2$ of the orthogonal projection $E$ of $C$ onto $AB$.</p>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Projection $E$):</strong> The coordinates of $E$ are derived by parameterizing $AB$ and finding the orthogonal projection of the origin. The calculations for $t$, $x_E$, and $y_E$ are fully explicit and correct:</li>
+</ul>
+<p>\[
+  x_E = \frac{ab^2}{(a-d)^2 + b^2}, \qquad y_E = \frac{a(a-d)b}{(a-d)^2 + b^2}.
+  \]</p>
+<ul>
+<li><strong>Section 2 (Reflections $E_1$ and $E_2$):</strong></li>
+<li>$E_1 = (x_E, -y_E)$ is correct by definition.</li>
+<li>The vector projection formula $\rho_v(E) = 2\frac{E \cdot v}{v \cdot v}v - E$ is correctly evaluated with $v=(d,b)$, giving $E \cdot v = \frac{a^2b^2}{\Delta}$ and the resulting coordinates $(x_2, y_2)$ of $E_2$.</li>
+<li><strong>Section 3 (Circle $\omega$ and linear system):</strong></li>
+<li>Uses the isometric property of reflection across lines through the origin, which yields $|E_1|^2 = |E_2|^2 = |E|^2 = \frac{a^2b^2}{\Delta}$.</li>
+<li>Subtracting the two equations $Px_E - Qy_E = -|E|^2$ and $Px_2 + Qy_2 = -|E|^2$ gives $P(x_E - x_2) = Q(y_E + y_2)$, hence $\frac{Q}{P} = \frac{x_E - x_2}{y_E + y_2}$.</li>
+<li><strong>Section 4 (Evaluation of the ratio):</strong></li>
+<li>$x_E - x_2 = \frac{2ab^2(d^2 + b^2 - ad)}{\Delta(d^2 + b^2)}$ is computed accurately.</li>
+<li>$y_E + y_2 = \frac{2a^2b^3}{\Delta(d^2 + b^2)}$ is computed accurately (notice $y_E + y_2 &gt; 0$ since $a, b &gt; 0$, so there is no division by zero).</li>
+<li>The ratio $\frac{x_E - x_2}{y_E + y_2}$ simplifies precisely to $\frac{b^2 + d^2 - ad}{ab}$.</li>
+<li><strong>Section 5 (Conclusion):</strong> Concludes the required identity.</li>
+</ul>
+<p>The reasoning is complete, rigorous, and every step is substantiated with exact algebra.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $a,b,d$ be positive real numbers with $a&gt;d&gt;0$. Place the points</p>
+<p>\[
+C=(0,0),\qquad A=(a,0),\qquad B=(d,b).
+\]</p>
+<p>Define $D=(d,0)$ (the foot of the altitude from $B$ to $AC$) and let $E$ be the foot of the altitude from $C$ to the line $AB$ (the orthogonal projection of $C$ onto $AB$). Let $E_1$ be the reflection of $E$ across line $AC$ (the $x$‑axis), so $E_1=(x_E,-y_E)$ if $E=(x_E,y_E)$. Let $E_2$ be the reflection of $E$ across line $BC$ (the line through $C$ and $B$); equivalently, if $v=(d,b)$ then</p>
+<p>\[
+E_2=\rho_v(E)=2\frac{E\cdot v}{v\cdot v}\,v-E.
+\]</p>
+<p>Denote by $\omega$ the circumcircle of $\triangle C\,E_1\,E_2$.  Since $C\in\omega$, its equation can be written uniquely as</p>
+<p>\[
+x^{2}+y^{2}+Px+Qy=0
+\]</p>
+<p>for some real numbers $P,Q$.  Prove that</p>
+<p>\[
+\boxed{\displaystyle\frac{Q}{P}= \frac{b^{2}+d^{2}-ad}{ab}}.
+\]</p>
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Compute the coordinates of $E$ using the projection formula onto $AB$.</li>
+<li>Use the reflection formula for $E_2$; note that reflection across a line through the origin preserves distance, so $|E|=|E_2|$.</li>
+<li>Substitute the coordinates of $E_1$ and $E_2$ into $x^{2}+y^{2}+Px+Qy=0$ to obtain two linear equations in $P$ and $Q$.</li>
+<li>Eliminate one variable (or solve the system) to obtain $Q/P$, and simplify the expression using the coordinates found for $E$.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+C=(0,0),\qquad A=(a,0),\qquad B=(d,b) \qquad (a&gt;d&gt;0,\;b&gt;0).
+\]</p>
+<p>Hence</p>
+<p>\[
+D=(d,0),\qquad AC\text{ is the }x\text{-axis.}
+\]</p>
+<hr class="light" />
+<h4>1.  The foot \(E\) of the altitude from \(C\) to \(AB\)</h4>
+<p>The line \(AB\) has direction vector \((d-a,b)\). The orthogonal projection of the origin onto this line is obtained by solving</p>
+<p>\[
+\bigl(a+t(d-a),\,tb\bigr)\cdot(d-a,b)=0 .
+\]</p>
+<p>We obtain</p>
+<p>\[
+t=\frac{a(a-d)}{(a-d)^{2}+b^{2}},  \qquad 
+E=\Bigl(\frac{ab^{2}}{(a-d)^{2}+b^{2}},\;
+          \frac{a(a-d)b}{(a-d)^{2}+b^{2}}\Bigr).
+\tag{1}
+\]</p>
+<p>Denote</p>
+<p>\[
+\Delta:=(a-d)^{2}+b^{2}&gt;0,\qquad    
+x_E:=\frac{ab^{2}}{\Delta} ,\qquad    
+y_E:=\frac{a(a-d)b}{\Delta}.
+\]</p>
+<p>Thus \(E=(x_E,y_E)\).</p>
+<hr class="light" />
+<h4>2.  The reflected points \(E_{1},E_{2}\)</h4>
+<p>Reflection of \(E\) across the \(x\)-axis gives</p>
+<p>\[
+E_{1}=(x_E,-y_E).                                     \tag{2}
+\]</p>
+<p>Let \(v=(d,b)\); the line \(BC\) passes through the origin and has direction \(v\). The reflection of a point \(P\) in this line is</p>
+<p>\[
+\rho_{v}(P)=2\,\frac{P\cdot v}{v\cdot v}\,v-P .
+\]</p>
+<p>Since</p>
+<p>\[
+E\cdot v=x_E d+y_E b
+   =\frac{ab^{2}d}{\Delta}+\frac{a(a-d) b^{2}}{\Delta}
+   =\frac{a^{2}b^{2}}{\Delta},
+\qquad
+v\cdot v=d^{2}+b^{2},
+\]</p>
+<p>we obtain</p>
+<p>\[
+E_{2}
+=2\frac{a^{2}b^{2}}{\Delta(d^{2}+b^{2})}\,(d,b)-E
+=
+\Bigl(\frac{ab^{2}\bigl(2ad-d^{2}-b^{2}\bigr)}{\Delta(d^{2}+b^{2})},
+      \frac{ab\bigl(2ab^{2}-(a-d)(d^{2}+b^{2})\bigr)}
+               {\Delta(d^{2}+b^{2})}\Bigr).
+\tag{3}
+\]</p>
+<p>Write \(E_{2}=(x_{2},y_{2})\).</p>
+<hr class="light" />
+<h4>3.  The circumcircle \(\omega\) of \(\triangle CE_{1}E_{2}\)</h4>
+<p>Since \(C\) is the origin, the circle \(\omega\) has equation</p>
+<p>\[
+x^{2}+y^{2}+Px+Qy=0 \qquad (P,Q\in\mathbb R).          \tag{4}
+\]</p>
+<p>Because the three points \(C,E_{1},E_{2}\) lie on \(\omega\),</p>
+<p>\[
+@@MATH_0@@                                          \tag{5}
+\]</p>
+<p>Reflection across a line through the origin preserves the distance to the origin; hence</p>
+<p>\[
+|E|^{2}=|E_{1}|^{2}=|E_{2}|^{2}
+      =x_E^{2}+y_E^{2}
+      =\frac{a^{2}b^{2}}{\Delta}.                    \tag{6}
+\]</p>
+<p>Using (6) in (5) we can rewrite the two equations as</p>
+<p>\[
+Px_E-Qy_E=-\frac{a^{2}b^{2}}{\Delta},
+\qquad
+Px_{2}+Qy_{2}=-\frac{a^{2}b^{2}}{\Delta}.             \tag{7}
+\]</p>
+<p>Subtracting the second from the first eliminates the right‑hand side:</p>
+<p>\[
+P\,(x_E-x_{2})=Q\,(y_E+y_{2}) .
+\]</p>
+<p>Consequently</p>
+<p>\[
+\boxed{\displaystyle\frac{Q}{P}= \frac{x_E-x_{2}}{\,y_E+y_{2}\,}} . \tag{8}
+\]</p>
+<hr class="light" />
+<h4>4.  Evaluation of \(\displaystyle\frac{x_E-x_{2}}{y_E+y_{2}}\)</h4>
+<p>From the explicit coordinates we have</p>
+<p>\[
+x_E =\frac{ab^{2}}{\Delta},\qquad
+y_E =\frac{ab(a-d)}{\Delta},
+\]</p>
+<p>\[
+x_{2}= \frac{ab^{2}\bigl(2ad-d^{2}-b^{2}\bigr)}{\Delta(d^{2}+b^{2})},
+\qquad
+y_{2}= \frac{ab\bigl(2ab^{2}-(a-d)(d^{2}+b^{2})\bigr)}{\Delta(d^{2}+b^{2})}.
+\]</p>
+<p>Hence</p>
+<p>\[
+@@MATH_1@@
+\tag{9}
+\]</p>
+<p>Similarly,</p>
+<p>\[
+@@MATH_2@@
+\tag{10}
+\]</p>
+<p>Dividing (9) by (10) gives</p>
+<p>\[
+\frac{x_E-x_{2}}{y_E+y_{2}}
+=\frac{2ab^{2}\bigl(d^{2}+b^{2}-ad\bigr)}{\Delta(d^{2}+b^{2})}
+  \Big/ 
+  \frac{2a^{2}b^{3}}{\Delta(d^{2}+b^{2})}
+=\frac{d^{2}+b^{2}-ad}{ab}.
+\tag{11}
+\]</p>
+<hr class="light" />
+<h4>5.  The required ratio</h4>
+<p>By (8) and (11),</p>
+<p>\[
+\boxed{\displaystyle\frac{Q}{P}= \frac{b^{2}+d^{2}-ad}{ab}} .
+\]</p>
+<p>Thus the numbers \(P,Q\) that appear in the equation \(x^{2}+y^{2}+Px+Qy=0\) of the circumcircle of \(\triangle C\,E_{1}\,E_{2}\) satisfy the claimed relation. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s30.0</code>; optimal actor attempt: <code>s30.0.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.222$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 7/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 0, 0, 0, 0], Var=0.222; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks to prove or disprove whether the reflection of $O$ (the circumcenter of $\triangle CE_1E_2$) across line $AC$ coincides with $M$ (the midpoint of chord $CX$ of $\omega$ on line $AC$).</p>
+<p>Since $C$ and $X$ both lie on line $AC$, the chord $CX$ is contained in line $AC$, which implies that its midpoint $M$ lies on $AC$. The orthogonal projection of the center $O$ of $\omega$ onto any chord is the midpoint of that chord; hence, $M$ is the orthogonal projection of $O$ onto $AC$. For the reflection $O&#x27;$ of $O$ across line $AC$ to coincide with $M$, $O&#x27;$ must lie on $AC$. Because reflection across $AC$ fixes $AC$ pointwise, $O&#x27; \in AC$ if and only if $O \in AC$, which would imply $O = M = O&#x27;$. Thus, the coincidence holds if and only if the circumcenter $O$ lies on the line $AC$.</p>
+<h4>Verification of the Proposed Solution</h4>
+<p>The proposed solution correctly identifies that the statement is false in general and provides a concrete counterexample:</p>
+<ol>
+<li><strong>Choice of Triangle:</strong> $A = (0,0)$, $B = (1,2)$, $C = (4,0)$.</li>
+</ol>
+<ul>
+<li>Side lengths squared: $AB^2 = 5$, $BC^2 = 13$, $AC^2 = 16$.</li>
+<li>The triangle is acute since $5 + 13 = 18 &gt; 16$, $5 + 16 = 21 &gt; 13$, and $13 + 16 = 29 &gt; 5$. (The phrasing &quot;$\cos &lt; 1$&quot; is a benign slip of the pen for $\cos &gt; 0$, as the side lengths explicitly confirm acuteness.)</li>
+</ul>
+<ol start="2">
+<li><strong>Construction of Points:</strong></li>
+</ol>
+<ul>
+<li>$D = (1,0)$.</li>
+<li>$E = \left(\frac{4}{5}, \frac{8}{5}\right)$.</li>
+<li>$E_1 = \left(\frac{4}{5}, -\frac{8}{5}\right)$ (reflection across the $x$-axis).</li>
+<li>$E_2 = \left(\frac{84}{65}, \frac{152}{65}\right)$ (reflection across $BC$).</li>
+</ul>
+<ol start="3">
+<li><strong>Circumcenter $O$:</strong></li>
+</ol>
+<ul>
+<li>The perpendicular bisector of $CE_1$ is $y = -2x + 4$.</li>
+<li>The perpendicular bisector of $CE_2$ is $y = \frac{22}{19}x - \frac{36}{19}$.</li>
+<li>Their intersection gives $O = \left(\frac{28}{15}, \frac{4}{15}\right)$.</li>
+<li>Since the $y$-coordinate of $O$ is non-zero, $O$ does not lie on $AC$.</li>
+</ul>
+<ol start="4">
+<li><strong>Midpoint $M$ and Reflection $O&#x27;$:</strong></li>
+</ol>
+<ul>
+<li>The intersection $X$ is computed as $\left(-\frac{4}{15}, 0\right)$, yielding $M = \left(\frac{28}{15}, 0\right)$.</li>
+<li>The reflection of $O$ across the $x$-axis is $O&#x27; = \left(\frac{28}{15}, -\frac{4}{15}\right) \neq M$.</li>
+</ul>
+<ol start="5">
+<li><strong>General Argument:</strong></li>
+</ol>
+<ul>
+<li>Section 7 provides the correct theoretical explanation that $O&#x27;$ can only coincide with $M$ if $O$ lies on $AC$, which fails in general.</li>
+</ul>
+<p>All calculations and logical deductions are completely sound and correct.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be an acute triangle. Denote by $D$ the foot of the altitude from $B$ to $AC$, and by $E$ the foot of the altitude from $C$ to $AB$. Let $E_{1}$ be the reflection of $E$ across line $AC$, and $E_{2}$ the reflection of $E$ across line $BC$. Let $\omega$ be the circumcircle of $\triangle CE_{1}E_{2}$ and let $O$ be its circumcenter. Let $X\neq C$ be the second intersection of $\omega$ with line $AC$, and let $M$ be the midpoint of the segment $CX$.</p>
+<p><strong>Statement to investigate:</strong> <em>Prove or disprove that the reflection of $O$ across line $AC$ coincides with $M$.</em></p>
+<p>In other words, does the point obtained by mirroring $O$ in $AC$ equal the midpoint of the chord $CX$ of $\omega$? Provide a rigorous proof of the claim, or exhibit a concrete counterexample (with a complete description of the configuration) showing that the claim is false.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Try a coordinate (analytic‑geometry) model: place $A$ and $C$ on the $x$‑axis, choose a convenient acute $B$, compute $E$, $E_{1}$, $E_{2}$, the circumcenter $O$, and the point $X$. Compare the reflected point of $O$ with the midpoint $M$ of $CX$.</li>
+<li>A synthetic approach: examine the relationship between $O$, the chord $CX$, and the line $AC$. Recall that the perpendicular from a circle’s centre to a chord passes through the chord’s midpoint.</li>
+<li>If you find a counterexample, verify that all the required points indeed satisfy the definitions (acute triangle, reflections, etc.).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let us place the side \(AC\) on the \(x\)-axis. Choose</p>
+<p>\[
+A=(0,0),\qquad C=(4,0),\qquad B=(1,2) .
+\]</p>
+<p>The triangle \(\triangle ABC\) is acute because</p>
+<p>\[
+AB^{2}=1^{2}+2^{2}=5,\qquad
+BC^{2}=3^{2}+2^{2}=13,\qquad
+AC^{2}=4^{2}=16,
+\]</p>
+<p>and each of the three angles satisfies \(\cos\!&lt;1\).</p>
+<hr class="light" />
+<h4>1.  The points \(D,E,E_{1},E_{2}\)</h4>
+<p>\(D\) is the foot of the altitude from \(B\) to \(AC\); since \(AC\) is the \(x\)-axis, \(D=(1,0)\).</p>
+<p>\(E\) is the foot of the altitude from \(C\) to \(AB\). The line \(AB\) has equation \(y=2x\); projecting \(C(4,0)\) onto it gives</p>
+<p>\[
+E=\Bigl(\frac{4\cdot1^{2}}{1^{2}+2^{2}}\,,\,
+          \frac{4\cdot1\cdot2}{1^{2}+2^{2}}\Bigr)
+  =\Bigl(\frac45,\frac85\Bigr)
+  =\Bigl(\frac{52}{65},\frac{104}{65}\Bigr).
+\]</p>
+<p>The reflection of \(E\) across \(AC\) (the \(x\)-axis) is</p>
+<p>\[
+E_{1}=\Bigl(\frac45,-\frac85\Bigr)
+      =\Bigl(\frac{52}{65},-\frac{104}{65}\Bigr).
+\]</p>
+<p>To obtain \(E_{2}\) we reflect \(E\) in the line \(BC\). The line \(BC\) passes through \(B(1,2)\) and \(C(4,0)\); its direction vector is \((3,-2)\).  The orthogonal projection of \(E\) onto \(BC\) is</p>
+<p>\[
+H=B+\frac{(E-B)\cdot(3,-2)}{3^{2}+(-2)^{2}}(3,-2)
+  =\Bigl(1,\;2\Bigr)+\frac{1}{65}(3,-2)
+  =\Bigl(\frac{68}{65},\frac{128}{65}\Bigr).
+\]</p>
+<p>Hence</p>
+<p>\[
+E_{2}=2H-E
+     =\Bigl(\frac{136}{65}-\frac{52}{65},\,
+             \frac{256}{65}-\frac{104}{65}\Bigr)
+     =\Bigl(\frac{84}{65},\frac{152}{65}\Bigr).
+\]</p>
+<hr class="light" />
+<h4>2.  The circumcenter \(O\) of \(\triangle CE_{1}E_{2}\)</h4>
+<p>Write all three points with the common denominator \(65\):</p>
+<p>\[
+C=\Bigl(\frac{260}{65},0\Bigr),\qquad
+E_{1}=\Bigl(\frac{52}{65},-\frac{104}{65}\Bigr),\qquad
+E_{2}=\Bigl(\frac{84}{65},\frac{152}{65}\Bigr).
+\]</p>
+<p>The perpendicular bisector of \(CE_{1}\) has slope \(-2\) and passes through its midpoint \(M_{1}\bigl(\frac{156}{65},-\frac{52}{65}\bigr)\); its equation is</p>
+<p>\[
+y=-2x+4. \tag{1}
+\]</p>
+<p>The perpendicular bisector of \(CE_{2}\) has slope \(\frac{22}{19}\) and passes through its midpoint \(M_{2}\bigl(\frac{172}{65},\frac{76}{65}\bigr)\); its equation is</p>
+<p>\[
+y=\frac{22}{19}\Bigl(x-\frac{172}{65}\Bigr)+\frac{76}{65}. \tag{2}
+\]</p>
+<p>Solving (1) and (2) gives the intersection point</p>
+<p>\[
+O=\Bigl(\frac{28}{15},\frac{4}{15}\Bigr).
+\]</p>
+<p>Thus the centre \(O\) does <strong>not</strong> lie on the line \(AC\) (its \(y\)‑coordinate is \(\frac{4}{15}&gt;0\)).</p>
+<hr class="light" />
+<h4>3.  The second intersection \(X\) of \(\omega\) with \(AC\)</h4>
+<p>The radius of the circumcircle \(\omega\) of \(\triangle CE_{1}E_{2}\) is</p>
+<p>\[
+R^{2}=|OC|^{2}
+     =\Bigl(\frac{28}{15}-4\Bigr)^{2}+\Bigl(\frac{4}{15}\Bigr)^{2}
+     =\frac{208}{45}.
+\]</p>
+<p>For a point \((x,0)\) on the \(x\)-axis we must have</p>
+<p>\[
+(x-\tfrac{28}{15})^{2}+(\tfrac{4}{15})^{2}= \frac{208}{45},
+\]</p>
+<p>which gives</p>
+<p>\[
+x-\frac{28}{15}=\pm\frac{32}{15}.
+\]</p>
+<p>The plus sign yields \(x=4\) (the point \(C\)); the minus sign yields the second intersection</p>
+<p>\[
+X=\Bigl(-\frac{4}{15},0\Bigr).
+\]</p>
+<hr class="light" />
+<h4>4.  The midpoint \(M\) of \(CX\)</h4>
+<p>\[
+M=\Bigl(\frac{4+(-\frac{4}{15})}{2},\,0\Bigr)
+  =\Bigl(\frac{28}{15},0\Bigr).
+\]</p>
+<hr class="light" />
+<h4>5.  Reflection of \(O\) in \(AC\)</h4>
+<p>Since \(AC\) is the \(x\)-axis, reflecting \(O\) across it changes only the \(y\)-coordinate:</p>
+<p>\[
+O&#x27;=\Bigl(\frac{28}{15},-\frac{4}{15}\Bigr).
+\]</p>
+<hr class="light" />
+<h4>6.  Comparison</h4>
+<p>\[
+O&#x27;=\Bigl(\frac{28}{15},-\frac{4}{15}\Bigr)\neq
+   \Bigl(\frac{28}{15},0\Bigr)=M .
+\]</p>
+<p>Thus the reflected centre does <strong>not</strong> coincide with the midpoint of the chord \(CX\).</p>
+<hr class="light" />
+<h4>7.  Why the statement cannot be true in general</h4>
+<p>For any circle, the projection of its centre onto a chord is the midpoint of that chord.  Hence, in our configuration the midpoint \(M\) of the chord \(CX\) is the orthogonal projection of \(O\) onto the line \(AC\). If the reflection of \(O\) across \(AC\) were equal to \(M\), the reflected point would have to lie on \(AC\); that happens only when the original point \(O\) already lies on \(AC\).  The explicit computation above shows that, for a generic acute triangle, the circumcenter \(O\) of \(\triangle CE_{1}E_{2}\) is <strong>not</strong> on \(AC\).  Consequently the claimed coincidence fails in general.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> The statement “the reflection of \(O\) across line \(AC\) coincides with the midpoint \(M\) of the chord \(CX\)” is <strong>false</strong>.  The triangle with vertices</p>
+<p>\[
+A=(0,0),\; B=(1,2),\; C=(4,0)
+\]</p>
+<p>provides a concrete counter‑example, as worked out above.  Only in the exceptional case when the circumcenter \(O\) happens to lie on \(AC\) (which does not occur for a generic acute triangle) would the two points coincide. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s30.2</code>; optimal actor attempt: <code>s30.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 7/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 7, 0], Var=0.000; target retry max 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis and Verification</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks to prove or disprove whether the reflection $O&#x27;$ of the center $O$ across the line $\ell$ (which passes through a chord $CX$ of circle $\omega$) always coincides with the midpoint $M$ of the chord $CX$. If false, a concrete counterexample must be provided.</p>
+</ol>
+<ol start="2">
+<li><strong>Verification of the Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Step 1:</strong> The solution correctly proves that $OM \perp CX$ because $\triangle OCX$ is isosceles with $|OC| = |OX| = r$. Thus, $M$ is the orthogonal projection (foot of the perpendicular) from $O$ to $\ell$.</li>
+<li><strong>Step 2:</strong> By definition of reflection across a line, the line $\ell$ is the perpendicular bisector of the segment $OO&#x27;$. Since $M \in \ell$ is the foot of the perpendicular, $M$ must be the midpoint of $OO&#x27;$, meaning $O&#x27; = 2M - O$.</li>
+<li><strong>Step 3:</strong> The condition $O&#x27; = M$ is shown to be equivalent to $M = O$, which happens if and only if $O \in \ell$ (i.e., when $CX$ is a diameter).</li>
+<li><strong>Step 4:</strong> The solution provides an explicit and fully verified counterexample:</li>
+<li>Circle $\omega: x^2 + y^2 = 1$, center $O = (0,0)$.</li>
+<li>Point $C = (1,0)$ and line $\ell: y = x - 1$.</li>
+<li>The second intersection point is correctly found to be $X = (0,-1)$.</li>
+<li>Midpoint $M = \left(\frac{1}{2}, -\frac{1}{2}\right)$.</li>
+<li>The reflection is $O&#x27; = (1, -1) \neq M$.</li>
+<li>All geometric and algebraic deductions are complete, correct, and clearly explained.</li>
+</ul>
+<h4>Conclusion and Final Score</h4>
+<p>The solution is fully correct, completely rigorous, and satisfies all requirements of the prompt.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $\omega$ be a circle with centre $O$. Let $C\in\omega$ and let $\ell$ be a line passing through $C$ that meets $\omega$ again at a distinct point $X\neq C$. Denote by $M$ the midpoint of the segment $CX$.</p>
+<p><strong>Prove or disprove:</strong> the reflection of $O$ across the line $\ell$ coincides with $M$.</p>
+<p>In other words, if $O&#x27;$ is the image of $O$ after reflection in $\ell$, is $O&#x27;=M$ for every choice of $\omega$, $C$, and $\ell$?  Provide a rigorous proof if the statement is always true, or present a concrete counterexample (with a clear description or coordinates) showing that it can fail.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>Either (i) give a complete proof that $O&#x27;=M$ for all configurations described above, <strong>or</strong> (ii) exhibit a specific configuration (e.g., by giving coordinates of $O$, $C$, $\ell$ and computing $X$, $M$, and the reflected point $O&#x27;$) in which $O&#x27;\neq M$.</li>
+<li>The counterexample must include all necessary calculations or geometric reasoning that demonstrate the inequality $O&#x27;\neq M$.</li>
+<li>No other conditions are imposed.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Place the circle at a convenient position, for instance take $O$ at the origin and radius $1$.</li>
+<li>Choose a simple point on the circle, say $C=(1,0)$, and let $\ell$ be a line through $C$ with a non‑horizontal slope, e.g. $y=x-1$. Compute the second intersection $X$ of $\ell$ with the unit circle, find $M$, and then determine the reflection $O&#x27;$ of the origin across $\ell$ (use the formula for reflecting a point across a line or drop a perpendicular).</li>
+<li>Compare $O&#x27;$ and $M$; if they differ, you have a counterexample.</li>
+<li>If you suspect the statement might be true, try to express $O&#x27;$ and $M$ in terms of the angle parameter of $C$ on the circle and the direction of $\ell$, and see whether they must coincide.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let \(\omega\) be a circle with centre \(O\) and radius \(r\). Let \(C\in\omega\) and let \(\ell\) be a line through \(C\) which meets \(\omega\) again at a different point \(X\). Thus \(C,X\in\ell\) and \(\ell\) is the line of the chord \(CX\). Denote by \(M\) the midpoint of the segment \(CX\).</p>
+<hr class="light" />
+<h4>1.  What is the midpoint \(M\) of a chord?</h4>
+<p>Since \(\triangle OCX\) is isosceles (\(|OC|=|OX|=r\)), the segment that joins the vertex \(O\) with the midpoint of the base \(CX\) is perpendicular to the base. Consequently</p>
+<p>\[
+OM\perp CX,\qquad\text{and because }C,X\in\ell,\; MX\subseteq\ell,
+\]</p>
+<p>so</p>
+<p>\[
+M\in\ell \quad\text{and}\quad OM\perp\ell .
+\tag{1}
+\]</p>
+<p>Thus \(M\) is the foot of the perpendicular from the centre \(O\) to the line \(\ell\).</p>
+<hr class="light" />
+<h4>2.  The reflection of \(O\) in \(\ell\).</h4>
+<p>Let \(O&#x27;\) be the image of \(O\) after reflection across the line \(\ell\). By definition of a reflection</p>
+<ul>
+<li>the segment \(OO&#x27;\) is perpendicular to \(\ell\);</li>
+<li>the line \(\ell\) bisects \(OO&#x27;\).</li>
+</ul>
+<p>Hence the intersection of the line \(OO&#x27;\) with \(\ell\) is the midpoint of the segment \(OO&#x27;\). From (1) we already know that the line through \(O\) perpendicular to \(\ell\) meets \(\ell\) exactly at the point \(M\). Therefore \(M\) is the midpoint of \(OO&#x27;\) and</p>
+<p>\[
+O&#x27; = 2M-O .
+\tag{2}
+\]</p>
+<hr class="light" />
+<h4>3.  When can \(O&#x27;=M\) hold?</h4>
+<p>Equation (2) gives \(O&#x27;=M\) iff \(2M-O=M\), i.e. iff \(M=O\). Because \(M\) lies on \(\ell\), the equality \(M=O\) means that the centre \(O\) lies on \(\ell\). The line \(\ell\) contains the chord \(CX\); it passes through the centre exactly when the chord is a diameter, i.e. when \(X\) is the antipode of \(C\).</p>
+<p>Hence</p>
+<p>\[
+O&#x27;=M\quad\Longleftrightarrow\quad CX\text{ is a diameter of }\omega .
+\]</p>
+<p>For a generic chord (any chord that is <strong>not</strong> a diameter) the centre is not on \(\ell\) and consequently \(O&#x27;\neq M\).</p>
+<hr class="light" />
+<h4>4.  A concrete counterexample</h4>
+<p>Take the unit circle centred at the origin:</p>
+<p>\[
+O=(0,0),\qquad \omega:\;x^{2}+y^{2}=1 .
+\]</p>
+<p>Choose the point</p>
+<p>\[
+C=(1,0)\in\omega
+\]</p>
+<p>and the line through \(C\) with slope \(1\):</p>
+<p>\[
+\ell:\; y = x-1 .
+\]</p>
+<p><strong>Second intersection with the circle.</strong> Substituting \(y=x-1\) into \(x^{2}+y^{2}=1\),</p>
+<p>\[
+x^{2}+(x-1)^{2}=1\;\Longrightarrow\;2x^{2}-2x=0
+      \;\Longrightarrow\;x=0\text{ or }x=1 .
+\]</p>
+<p>\(x=1\) yields the point \(C\); the other solution \(x=0\) gives</p>
+<p>\[
+X=(0,-1).
+\]</p>
+<p><strong>Midpoint of the chord.</strong></p>
+<p>\[
+M=\frac{C+X}{2}
+  =\Bigl(\frac{1+0}{2},\frac{0+(-1)}{2}\Bigr)
+  =\Bigl(\tfrac12,\,-\tfrac12\Bigr).
+\]</p>
+<p>Indeed \(M\) lies on \(\ell\) because \(-\tfrac12=\tfrac12-1\).</p>
+<p><strong>Reflection of the centre.</strong> The foot of the perpendicular from \(O\) to \(\ell\) is \(M\) (as shown in (1)).  Reflecting \(O\) across \(\ell\) yields</p>
+<p>\[
+O&#x27; = 2M-O = \bigl(2\cdot\tfrac12,\,2\cdot(-\tfrac12)\bigr)=(1,-1).
+\]</p>
+<p>Clearly</p>
+<p>\[
+O&#x27;=(1,-1)\neq M=\bigl(\tfrac12,-\tfrac12\bigr).
+\]</p>
+<p>Thus the statement “the reflection of \(O\) in \(\ell\) coincides with the midpoint \(M\) of \(CX\)” is <strong>false</strong> in general; it holds only when the chord \(CX\) is a diameter of the circle.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> For an arbitrary chord \(CX\) of a circle, the midpoint \(M\) of the chord is the foot of the perpendicular from the centre \(O\) to the line \(\ell\), while the reflected point \(O&#x27;\) lies on the same perpendicular but on the opposite side of \(\ell\).  Hence \(O&#x27;=M\) can occur only when \(O\) itself belongs to \(\ell\) (i.e. when the chord is a diameter).  The explicit configuration above demonstrates a case where \(O&#x27;\neq M\); therefore the proposed statement is disproved.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-021.html">&larr; PB-Basic-021</a> &nbsp;|&nbsp; <a href="PB-Basic-030.html">PB-Basic-030 &rarr;</a></div>
+
+</body>
+</html>

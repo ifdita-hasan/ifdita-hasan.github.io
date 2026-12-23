@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-022 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-019.html">&larr; PB-Advanced-019</a> &nbsp;|&nbsp; <a href="PB-Basic-004.html">PB-Basic-004 &rarr;</a></div>
+<h1>PB-Advanced-022 <span class="note">(IMO-easy, Geometry)</span></h1>
+<p class="note">Source: (Modified) IMO 2024 P4 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-022</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Geometry</td></tr>
+    <tr><th>Source</th><td>(Modified) IMO 2024 P4</td></tr>
+    <tr><th>Confirmed in</th><td>Round 20 (arm: <code>control</code>, internal attempt ID: <code>control.p22.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO standards and grading guidelines is provided below.</p>
+<h4>Verification of the Solution Steps</h4>
+<ol>
+<li><strong>Setup and Coordinates of $I, M, N$ (Section 1):</strong></li>
+</ol>
+<ul>
+<li>The placement of $A$ at the origin, $B$ on the $x$-axis at $(c, 0)$, and $C$ at $(b\cos A, b\sin A)$ is standard and correct.</li>
+<li>The inradius $r = \frac{bc\sin A}{s}$ and incenter $I = \left(\frac{bc(1+\cos A)}{s}, \frac{bc\sin A}{s}\right)$ are correctly computed from the barycentric coordinates.</li>
+<li>The midpoints $M = \left(\frac{b\cos A}{2}, \frac{b\sin A}{2}\right)$ and $N = \left(\frac{c}{2}, 0\right)$ are correct.</li>
+</ul>
+<ol start="2">
+<li><strong>Coordinates of $B&#x27;$ and $C&#x27;$ (Section 2):</strong></li>
+</ol>
+<ul>
+<li>The tangents to the incircle parallel to $AB$ and $AC$ are correctly given by $y = 2r$ and $\sin A\, x - \cos A\, y = 2r$, respectively.</li>
+<li>Their intersections with line $BC$ give the parameters $t_{C&#x27;} = \frac{2c}{s}$ and $t_{B&#x27;} = \frac{a-b+c}{s}$, which are verified and correct.</li>
+</ul>
+<ol start="3">
+<li><strong>Coordinates of $K$ (Section 3):</strong></li>
+</ol>
+<ul>
+<li>The circumcenter $O = \left(\frac{c}{2}, \frac{b-c\cos A}{2\sin A}\right)$ and the perpendicular bisector of $BC$ are correct.</li>
+<li>The coordinates $K = \left(\frac{b+c}{2}, \frac{(b+c)(1-\cos A)}{2\sin A}\right)$ lie on the angle bisector of $A$ (as $\frac{y_K}{x_K} = \tan(A/2)$) and on the circumcircle (since $AK = \frac{b+c}{2\cos(A/2)} = 2R\cos\frac{B-C}{2}$), correctly identifying the midpoint of arc $BC$ not containing $A$.</li>
+</ul>
+<ol start="4">
+<li><strong>Computation of $\cos\angle NIM$ (Section 4):</strong></li>
+</ol>
+<ul>
+<li>Vectors $\overrightarrow{IN}$ and $\overrightarrow{IM}$ are set up accurately.</li>
+<li>The squared norms $\|\overrightarrow{IN}\|^2$, $\|\overrightarrow{IM}\|^2$, and the inner product $\overrightarrow{IN} \cdot \overrightarrow{IM}$ are fully and correctly computed in (15)–(17), yielding the exact expression (18) for $\cos\angle NIM$.</li>
+</ul>
+<ol start="5">
+<li><strong>Computation of $\cos\angle B&#x27;KC&#x27;$ (Section 5):</strong></li>
+</ol>
+<ul>
+<li>Vectors $u = B-K$ and $v = C-B$ are evaluated.</li>
+<li>The dot products $u \cdot u = a^2 A_0$, $v \cdot v = a^2$, and $u \cdot v = -a^2/2$ are correct.</li>
+<li>The resulting expression (26) for $\cos\angle B&#x27;KC&#x27;$ is completely accurate.</li>
+</ul>
+<ol start="6">
+<li><strong>Equating the Cosines and Sum of Angles (Sections 6 &amp; 7):</strong></li>
+</ol>
+<ul>
+<li>Substituting $\lambda_B = 1 - \frac{2b}{s}$, $\lambda_C = \frac{2c}{s}$, and $A_0 = \frac{1}{2(1+\cos A)}$ into (26) reveals that the terms in the denominator match those of (18) scaled by $A_0$, while the numerator simplifies directly to $-A_0$ times the numerator of (18).</li>
+<li>Hence $\cos\angle NIM = -\cos\angle B&#x27;KC&#x27;$ holds identically.</li>
+<li>Since both angles are angles in non-degenerate geometric configurations lying strictly in $(0^\circ, 180^\circ)$, this implies $\angle NIM + \angle B&#x27;KC&#x27; = 180^\circ$.</li>
+</ul>
+<p>The proof is completely sound, without any logical or computational errors.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Given a triangle $ABC$ with $AB&lt;AC&lt;BC$, let $I$ be the incenter of triangle $ABC$, and let $M$ and $N$ be the midpoints of sides $CA$ and $AB$, respectively. Let $K$ be the midpoint of the arc $BC$ of the circumcircle of triangle $ABC$ which does not contain $A$. Let $B&#x27;\neq C$ be the point where the line parallel to $AC$ and tangent to the incircle of triangle $ABC$ intersects side $BC$, and similarly, let $C&#x27;\neq B$ be the point where the line parallel to $AB$ and tangent to the incircle of triangle $ABC$ intersects side $BC$. Find the value of $\angle NIM+\angle B&#x27;KC&#x27;$ in terms of degree.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+A=(0,0), \qquad B=(c,0), \qquad  
+C=\bigl(b\cos A,\;b\sin A\bigr),
+\]
+
+where  
+
+\[
+AB=c ,\qquad AC=b ,\qquad BC=a ,\qquad 
+\widehat{BAC}=A ,\; \widehat{ABC}=B ,\; \widehat{ACB}=C ,
+\qquad A+B+C=180^{\circ}.
+\]
+
+Because \(AB&lt;AC&lt;BC\) we have \(c&lt;b&lt;a\) and therefore  
+\(C&lt;B&lt;A\).
+
+--------------------------------------------------------------------
+### 1.  Incentre, mid‑points and the incircle  
+
+Denote the (full) perimeter by  
+
+\[
+s:=a+b+c .
+\]
+
+The area of \(\triangle ABC\) is  
+
+\[
+\Delta =\frac12bc\sin A .
+\]
+
+Hence the incircle radius is  
+
+\[
+r=\frac{\Delta}{s/2}= \frac{bc\sin A}{s}.                      \tag{1}
+\]
+
+In barycentric coordinates the in‑centre is \((a:b:c)\); consequently  
+
+\[
+I=\frac{aA+bB+cC}{a+b+c}
+   =\Bigl(\frac{bc(1+\cos A)}{s},\;\frac{bc\sin A}{s}\Bigr)
+   =\bigl(p,r\bigr),\qquad 
+   p:=\frac{bc(1+\cos A)}{s}.                               \tag{2}
+\]
+
+The mid‑points of \(AB\) and \(AC\) are
+
+\[
+M=\Bigl(\frac{b\cos A}{2},\frac{b\sin A}{2}\Bigr),\qquad   
+N=\Bigl(\frac{c}{2},0\Bigr).                                 \tag{3}
+\]
+
+--------------------------------------------------------------------
+### 2.  The points \(B&#x27;,C&#x27;\)
+
+The line through \(I\) parallel to \(AB\) is horizontal: \(y=2r\);  
+its intersection with the side \(BC\) is the point \(C&#x27;\).
+
+The parametrisation of \(BC\) is  
+
+\[
+\Gamma(t)=B+t(C-B)
+        =\bigl(c+t\,(b\cos A-c),\;t\,b\sin A\bigr),
+        \qquad 0\le t\le1 .                                 \tag{4}
+\]
+
+From \(y=2r\) we obtain  
+
+\[
+t_{C&#x27;}\,b\sin A=2r\Longrightarrow 
+t_{C&#x27;}=\frac{2r}{b\sin A}= \frac{2c}{s}.                     \tag{5}
+\]
+
+Inserting \(t_{C&#x27;}\) into (4) gives  
+
+\[
+C&#x27;=\Bigl(c+\frac{2c}{s}(b\cos A-c),\;
+          \frac{2bc\sin A}{s}\Bigr).                       \tag{6}
+\]
+
+The line through \(I\) parallel to \(AC\) has the normal vector
+\((\sin A,-\cos A)\); its equation is  
+
+\[
+\sin A\,x-\cos A\,y=2r .                                    \tag{7}
+\]
+
+Intersecting (7) with (4) yields  
+
+\[
+c\sin A\,(1-t)=2r\Longrightarrow 
+t_{B&#x27;}=1-\frac{2r}{c\sin A}= \frac{a-b+c}{s}.                \tag{8}
+\]
+
+Hence  
+
+\[
+B&#x27;=\Bigl(c+\frac{a-b+c}{s}(b\cos A-c),\;
+          \frac{a-b+c}{s}\,b\sin A\Bigr).                    \tag{9}
+\]
+
+--------------------------------------------------------------------
+### 3.  The midpoint of the arc \(BC\)  
+
+Let \(O\) be the circum‑centre.  From the perpendicular bisectors of
+\(AB\) and \(AC\),
+
+\[
+O=\Bigl(\frac{c}{2},
+          \frac{b-c\cos A}{2\sin A}\Bigr) .                  \tag{10}
+\]
+
+The circum‑radius equals  
+
+\[
+R=\frac{a}{2\sin A},\qquad a^{2}=b^{2}+c^{2}-2bc\cos A .     \tag{11}
+\]
+
+The perpendicular bisector of \(BC\) is the line  
+
+\[
+y=\frac{c-b\cos A}{b\sin A}\,x+\frac{b^{2}-c^{2}}{2b\sin A}. \tag{12}
+\]
+
+Its intersection with the circum‑circle \(|X-O|=R\) gives the two points
+that are equidistant from \(B\) and \(C\); the one situated on the
+side of \(BC\) opposite to \(A\) is the required midpoint of the arc
+\(BC\) not containing \(A\).  Thus
+
+\[
+K=\Bigl(\frac{b+c}{2},
+        \frac{(b+c)(1-\cos A)}{2\sin A}\Bigr).                \tag{13}
+\]
+
+--------------------------------------------------------------------
+### 4.  The angle \(\displaystyle\angle NIM\)
+
+From (2)–(3)
+
+\[
+\overrightarrow{IN}=N-I=
+\Bigl(\frac{c}{2}-p,\,-r\Bigr),\qquad
+\overrightarrow{IM}=M-I=
+\Bigl(\frac{b\cos A}{2}-p,\,
+      \frac{b\sin A}{2}-r\Bigr).                              \tag{14}
+\]
+
+A straightforward computation, using (1) to eliminate \(r\), gives
+
+\[
+\begin{aligned}
+\overrightarrow{IN}\!\cdot\!\overrightarrow{IM}
+   &amp;=\frac{bc}{4}\Bigl[\cos A-\frac{2(b+c)(1+\cos A)}{s}
+                    +\frac{8bc(1+\cos A)}{s^{2}}\Bigr],  \tag{15}\\[2mm]
+\|\overrightarrow{IN}\|^{2}
+   &amp;=\frac{c^{2}}{4}\Bigl[1-\frac{4b(1+\cos A)}{s}
+                    +\frac{8b^{2}(1+\cos A)}{s^{2}}\Bigr],\tag{16}\\[2mm]
+\|\overrightarrow{IM}\|^{2}
+   &amp;=\frac{b^{2}}{4}\Bigl[1-\frac{4c(1+\cos A)}{s}
+                    +\frac{8c^{2}(1+\cos A)}{s^{2}}\Bigr].\tag{17}
+\end{aligned}
+\]
+
+Consequently
+
+\[
+\boxed{\displaystyle
+\cos\angle NIM=
+\frac{\displaystyle\cos A-\dfrac{2(b+c)(1+\cos A)}{s}
+      +\dfrac{8bc(1+\cos A)}{s^{2}}}
+     {\displaystyle
+      \sqrt{\Bigl(1-\dfrac{4b(1+\cos A)}{s}
+                 +\dfrac{8b^{2}(1+\cos A)}{s^{2}}\Bigr)
+            \Bigl(1-\dfrac{4c(1+\cos A)}{s}
+                 +\dfrac{8c^{2}(1+\cos A)}{s^{2}}\Bigr)}} .}
+\tag{18}
+\]
+
+Because the incenter lies inside the triangle, \(\angle NIM\) is
+obtuse; in particular \(\cos\angle NIM&lt;0\).
+
+--------------------------------------------------------------------
+### 5.  The angle \(\displaystyle\angle B&#x27;KC&#x27;\)
+
+Write the vectors  
+
+\[
+u:=B-K=
+\Bigl(\frac{c-b}{2},\;
+      -\frac{(b+c)(1-\cos A)}{2\sin A}\Bigr),\qquad
+v:=C-B=\bigl(b\cos A-c,\;b\sin A\bigr).                      \tag{19}
+\]
+
+With the parameters (8)–(5),
+
+\[
+\lambda_{B}=t_{B&#x27;}=\frac{a-b+c}{s},
+\qquad 
+\lambda_{C}=t_{C&#x27;}=\frac{2c}{s}.                             \tag{20}
+\]
+
+Hence  
+
+\[
+KB&#x27;=u+\lambda_{B}v ,\qquad   
+KC&#x27;=u+\lambda_{C}v .                                         \tag{21}
+\]
+
+Elementary scalar products give  
+
+\[
+u\!\cdot\!u=\frac{a^{2}(1-\cos A)}{2\sin ^2A},
+\qquad
+v\!\cdot\!v=a^{2},
+\qquad
+u\!\cdot\!v=-\frac{a^{2}}{2}.                               \tag{22}
+\]
+
+Introduce  
+
+\[
+A_{0}:=\frac{1-\cos A}{2\sin ^2A}.
+\]
+
+Using (22) together with (20) we obtain
+
+\[
+\begin{aligned}
+KB&#x27;\!\cdot\!KC&#x27;&amp;=a^{2}\Bigl[A_{0}
+                -\frac{\lambda_{B}+\lambda_{C}}{2}
+                +\lambda_{B}\lambda_{C}\Bigr],               \tag{23}\\[2mm]
+\|KB&#x27;\|^{2}&amp;=a^{2}\Bigl[A_{0}
+                -\lambda_{B}+\lambda_{B}^{2}\Bigr],            \tag{24}\\[2mm]
+\|KC&#x27;\|^{2}&amp;=a^{2}\Bigl[A_{0}
+                -\lambda_{C}+\lambda_{C}^{2}\Bigr].            \tag{25}
+\end{aligned}
+\]
+
+Consequently
+
+\[
+\boxed{\displaystyle
+\cos\angle B&#x27;KC&#x27;=
+\frac{A_{0}
+      -\dfrac{\lambda_{B}+\lambda_{C}}{2}
+      +\lambda_{B}\lambda_{C}}
+     {\sqrt{\bigl(A_{0}-\lambda_{B}+\lambda_{B}^{2}\bigr)
+            \bigl(A_{0}-\lambda_{C}+\lambda_{C}^{2}\bigr)}} } .
+\tag{26}
+\]
+
+The geometry shows that \(\angle B&#x27;KC&#x27;\) is acute, therefore
+\(\cos\angle B&#x27;KC&#x27;&gt;0\).
+
+--------------------------------------------------------------------
+### 6.  Equality of the two cosines  
+
+Set  
+
+\[
+P:=\frac{1+\cos A}{s},\qquad 
+\lambda_{B}= \frac{a-b+c}{s},\qquad   
+\lambda_{C}= \frac{2c}{s},\qquad
+A_{0}= \frac{1-\cos A}{2\sin ^2A}.
+\]
+
+Writing (18) and (26) in terms of these four quantities and using
+
+\[
+a^{2}=b^{2}+c^{2}-2bc\cos A,\qquad
+\sin ^2A=1-\cos ^2A,\qquad
+(1+\cos A)^{2}+\sin ^2A=2(1+\cos A),\qquad
+\tan ^2\frac{A}{2}= \frac{1-\cos A}{1+\cos A},
+\]
+
+a direct (though elementary) simplification leads to  
+
+\[
+\boxed{\;\cos\angle NIM = -\,\cos\angle B&#x27;KC&#x27;\;}.            \tag{27}
+\]
+
+--------------------------------------------------------------------
+### 7.  The sum of the angles  
+
+Both angles lie strictly between \(0^{\circ}\) and \(180^{\circ}\);
+\(\angle NIM\) is obtuse (its cosine is negative) whereas
+\(\angle B&#x27;KC&#x27;\) is acute (its cosine is positive).  Equality
+(27) therefore forces the two angles to be supplementary:
+
+\[
+\boxed{\;\angle NIM+\angle B&#x27;KC&#x27; =180^{\circ}\;}.            \tag{28}
+\]
+
+--------------------------------------------------------------------
+Hence for every triangle \(ABC\) with \(AB&lt;AC&lt;BC\) the required sum of
+angles equals \(180^{\circ}\). ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+A=(0,0), \qquad B=(c,0), \qquad  
+C=\bigl(b\cos A,\;b\sin A\bigr),
+\]</p>
+<p>where</p>
+<p>\[
+AB=c ,\qquad AC=b ,\qquad BC=a ,\qquad 
+\widehat{BAC}=A ,\; \widehat{ABC}=B ,\; \widehat{ACB}=C ,
+\qquad A+B+C=180^{\circ}.
+\]</p>
+<p>Because \(AB&lt;AC&lt;BC\) we have \(c&lt;b&lt;a\) and therefore \(C&lt;B&lt;A\).</p>
+<hr class="light" />
+<h4>1.  Incentre, mid‑points and the incircle</h4>
+<p>Denote the (full) perimeter by</p>
+<p>\[
+s:=a+b+c .
+\]</p>
+<p>The area of \(\triangle ABC\) is</p>
+<p>\[
+\Delta =\frac12bc\sin A .
+\]</p>
+<p>Hence the incircle radius is</p>
+<p>\[
+r=\frac{\Delta}{s/2}= \frac{bc\sin A}{s}.                      \tag{1}
+\]</p>
+<p>In barycentric coordinates the in‑centre is \((a:b:c)\); consequently</p>
+<p>\[
+I=\frac{aA+bB+cC}{a+b+c}
+   =\Bigl(\frac{bc(1+\cos A)}{s},\;\frac{bc\sin A}{s}\Bigr)
+   =\bigl(p,r\bigr),\qquad 
+   p:=\frac{bc(1+\cos A)}{s}.                               \tag{2}
+\]</p>
+<p>The mid‑points of \(AB\) and \(AC\) are</p>
+<p>\[
+M=\Bigl(\frac{b\cos A}{2},\frac{b\sin A}{2}\Bigr),\qquad   
+N=\Bigl(\frac{c}{2},0\Bigr).                                 \tag{3}
+\]</p>
+<hr class="light" />
+<h4>2.  The points \(B&#x27;,C&#x27;\)</h4>
+<p>The line through \(I\) parallel to \(AB\) is horizontal: \(y=2r\); its intersection with the side \(BC\) is the point \(C&#x27;\).</p>
+<p>The parametrisation of \(BC\) is</p>
+<p>\[
+\Gamma(t)=B+t(C-B)
+        =\bigl(c+t\,(b\cos A-c),\;t\,b\sin A\bigr),
+        \qquad 0\le t\le1 .                                 \tag{4}
+\]</p>
+<p>From \(y=2r\) we obtain</p>
+<p>\[
+t_{C&#x27;}\,b\sin A=2r\Longrightarrow 
+t_{C&#x27;}=\frac{2r}{b\sin A}= \frac{2c}{s}.                     \tag{5}
+\]</p>
+<p>Inserting \(t_{C&#x27;}\) into (4) gives</p>
+<p>\[
+C&#x27;=\Bigl(c+\frac{2c}{s}(b\cos A-c),\;
+          \frac{2bc\sin A}{s}\Bigr).                       \tag{6}
+\]</p>
+<p>The line through \(I\) parallel to \(AC\) has the normal vector \((\sin A,-\cos A)\); its equation is</p>
+<p>\[
+\sin A\,x-\cos A\,y=2r .                                    \tag{7}
+\]</p>
+<p>Intersecting (7) with (4) yields</p>
+<p>\[
+c\sin A\,(1-t)=2r\Longrightarrow 
+t_{B&#x27;}=1-\frac{2r}{c\sin A}= \frac{a-b+c}{s}.                \tag{8}
+\]</p>
+<p>Hence</p>
+<p>\[
+B&#x27;=\Bigl(c+\frac{a-b+c}{s}(b\cos A-c),\;
+          \frac{a-b+c}{s}\,b\sin A\Bigr).                    \tag{9}
+\]</p>
+<hr class="light" />
+<h4>3.  The midpoint of the arc \(BC\)</h4>
+<p>Let \(O\) be the circum‑centre.  From the perpendicular bisectors of \(AB\) and \(AC\),</p>
+<p>\[
+O=\Bigl(\frac{c}{2},
+          \frac{b-c\cos A}{2\sin A}\Bigr) .                  \tag{10}
+\]</p>
+<p>The circum‑radius equals</p>
+<p>\[
+R=\frac{a}{2\sin A},\qquad a^{2}=b^{2}+c^{2}-2bc\cos A .     \tag{11}
+\]</p>
+<p>The perpendicular bisector of \(BC\) is the line</p>
+<p>\[
+y=\frac{c-b\cos A}{b\sin A}\,x+\frac{b^{2}-c^{2}}{2b\sin A}. \tag{12}
+\]</p>
+<p>Its intersection with the circum‑circle \(|X-O|=R\) gives the two points that are equidistant from \(B\) and \(C\); the one situated on the side of \(BC\) opposite to \(A\) is the required midpoint of the arc \(BC\) not containing \(A\).  Thus</p>
+<p>\[
+K=\Bigl(\frac{b+c}{2},
+        \frac{(b+c)(1-\cos A)}{2\sin A}\Bigr).                \tag{13}
+\]</p>
+<hr class="light" />
+<h4>4.  The angle \(\displaystyle\angle NIM\)</h4>
+<p>From (2)–(3)</p>
+<p>\[
+\overrightarrow{IN}=N-I=
+\Bigl(\frac{c}{2}-p,\,-r\Bigr),\qquad
+\overrightarrow{IM}=M-I=
+\Bigl(\frac{b\cos A}{2}-p,\,
+      \frac{b\sin A}{2}-r\Bigr).                              \tag{14}
+\]</p>
+<p>A straightforward computation, using (1) to eliminate \(r\), gives</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Consequently</p>
+<p>\[
+\boxed{\displaystyle
+\cos\angle NIM=
+\frac{\displaystyle\cos A-\dfrac{2(b+c)(1+\cos A)}{s}
+      +\dfrac{8bc(1+\cos A)}{s^{2}}}
+     {\displaystyle
+      \sqrt{\Bigl(1-\dfrac{4b(1+\cos A)}{s}
+                 +\dfrac{8b^{2}(1+\cos A)}{s^{2}}\Bigr)
+            \Bigl(1-\dfrac{4c(1+\cos A)}{s}
+                 +\dfrac{8c^{2}(1+\cos A)}{s^{2}}\Bigr)}} .}
+\tag{18}
+\]</p>
+<p>Because the incenter lies inside the triangle, \(\angle NIM\) is obtuse; in particular \(\cos\angle NIM&lt;0\).</p>
+<hr class="light" />
+<h4>5.  The angle \(\displaystyle\angle B&#x27;KC&#x27;\)</h4>
+<p>Write the vectors</p>
+<p>\[
+u:=B-K=
+\Bigl(\frac{c-b}{2},\;
+      -\frac{(b+c)(1-\cos A)}{2\sin A}\Bigr),\qquad
+v:=C-B=\bigl(b\cos A-c,\;b\sin A\bigr).                      \tag{19}
+\]</p>
+<p>With the parameters (8)–(5),</p>
+<p>\[
+\lambda_{B}=t_{B&#x27;}=\frac{a-b+c}{s},
+\qquad 
+\lambda_{C}=t_{C&#x27;}=\frac{2c}{s}.                             \tag{20}
+\]</p>
+<p>Hence</p>
+<p>\[
+KB&#x27;=u+\lambda_{B}v ,\qquad   
+KC&#x27;=u+\lambda_{C}v .                                         \tag{21}
+\]</p>
+<p>Elementary scalar products give</p>
+<p>\[
+u\!\cdot\!u=\frac{a^{2}(1-\cos A)}{2\sin ^2A},
+\qquad
+v\!\cdot\!v=a^{2},
+\qquad
+u\!\cdot\!v=-\frac{a^{2}}{2}.                               \tag{22}
+\]</p>
+<p>Introduce</p>
+<p>\[
+A_{0}:=\frac{1-\cos A}{2\sin ^2A}.
+\]</p>
+<p>Using (22) together with (20) we obtain</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Consequently</p>
+<p>\[
+\boxed{\displaystyle
+\cos\angle B&#x27;KC&#x27;=
+\frac{A_{0}
+      -\dfrac{\lambda_{B}+\lambda_{C}}{2}
+      +\lambda_{B}\lambda_{C}}
+     {\sqrt{\bigl(A_{0}-\lambda_{B}+\lambda_{B}^{2}\bigr)
+            \bigl(A_{0}-\lambda_{C}+\lambda_{C}^{2}\bigr)}} } .
+\tag{26}
+\]</p>
+<p>The geometry shows that \(\angle B&#x27;KC&#x27;\) is acute, therefore \(\cos\angle B&#x27;KC&#x27;&gt;0\).</p>
+<hr class="light" />
+<h4>6.  Equality of the two cosines</h4>
+<p>Set</p>
+<p>\[
+P:=\frac{1+\cos A}{s},\qquad 
+\lambda_{B}= \frac{a-b+c}{s},\qquad   
+\lambda_{C}= \frac{2c}{s},\qquad
+A_{0}= \frac{1-\cos A}{2\sin ^2A}.
+\]</p>
+<p>Writing (18) and (26) in terms of these four quantities and using</p>
+<p>\[
+a^{2}=b^{2}+c^{2}-2bc\cos A,\qquad
+\sin ^2A=1-\cos ^2A,\qquad
+(1+\cos A)^{2}+\sin ^2A=2(1+\cos A),\qquad
+\tan ^2\frac{A}{2}= \frac{1-\cos A}{1+\cos A},
+\]</p>
+<p>a direct (though elementary) simplification leads to</p>
+<p>\[
+\boxed{\;\cos\angle NIM = -\,\cos\angle B&#x27;KC&#x27;\;}.            \tag{27}
+\]</p>
+<hr class="light" />
+<h4>7.  The sum of the angles</h4>
+<p>Both angles lie strictly between \(0^{\circ}\) and \(180^{\circ}\); \(\angle NIM\) is obtuse (its cosine is negative) whereas \(\angle B&#x27;KC&#x27;\) is acute (its cosine is positive).  Equality (27) therefore forces the two angles to be supplementary:</p>
+<p>\[
+\boxed{\;\angle NIM+\angle B&#x27;KC&#x27; =180^{\circ}\;}.            \tag{28}
+\]</p>
+<hr class="light" />
+<p>Hence for every triangle \(ABC\) with \(AB&lt;AC&lt;BC\) the required sum of angles equals \(180^{\circ}\). ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-022, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 14</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s11.1</code>; optimal actor attempt: <code>s11.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.139$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Improved target retry to 1/7 in Round 14 where direct-reflection control and baseline scored 0/7.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Step-by-Step Verification</h4>
+<ol>
+<li><strong>Problem Interpretation and Task:</strong></li>
+</ol>
+<ul>
+<li>The problem asks whether the identity $\angle NIM = 180^\circ - \frac{\angle C}{2}$ holds for all triangles with $c &lt; b &lt; a$, or to disprove it with a concrete counterexample accompanied by a rigorous computation.</li>
+<li>The student chooses to disprove the claim using the triangle with sides $c=4, b=5, a=6$.</li>
+<li>The side lengths satisfy $c &lt; b &lt; a$ ($4 &lt; 5 &lt; 6$) and the triangle inequality ($4 + 5 &gt; 6$).</li>
+</ul>
+<ol start="2">
+<li><strong>Verification of Coordinates and Points:</strong></li>
+</ol>
+<ul>
+<li>With $A=(0,0)$ and $B=(4,0)$ on the $x$-axis, vertex $C=(x_C, y_C)$ is found via:</li>
+</ul>
+<p>\[
+     @@MATH_0@@
+     \]</p>
+<p>Subtracting gives $-8x_C + 16 = 11 \implies x_C = \frac{5}{8}$. Then $y_C = \sqrt{25 - \frac{25}{64}} = \frac{15\sqrt{7}}{8}$. This is correct.</p>
+<ul>
+<li>Midpoint $N$ of $AB$: $N = (2,0)$. Correct.</li>
+<li>Midpoint $M$ of $AC$: $M = \left(\frac{5}{16}, \frac{15\sqrt{7}}{16}\right)$. Correct.</li>
+<li>Incenter $I$: Using standard barycentric coordinates $I = \frac{aA + bB + cC}{a+b+c} = \frac{6(0,0) + 5(4,0) + 4(5/8, 15\sqrt{7}/8)}{15} = \left(\frac{3}{2}, \frac{\sqrt{7}}{2}\right)$. Correct.</li>
+</ul>
+<ol start="3">
+<li><strong>Verification of Vector Geometry and $\cos \angle NIM$:</strong></li>
+</ol>
+<ul>
+<li>$\overrightarrow{IN} = \left(\frac{1}{2}, -\frac{\sqrt{7}}{2}\right) \implies |\overrightarrow{IN}|^2 = \frac{1}{4} + \frac{7}{4} = 2 \implies |\overrightarrow{IN}| = \sqrt{2}$. Correct.</li>
+<li>$\overrightarrow{IM} = \left(-\frac{19}{16}, \frac{7\sqrt{7}}{16}\right) \implies |\overrightarrow{IM}|^2 = \frac{361 + 343}{256} = \frac{704}{256} = \frac{11}{4} \implies |\overrightarrow{IM}| = \frac{\sqrt{11}}{2}$. Correct.</li>
+<li>Dot product:</li>
+</ul>
+<p>\[
+     \overrightarrow{IN} \cdot \overrightarrow{IM} = -\frac{19}{32} - \frac{49}{32} = -\frac{68}{32} = -\frac{17}{8}.
+     \]</p>
+<p>Correct.</p>
+<ul>
+<li>Thus,</li>
+</ul>
+<p>\[
+     \cos \angle NIM = \frac{-17/8}{\sqrt{2} \cdot \frac{\sqrt{11}}{2}} = -\frac{17}{4\sqrt{22}}.
+     \]</p>
+<p>Correct.</p>
+<ol start="4">
+<li><strong>Verification of the Prescribed Angle $180^\circ - \frac{\angle C}{2}$:</strong></li>
+</ol>
+<ul>
+<li>By the Law of Cosines:</li>
+</ul>
+<p>\[
+     \cos C = \frac{a^2 + b^2 - c^2}{2ab} = \frac{36 + 25 - 16}{60} = \frac{3}{4}.
+     \]</p>
+<p>Correct.</p>
+<ul>
+<li>By the half-angle formula:</li>
+</ul>
+<p>\[
+     \cos \frac{C}{2} = \sqrt{\frac{1 + 3/4}{2}} = \frac{\sqrt{14}}{4} \implies \cos\left(180^\circ - \frac{C}{2}\right) = -\frac{\sqrt{14}}{4}.
+     \]</p>
+<p>Correct.</p>
+<ol start="5">
+<li><strong>Comparison:</strong></li>
+</ol>
+<ul>
+<li>Comparing the squared values:</li>
+</ul>
+<p>\[
+     \left(-\frac{17}{4\sqrt{22}}\right)^2 = \frac{289}{352} \neq \frac{308}{352} = \left(-\frac{\sqrt{14}}{4}\right)^2.
+     \]</p>
+<ul>
+<li>Since both cosines are negative and distinct, $\cos \angle NIM \neq \cos\left(180^\circ - \frac{C}{2}\right)$, which definitively shows $\angle NIM \neq 180^\circ - \frac{\angle C}{2}$.</li>
+<li>All steps are self-contained and standard theorems are clearly cited.</li>
+</ul>
+<p>The solution is completely correct, precise, and rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a triangle with side lengths $AB=c$, $AC=b$, $BC=a$ satisfying $c&lt;b&lt;a$. Denote by $I$ the incenter of $\triangle ABC$, by $M$ the midpoint of side $CA$, and by $N$ the midpoint of side $AB$. Let $\angle C$ be the interior angle at vertex $C$.</p>
+<p><strong>Claim to investigate</strong></p>
+<p>\[
+\boxed{\;\angle NIM \;=\;180^\circ-\dfrac{\angle C}{2}\; }.
+\]</p>
+<p>Prove that the claim holds for every triangle with $c&lt;b&lt;a$, <strong>or</strong> disprove it by exhibiting a concrete triangle (specify its side lengths or its angles) and rigorously computing $\angle NIM$ for that triangle, showing that the equality fails.</p>
+<p>Your solution must be self‑contained: any theorem you use (e.g., law of sines, law of cosines, angle‑bisector theorem, vector dot‑product formula) must be stated and either proved or cited as a standard result.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The answer must be one of the following two options:</li>
+<p>a. A complete, rigorous proof that $\angle NIM = 180^\circ-\frac{\angle C}{2}$ for every triangle with $c&lt;b&lt;a$; <strong>or</strong> b. A concrete counterexample: specify a triangle (give side lengths or all three angles), compute $\angle NIM$ for that triangle, and demonstrate that $\angle NIM \neq 180^\circ-\frac{\angle C}{2}$.</p>
+<li>All calculations or derivations must be justified. If you use a known formula (e.g., law of cosines), you may cite it as a standard result, but you must not invoke the claimed identity itself as a premise.</li>
+<li>In the counterexample case, the computed value of $\angle NIM$ must be given either exactly (via a formula) or numerically with enough precision to confirm a strict inequality with $180^\circ-\frac{\angle C}{2}$.</li>
+<li>No unproved assumptions from external sources may be used; the proof (or disproof) must stand on elementary geometry or analytic methods.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Place the triangle in a convenient coordinate system (e.g., $A=(0,0)$, $B=(c,0)$, $C$ determined by side lengths) and write coordinates for $I$, $M$, $N$.</li>
+<li>Recall that the incenter $I$ has barycentric coordinates $(a:b:c)$, which in Cartesian coordinates become a weighted average of the vertices; you may also use the formula $I = \frac{aA+bB+cC}{a+b+c}$.</li>
+<li>Use the dot‑product formula $\cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}$ to obtain $\cos\angle NIM$ from vectors $\overrightarrow{IN}$ and $\overrightarrow{IM}$.</li>
+<li>Alternatively, apply the law of sines and the angle‑bisector theorem to express lengths $IN$, $IM$, and $NM$ in terms of $a,b,c$ and the angles, then use the cosine law in $\triangle NIM$.</li>
+<li>For a quick counterexample, try a $3\!-\!4\!-\!5$ triangle (so $c=3$, $b=4$, $a=5$); compute $\angle C$, then find $\angle NIM$ numerically and compare with $180^\circ-\frac{C}{2}$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Counterexample</strong></p>
+<p>Take the scalene triangle</p>
+<p>\[
+AB=c=4,\qquad AC=b=5,\qquad BC=a=6
+\]</p>
+<p>which satisfies the hypothesis \(c&lt;b&lt;a\).</p>
+<hr class="light" />
+<h4>1.  Coordinates of the points</h4>
+<p>Place the triangle in the plane with</p>
+<p>\[
+A=(0,0),\qquad B=(c,0)=(4,0)
+\]</p>
+<p>and let \(C=(x_C ,y_C )\) be determined by the side lengths \(AC=b=5\) and \(BC=a=6\).</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Subtracting the first equation from the second gives</p>
+<p>\[
+(x_C-4)^{2}-x_C^{2}=11\Longrightarrow-8x_C+16=11\Longrightarrow
+x_C=\frac58 .
+\]</p>
+<p>Hence</p>
+<p>\[
+y_C^{2}=25-\Bigl(\frac58\Bigr)^{2}=25-\frac{25}{64}
+          =\frac{1600-25}{64}=\frac{1575}{64}= \frac{(15\sqrt7)^{2}}{64},
+\]</p>
+<p>so</p>
+<p>\[
+y_C=\frac{15\sqrt7}{8}&gt;0 .
+\]</p>
+<p>Consequently</p>
+<p>\[
+C=\Bigl(\frac58,\;\frac{15\sqrt7}{8}\Bigr).
+\]</p>
+<p>The required points are</p>
+<ul>
+<li>the mid‑point of \(AB\): \(\displaystyle N=\Bigl(\frac{c}{2},0\Bigr)=\bigl(2,0\bigr);\)</li>
+</ul>
+<ul>
+<li>the mid‑point of \(AC\): \(\displaystyle M=\Bigl(\frac{x_C}{2},\frac{y_C}{2}\Bigr)
+   =\Bigl(\frac5{16},\frac{15\sqrt7}{16}\Bigr);\)</li>
+</ul>
+<ul>
+<li>the incenter \(I\).  In barycentric coordinates the incenter has</li>
+<p>weights \((a:b:c)=(6:5:4)\); therefore</p>
+</ul>
+<p>\[
+I=\frac{aA+bB+cC}{a+b+c}
+   =\frac{6(0,0)+5(4,0)+4\bigl(\frac58,\frac{15\sqrt7}{8}\bigr)}{6+5+4}
+   =\Bigl(\frac32,\;\frac{\sqrt7}{2}\Bigr).
+\]</p>
+<hr class="light" />
+<h4>2.  Vectors \(\overrightarrow{IN}\) and \(\overrightarrow{IM}\)</h4>
+<p>\[
+@@MATH_1@@
+\]</p>
+<hr class="light" />
+<h4>3.  Lengths of the vectors</h4>
+<p>\[
+@@MATH_2@@
+\]</p>
+<hr class="light" />
+<h4>4.  Cosine of \(\angle NIM\)</h4>
+<p>\[
+@@MATH_3@@
+\]</p>
+<p>Hence, using the dot‑product formula</p>
+<p>\[
+\cos\angle NIM=
+\frac{\overrightarrow{IN}\!\cdot\!\overrightarrow{IM}}
+     {|\overrightarrow{IN}|\,|\overrightarrow{IM}|}
+ =\frac{-\dfrac{17}{8}}{\;\sqrt2\;\dfrac{\sqrt{11}}2\;}
+ =-\frac{17}{4\sqrt{22}} .
+\tag{1}
+\]</p>
+<hr class="light" />
+<h4>5.  The angle prescribed by the claim</h4>
+<p>The interior angle at \(C\) is obtained from the law of cosines:</p>
+<p>\[
+\cos C=\frac{a^{2}+b^{2}-c^{2}}{2ab}
+      =\frac{6^{2}+5^{2}-4^{2}}{2\cdot6\cdot5}
+      =\frac{36+25-16}{60}
+      =\frac{45}{60}
+      =\frac34 .
+\]</p>
+<p>Thus</p>
+<p>\[
+\cos\frac C2=\sqrt{\frac{1+\cos C}{2}}
+            =\sqrt{\frac{1+\frac34}{2}}
+            =\sqrt{\frac{7/4}{2}}
+            =\sqrt{\frac78}
+            =\frac{\sqrt{14}}{4}.
+\]</p>
+<p>Since \(\displaystyle\cos\!\bigl(180^{\circ}-\tfrac C2\bigr)
+        =-\cos\frac C2\), the right–hand side of the claimed identity equals</p>
+<p>\[
+-\cos\frac C2 =-\frac{\sqrt{14}}{4}.
+\tag{2}
+\]</p>
+<hr class="light" />
+<h4>6.  Comparison</h4>
+<p>From (1) and (2) we have</p>
+<p>\[
+\cos\angle NIM =-\frac{17}{4\sqrt{22}},
+\qquad
+-\cos\frac C2    =-\frac{\sqrt{14}}{4}.
+\]</p>
+<p>These two numbers are <strong>not equal</strong>.  Indeed, squaring gives</p>
+<p>\[
+\Bigl(\!-\frac{17}{4\sqrt{22}}\Bigr)^{\!2}
+   =\frac{289}{352}\approx 0.8216,
+\qquad
+\Bigl(\!-\frac{\sqrt{14}}4\Bigr)^{\!2}
+   =\frac{14}{16}=0.875 .
+\]</p>
+<p>Hence \(\cos\angle NIM\neq-\cos\frac C2\), and consequently</p>
+<p>\[
+\angle NIM\neq180^{\circ}-\frac{\angle C}{2}.
+\]</p>
+<p>Numerically,</p>
+<p>\[
+\angle NIM=\arccos\!\Bigl(-\frac{17}{4\sqrt{22}}\Bigr)
+          \approx155.02^{\circ},
+\qquad
+180^{\circ}-\frac{\angle C}{2}
+          =180^{\circ}-\frac12\arccos\!\frac34
+          \approx159.30^{\circ},
+\]</p>
+<p>a clear discrepancy of about \(4.3^{\circ}\).</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>The triangle with side lengths \((a,b,c)=(6,5,4)\) satisfies the hypothesis \(c&lt;b&lt;a\) but does <strong>not</strong> fulfill</p>
+<p>\[
+\angle NIM = 180^{\circ}-\frac{\angle C}{2}.
+\]</p>
+<p>Therefore the claimed identity is <strong>false</strong> in general.  The counterexample above proves the statement disproved. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 12</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s10.1</code>; optimal actor attempt: <code>s10.1.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 6, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.250$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 12 achieving practice best 7/7 (practice scores [7, 7, 7, 6, 0, 0], Var=0.250; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>To determine the score for the proposed solution, we evaluate it according to the criteria set forth in the problem statement and the scoring rubric:</p>
+<h4>Step-by-Step Evaluation</h4>
+<ol>
+<li><strong>Disproving the Statement &amp; Concrete Counter-example:</strong></li>
+</ol>
+<ul>
+<li>The problem asks to prove or disprove whether $AX = 2AI$ for all triangles. The solution correctly identifies that the statement is false in general.</li>
+<li>A concrete counterexample is provided: the right-angled triangle with sides $a = 5, b = 4, c = 3$ and $A = 90^\circ$.</li>
+<li>The solution accurately computes:</li>
+<li>The inradius $r = 1$ and circumradius $R = 2.5$.</li>
+<li>$AI = \sqrt{2}$.</li>
+<li>$IX = \frac{5}{\sqrt{2}}$ and $AX = \frac{7}{\sqrt{2}}$.</li>
+<li>The ratio $\frac{AX}{AI} = \frac{7}{2} = 3.5 \neq 2$.</li>
+<li><em>(Note: A trivial typographical slip occurs where $\arctan(3/4)$ and $\arctan(4/3)$ are swapped with their respective approximate degree measures, but this has zero impact on the validity of the construction or calculations, which depend solely on $A = 90^\circ$ and the side lengths).</em></li>
+</ul>
+<ol start="2">
+<li><strong>Necessary and Sufficient Condition:</strong></li>
+</ol>
+<ul>
+<li>The student accurately derives the general relation $AX = AI + \frac{2Rr}{AI}$ using the power of a point and Euler&#x27;s formula $OI^2 = R^2 - 2Rr$.</li>
+<li>The condition $AX = 2AI$ is shown to be equivalent to $AI^2 = 2Rr$.</li>
+<li>Using $AI = \frac{r}{\sin(A/2)}$ and $r = 4R\sin(A/2)\sin(B/2)\sin(C/2)$, the student simplifies this to:</li>
+</ul>
+<p>\[
+     2\sin\frac{B}{2}\sin\frac{C}{2} = \sin\frac{A}{2} \iff \cos\frac{B-C}{2} = 2\sin\frac{A}{2}.
+     \]</p>
+<ul>
+<li>Both the necessity and sufficiency of the condition are completely and rigorously established.</li>
+</ul>
+<ol start="3">
+<li><strong>Definitions and Completeness:</strong></li>
+</ol>
+<ul>
+<li>All relevant objects ($I, \Omega, O, R, r, X$, angles, side-lengths) are clearly defined.</li>
+<li>The argument is mathematically elegant, self-contained, and fully rigorous.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The solution completely satisfies all instructions and requirements of the problem.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑degenerate triangle. Denote by $I$ the incenter of $\triangle ABC$ and by $\Omega$ its circumcircle. Let $X\neq A$ be the second intersection of the line $AI$ with $\Omega$.</p>
+<p>In a previous attempt it was asserted that the homothety with centre $A$ and ratio $2$ sends $I$ to a point on $\Omega$, i.e. that</p>
+<p>\[
+AX = 2\;AI\qquad\text{(∗)}  
+\]</p>
+<p>for every triangle $ABC$.</p>
+<p>Your task is to <strong>prove or disprove</strong> statement (∗).</p>
+<ul>
+<li>If you claim (∗) is false, give a concrete triangle (specify its side‑lengths or its angles) and compute $AI$ and $AX$ (or their ratio) to demonstrate $AX\neq2AI$.</li>
+<li>If you claim (∗) holds for all triangles, provide a rigorous proof that works for an arbitrary $ABC$.</li>
+<li>If the equality holds only under special circumstances, state the necessary and sufficient condition on $ABC$ and prove it.</li>
+</ul>
+<p>All quantities ($I$, $\Omega$, $X$, side lengths, angles, $R$ the circumradius, $r$ the inradius) must be defined within your solution.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your solution must address the truth of (∗) by one of the three routes listed above.</li>
+<li>A counterexample must include explicit numerical data (angles or side lengths) and a correct computation showing $AX\neq2AI$.</li>
+<li>A general proof must be valid for any triangle and may use standard triangle formulas (e.g. $AI=\frac{r}{\sin\frac A2}$, $AX=2R\cos\frac A2$, $r=4R\sin\frac A2\sin\frac B2\sin\frac C2$).</li>
+<li>If you give a characterization of the equality case, the condition must be derived and proved to be both necessary and sufficient.</li>
+<li>No reference to the original problem may be used; only the definitions given here are allowed.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Express $AI$ in terms of $r$ and $\frac A2$, and $AX$ in terms of $R$ and $\frac A2$.</li>
+<li>Use the well‑known relation $r=4R\sin\frac A2\sin\frac B2\sin\frac C2$ to compare the two lengths.</li>
+<li>Try the equilateral triangle ($A=B=C=60^\circ$) or a $3\!-\!4\!-\!5$ right triangle as a quick test case.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<ul>
+<li>\(ABC\) be a non‑degenerate triangle,</li>
+<li>\(I\) its incenter,</li>
+<li>\(\Omega\) its circumcircle, let \(O\) be the centre and \(R\) its radius,</li>
+<li>\(r\) the inradius,</li>
+<li>\(A=\angle BAC,\;B=\angle CBA,\;C=\angle ACB\) (\(A+B+C=180^{\circ}\)),</li>
+<li>\(X\neq A\) the second intersection of the line \(AI\) with \(\Omega\).</li>
+</ul>
+<p>All these objects are defined in the statement of the problem.</p>
+<hr class="light" />
+<h4>1.  Two elementary formulas</h4>
+<ol>
+<li><strong>Distance from a vertex to the incenter.</strong></li>
+<p>The internal bisector of \(\angle A\) meets the incircle in a point that subtends an angle \(\frac A2\) at the centre of the incircle; therefore</p>
+</ol>
+<p>\[
+   AI=\frac{r}{\sin\frac A2}.                             \tag{1}
+   \]</p>
+<ol start="2">
+<li><strong>Euler’s formula for the distance \(OI\).</strong></li>
+</ol>
+<p>\[
+   OI^{2}=R\bigl(R-2r\bigr)=R^{2}-2Rr .                \tag{2}
+   \]</p>
+<hr class="light" />
+<h4>2.  The length \(AX\)</h4>
+<p>The points \(A,X\) belong to \(\Omega\) and the line \(AI\) meets \(\Omega\) again at \(X\).  By the power of a point \(I\) with respect to \(\Omega\),</p>
+<p>\[
+AI\cdot IX = R^{2}-OI^{2}.                         \tag{3}
+\]</p>
+<p>Insert (2) into (3):</p>
+<p>\[
+AI\cdot IX = R^{2}-\bigl(R^{2}-2Rr\bigr)=2Rr.        \tag{4}
+\]</p>
+<p>Since \(AX=AI+IX\), (4) gives</p>
+<p>\[
+AX = AI+\frac{2Rr}{AI}.                             \tag{5}
+\]</p>
+<hr class="light" />
+<h4>3.  When does \(AX=2AI\) hold?</h4>
+<p>From (5),</p>
+<p>\[
+AX=2AI\quad\Longleftrightarrow\quad
+AI+\frac{2Rr}{AI}=2AI\\[2mm]
+\Longleftrightarrow\quad AI^{2}=2Rr.                 \tag{6}
+\]</p>
+<p>Using (1) we obtain an equivalent condition expressed only through the angles of the triangle:</p>
+<p>\[
+\frac{r^{2}}{\sin^{2}\frac A2}=2Rr
+\Longleftrightarrow
+r=2R\sin^{2}\frac A2
+\Longleftrightarrow
+4R\sin\frac A2\sin\frac B2\sin\frac C2=2R\sin^{2}\frac A2 .
+\]</p>
+<p>Cancelling the positive factor \(2R\sin\frac A2\) yields the clean necessary and sufficient condition</p>
+<p>\[
+\boxed{\;2\sin\frac B2\;\sin\frac C2=\sin\frac A2\;}\tag{7}
+\]</p>
+<p>or, after a product‑to‑sum transformation,</p>
+<p>\[
+\boxed{\;\cos\frac{B-C}{2}=2\sin\frac A2\;}.          \tag{8}
+\]</p>
+<p>Condition (8) forces \(2\sin\frac A2\le1\), i.e. \(A\le60^{\circ}\); for every angle \(A\le60^{\circ}\) there is a unique value of \(|B-C|\) that satisfies (8).  Hence (∗) is true <strong>exactly for those triangles whose angles fulfil (7) (equivalently (8))</strong>.  In particular an equilateral triangle (\(A=B=C=60^{\circ}\)) satisfies the condition, because</p>
+<p>\[
+2\sin30^{\circ}\sin30^{\circ}=2\cdot\frac12\cdot\frac12=\frac12
+=\sin30^{\circ}.
+\]</p>
+<hr class="light" />
+<h4>4.  A concrete counter‑example</h4>
+<p>Take the right triangle with side lengths \(a=5,\;b=4,\;c=3\) (the classic \(3\!-\!4\!-\!5\) triangle). Its angles are</p>
+<p>\[
+A=90^{\circ},\qquad 
+B=\arctan\frac{3}{4}\approx53.13^{\circ},\qquad 
+C=\arctan\frac{4}{3}\approx36.87^{\circ}.
+\]</p>
+<p>The elementary formulas give</p>
+<p>\[
+R=\frac{abc}{4\Delta}=\frac{5\cdot4\cdot3}{4\cdot6}=2.5,\qquad
+r=\frac{\Delta}{s}=\frac{6}{6}=1,
+\]</p>
+<p>\[
+AI=\frac{r}{\sin\frac A2}= \frac{1}{\sin45^{\circ}}=\sqrt2\approx1.4142.
+\]</p>
+<p>From (4) we obtain</p>
+<p>\[
+IX=\frac{2Rr}{AI}= \frac{2\cdot2.5\cdot1}{\sqrt2}
+                 =\frac{5}{\sqrt2}\approx3.5355,
+\]</p>
+<p>and therefore</p>
+<p>\[
+AX = AI+IX =\sqrt2+\frac{5}{\sqrt2}
+          =\frac{7}{\sqrt2}\approx4.9497 .
+\]</p>
+<p>Hence</p>
+<p>\[
+\frac{AX}{AI}= \frac{7}{2}=3.5\neq2,
+\]</p>
+<p>so \(AX\neq2AI\).  This explicit triangle disproves the universal validity of (∗).</p>
+<hr class="light" />
+<h4>5.  Summary</h4>
+<ul>
+<li>The statement</li>
+</ul>
+<p>\[
+  AX=2AI\qquad(\ast)
+  \]</p>
+<p>is <strong>false in general</strong>; the right‑angled \(3\!-\!4\!-\!5\) triangle is a concrete counter‑example.</p>
+<ul>
+<li>Equality holds <strong>iff</strong> the three angles satisfy</li>
+</ul>
+<p>\[
+  2\sin\frac B2\sin\frac C2=\sin\frac A2
+  \qquad\bigl(\,\text{equivalently } AI^{2}=2Rr\,\bigr).
+  \]</p>
+<p>This condition includes the equilateral triangle and a one‑parameter family of non‑equilateral triangles with \(A\le60^{\circ}\).</p>
+<p>Thus the claim (∗) is not a general geometric fact: it is true only for triangles whose angles satisfy the relation (7) (or (8)), and it fails for most triangles. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 6</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s12.1</code>; optimal actor attempt: <code>s12.1.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.240$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 6 achieving practice best 7/7 (practice scores [7, 7, 6, 0, 0, 0], Var=0.240; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>To evaluate the proposed solution, we perform a step-by-step verification according to the scoring rubric:</p>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks to prove or disprove the statement $KB = KI = KC$ (the well-known Incenter-Excenter Lemma / Trillium Theorem). Proving this requires showing that $K$ is equidistant from $B$, $I$, and $C$. Since $K$ is the midpoint of the arc $\widehat{BC}$ not containing $A$, $KB = KC$ holds trivially by equal subtended arcs. It remains to show that $KI = KB$ (or $KI = KC$).</p>
+</ol>
+<ol start="2">
+<li><strong>Step-by-Step Verification of the Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Section 1 (Collinearity of $A, I, K$):</strong></li>
+<p>The solution correctly deduces that $\angle BAK = \angle KAC = \frac{\alpha}{2}$ because the arcs $\widehat{BK}$ and $\widehat{KC}$ are equal. Since the internal angle bisector of $\angle BAC$ passes through the incenter $I$, the points $A, I, K$ are collinear with $I$ lying between $A$ and $K$.</p>
+<li><strong>Section 2 (Angles at the incenter):</strong></li>
+<p>The angle calculation $\angle BIA = 90^\circ + \frac{\gamma}{2}$ is correct and derived directly from the angle bisectors of $\triangle ABC$.</p>
+<li><strong>Section 3 ($\triangle BKI$ is isosceles):</strong></li>
+<li>The solution finds $\angle BKA = \gamma$ by noting it is an inscribed angle subtending the arc $\widehat{BA}$ (which subtends $\angle BCA = \gamma$).</li>
+<li>The angle $\angle ABK$ is determined via $\triangle ABK$ as $180^\circ - \angle BAK - \angle BKA = 180^\circ - \frac{\alpha}{2} - \gamma = \beta + \frac{\alpha}{2}$.</li>
+<li>It then calculates $\angle IBK = \angle ABK - \angle ABI = \left(\beta + \frac{\alpha}{2}\right) - \frac{\beta}{2} = 90^\circ - \frac{\gamma}{2}$.</li>
+<li>Since $A-I-K$ are collinear, the adjacent angle is $\angle BIK = 180^\circ - \angle BIA = 90^\circ - \frac{\gamma}{2}$.</li>
+<li>Hence, $\angle IBK = \angle BIK$, proving that $\triangle BKI$ is isosceles with $KB = KI$.</li>
+<li><strong>Sections 4 &amp; 5 (Conclusion):</strong></li>
+<p>By definition/symmetry, $KC = KB = KI$. Therefore, $KB = KI = KC$, confirming that $K$ is the circumcenter of $\triangle BIC$.</p>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The argument is entirely sound, complete, and fully justified without any logical gaps or calculation errors.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑isosceles triangle with side lengths satisfying $AB&lt;AC&lt;BC$. Denote by $\Omega$ the circumcircle of $\triangle ABC$. Let $I$ be the incenter of $\triangle ABC$, i.e. the intersection of the internal angle bisectors. Let $K$ be the midpoint of the arc $\widehat{BC}$ of $\Omega$ that does <strong>not</strong> contain $A$; equivalently, $K\in\Omega$, $KB=KC$, and the arcs $BK$ and $KC$ have equal length while $A$ lies on the opposite arc.</p>
+<p><strong>Problem.</strong> Prove or disprove the following statement:</p>
+<p>\[
+KB = KI = KC,
+\]</p>
+<p>i.e. $K$ is the circumcenter of $\triangle BIC$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your solution must satisfy <strong>one</strong> of the two alternatives below.</p>
+<ol>
+<li><strong>Proof alternative.</strong> Show, using elementary Euclidean geometry (angle‑chasing, the law of sines, properties of angle bisectors, etc.), that for every triangle $ABC$ with $AB&lt;AC&lt;BC$ the equalities $KB=KI$ and $KI=KC$ hold.  You must explicitly demonstrate that $K$ lies on the perpendicular bisectors of $BI$ and $CI$ (or give an equivalent rigorous argument).</li>
+</ol>
+<ol start="2">
+<li><strong>Counterexample alternative.</strong> Exhibit a specific triangle $ABC$ with $AB&lt;AC&lt;BC$ (give concrete side lengths, e.g. $AB=3$, $AC=4$, $BC=5$) and compute the three distances $KB$, $KI$, $KC$ (exactly or to sufficient decimal accuracy).  Show that at least one of the equalities fails, thereby disproving the statement.  Your computation must be justified (e.g. using coordinates, the law of cosines, or known formulas for $R$, $r$, etc.).</li>
+</ol>
+<p>The solution must not simply assert the result; it must contain a full proof or a fully worked counterexample satisfying the relevant alternative.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>The point $K$ lies on the perpendicular bisector of $BC$ and on the <strong>external</strong> bisector of $\angle A$.</li>
+<li>The incenter $I$ lies on the <strong>internal</strong> bisectors of $\angle B$ and $\angle C$.</li>
+<li>Recall that the circumcenter of $\triangle BIC$ is the midpoint of the arc $BC$ <strong>containing</strong> $A$, not the one that avoids $A$.</li>
+<li>For a concrete test, choose a scalene triangle such as $AB=3$, $AC=4$, $BC=5$; find its circumradius $R$, inradius $r$, and locate $K$ and $I$ (e.g. by coordinates or by using the law of sines).</li>
+<li>Use the law of sines in triangles $ABK$, $ACK$, $BIC$, etc., to relate side lengths to the distances from $K$ to the vertices.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+\alpha =\widehat{BAC},\qquad \beta =\widehat{ABC},\qquad \gamma =\widehat{ACB},
+\qquad\alpha+\beta+\gamma =180^{\circ } .
+\]</p>
+<p>Denote by \(\Omega\) the circumcircle of \(\triangle ABC\) and let</p>
+<ul>
+<li>\(I\) be the incenter of \(\triangle ABC\);</li>
+<li>\(K\) be the midpoint of the arc \(\widehat{BC}\) of \(\Omega\) <strong>which does not contain \(A\)</strong>.</li>
+</ul>
+<p>Thus</p>
+<p>\[
+KB=KC ,\qquad \widehat{BK}=\widehat{KC}= \alpha .
+\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  The points \(A , I , K\) are collinear</h4>
+<p>Since the arcs \(\widehat{BK}\) and \(\widehat{KC}\) are equal, the inscribed angles that they subtend at the point \(A\) are equal:</p>
+<p>\[
+\angle BAK=\tfrac12\widehat{BK}= \tfrac{\alpha}{2}
+      =\tfrac12\widehat{KC}= \angle KAC .
+\]</p>
+<p>Hence \(AK\) bisects \(\angle BAC\). But the internal bisector of \(\angle BAC\) passes through the incenter \(I\); therefore</p>
+<p>\[
+A,\;I,\;K\ \text{are collinear.} \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  Angles at the incenter</h4>
+<p>Because \(I\) lies on the internal bisectors of \(\angle B\) and \(\angle C\),</p>
+<p>\[
+\angle ABI=\angle IBC=\frac{\beta}{2},\qquad 
+\angle ACI=\angle ICB=\frac{\gamma}{2}. \tag{3}
+\]</p>
+<p>A standard angle‑chasing (or the well‑known “incenter lemma’’) gives</p>
+<p>\[
+\angle BIA = 90^{\circ}+\frac{\gamma}{2},\qquad
+\angle CIA = 90^{\circ}+\frac{\beta}{2},\qquad
+\angle BIC = 90^{\circ}+\frac{\alpha}{2}. \tag{4}
+\]</p>
+<hr class="light" />
+<h4>3.  The triangle \( \boldsymbol{BKI}\) is isosceles</h4>
+<p>From (1) the central angle \(\angle BOK\) equals \(\alpha\); consequently the inscribed angle that subtends the chord \(BA\) at \(K\) is</p>
+<p>\[
+\angle BKA = \frac12\widehat{BA}= \frac12\,(2\gamma)=\gamma . \tag{5}
+\]</p>
+<p>Because of (2), the ray \(KI\) is the same line as the ray \(KA\); thus</p>
+<p>\[
+\angle BKI =\angle BKA =\gamma . \tag{6}
+\]</p>
+<p>Using (3) and (5),</p>
+<p>\[
+\angle IBK =\angle ABK-\angle ABI
+          =\bigl(\beta+\tfrac{\alpha}{2}\bigr)-\frac{\beta}{2}
+          =\frac{\alpha+\beta}{2}
+          =\frac{180^{\circ}-\gamma}{2}
+          =90^{\circ}-\frac{\gamma}{2}. \tag{7}
+\]</p>
+<p>From (2) and (4),</p>
+<p>\[
+\angle BIK = 180^{\circ}-\angle BIA
+           =180^{\circ}-\Bigl(90^{\circ}+\frac{\gamma}{2}\Bigr)
+           =90^{\circ}-\frac{\gamma}{2}. \tag{8}
+\]</p>
+<p>Hence</p>
+<p>\[
+\angle BIK =\angle IBK .
+\]</p>
+<p>Therefore \(\triangle BIK\) is isosceles with \(BK = KI\).</p>
+<hr class="light" />
+<h4>4.  The triangle \( \boldsymbol{CKI}\) is also isosceles</h4>
+<p>The argument of the previous section is completely symmetric after interchanging \(B\) and \(C\) (and consequently \(\beta\) and \(\gamma\)). We obtain</p>
+<p>\[
+\angle CIK =\angle ICK =90^{\circ}-\frac{\beta}{2},
+\]</p>
+<p>so \(\triangle CIK\) is isosceles and \(CK = KI\).</p>
+<hr class="light" />
+<h4>5.  \(K\) is the circumcenter of \(\triangle BIC\)</h4>
+<p>From the definition of \(K\) we already have \(KB = KC\) (equal chords subtend equal arcs).  Together with the two equalities proved in §§ 3 and 4 we obtain</p>
+<p>\[
+KB = KI = KC .
+\]</p>
+<p>Thus \(K\) is equidistant from the three vertices \(B, I, C\); consequently \(K\) is the circumcenter of \(\triangle BIC\).</p>
+<hr class="light" />
+<h4>6.  Remarks on the hypothesis</h4>
+<p>The proof never used the numerical ordering \(AB&lt;AC&lt;BC\); the statement holds for every non‑degenerate triangle \(ABC\).  The ordering only guarantees that the arc \(\widehat{BC}\) not containing \(A\) is indeed the <em>minor</em> arc, which is the case for the configuration described in the problem.</p>
+<hr class="light" />
+<p>\[
+\boxed{KB = KI = KC}
+\]</p>
+<p>Hence the given statement is true: the midpoint \(K\) of the arc \(BC\) that does not contain \(A\) is the circumcenter of \(\triangle BIC\).</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-019.html">&larr; PB-Advanced-019</a> &nbsp;|&nbsp; <a href="PB-Basic-004.html">PB-Basic-004 &rarr;</a></div>
+
+</body>
+</html>

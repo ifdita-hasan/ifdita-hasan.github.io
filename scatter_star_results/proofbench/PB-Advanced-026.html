@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-026 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-020.html">&larr; PB-Advanced-020</a> &nbsp;|&nbsp; <a href="PB-Basic-006.html">PB-Basic-006 &rarr;</a></div>
+<h1>PB-Advanced-026 <span class="note">(IMO-medium, Algebra)</span></h1>
+<p class="note">Source: USAMO 2025 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (1)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-026</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Algebra</td></tr>
+    <tr><th>Source</th><td>USAMO 2025</td></tr>
+    <tr><th>Confirmed in</th><td>Round 3 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-026/x0.4</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An analysis of the proposed solution reveals the following:</p>
+<ol>
+<li><strong>Reduction and Setup:</strong></li>
+<p>The solution correctly assumes for contradiction that all roots of $P(x)$ are real and distinct. Since $P(0) \neq 0$, all roots are non-zero. For any $k$-element subset $S$ of roots, the monic polynomial $Q_S(x) = \prod_{s \in S}(x - s)$ divides $P(x)$. Since the leading coefficient is $1$ and the constant term is non-zero, the problem hypothesis implies that at least one of the intermediate elementary symmetric polynomials $e_j(S)$ ($1 \le j \le k-1$) must vanish.</p>
+</ol>
+<ol start="2">
+<li><strong>Pigeonhole Principle and Consecutive Zero Coefficients:</strong></li>
+<p>By considering a set $R$ of $k+1$ roots, the submission considers the $k+1$ subsets of size $k$ obtained by removing one element. By the Pigeonhole Principle, two such subsets $S_p$ and $S_q$ share the position $t$ of a vanishing elementary symmetric sum. Using the recurrence $e_j(U \cup \{u\}) = e_j(U) + u e_{j-1}(U)$, the student rigorously deduces that for the $(k-1)$-element set $T = S_p \cap S_q$, two consecutive elementary symmetric polynomials vanish: $e_{t-1}(T) = e_t(T) = 0$.</p>
+</ol>
+<ol start="3">
+<li><strong>Ruling out Consecutive Zero Coefficients:</strong></li>
+<p>In Claim A, the student considers the polynomial $F_U(t) = \prod_{u \in U}(t + u)$, which has all real, simple roots. By Rolle&#x27;s Theorem, every derivative of $F_U$ must also have only simple real roots. Two consecutive zero coefficients imply that a suitable derivative $G(t)$ satisfies $G(0) = G&#x27;(0) = 0$, meaning $0$ is a multiple root of $G(t)$, yielding an immediate contradiction.</p>
+</ol>
+<ol start="4">
+<li><strong>Edge Cases:</strong></li>
+<p>The edge cases $k = 2$ and $k = 1$ are addressed correctly and completely.</p>
+</ol>
+<p>The argument is complete, precise, and fully rigorous at the level of IMO standards.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Let $n$ and $k$ be positive integers with $k&lt;n$. Let $P(x)$ be a polynomial of degree $n$ with real coefficients, nonzero constant term, and no repeated roots. Suppose that for any real numbers $a_{0},a_{1},\dots,a_{k}$ such that the polynomial $a_{k}x^{k}+\dots+a_{1}x+a_{0}$ divides $P(x)$, the product $a_{0}a_{1}\dots a_{k}$ is zero. Prove that $P(x)$ has a non-real root.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+P(x)=c\prod_{i=1}^{n}(x-r_i ),\qquad c\neq 0 ,
+\]
+
+where \(r_1,\dots ,r_n\) are the (distinct) roots of \(P\).
+The hypothesis that the constant term of \(P\) is non‑zero means
+\(r_i\neq0\) for all \(i\).
+
+--------------------------------------------------------------------
+### 1.  Consequence of the hypothesis
+
+For a finite set \(S\subset\mathbb R\) denote by  
+
+\[
+e_j(S)=\sum_{\substack{I\subseteq S\\ |I|=j}}\ \prod_{x\in I}x ,\qquad
+j=0,1,\dots ,|S|
+\]
+
+(the elementary symmetric sums; \(e_0(S)=1\)).
+If \(S=\{s_1,\dots ,s_k\}\) we have
+
+\[
+\prod_{s\in S}(x-s)=x^{k}+a_{k-1}x^{k-1}+\cdots +a_{0},
+\qquad 
+a_{k-j}=(-1)^{j}e_j(S)\;(1\le j\le k).
+\tag{1}
+\]
+
+Assume, for a contradiction, that **all** roots of \(P\) are real.
+Pick a subset \(S\) of exactly \(k\) of the numbers \(r_1,\dots ,r_n\).
+Then the monic polynomial  
+
+\[
+Q_S(x)=\prod_{s\in S}(x-s)
+\]
+
+has real coefficients, non‑zero constant term (because the product of the
+elements of \(S\) is non‑zero) and clearly divides \(P\).
+Since \(\deg Q_S=k\) and its leading coefficient equals \(1\neq0\), the
+premise of the problem forces
+
+\[
+a_0a_1\cdots a_k=0\Longrightarrow a_j=0\text{ for some }j&lt;k .
+\]
+
+By (1) this is equivalent to
+
+\[
+e_{k-j}(S)=0\quad\text{for some }1\le k-j\le k-1 .
+\tag{2}
+\]
+
+Thus **every** \(k\)-element subset of the root set contains a
+vanishing elementary symmetric sum \(e_j\) with \(1\le j\le k-1\).
+
+--------------------------------------------------------------------
+### 2.  A combinatorial lemma
+
+\medskip
+**Lemma 1.**  
+Let \(R=\{x_1,\dots ,x_{k+1}\}\) be \(k+1\) distinct non‑zero real numbers.
+There exists a \(k\)-element subset \(S\subset R\) such that  
+
+\[
+e_j(S)\neq0\qquad\text{for all }j=1,\dots ,k-1 .
+\tag{3}
+\]
+
+\medskip
+*Proof of Lemma 1.*  
+Assume that (3) is false.  For each \(i\in\{1,\dots ,k+1\}\) put  
+
+\[
+S_i=R\setminus\{x_i\}\qquad(|S_i|=k)
+\]
+
+and let  
+
+\[
+m(i)=\min\{j\mid 1\le j\le k-1,\;e_j(S_i)=0\}.
+\]
+
+Thus \(1\le m(i)\le k-1\) for every \(i\).
+Because we have \(k+1\) numbers \(m(i)\) but only \(k-1\) possible values,
+by the pigeon‑hole principle there are distinct indices
+\(p,q\) with  
+
+\[
+m(p)=m(q)=t                                   \tag{4}
+\]
+
+for some \(t\in\{1,\dots ,k-1\}\).
+
+Let  
+
+\[
+T=R\setminus\{x_p,x_q\}=S_p\cap S_q ,\qquad |T|=k-1 .
+\tag{5}
+\]
+
+For any set \(U\) and any element \(u\notin U\) the elementary
+symmetric sums satisfy
+
+\[
+e_j(U\cup\{u\})=e_j(U)+u\,e_{j-1}(U) \qquad(j\ge1),
+\tag{6}
+\]
+
+(the first term comes from subsets not containing \(u\), the second from
+those that do).  Applying (6) with \(U=T\), \(u=x_q\) and \(u=x_p\) we obtain
+
+\[
+e_j(S_p)=e_j(T)+x_q\,e_{j-1}(T),\qquad
+e_j(S_q)=e_j(T)+x_p\,e_{j-1}(T).     \tag{7}
+\]
+
+Because of (4), \(t\) is the smallest index for which a symmetric sum of
+\(S_p\) (and of \(S_q\)) vanishes; therefore
+
+\[
+e_t(S_p)=0,\qquad e_j(S_p)\neq0\;(1\le j&lt;t)                \tag{8}
+\]
+
+(and the same holds for \(S_q\)).
+Insert \(j=t\) in (7) and use (8):
+
+\[
+e_t(T)+x_q\,e_{t-1}(T)=0, \qquad
+e_t(T)+x_p\,e_{t-1}(T)=0 .
+\]
+
+Subtracting the two equalities gives \((x_p-x_q)\,e_{t-1}(T)=0\);
+since the numbers are distinct, \(e_{t-1}(T)=0\).
+Substituting back yields \(e_t(T)=0\).
+Thus
+
+\[
+e_{t-1}(T)=e_t(T)=0.                                   \tag{9}
+\]
+
+If \(|T|\ge2\) (i.e. \(k\ge3\)) we have \(|T|=k-1\ge2\) and
+\(1\le t-1\le |T|-2\) (indeed \(t\le k-2\); otherwise
+\(e_t(T)=e_{k-1}(T)=\prod_{y\in T}y\neq0\), contradicting (9)).  
+Consequently (9) gives two consecutive elementary symmetric sums of the
+set \(T\) that are zero.  This is impossible by the following fact.
+
+\medskip
+**Claim A.**  Let \(U\) be a set of \(m\ge2\) distinct non‑zero real
+numbers.  For any \(j\) with \(1\le j\le m-2\) one cannot have  
+
+\[
+e_j(U)=e_{j+1}(U)=0 .
+\]
+
+*Proof of Claim A.*  
+Consider  
+
+\[
+F_U(t)=\prod_{u\in U}(t+u)=\sum_{r=0}^{m}c_r t^{r},
+\]
+
+where \(c_r=e_{m-r}(U)\).  The numbers \(-u\) are distinct real zeros of
+\(F_U\); hence all zeros of \(F_U\) are simple.  By the interlacing
+property, each derivative \(F_U^{(s)}\) also has only simple real zeros.
+Now \(c_r=F_U^{(r)}(0)/r!\); therefore the equalities
+\(e_j(U)=e_{j+1}(U)=0\) are equivalent to  
+
+\[
+F_U^{(m-j)}(0)=0,\qquad F_U^{(m-j-1)}(0)=0.
+\]
+
+Let \(G(t)=F_U^{(m-j-1)}(t)\).  Then \(G(0)=0\) and \(G&#x27;(0)=0\); i.e.
+\(0\) would be a multiple zero of \(G\), contradicting the fact that
+every derivative of a real‑rooted polynomial with simple zeros has only
+simple zeros. ∎
+
+Returning to Lemma 1, if \(|T|=1\) (the case \(k=2\)), then
+\(T=\{y\}\) and (9) reads \(e_{t-1}(T)=e_0(T)=1=0\), again impossible.
+Thus our assumption that every \(k\)-subset of \(R\) contains a zero
+elementary symmetric sum is false, and Lemma 1 is proved. ∎
+
+--------------------------------------------------------------------
+### 3.  Completion of the argument
+
+Because \(n&gt;k\), the set \(\{r_1,\dots ,r_n\}\) contains at least
+\(k+1\) distinct non‑zero real numbers.  Choose any \(k+1\) of them and
+call this set \(R\).
+Applying Lemma 1 to \(R\) yields a \(k\)-element subset
+\(S\subset R\) for which
+
+\[
+e_j(S)\neq0\qquad(j=1,\dots ,k-1).
+\]
+
+For this \(S\) the monic polynomial  
+
+\[
+Q_S(x)=\prod_{s\in S}(x-s)=x^{k}+a_{k-1}x^{k-1}+\cdots +a_{0}
+\]
+
+has coefficients given by (1); consequently every coefficient
+\(a_j\;(0\le j\le k)\) is non‑zero (the constant term
+\(a_0=(-1)^k\prod_{s\in S}s\neq0\)).
+Thus \(a_0a_1\cdots a_k\neq0\).
+
+But \(Q_S\) divides \(P\) (its zeros are a subset of the zeros of \(P\)),
+contradicting the hypothesis that any real divisor of degree at most
+\(k\) must have the product of its coefficients equal to \(0\).
+
+Hence our supposition that all roots of \(P\) are real is impossible.
+Therefore \(P(x)\) possesses at least one non‑real root.
+
+--------------------------------------------------------------------
+### 4.  The case \(k=1\)
+
+If \(k=1\) the condition says that for any linear divisor
+\(a_1x+a_0\) of \(P\) we must have \(a_0a_1=0\).
+A linear divisor of a real‑coefficient polynomial is of the form
+\(x-r\) with \(r\) a real root.  Its constant term equals \(-r\neq0\)
+(because the constant term of \(P\) is non‑zero), and its leading
+coefficient is \(1\).  Hence the product of its coefficients is
+\((-r)\neq0\), contradicting the hypothesis.  Therefore \(P\) cannot
+have all its roots real also when \(k=1\).
+
+--------------------------------------------------------------------
+Thus for every pair of positive integers \(n&gt;k\) a degree‑\(n\) real
+polynomial \(P\) satisfying the given divisibility condition must have a
+non‑real root. ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+P(x)=c\prod_{i=1}^{n}(x-r_i ),\qquad c\neq 0 ,
+\]</p>
+<p>where \(r_1,\dots ,r_n\) are the (distinct) roots of \(P\). The hypothesis that the constant term of \(P\) is non‑zero means \(r_i\neq0\) for all \(i\).</p>
+<hr class="light" />
+<h4>1.  Consequence of the hypothesis</h4>
+<p>For a finite set \(S\subset\mathbb R\) denote by</p>
+<p>\[
+e_j(S)=\sum_{\substack{I\subseteq S\\ |I|=j}}\ \prod_{x\in I}x ,\qquad
+j=0,1,\dots ,|S|
+\]</p>
+<p>(the elementary symmetric sums; \(e_0(S)=1\)). If \(S=\{s_1,\dots ,s_k\}\) we have</p>
+<p>\[
+\prod_{s\in S}(x-s)=x^{k}+a_{k-1}x^{k-1}+\cdots +a_{0},
+\qquad 
+a_{k-j}=(-1)^{j}e_j(S)\;(1\le j\le k).
+\tag{1}
+\]</p>
+<p>Assume, for a contradiction, that <strong>all</strong> roots of \(P\) are real. Pick a subset \(S\) of exactly \(k\) of the numbers \(r_1,\dots ,r_n\). Then the monic polynomial</p>
+<p>\[
+Q_S(x)=\prod_{s\in S}(x-s)
+\]</p>
+<p>has real coefficients, non‑zero constant term (because the product of the elements of \(S\) is non‑zero) and clearly divides \(P\). Since \(\deg Q_S=k\) and its leading coefficient equals \(1\neq0\), the premise of the problem forces</p>
+<p>\[
+a_0a_1\cdots a_k=0\Longrightarrow a_j=0\text{ for some }j&lt;k .
+\]</p>
+<p>By (1) this is equivalent to</p>
+<p>\[
+e_{k-j}(S)=0\quad\text{for some }1\le k-j\le k-1 .
+\tag{2}
+\]</p>
+<p>Thus <strong>every</strong> \(k\)-element subset of the root set contains a vanishing elementary symmetric sum \(e_j\) with \(1\le j\le k-1\).</p>
+<hr class="light" />
+<h4>2.  A combinatorial lemma</h4>
+<p>\medskip <strong>Lemma 1.</strong> Let \(R=\{x_1,\dots ,x_{k+1}\}\) be \(k+1\) distinct non‑zero real numbers. There exists a \(k\)-element subset \(S\subset R\) such that</p>
+<p>\[
+e_j(S)\neq0\qquad\text{for all }j=1,\dots ,k-1 .
+\tag{3}
+\]</p>
+<p>\medskip <em>Proof of Lemma 1.</em> Assume that (3) is false.  For each \(i\in\{1,\dots ,k+1\}\) put</p>
+<p>\[
+S_i=R\setminus\{x_i\}\qquad(|S_i|=k)
+\]</p>
+<p>and let</p>
+<p>\[
+m(i)=\min\{j\mid 1\le j\le k-1,\;e_j(S_i)=0\}.
+\]</p>
+<p>Thus \(1\le m(i)\le k-1\) for every \(i\). Because we have \(k+1\) numbers \(m(i)\) but only \(k-1\) possible values, by the pigeon‑hole principle there are distinct indices \(p,q\) with</p>
+<p>\[
+m(p)=m(q)=t                                   \tag{4}
+\]</p>
+<p>for some \(t\in\{1,\dots ,k-1\}\).</p>
+<p>Let</p>
+<p>\[
+T=R\setminus\{x_p,x_q\}=S_p\cap S_q ,\qquad |T|=k-1 .
+\tag{5}
+\]</p>
+<p>For any set \(U\) and any element \(u\notin U\) the elementary symmetric sums satisfy</p>
+<p>\[
+e_j(U\cup\{u\})=e_j(U)+u\,e_{j-1}(U) \qquad(j\ge1),
+\tag{6}
+\]</p>
+<p>(the first term comes from subsets not containing \(u\), the second from those that do).  Applying (6) with \(U=T\), \(u=x_q\) and \(u=x_p\) we obtain</p>
+<p>\[
+e_j(S_p)=e_j(T)+x_q\,e_{j-1}(T),\qquad
+e_j(S_q)=e_j(T)+x_p\,e_{j-1}(T).     \tag{7}
+\]</p>
+<p>Because of (4), \(t\) is the smallest index for which a symmetric sum of \(S_p\) (and of \(S_q\)) vanishes; therefore</p>
+<p>\[
+e_t(S_p)=0,\qquad e_j(S_p)\neq0\;(1\le j&lt;t)                \tag{8}
+\]</p>
+<p>(and the same holds for \(S_q\)). Insert \(j=t\) in (7) and use (8):</p>
+<p>\[
+e_t(T)+x_q\,e_{t-1}(T)=0, \qquad
+e_t(T)+x_p\,e_{t-1}(T)=0 .
+\]</p>
+<p>Subtracting the two equalities gives \((x_p-x_q)\,e_{t-1}(T)=0\); since the numbers are distinct, \(e_{t-1}(T)=0\). Substituting back yields \(e_t(T)=0\). Thus</p>
+<p>\[
+e_{t-1}(T)=e_t(T)=0.                                   \tag{9}
+\]</p>
+<p>If \(|T|\ge2\) (i.e. \(k\ge3\)) we have \(|T|=k-1\ge2\) and \(1\le t-1\le |T|-2\) (indeed \(t\le k-2\); otherwise \(e_t(T)=e_{k-1}(T)=\prod_{y\in T}y\neq0\), contradicting (9)). Consequently (9) gives two consecutive elementary symmetric sums of the set \(T\) that are zero.  This is impossible by the following fact.</p>
+<p>\medskip <strong>Claim A.</strong>  Let \(U\) be a set of \(m\ge2\) distinct non‑zero real numbers.  For any \(j\) with \(1\le j\le m-2\) one cannot have</p>
+<p>\[
+e_j(U)=e_{j+1}(U)=0 .
+\]</p>
+<p><em>Proof of Claim A.</em> Consider</p>
+<p>\[
+F_U(t)=\prod_{u\in U}(t+u)=\sum_{r=0}^{m}c_r t^{r},
+\]</p>
+<p>where \(c_r=e_{m-r}(U)\).  The numbers \(-u\) are distinct real zeros of \(F_U\); hence all zeros of \(F_U\) are simple.  By the interlacing property, each derivative \(F_U^{(s)}\) also has only simple real zeros. Now \(c_r=F_U^{(r)}(0)/r!\); therefore the equalities \(e_j(U)=e_{j+1}(U)=0\) are equivalent to</p>
+<p>\[
+F_U^{(m-j)}(0)=0,\qquad F_U^{(m-j-1)}(0)=0.
+\]</p>
+<p>Let \(G(t)=F_U^{(m-j-1)}(t)\).  Then \(G(0)=0\) and \(G&#x27;(0)=0\); i.e. \(0\) would be a multiple zero of \(G\), contradicting the fact that every derivative of a real‑rooted polynomial with simple zeros has only simple zeros. ∎</p>
+<p>Returning to Lemma 1, if \(|T|=1\) (the case \(k=2\)), then \(T=\{y\}\) and (9) reads \(e_{t-1}(T)=e_0(T)=1=0\), again impossible. Thus our assumption that every \(k\)-subset of \(R\) contains a zero elementary symmetric sum is false, and Lemma 1 is proved. ∎</p>
+<hr class="light" />
+<h4>3.  Completion of the argument</h4>
+<p>Because \(n&gt;k\), the set \(\{r_1,\dots ,r_n\}\) contains at least \(k+1\) distinct non‑zero real numbers.  Choose any \(k+1\) of them and call this set \(R\). Applying Lemma 1 to \(R\) yields a \(k\)-element subset \(S\subset R\) for which</p>
+<p>\[
+e_j(S)\neq0\qquad(j=1,\dots ,k-1).
+\]</p>
+<p>For this \(S\) the monic polynomial</p>
+<p>\[
+Q_S(x)=\prod_{s\in S}(x-s)=x^{k}+a_{k-1}x^{k-1}+\cdots +a_{0}
+\]</p>
+<p>has coefficients given by (1); consequently every coefficient \(a_j\;(0\le j\le k)\) is non‑zero (the constant term \(a_0=(-1)^k\prod_{s\in S}s\neq0\)). Thus \(a_0a_1\cdots a_k\neq0\).</p>
+<p>But \(Q_S\) divides \(P\) (its zeros are a subset of the zeros of \(P\)), contradicting the hypothesis that any real divisor of degree at most \(k\) must have the product of its coefficients equal to \(0\).</p>
+<p>Hence our supposition that all roots of \(P\) are real is impossible. Therefore \(P(x)\) possesses at least one non‑real root.</p>
+<hr class="light" />
+<h4>4.  The case \(k=1\)</h4>
+<p>If \(k=1\) the condition says that for any linear divisor \(a_1x+a_0\) of \(P\) we must have \(a_0a_1=0\). A linear divisor of a real‑coefficient polynomial is of the form \(x-r\) with \(r\) a real root.  Its constant term equals \(-r\neq0\) (because the constant term of \(P\) is non‑zero), and its leading coefficient is \(1\).  Hence the product of its coefficients is \((-r)\neq0\), contradicting the hypothesis.  Therefore \(P\) cannot have all its roots real also when \(k=1\).</p>
+<hr class="light" />
+<p>Thus for every pair of positive integers \(n&gt;k\) a degree‑\(n\) real polynomial \(P\) satisfying the given divisibility condition must have a non‑real root. ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-026, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s14.1</code>; optimal actor attempt: <code>s14.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.102$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 0 while direct-reflection control stayed at 1/7 (baseline 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks whether for every set $R$ of $k+1$ distinct non-zero real numbers ($k \ge 2$), there exists a $k$-element subset $S \subset R$ such that $e_j(S) \neq 0$ for all $j \in \{1, 2, \dots, k-1\}$.</p>
+<p>The claim is <strong>true</strong>. A complete proof requires showing that it is impossible for all $k+1$ subsets of size $k$ to have a vanishing elementary symmetric sum.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<h4>1. Claim A (Section 1)</h4>
+<ul>
+<li><strong>Statement:</strong> For any set $U$ of $m \ge 2$ distinct non-zero real numbers, it is impossible to have $e_j(U) = e_{j+1}(U) = 0$ for $1 \le j \le m-2$.</li>
+<li><strong>Validity of the statement:</strong> This statement is mathematically correct.</li>
+<li><strong>Verification of the proof:</strong></li>
+<li>The student defines $F_U(t) = \prod_{u \in U}(t+u)$ and asserts that $F_U(t) = \sum_{r=0}^m e_r(U) t^r$. This is an algebraic error: expanding $\prod_{u\in U}(t+u)$ yields $\sum_{r=0}^m e_{m-r}(U)t^r$. The polynomial whose coefficient of $t^r$ is $e_r(U)$ is instead $P_U(t) = \prod_{u \in U}(1+ut)$.</li>
+<li>Despite this index-reversal slip, both $F_U(t)$ and $P_U(t)$ are polynomials of degree $m$ with $m$ distinct, simple, non-zero real roots (the roots of $F_U$ are $-u$, and the roots of $P_U$ are $-1/u$).</li>
+<li>By Rolle&#x27;s theorem, between any two consecutive real roots of a polynomial of degree $d$ there is a root of its derivative; thus, every derivative of a real-rooted polynomial with distinct real roots also has only real, simple roots.</li>
+<li>If two consecutive coefficients vanish, some derivative $G$ satisfies $G(0) = G&#x27;(0) = 0$, meaning $0$ is a multiple root of $G$, which contradicts the fact that all roots of any derivative are simple.</li>
+<li>Thus, the core logic of Claim A is sound, with only a minor error in the expansion of $F_U(t)$.</li>
+</ul>
+<h4>2. Main Argument (Section 2)</h4>
+<ul>
+<li><strong>Setup:</strong> The student assumes for contradiction that for every $i \in \{1, \dots, k+1\}$, $S_i = R \setminus \{x_i\}$ has at least one vanishing elementary symmetric sum, and defines $m(i) = \min \{j \mid 1 \le j \le k-1, e_j(S_i) = 0\}$.</li>
+<li><strong>Pigeonhole Principle:</strong> Since there are $k+1$ subsets and $k-1$ possible values for $m(i)$, by the Pigeonhole Principle there exist distinct $p, q$ such that $m(p) = m(q) = t \in \{1, \dots, k-1\}$. This step is correct.</li>
+<li><strong>Relations (1), (3), (4):</strong> For $T = R \setminus \{x_p, x_q\}$, the relations</li>
+</ul>
+<p>\[
+  e_t(S_p) = e_t(T) + x_q e_{t-1}(T) = 0 \quad \text{and} \quad e_t(S_q) = e_t(T) + x_p e_{t-1}(T) = 0
+  \]</p>
+<p>are correct.</p>
+<ul>
+<li><strong>Deduction of (5) and (6):</strong> Subtracting the two equations gives $(x_q - x_p)e_{t-1}(T) = 0$. Since $x_p \neq x_q$, this forces $e_{t-1}(T) = 0$, and substituting back gives $e_t(T) = 0$.</li>
+<li><strong>Boundary Cases and Logical Gaps:</strong></li>
+<p>The student concludes that $e_{t-1}(T) = e_t(T) = 0$ contradicts Claim A. However, there are boundary cases that are not covered by Claim A as stated ($1 \le j \le m-2$ with $m = |T| = k-1$):</p>
+</ul>
+<ol>
+<li><strong>Case $t = 1$:</strong> If $t = 1$, then $e_{t-1}(T) = e_0(T) = 1$ by definition. Since $e_0(T) = 1 \neq 0$, the equation $(x_q - x_p)e_0(T) = 0$ immediately forces $x_p = x_q$, which is directly a contradiction. The student fails to note this, incorrectly asserting that $e_0(T) = 0$, and attempting to apply Claim A to $j = t-1 = 0$, which is outside the range $1 \le j$.</li>
+<li><strong>Case $t = k-1$:</strong> If $t = k-1 = |T|$, then $e_t(T) = e_{k-1}(T) = \prod_{u \in T} u$. Since all elements of $R$ are non-zero, this product cannot be $0$. Hence $e_t(T) = 0$ is already an immediate contradiction. Here $j = t-1 = k-2 = m-1$, which also falls outside the range $j \le m-2$ in Claim A.</li>
+<li><strong>Case $k = 2$:</strong> If $k = 2$, then $|T| = k-1 = 1 &lt; 2$, so Claim A&#x27;s condition $m \ge 2$ fails (though this is subsumed by the $t = 1$ case).</li>
+</ol>
+<hr class="light" />
+<h4>Assessment and Scoring</h4>
+<ul>
+<li><strong>Core Argument:</strong> The underlying strategy is entirely correct, elegant, and sound: using the pigeonhole principle on the minimal vanishing index, deriving a two-term recurrence for $T$, and proving that two consecutive elementary symmetric sums cannot vanish using Rolle&#x27;s theorem on real-rooted polynomials.</li>
+<li><strong>Errors/Gaps:</strong></li>
+</ul>
+<ol>
+<li>Minor calculation error in Section 1: writing $\prod(t+u) = \sum e_r t^r$ instead of $\prod(1+ut)$ (or $\sum e_{m-r} t^r$).</li>
+<li>Small gaps in logic in Section 2: failing to treat the boundary cases $t=1$ and $t=k-1$ (where the contradiction is immediate from $e_0 \neq 0$ and $e_{|T|} \neq 0$) separately from the interior cases where Claim A applies.</li>
+</ol>
+<ul>
+<li>According to the rubric, solutions with a sound core argument that contain minor errors or small gaps in logic are awarded <strong>6 points</strong>.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(k\ge 2\) be an integer. For any finite set \(S\) of real numbers and any integer \(j\) with \(1\le j\le |S|\), define the <em>elementary symmetric sum</em></p>
+<p>\[
+e_j(S)=\sum_{\substack{I\subseteq S\\|I|=j}}\;\prod_{x\in I}x .
+\]</p>
+<p>Thus \(e_1(S)\) is the sum of the elements of \(S\) and \(e_{|S|}(S)\) is the product of all elements of \(S\).</p>
+<p><strong>Claim (Lemma 1).</strong> For every set \(R\) consisting of \(k+1\) distinct non‑zero real numbers, there exists a \(k\)-element subset \(S\subset R\) such that</p>
+<p>\[
+e_j(S)\neq0\qquad\text{for all }j=1,2,\dots ,k-1 .
+\]</p>
+<p><strong>Task.</strong> Prove or disprove this claim. <em>If you prove it</em>, your proof must be completely self‑contained (no reference to the original problem) and must show that for any admissible set \(R\) one can always select a suitable subset \(S\). <em>If you disprove it</em>, exhibit a concrete set \(R\) of \(k+1\) distinct non‑zero real numbers for which <strong>every</strong> \(k\)-element subset \(S\subset R\) has at least one elementary symmetric sum \(e_j(S)=0\) with \(1\le j\le k-1\).  You must justify this by checking (by a direct argument, a computation, or a clear pattern) that each possible subset indeed fails the condition.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Clearly state whether you are giving a proof or a counterexample.</li>
+<li>If a counterexample is presented, list the elements of \(R\) explicitly and give a rigorous justification that for each \(k\)-element subset \(S\subset R\) some \(e_j(S)=0\) (identify the offending index \(j\) and verify the equality).</li>
+<li>If a proof is presented, it must not invoke the original problem; it may use elementary combinatorial reasoning, algebraic identities, or any other standard mathematical tools, but every step must be justified.</li>
+<li>The solution must treat the elementary symmetric sums exactly as defined above; any alternative notation must be explicitly related to this definition.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Try to argue by contradiction: assume every \(k\)-subset of a given \((k+1)\)-set has a vanishing elementary sum and use the pigeon‑hole principle on the smallest index at which a vanishing occurs (the idea behind the attempted proof).</li>
+<li>Consider the signs of the numbers. If you can find \(k\) elements all of the same sign, all elementary sums are automatically non‑zero.</li>
+<li>For small values of \(k\) (e.g. \(k=2,3\)) test the claim by brute force with concrete numbers; this may suggest a pattern or reveal an obstruction.</li>
+<li>When looking for a counterexample, remember that for a triple \(\{a,b,c\}\) the simultaneous vanishing of \(e_1\) and \(e_2\) forces the three numbers to be the (real) roots of \(x^3-c\), which cannot be three distinct real numbers. This can limit what a counterexample can look like.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p><strong>Lemma 1.</strong> Let \(k\ge 2\) be an integer and let \(R=\{x_{1},x_{2},\dots ,x_{k+1}\}\) be a set of \(k+1\) distinct non‑zero real numbers. Then there exists a \(k\)-element subset \(S\subset R\) such that</p>
+<p>\[
+e_{j}(S)\neq 0\qquad\text{for every }j=1,2,\dots ,k-1 .
+\]</p>
+<hr class="light" />
+<h4>1.  A useful auxiliary fact</h4>
+<blockquote><strong>Claim A.</strong></blockquote>
+<blockquote>Let \(U\) be a set of \(m\ge 2\) distinct non‑zero real numbers.</blockquote>
+<blockquote>For any index \(j\) with \(1\le j\le m-2\) it is impossible to have</blockquote>
+<blockquote>\(e_{j}(U)=e_{j+1}(U)=0\).</blockquote>
+<p><em>Proof of Claim A.</em> Consider the polynomial</p>
+<p>\[
+F_{U}(t)=\prod_{u\in U}(t+u)=\sum_{r=0}^{m}e_{r}(U)\,t^{r} .
+\]</p>
+<p>All numbers of \(-U\) are real and distinct, hence \(F_{U}\) has \(m\) simple real zeros, none of which equals \(0\) (because every \(u\neq0\)). Consequently the zeros of each derivative of \(F_{U}\) are also real, simple, and interlace those of the preceding derivative (Rolle’s theorem).</p>
+<p>For each \(r\ge0\),</p>
+<p>\[
+e_{r}(U)=\frac{F_{U}^{(r)}(0)}{r!}\; .
+\]</p>
+<p>Thus the hypothesis \(e_{j}(U)=e_{j+1}(U)=0\) means</p>
+<p>\[
+F_{U}^{(j)}(0)=0,\qquad F_{U}^{(j+1)}(0)=0 .
+\]</p>
+<p>Let \(G(t)=F_{U}^{(j)}(t)\) (a polynomial of degree \(m-j\)). The equalities above say that \(t=0\) is a zero of \(G\) and also that \(G&#x27;(0)=0\). Hence \(0\) is a multiple zero of \(G\); but a derivative of a real‑rooted polynomial with simple zeros cannot have a multiple zero. This contradiction proves Claim A. ∎</p>
+<hr class="light" />
+<h4>2.  Main argument</h4>
+<p>For each \(i\in\{1,\dots ,k+1\}\) put</p>
+<p>\[
+S_{i}=R\setminus\{x_{i}\}\qquad(|S_{i}|=k).
+\]</p>
+<p>Assume, for a contradiction, that <strong>every</strong> \(k\)-subset \(S_{i}\) has at least one vanishing elementary symmetric sum. For each \(i\) define</p>
+<p>\[
+m(i)=\min\{\,j\mid 1\le j\le k-1 \text{ and } e_{j}(S_{i})=0\,\}\; .
+\]</p>
+<p>Thus \(1\le m(i)\le k-1\) for every \(i\). Because there are \(k+1\) indices \(i\) but only \(k-1\) possible values for \(m(i)\), the pigeon‑hole principle yields distinct indices \(p\neq q\) with</p>
+<p>\[
+m(p)=m(q)=t\qquad\text{for some }t\in\{1,\dots ,k-1\}.
+\]</p>
+<p>Set</p>
+<p>\[
+T=R\setminus\{x_{p},x_{q}\}\qquad(|T|=k-1).
+\]</p>
+<p>For any integer \(j\) the elementary symmetric sums of \(S_{p}=T\cup\{x_{q}\}\) and \(S_{q}=T\cup\{x_{p}\}\) satisfy the elementary relation</p>
+<p>\[
+\boxed{\;e_{j}(S_{p})= e_{j}(T)+x_{q}\,e_{j-1}(T)\;},\qquad
+\boxed{\;e_{j}(S_{q})= e_{j}(T)+x_{p}\,e_{j-1}(T)\;}\tag{1}
+\]</p>
+<p>(When a subset of size \(j\) does not contain the extra element we obtain \(e_{j}(T)\); when it does contain that element we obtain the extra factor \(x_{q}\) or \(x_{p}\).)</p>
+<p>Because \(t=m(p)\) is the <em>smallest</em> index for which a symmetric sum of \(S_{p}\) vanishes, we have</p>
+<p>\[
+e_{t}(S_{p})=0,\qquad  e_{j}(S_{p})\neq0\;(1\le j&lt;t). \tag{2}
+\]</p>
+<p>Using (1) with \(j=t\) we obtain</p>
+<p>\[
+e_{t}(T)+x_{q}\,e_{t-1}(T)=0\tag{3}
+\]</p>
+<p>and likewise</p>
+<p>\[
+e_{t}(T)+x_{p}\,e_{t-1}(T)=0\tag{4}
+\]</p>
+<p>from \(e_{t}(S_{q})=0\).</p>
+<p>If \(e_{t-1}(T)\neq0\), then (3) and (4) give \(x_{p}=x_{q}\), contradicting the distinctness of the elements of \(R\). Hence</p>
+<p>\[
+e_{t-1}(T)=0. \tag{5}
+\]</p>
+<p>Substituting \(e_{t-1}(T)=0\) into (3) yields \(e_{t}(T)=0\); consequently</p>
+<p>\[
+e_{t-1}(T)=e_{t}(T)=0 .\tag{6}
+\]</p>
+<p>Thus the set \(T\) (which has size \(k-1\ge 2\)) has two <em>consecutive</em> vanishing elementary symmetric sums. This contradicts Claim A, which forbids such a situation for any set of distinct non‑zero real numbers.</p>
+<p>The contradiction shows that our initial assumption was false. Therefore there exists an index \(i\) for which <strong>no</strong> elementary symmetric sum \(e_{j}(S_{i})\) (with \(1\le j\le k-1\)) vanishes. Taking \(S=S_{i}=R\setminus\{x_{i}\}\) yields the required \(k\)-element subset.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> For every integer \(k\ge2\) and every set \(R\) of \(k+1\) distinct non‑zero real numbers, one can delete a single element of \(R\) and obtain a \(k\)-element subset \(S\) whose elementary symmetric sums satisfy \(e_{j}(S)\neq0\) for every \(j=1,\dots ,k-1\).  This proves Lemma 1. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 3</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s10.3</code>; optimal actor attempt: <code>s10.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 3 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 7, 0], Var=0.000; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Evaluation of the Proposed Solution</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks to prove or disprove the following statement:</p>
+<blockquote>For any set $U = \{u_1, \dots, u_m\}$ of $m \ge 2$ distinct non-zero complex numbers, it is impossible that two consecutive elementary symmetric sums $e_j(U)$ and $e_{j+1}(U)$ both vanish, for any $1 \le j \le m-2$.</blockquote>
+<p>To disprove this universal claim, it suffices to construct a single valid counterexample: a set $U$ of $m \ge 3$ distinct, non-zero complex numbers such that $e_j(U) = e_{j+1}(U) = 0$ for some integer $j \in \{1, \dots, m-2\}$.</p>
+<hr class="light" />
+<h4>2. Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Approach:</strong></li>
+<p>The student chooses to disprove the statement by providing a counterexample.</p>
+</ol>
+<ol start="2">
+<li><strong>General Construction (Sections 1 &amp; 2):</strong></li>
+</ol>
+<ul>
+<li>The student considers the $m$-th roots of unity $U = \{1, \omega, \dots, \omega^{m-1}\}$ with $m \ge 3$.</li>
+<li>These numbers are distinct and non-zero.</li>
+<li>The polynomial with these roots is $P(t) = t^m - 1$.</li>
+<li>By Vieta&#x27;s formulas, the coefficient of $t^{m-j}$ in $\prod_{k=0}^{m-1}(t - \omega^k)$ is $(-1)^j e_j(U)$. (Note: in equation (1), the student wrote $+$ instead of alternating signs $(-1)^j$, but correctly observed earlier that the coefficients are the symmetric sums up to sign). Since all intermediate coefficients of $t^m - 1$ vanish (i.e., the coefficients of $t^{m-1}, t^{m-2}, \dots, t$ are all 0), we have $(-1)^j e_j(U) = 0$, hence $e_j(U) = 0$ for all $1 \le j \le m-1$.</li>
+</ul>
+<ol start="3">
+<li><strong>Explicit Counterexample (Section 3):</strong></li>
+</ol>
+<ul>
+<li>The student provides an explicit, self-contained example with $m = 3$:</li>
+</ul>
+<p>\[
+     U = \{1, \omega, \omega^2\}, \quad \text{where } \omega = e^{2\pi i / 3}.
+     \]</p>
+<ul>
+<li>Verification of the problem conditions:</li>
+<li>$m = 3 \ge 2$.</li>
+<li>The elements $1, \omega, \omega^2$ are distinct and non-zero complex numbers.</li>
+<li>The index $j = 1$ satisfies $1 \le j \le m - 2 = 1$.</li>
+<li>$e_1(U) = 1 + \omega + \omega^2 = 0$.</li>
+<li>$e_2(U) = \omega + \omega^2 + \omega^3 = 1 + \omega + \omega^2 = 0$.</li>
+<li>Both $e_1(U)$ and $e_2(U)$ vanish simultaneously.</li>
+</ul>
+<ol start="4">
+<li><strong>Conclusion:</strong></li>
+<p>The explicit counterexample for $m = 3$ is completely correct, self-contained, and directly verified without reliance on general formulas. It decisively disproves the statement.</p>
+</ol>
+<hr class="light" />
+<h4>Final Score</h4>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(U=\{u_{1},u_{2},\dots ,u_{m}\}\) be a set of \(m\ge 2\) distinct non‑zero complex numbers. For \(j=0,1,\dots ,m\) define the <em>elementary symmetric sum</em> of order \(j\) by</p>
+<p>\[
+e_{j}(U)=\sum_{1\le i_{1}&lt;i_{2}&lt;\dots &lt;i_{j}\le m}
+u_{i_{1}}u_{i_{2}}\cdots u_{i_{j}},\qquad e_{0}(U)=1 .
+\]</p>
+<p>Prove or disprove the following statement:</p>
+<blockquote>For every integer \(j\) with \(1\le j\le m-2\) it is impossible that</blockquote>
+<blockquote>\[
+&gt; e_{j}(U)=e_{j+1}(U)=0 .
+&gt; \]</blockquote>
+<p>In other words, no two consecutive elementary symmetric sums (except possibly the last one) can both vanish for a set of distinct non‑zero complex numbers.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your answer must be either</li>
+<p>a) a rigorous proof that the statement holds for all such sets \(U\) (in which case you must explicitly use that the numbers are real, e.g. via Rolle’s theorem, and explain why the argument fails for non‑real numbers), <strong>or</strong> b) a concrete counterexample: a specific set \(U\) of distinct non‑zero complex numbers together with a complete verification that for some admissible \(j\) both \(e_{j}(U)\) and \(e_{j+1}(U)\) equal 0.</p>
+<li>The solution must be self‑contained: you may not cite Lemma 2.1 or any result from the original problem’s solution. All needed facts (e.g. basic properties of elementary symmetric sums or Rolle’s theorem) must be stated or proved within your answer.</li>
+<li>If you present a proof, you must indicate clearly where the real‑ness of the numbers is used. If you present a counterexample, you must compute the relevant elementary symmetric sums explicitly to show they are zero.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong> <em>Hint 1.</em> Consider the monic polynomial</p>
+<p>\[
+F(t)=\prod_{i=1}^{m}(t+u_{i})=
+t^{m}+e_{1}(U)t^{m-1}+e_{2}(U)t^{m-2}+\dots +e_{m}(U),
+\]</p>
+<p>so that the coefficients are exactly the elementary symmetric sums of \(U\).</p>
+<p><em>Hint 2.</em> If the \(u_{i}\) are real, the zeros of \(F\) are the real numbers \(-u_{i}\). Use Rolle’s theorem on the successive derivatives \(F^{(j)}\) to argue that a double zero cannot occur, which would be forced by \(e_{j}=e_{j+1}=0\).</p>
+<p><em>Hint 3.</em> To show the statement can fail for complex numbers, look at the set of all \(m\)‑th roots of unity \(\{1,\omega,\omega^{2},\dots ,\omega^{m-1}\}\) where \(\omega=e^{2\pi i/m}\). Use the factorisation \(x^{m}-1=\prod_{i=0}^{m-1}(x-\omega^{i})\) to read off the elementary symmetric sums of \(\{-\omega^{i}\}\).</p>
+<p><em>Hint 4.</em> When presenting a counterexample, verify at least two consecutive symmetric sums directly (e.g. compute \(e_{1}\) and \(e_{2}\) for the chosen set).</p>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+\omega=e^{2\pi i/m}\qquad\text{and}\qquad 
+U=\{u_{k}\mid u_{k}=\omega^{\,k},\;k=0,1,\dots ,m-1\},
+\]</p>
+<p>where \(m\ge 3\). The numbers \(\omega^{0},\omega^{1},\dots ,\omega^{m-1}\) are the distinct \(m\)-th roots of unity; none of them equals \(0\).</p>
+<hr class="light" />
+<h4>1.  Elementary symmetric sums and the polynomial \(x^{m}-1\)</h4>
+<p>Consider the monic polynomial whose zeros are the elements of \(U\):</p>
+<p>\[
+P(t)=\prod_{k=0}^{m-1}(t-u_{k})
+     =\prod_{k=0}^{m-1}(t-\omega^{\,k}) .
+\]</p>
+<p>By the fundamental theorem of algebra the factorisation of \(t^{m}-1\) is</p>
+<p>\[
+t^{m}-1=\prod_{k=0}^{m-1}(t-\omega^{\,k}) .
+\]</p>
+<p>Hence \(P(t)=t^{m}-1\).</p>
+<p>When a monic polynomial is expanded, Vieta’s formula tells us that the coefficients are (up to sign) the elementary symmetric sums of its zeros.  Explicitly,</p>
+<p>\[
+P(t)=t^{m}+e_{1}(U)\,t^{m-1}+e_{2}(U)\,t^{m-2}+\dots+e_{m}(U),
+\tag{1}
+\]</p>
+<p>where \(e_{j}(U)=\sum_{0\le i_{1}&lt;\dots &lt;i_{j}\le m-1}
+u_{i_{1}}\cdots u_{i_{j}}\) for \(j\ge1\) and \(e_{0}(U)=1\).</p>
+<hr class="light" />
+<h4>2.  Computing the symmetric sums for the roots of unity</h4>
+<p>From the identity \(P(t)=t^{m}-1\) we read off the coefficients:</p>
+<p>\[
+t^{m}-1 = t^{m}+0\cdot t^{m-1}+0\cdot t^{m-2}+\cdots+0\cdot t+(-1).
+\]</p>
+<p>Comparing with (1) we obtain</p>
+<p>\[
+e_{j}(U)=0\qquad\text{for all }j=1,2,\dots ,m-1,
+\tag{2}
+\]</p>
+<p>and \(e_{m}(U)=(-1)^{m}\cdot(-1)=(-1)^{m-1}\neq0\).</p>
+<p>Thus <strong>every</strong> elementary symmetric sum of order \(1\le j\le m-1\) of the set \(U\) is equal to zero.</p>
+<hr class="light" />
+<h4>3.  A concrete pair of consecutive vanishing sums</h4>
+<p>Take any integer \(j\) with \(1\le j\le m-2\). By (2) we have</p>
+<p>\[
+e_{j}(U)=0\quad\text{and}\quad e_{j+1}(U)=0 .
+\]</p>
+<p>Hence the statement “for every \(j\) with \(1\le j\le m-2\) it is impossible that \(e_{j}(U)=e_{j+1}(U)=0\)” is <strong>false</strong>.</p>
+<p>For an explicit small example, let \(m=3\) and \(\omega=e^{2\pi i/3}= -\tfrac12+\tfrac{\sqrt3}{2}i\). Then</p>
+<p>\[
+U=\{1,\omega,\omega^{2}\},
+\]</p>
+<p>and</p>
+<p>\[
+e_{1}(U)=1+\omega+\omega^{2}=0,\qquad
+e_{2}(U)=1\cdot\omega+1\cdot\omega^{2}+\omega\cdot\omega^{2}
+        =\omega+\omega^{2}+1=0 .
+\]</p>
+<p>Both \(e_{1}\) and \(e_{2}\) vanish, while the numbers in \(U\) are distinct and non‑zero.</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The set of all \(m\)-th roots of unity (with any \(m\ge3\)) provides a counterexample: two consecutive elementary symmetric sums can indeed be zero for a collection of distinct non‑zero complex numbers. Therefore the asserted statement is <strong>disproved</strong>.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-020.html">&larr; PB-Advanced-020</a> &nbsp;|&nbsp; <a href="PB-Basic-006.html">PB-Basic-006 &rarr;</a></div>
+
+</body>
+</html>

@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-013 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-028.html">&larr; PB-Basic-028</a> &nbsp;|&nbsp; <a href="PB-Advanced-016.html">PB-Advanced-016 &rarr;</a></div>
+<h1>PB-Advanced-013 <span class="note">(IMO-easy, Algebra)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-013</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Algebra</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 7 (arm: <code>retry</code>, internal attempt ID: <code>retry.s20.2.2</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><h4>Analysis and Verification of the Proposed Solution</h4>
+<p>The proposed solution approaches the problem through a clever transformation and an integral representation:</p>
+<ol>
+<li><strong>Reformulation (Section 1):</strong></li>
+</ol>
+<ul>
+<li>Setting $x_k = \ln a_k$ gives $x_1 \le x_2 \le \dots \le x_n$ and $\sum_{k=1}^n x_k = 0$.</li>
+<li>Defining $w_k = 2^{-k-1}$ and $y_k = 2^{k-1} x_k$, we have $e^{2y_k} = a_k^{2^k}$.</li>
+<li>Using the identity $\tanh y_k = \frac{a_k^{2^k}-1}{a_k^{2^k}+1}$, we obtain $\frac{1}{b_k} = w_k(1 - \tanh y_k)$.</li>
+<li>Since $\sum_{k=1}^n w_k = \frac{1}{2} - \frac{1}{2^{n+1}}$, the target inequality is precisely equivalent to:</li>
+</ul>
+<p>$$\sum_{k=1}^n w_k \tanh y_k \le 0$$</p>
+<ul>
+<li>This reformulation is completely sound.</li>
+</ul>
+<ol start="2">
+<li><strong>Step Function and Sign Change (Sections 2 and 3):</strong></li>
+</ol>
+<ul>
+<li>Setting $m = \max \{k \mid x_k \le 0\}$, the monotonicity $x_1 \le \dots \le x_n$ implies $y_k \le 0$ for $k \le m$ and $y_k \ge 0$ for $k &gt; m$.</li>
+<li>For $u \ge 0$, the function $F(u) = \sum_{k=1}^n w_k (\mathbf{1}_{\{y_k &gt; u\}} - \mathbf{1}_{\{-y_k &gt; u\}})$ simplifies to:</li>
+</ul>
+<p>$$F(u) = \sum_{k=m+1}^n w_k \mathbf{1}_{\{y_k &gt; u\}} - \sum_{k=1}^m w_k \mathbf{1}_{\{-y_k &gt; u\}}$$</p>
+<ul>
+<li>For $u^* = \max_{k \le m}(-y_k)$:</li>
+<li>When $u \in [0, u^*)$, there exists at least one $k \le m$ with $-y_k &gt; u$. Choosing $p(u) = \min \{k \le m \mid -y_k &gt; u\} \le m$, the negative part is at least $w_{p(u)} \ge w_m$. Meanwhile, the positive part is strictly less than $\sum_{j &gt; m} w_j = w_m$. Thus $F(u) \le 0$.</li>
+<li>When $u \ge u^*$, the condition $-y_k &gt; u$ is false for all $k \le m$, so the negative sum is identically $0$. Since each remaining term in $F(u)$ is non-negative, $F(u) \ge 0$.</li>
+<li>Hence $F(u) \le 0$ on $[0, u^*)$ and $F(u) \ge 0$ on $[u^*, \infty)$.</li>
+</ul>
+<ol start="3">
+<li><strong>Integral Inequality (Section 4):</strong></li>
+</ol>
+<ul>
+<li>Using $\tanh t = \int_0^t \operatorname{sech}^2 u \, du$, the sum becomes $\int_0^\infty \operatorname{sech}^2 u \, F(u) \, du$.</li>
+<li>Since $g(u) = \operatorname{sech}^2 u$ is strictly decreasing on $[0, \infty)$, the single sign change of $F(u)$ at $u_0 = u^*$ gives:</li>
+</ul>
+<p>$$\int_0^\infty g(u) F(u) \, du \le g(u_0) \int_0^\infty F(u) \, du$$</p>
+<ul>
+<li>The integral of $F(u)$ evaluates directly to:</li>
+</ul>
+<p>$$\int_0^\infty F(u) \, du = \sum_{k=1}^n w_k y_k = \frac{1}{4} \sum_{k=1}^n x_k = 0$$</p>
+<ul>
+<li>Thus $\sum_{k=1}^n w_k \tanh y_k \le 0$ holds.</li>
+</ul>
+<ol start="4">
+<li><strong>Conclusion and Equality (Section 5):</strong></li>
+</ol>
+<ul>
+<li>The final inequality follows immediately, and the equality condition $a_1 = \dots = a_n = 1$ is correctly analyzed.</li>
+</ul>
+<p>The solution is completely correct, innovative, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>For an integer $n \geq 2$, let $a_{1} \leq a_{2} \leq \cdots \leq a_{n}$ be positive real numbers satisfying $a_{1} a_{2} \cdots a_{n}=1$. For each $k=1,2, \cdots, n$, define $b_{k}=2^{k}\left(1+a_{k}^{2^{k}}\right)$. Prove that the following inequality holds:</p>
+<p>\[
+ \frac{1}{2}-\frac{1}{2^{n+1}} \leq \frac{1}{b_{1}}+\frac{1}{b_{2}}+\cdots+\frac{1}{b_{n}}
+ \]</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+a_{1}\le a_{2}\le\cdots\le a_{n}\qquad (n\ge2),\qquad   
+\prod_{k=1}^{n}a_{k}=1 ,
+\]
+
+and for every \(k\) put  
+
+\[
+b_{k}=2^{k}\bigl(1+a_{k}^{\,2^{k}}\bigr).
+\]
+
+--------------------------------------------------------------------
+### 1.  A reformulation
+
+Write  
+
+\[
+x_{k}=\ln a_{k}\qquad(k=1,\dots ,n).
+\]
+
+Because \(\ln\) is increasing, the numbers \(x_{1}\le x_{2}\le\cdots\le x_{n}\) are
+ordered in the same way as the \(a_{k}\).  
+The condition \(\prod a_{k}=1\) is equivalent to  
+
+\[
+\sum_{k=1}^{n}x_{k}=0 .\tag{1}
+\]
+
+Define
+
+\[
+w_{k}=2^{-k-1}&gt;0,\qquad    
+y_{k}=2^{\,k-1}x_{k}\qquad(k=1,\dots ,n).   \tag{2}
+\]
+
+Notice that  
+
+\[
+\tanh y_{k}
+    =\frac{e^{2y_{k}}-1}{e^{2y_{k}}+1}
+    =\frac{a_{k}^{\,2^{k}}-1}{a_{k}^{\,2^{k}}+1},
+\qquad    
+1-\tanh y_{k}=\frac{2}{a_{k}^{\,2^{k}}+1}.
+\]
+
+Consequently
+
+\[
+\frac{1}{b_{k}}
+     =\frac{1}{2^{k}(1+a_{k}^{2^{k}})}
+     =\frac{1-\tanh y_{k}}{2^{k+1}}
+     =w_{k}\bigl(1-\tanh y_{k}\bigr).                     \tag{3}
+\]
+
+Since  
+
+\[
+\sum_{k=1}^{n}w_{k}
+        =\sum_{k=1}^{n}2^{-k-1}
+        =\frac12-\frac1{2^{\,n+1}},                         \tag{4}
+\]
+
+the required inequality  
+
+\[
+\frac12-\frac1{2^{\,n+1}}\le\sum_{k=1}^{n}\frac1{b_{k}}
+\]
+
+is equivalent to  
+
+\[
+\boxed{\ \sum_{k=1}^{n} w_{k}\tanh y_{k}\le 0\ }.      \tag{5}
+\]
+
+Thus it remains to prove (5) for real numbers \(x_{1}\le\cdots\le x_{n}\)
+satisfying (1) and for the quantities defined in (2).
+
+--------------------------------------------------------------------
+### 2.  A step–function
+
+For \(u\ge 0\) set  
+
+\[
+F(u)=\sum_{k=1}^{n}w_{k}
+      \Bigl(\mathbf 1_{\{\,y_{k}&gt;u\,\}}-\mathbf 1_{\{-y_{k}&gt;u\}}\Bigr),
+      \tag{6}
+\]
+where \(\mathbf 1_{P}\) denotes the indicator of the proposition \(P\).
+
+Because of (1) let  
+
+\[
+m:=\max\{\,k\mid x_{k}\le0\,\}\qquad(0\le m\le n).
+\]
+
+Then \(x_{k}\le0\) for \(k\le m\) and \(x_{k}\ge0\) for \(k&gt;m\); consequently  
+
+\[
+y_{k}\le0\;(k\le m),\qquad y_{k}\ge0\;(k&gt;m).                \tag{7}
+\]
+
+From (6) and (7) we obtain the convenient form  
+
+\[
+F(u)=\sum_{k=m+1}^{n} w_{k}\mathbf 1_{\{y_{k}&gt;u\}}
+      -\sum_{k=1}^{m} w_{k}\mathbf 1_{\{-y_{k}&gt;u\}},
+      \qquad u\ge0.                                    \tag{8}
+\]
+
+Thus \(F\) is a step function:
+* for each \(k\le m\) it jumps **upward** by \(+w_{k}\) at the point
+  \(-y_{k}\ge0\);
+* for each \(k&gt;m\) it jumps **downward** by \(-w_{k}\) at the point
+  \(y_{k}\ge0\).
+
+--------------------------------------------------------------------
+### 3.  The sign–change point
+
+Let  
+
+\[
+u^{*}= \max_{\,k\le m}(-y_{k})\qquad
+      (\text{if }m=0\text{ put }u^{*}=0),                         \tag{9}
+\]
+and choose an index \(k^{*}\le m\) with \(-y_{k^{*}}=u^{*}\).
+Because \(-y_{k}\le u^{*}\) for every \(k\le m\), the second sum in (8)
+vanishes when \(u=u^{*}\); hence  
+
+\[
+F(u^{*})=\sum_{k=m+1}^{n} w_{k}\mathbf 1_{\{y_{k}&gt;u^{*}\}}\ge0.     \tag{10}
+\]
+
+--------------------------------------------------------------------
+#### 3.1  \(F(u)\le0\) for \(0\le u&lt;u^{*}\)
+
+Fix \(u\in[0,u^{*})\).  
+Since \(u&lt;u^{*}\), there exists at least one index \(k\le m\) with
+\(-y_{k}&gt;u\). Let  
+
+\[
+p(u)=\min\{\,k\le m\mid -y_{k}&gt;u\,\}.
+\]
+
+Because the weights \(\{w_{k}\}\) are decreasing,
+\[
+\sum_{k=1}^{m}w_{k}\mathbf 1_{\{-y_{k}&gt;u\}}\;\ge\;w_{p(u)}\;\ge\;w_{m}.
+\tag{11}
+\]
+
+On the other hand, using \(\sum_{j&gt;m}w_{j}=w_{m}\) (a consequence of the
+geometric series \(w_{j+1}=w_{j}/2\)),
+\[
+\sum_{k=m+1}^{n}w_{k}\mathbf 1_{\{y_{k}&gt;u\}}
+    \le\sum_{j&gt;m}w_{j}=w_{m}.                                 \tag{12}
+\]
+
+From (8), (11) and (12) we obtain \(F(u)\le0\) for every
+\(u\in[0,u^{*})\).  
+
+--------------------------------------------------------------------
+#### 3.2  \(F(u)\ge0\) for all \(u\ge u^{*}\)
+
+Set  
+
+\[
+J=\{\,k&gt;m\mid y_{k}&gt;u^{*}\,\},\qquad   
+V=F(u^{*})=\sum_{k\in J}w_{k}.                                 \tag{13}
+\]
+
+Each index in \(J\) satisfies \(k&gt;m\ge k^{*}\); therefore  
+
+\[
+V\le\sum_{j&gt;k^{*}}w_{j}=w_{k^{*}},                               \tag{14}
+\]
+where the equality follows from the identity
+\(\sum_{j&gt;k}w_{j}=w_{k}\).
+
+For \(u\ge u^{*}\) the function \(F\) decreases only at the points
+\(y_{k}\,(k\in J)\); at such a point it is reduced by the amount \(w_{k}\).
+Observe that at any stage of this decreasing process the current value
+of \(F\) is precisely the sum of the weights of the *still pending*
+jumps.  Hence, before a jump of size \(w_{k}\) the value of \(F\) is at
+least \(w_{k}\); after the jump it stays non‑negative.  Consequently
+\(F(u)\ge0\) for every \(u\ge u^{*}\).
+
+--------------------------------------------------------------------
+From the two parts we have proved the existence of a number  
+
+\[
+u_{0}:=u^{*}
+\]
+
+such that  
+
+\[
+F(u)\le0\;(0\le u\le u_{0}),\qquad
+F(u)\ge0\;(u\ge u_{0}).                                    \tag{15}
+\]
+
+--------------------------------------------------------------------
+### 4.  From the sign change to the weighted \(\tanh\)‑inequality
+
+The derivative of \(\tanh\) is \(\operatorname{sech}^{2}\), whence for any
+real \(t\)
+
+\[
+\tanh t=\int_{0}^{t}\operatorname{sech}^{2}u\,du .
+\tag{16}
+\]
+
+Using (16) and Fubini’s theorem we obtain
+
+\[
+\begin{aligned}
+\sum_{k=1}^{n}w_{k}\tanh y_{k}
+  &amp;=\sum_{k=1}^{n}w_{k}\int_{0}^{y_{k}}\operatorname{sech}^{2}u\,du   \\
+  &amp;=\int_{0}^{\infty}\operatorname{sech}^{2}u
+    \bigl(\sum_{k=1}^{n}w_{k}
+           (\mathbf 1_{\{y_{k}&gt;u\}}-\mathbf 1_{\{-y_{k}&gt;u\}})\bigr)du\\
+  &amp;=\int_{0}^{\infty}\operatorname{sech}^{2}u\,F(u)\,du .                \tag{17}
+\end{aligned}
+\]
+
+The function \(g(u)=\operatorname{sech}^{2}u\) is positive and strictly
+decreasing on \([0,\infty)\).  
+Applying (15) and the monotonicity of \(g\),
+
+\[
+\begin{aligned}
+\int_{0}^{\infty}g(u)F(u)\,du
+   &amp;=\int_{0}^{u_{0}}g(u)F(u)\,du+\int_{u_{0}}^{\infty}g(u)F(u)\,du \\
+   &amp;\le g(u_{0})\!\int_{0}^{u_{0}}F(u)\,du
+        +g(u_{0})\!\int_{u_{0}}^{\infty}F(u)\,du
+    = g(u_{0})\!\int_{0}^{\infty}F(u)\,du .                         \tag{18}
+\end{aligned}
+\]
+
+Now
+
+\[
+\int_{0}^{\infty}F(u)\,du
+   =\sum_{k=1}^{n}w_{k}\bigl(\max\{y_{k},0\}
+                          -\max\{-y_{k},0\}\bigr)
+   =\sum_{k=1}^{n}w_{k}y_{k}
+   =\sum_{k=1}^{n}2^{-k-1}\,2^{\,k-1}x_{k}
+   =\frac14\sum_{k=1}^{n}x_{k}=0                                   \tag{19}
+\]
+(the last equality follows from (1)).  
+Hence the right–hand side of (18) is zero, and (17) yields
+
+\[
+\sum_{k=1}^{n}w_{k}\tanh y_{k}\le0 .
+\]
+
+Thus (5) holds.
+
+--------------------------------------------------------------------
+### 5.  Completion of the original inequality
+
+Recall (3) and (4).  Using the proved estimate \(\sum w_{k}\tanh y_{k}\le0\),
+
+\[
+\begin{aligned}
+\sum_{k=1}^{n}\frac1{b_{k}}
+   &amp;=\sum_{k=1}^{n}w_{k}\bigl(1-\tanh y_{k}\bigr)        \\
+   &amp;=\sum_{k=1}^{n}w_{k}-
+     \sum_{k=1}^{n}w_{k}\tanh y_{k}                       \\
+   &amp;\ge\sum_{k=1}^{n}w_{k}
+    =\frac12-\frac1{2^{\,n+1}} .
+\end{aligned}
+\]
+
+Therefore
+
+\[
+\boxed{\displaystyle 
+\frac12-\frac1{2^{\,n+1}}\le\frac1{b_{1}}+\frac1{b_{2}}+\cdots+\frac1{b_{n}}
+}.
+\]
+
+Equality occurs exactly when all \(x_{k}=0\), i.e. when
+\(a_{1}=a_{2}=\cdots =a_{n}=1\).
+
+--------------------------------------------------------------------
+Thus the required inequality is proved.  ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+a_{1}\le a_{2}\le\cdots\le a_{n}\qquad (n\ge2),\qquad   
+\prod_{k=1}^{n}a_{k}=1 ,
+\]</p>
+<p>and for every \(k\) put</p>
+<p>\[
+b_{k}=2^{k}\bigl(1+a_{k}^{\,2^{k}}\bigr).
+\]</p>
+<hr class="light" />
+<h4>1.  A reformulation</h4>
+<p>Write</p>
+<p>\[
+x_{k}=\ln a_{k}\qquad(k=1,\dots ,n).
+\]</p>
+<p>Because \(\ln\) is increasing, the numbers \(x_{1}\le x_{2}\le\cdots\le x_{n}\) are ordered in the same way as the \(a_{k}\). The condition \(\prod a_{k}=1\) is equivalent to</p>
+<p>\[
+\sum_{k=1}^{n}x_{k}=0 .\tag{1}
+\]</p>
+<p>Define</p>
+<p>\[
+w_{k}=2^{-k-1}&gt;0,\qquad    
+y_{k}=2^{\,k-1}x_{k}\qquad(k=1,\dots ,n).   \tag{2}
+\]</p>
+<p>Notice that</p>
+<p>\[
+\tanh y_{k}
+    =\frac{e^{2y_{k}}-1}{e^{2y_{k}}+1}
+    =\frac{a_{k}^{\,2^{k}}-1}{a_{k}^{\,2^{k}}+1},
+\qquad    
+1-\tanh y_{k}=\frac{2}{a_{k}^{\,2^{k}}+1}.
+\]</p>
+<p>Consequently</p>
+<p>\[
+\frac{1}{b_{k}}
+     =\frac{1}{2^{k}(1+a_{k}^{2^{k}})}
+     =\frac{1-\tanh y_{k}}{2^{k+1}}
+     =w_{k}\bigl(1-\tanh y_{k}\bigr).                     \tag{3}
+\]</p>
+<p>Since</p>
+<p>\[
+\sum_{k=1}^{n}w_{k}
+        =\sum_{k=1}^{n}2^{-k-1}
+        =\frac12-\frac1{2^{\,n+1}},                         \tag{4}
+\]</p>
+<p>the required inequality</p>
+<p>\[
+\frac12-\frac1{2^{\,n+1}}\le\sum_{k=1}^{n}\frac1{b_{k}}
+\]</p>
+<p>is equivalent to</p>
+<p>\[
+\boxed{\ \sum_{k=1}^{n} w_{k}\tanh y_{k}\le 0\ }.      \tag{5}
+\]</p>
+<p>Thus it remains to prove (5) for real numbers \(x_{1}\le\cdots\le x_{n}\) satisfying (1) and for the quantities defined in (2).</p>
+<hr class="light" />
+<h4>2.  A step–function</h4>
+<p>For \(u\ge 0\) set</p>
+<p>\[
+F(u)=\sum_{k=1}^{n}w_{k}
+      \Bigl(\mathbf 1_{\{\,y_{k}&gt;u\,\}}-\mathbf 1_{\{-y_{k}&gt;u\}}\Bigr),
+      \tag{6}
+\]</p>
+<p>where \(\mathbf 1_{P}\) denotes the indicator of the proposition \(P\).</p>
+<p>Because of (1) let</p>
+<p>\[
+m:=\max\{\,k\mid x_{k}\le0\,\}\qquad(0\le m\le n).
+\]</p>
+<p>Then \(x_{k}\le0\) for \(k\le m\) and \(x_{k}\ge0\) for \(k&gt;m\); consequently</p>
+<p>\[
+y_{k}\le0\;(k\le m),\qquad y_{k}\ge0\;(k&gt;m).                \tag{7}
+\]</p>
+<p>From (6) and (7) we obtain the convenient form</p>
+<p>\[
+F(u)=\sum_{k=m+1}^{n} w_{k}\mathbf 1_{\{y_{k}&gt;u\}}
+      -\sum_{k=1}^{m} w_{k}\mathbf 1_{\{-y_{k}&gt;u\}},
+      \qquad u\ge0.                                    \tag{8}
+\]</p>
+<p>Thus \(F\) is a step function:</p>
+<ul>
+<li>for each \(k\le m\) it jumps <strong>upward</strong> by \(+w_{k}\) at the point</li>
+<p>\(-y_{k}\ge0\);</p>
+<li>for each \(k&gt;m\) it jumps <strong>downward</strong> by \(-w_{k}\) at the point</li>
+<p>\(y_{k}\ge0\).</p>
+</ul>
+<hr class="light" />
+<h4>3.  The sign–change point</h4>
+<p>Let</p>
+<p>\[
+u^{*}= \max_{\,k\le m}(-y_{k})\qquad
+      (\text{if }m=0\text{ put }u^{*}=0),                         \tag{9}
+\]</p>
+<p>and choose an index \(k^{*}\le m\) with \(-y_{k^{*}}=u^{*}\). Because \(-y_{k}\le u^{*}\) for every \(k\le m\), the second sum in (8) vanishes when \(u=u^{*}\); hence</p>
+<p>\[
+F(u^{*})=\sum_{k=m+1}^{n} w_{k}\mathbf 1_{\{y_{k}&gt;u^{*}\}}\ge0.     \tag{10}
+\]</p>
+<hr class="light" />
+<h4>3.1  \(F(u)\le0\) for \(0\le u&lt;u^{*}\)</h4>
+<p>Fix \(u\in[0,u^{*})\). Since \(u&lt;u^{*}\), there exists at least one index \(k\le m\) with \(-y_{k}&gt;u\). Let</p>
+<p>\[
+p(u)=\min\{\,k\le m\mid -y_{k}&gt;u\,\}.
+\]</p>
+<p>Because the weights \(\{w_{k}\}\) are decreasing,</p>
+<p>\[
+\sum_{k=1}^{m}w_{k}\mathbf 1_{\{-y_{k}&gt;u\}}\;\ge\;w_{p(u)}\;\ge\;w_{m}.
+\tag{11}
+\]</p>
+<p>On the other hand, using \(\sum_{j&gt;m}w_{j}=w_{m}\) (a consequence of the geometric series \(w_{j+1}=w_{j}/2\)),</p>
+<p>\[
+\sum_{k=m+1}^{n}w_{k}\mathbf 1_{\{y_{k}&gt;u\}}
+    \le\sum_{j&gt;m}w_{j}=w_{m}.                                 \tag{12}
+\]</p>
+<p>From (8), (11) and (12) we obtain \(F(u)\le0\) for every \(u\in[0,u^{*})\).</p>
+<hr class="light" />
+<h4>3.2  \(F(u)\ge0\) for all \(u\ge u^{*}\)</h4>
+<p>Set</p>
+<p>\[
+J=\{\,k&gt;m\mid y_{k}&gt;u^{*}\,\},\qquad   
+V=F(u^{*})=\sum_{k\in J}w_{k}.                                 \tag{13}
+\]</p>
+<p>Each index in \(J\) satisfies \(k&gt;m\ge k^{*}\); therefore</p>
+<p>\[
+V\le\sum_{j&gt;k^{*}}w_{j}=w_{k^{*}},                               \tag{14}
+\]</p>
+<p>where the equality follows from the identity \(\sum_{j&gt;k}w_{j}=w_{k}\).</p>
+<p>For \(u\ge u^{*}\) the function \(F\) decreases only at the points \(y_{k}\,(k\in J)\); at such a point it is reduced by the amount \(w_{k}\). Observe that at any stage of this decreasing process the current value of \(F\) is precisely the sum of the weights of the <em>still pending</em> jumps.  Hence, before a jump of size \(w_{k}\) the value of \(F\) is at least \(w_{k}\); after the jump it stays non‑negative.  Consequently \(F(u)\ge0\) for every \(u\ge u^{*}\).</p>
+<hr class="light" />
+<p>From the two parts we have proved the existence of a number</p>
+<p>\[
+u_{0}:=u^{*}
+\]</p>
+<p>such that</p>
+<p>\[
+F(u)\le0\;(0\le u\le u_{0}),\qquad
+F(u)\ge0\;(u\ge u_{0}).                                    \tag{15}
+\]</p>
+<hr class="light" />
+<h4>4.  From the sign change to the weighted \(\tanh\)‑inequality</h4>
+<p>The derivative of \(\tanh\) is \(\operatorname{sech}^{2}\), whence for any real \(t\)</p>
+<p>\[
+\tanh t=\int_{0}^{t}\operatorname{sech}^{2}u\,du .
+\tag{16}
+\]</p>
+<p>Using (16) and Fubini’s theorem we obtain</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>The function \(g(u)=\operatorname{sech}^{2}u\) is positive and strictly decreasing on \([0,\infty)\). Applying (15) and the monotonicity of \(g\),</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Now</p>
+<p>\[
+\int_{0}^{\infty}F(u)\,du
+   =\sum_{k=1}^{n}w_{k}\bigl(\max\{y_{k},0\}
+                          -\max\{-y_{k},0\}\bigr)
+   =\sum_{k=1}^{n}w_{k}y_{k}
+   =\sum_{k=1}^{n}2^{-k-1}\,2^{\,k-1}x_{k}
+   =\frac14\sum_{k=1}^{n}x_{k}=0                                   \tag{19}
+\]</p>
+<p>(the last equality follows from (1)). Hence the right–hand side of (18) is zero, and (17) yields</p>
+<p>\[
+\sum_{k=1}^{n}w_{k}\tanh y_{k}\le0 .
+\]</p>
+<p>Thus (5) holds.</p>
+<hr class="light" />
+<h4>5.  Completion of the original inequality</h4>
+<p>Recall (3) and (4).  Using the proved estimate \(\sum w_{k}\tanh y_{k}\le0\),</p>
+<p>\[
+@@MATH_2@@
+\]</p>
+<p>Therefore</p>
+<p>\[
+\boxed{\displaystyle 
+\frac12-\frac1{2^{\,n+1}}\le\frac1{b_{1}}+\frac1{b_{2}}+\cdots+\frac1{b_{n}}
+}.
+\]</p>
+<p>Equality occurs exactly when all \(x_{k}=0\), i.e. when \(a_{1}=a_{2}=\cdots =a_{n}=1\).</p>
+<hr class="light" />
+<p>Thus the required inequality is proved.  ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-013, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 0/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 7</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s20.2</code>; optimal actor attempt: <code>s20.2.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>0/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 7 (retry 7/7 vs. control 6/7, baseline 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (0/7)</summary>
+  <div class="math-prose"><h4>1. Analysis of the Problem</h4>
+<p>The problem asks to <strong>prove (or give a counterexample)</strong> that there exists a point $u_0 \ge 0$ such that:</p>
+<p>\[
+F(u) \le 0 \quad \text{for all } 0 \le u \le u_0, \qquad F(u) \ge 0 \quad \text{for all } u \ge u_0.
+\]</p>
+<p>If the claim holds, we are asked to deduce that $\sum_{k=1}^n w_k \tanh(y_k) \le 0$.</p>
+<h4>Validity of the Claim</h4>
+<p>The claim as stated with closed intervals $[0, u_0]$ and $[u_0, \infty)$ is <strong>false</strong>. A counterexample exists.</p>
+<p><strong>Counterexample:</strong> Take $n = 2$, with $x_1 = -1$ and $x_2 = 1$.</p>
+<ul>
+<li>We have $x_1 \le x_2$ and $x_1 + x_2 = 0$.</li>
+<li>The weights are $w_1 = 2^{-2} = \frac{1}{4}$ and $w_2 = 2^{-3} = \frac{1}{8}$.</li>
+<li>The scaled variables are $y_1 = 2^0 x_1 = -1$ and $y_2 = 2^1 x_2 = 2$.</li>
+<li>By definition:</li>
+</ul>
+<p>\[
+  F(u) = \frac{1}{4}\bigl(\mathbf 1_{\{-1 &gt; u\}} - \mathbf 1_{\{1 &gt; u\}}\bigr) + \frac{1}{8}\bigl(\mathbf 1_{\{2 &gt; u\}} - \mathbf 1_{\{-2 &gt; u\}}\bigr).
+  \]</p>
+<p>For any $u \ge 0$, the propositions $\{-1 &gt; u\}$ and $\{-2 &gt; u\}$ are always false. Hence:</p>
+<p>\[
+  F(u) = -\frac{1}{4} \mathbf 1_{\{1 &gt; u\}} + \frac{1}{8} \mathbf 1_{\{2 &gt; u\}}.
+  \]</p>
+<ul>
+<li>Evaluating $F(u)$ across $[0, \infty)$:</li>
+<li>For $u \in [0, 1)$: $F(u) = -\frac{1}{4}(1) + \frac{1}{8}(1) = -\frac{1}{8} &lt; 0$.</li>
+<li>At $u = 1$: $\{1 &gt; 1\}$ is false while $\{2 &gt; 1\}$ is true, so $F(1) = -\frac{1}{4}(0) + \frac{1}{8}(1) = +\frac{1}{8} &gt; 0$.</li>
+<li>For $u \in (1, 2)$: $F(u) = +\frac{1}{8} &gt; 0$.</li>
+<li>For $u \ge 2$: $F(u) = 0$.</li>
+</ul>
+<p>Now suppose there exists $u_0 \ge 0$ such that $F(u) \le 0$ for all $u \in [0, u_0]$ and $F(u) \ge 0$ for all $u \in [u_0, \infty)$. Since $u = u_0$ belongs to both intervals, we must have $F(u_0) \le 0$ and $F(u_0) \ge 0$, which forces $F(u_0) = 0$.</p>
+<ul>
+<li>If $u_0 \in [0, 2)$, $F(u_0) \ne 0$ (it is either $-\frac{1}{8}$ or $+\frac{1}{8}$).</li>
+<li>If $u_0 \ge 2$, then $u = 1 \in [0, u_0]$, but $F(1) = +\frac{1}{8} &gt; 0$, violating the condition that $F(u) \le 0$ for all $u \in [0, u_0]$.</li>
+</ul>
+<p>Thus, <strong>no such point $u_0$ exists</strong>.</p>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Sections 1 &amp; 2:</strong></li>
+<p>The elementary properties of the weights and the representation of $F(u)$ as the difference of two indicator sums are standard and correct.</p>
+</ol>
+<ol start="2">
+<li><strong>Section 3:</strong></li>
+<p>The student establishes that for $u &lt; u^* := \max_{k \le m}\{-y_k\}$, the negative sum contributes at least $w_m$ while the positive sum cannot exceed $\sum_{k=m+1}^n w_k &lt; w_m$, which correctly shows $F(u) \le 0$ for all $u \in [0, u^*)$.</p>
+</ol>
+<ol start="3">
+<li><strong>Section 4:</strong></li>
+<p>The student argues that for $u \ge u^*$, $F(u) \ge 0$. While the discussion echoing the starting proof&#x27;s jump bounds is unnecessarily convoluted, the result $F(u) \ge 0$ for all $u \ge u^*$ is true because the negative sum has completely vanished for $u \ge u^*$.</p>
+</ol>
+<ol start="4">
+<li><strong>Section 5 (Fatal Flaw / Pretend Proof):</strong></li>
+<p>The student defines $u_0 := \inf\{u \ge 0 \mid F(u) \ge 0\}$ (which is precisely $u^*$) and asserts:</p>
+</ol>
+<blockquote><em>&quot;By right-continuity of the step function $F$ we have $F(u_0) = 0$.&quot;</em></blockquote>
+<p>This statement is <strong>completely false</strong>:</p>
+<ul>
+<li>Step functions do not satisfy the Intermediate Value Theorem.</li>
+<li>Right-continuity means $\lim_{u \to u_0^+} F(u) = F(u_0)$. Since $F(u) \ge 0$ for $u &gt; u_0$, right-continuity only yields $F(u_0) \ge 0$; it does <strong>not</strong> imply $F(u_0) = 0$.</li>
+<li>As shown in the counterexample above, $F$ jumps directly from $-\frac{1}{8}$ to $+\frac{1}{8}$ at $u_0 = 1$, so $F(u_0) = \frac{1}{8} \ne 0$, and $F(u) \le 0$ fails at $u = u_0$.</li>
+<li>This is an unjustified, invalid claim fabricated to falsely bridge the gap to the requested conclusion.</li>
+</ul>
+<ol start="5">
+<li><strong>Section 6:</strong></li>
+<p>The deduction of $\sum w_k \tanh(y_k) \le 0$ uses integration by splitting at $u_0$. However, this entire derivation was already provided word-for-word in Sections 2 and 4 of &quot;the starting proof&quot; given in the problem statement itself, so reproducing it does not constitute independent non-trivial progress.</p>
+</ol>
+<hr class="light" />
+<h4>3. Assessment of Progress and Scoring</h4>
+<ul>
+<li>The problem specifically asked to <strong>prove (or give a counterexample)</strong>. The correct answer to this question is that the claim is false, as demonstrated by an explicit counterexample.</li>
+<li>The proposed solution fails to recognize that the claim is false, asserts the wrong alternative, and provides a fundamentally flawed proof containing an invalid, fabricated step (&quot;By right-continuity... $F(u_0) = 0$&quot;) to pretend the proof works.</li>
+<li>According to the IMO rubric:</li>
+<li><strong>6 Points</strong> is explicitly disallowed: <em>&quot;Missing proofs for major components, unjustified claims, or sketchy arguments are not eligible for 6 points.&quot;</em></li>
+<li><strong>1 Point</strong> requires substantial progress on a key step toward a complete solution. Attempting to prove a false claim via an erroneous argument makes no progress toward the correct counterexample. Moreover, copying the deduction that was already provided in the problem prompt does not earn points.</li>
+<li><strong>0 Points</strong> is assigned to solutions that are fundamentally flawed or fail to make substantial progress toward a complete solution.</li>
+</ul>
+<p>&lt;points&gt;0 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n\ge 2$ be an integer.  Let $x_1\le x_2\le\cdots\le x_n$ be real numbers satisfying $\displaystyle\sum_{k=1}^n x_k=0$.  Define for each $k$ the weight</p>
+<p>\[
+w_k:=2^{-k-1}&gt;0,
+\qquad 
+y_k:=2^{\,k-1}x_k .
+\]</p>
+<p>For $u\ge0$ set</p>
+<p>\[
+F(u)=\sum_{k=1}^{n} w_k\Bigl(\mathbf 1_{\{\,y_k&gt;u\,\}}-\mathbf 1_{\{\, -y_k&gt;u\,\}}\Bigr),
+\]</p>
+<p>where $\mathbf 1_{\{P\}}$ equals $1$ if the proposition $P$ holds and $0$ otherwise.</p>
+<p><strong>Problem.</strong> Prove (or give a counterexample) that there exists a point $u_0\ge0$ such that</p>
+<p>\[
+F(u)\le0\quad\text{for all }0\le u\le u_0,
+\qquad
+F(u)\ge0\quad\text{for all }u\ge u_0 .
+\]</p>
+<p>In other words, $F$ can change sign at most once.  If the claim holds, deduce that</p>
+<p>\[
+\sum_{k=1}^{n} w_k\,\tanh(y_k)\le0,
+\]</p>
+<p>where $\tanh$ denotes the hyperbolic tangent function.  (The deduction may use the identity $\tanh t=\displaystyle\int_0^{t}\operatorname{sech}^2s\,ds$, but the sign‑change part must be established without invoking that integral representation.)</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Either present a rigorous proof that such a $u_0$ exists for every admissible sequence $(x_k)$, <strong>or</strong> exhibit an explicit $n$ and a concrete sequence $(x_k)$ for which $F(u)$ changes sign more than once.</li>
+<li>If proving existence, the argument must explicitly use the facts $w_{k+1}=w_k/2$ and $\displaystyle\sum_{j&gt;k}w_j=w_k$, and must show why after the largest threshold among the numbers $-y_k$ the total size of all later negative jumps cannot exceed the size of that last positive jump.</li>
+<li>The proof may not invoke the integral representation $\tanh t=\int_0^{t}\operatorname{sech}^2s\,ds$ or any result that already assumes the sign‑change property of $F$.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Let $m:=\max\{k\mid x_k\le0\}$ (so $x_1,\dots,x_m\le0\le x_{m+1},\dots,x_n$).  Then $y_k\le0$ for $k\le m$ and $y_k\ge0$ for $k&gt;m$.</li>
+<li>Positive jumps of size $w_k$ occur at $u=-y_k$ for $k\le m$; negative jumps of size $w_k$ occur at $u=y_k$ for $k&gt;m$.</li>
+<li>Order all jump points on $[0,\infty)$.  Let $u^*:=\max_{k\le m}(-y_k)$ be the largest positive‑jump point.</li>
+<li>Use the geometric‑series identity $w_k=\sum_{j&gt;k}w_j$ to bound the total magnitude of all jumps occurring after $u^*$.  Show that after $u^*$ the sum of all future negative jumps cannot exceed the size $w_{k^*}$ of the last positive jump (the one at $u^*$).</li>
+<li>Conclude that $F(u)$ is non‑positive up to $u^*$ and non‑negative thereafter.  Finally, integrate $F$ against the decreasing function $g(u)=\operatorname{sech}^2u$ to obtain $\sum w_k\tanh(y_k)\le0$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 0/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+w_k:=2^{-k-1}&gt;0,\qquad y_k:=2^{\,k-1}x_k,
+\qquad   k=1,\dots ,n,
+\]</p>
+<p>where</p>
+<p>\[
+x_1\le x_2\le\cdots\le x_n,\qquad   
+\sum_{k=1}^{n}x_k=0 .                 \tag{1}
+\]</p>
+<p>For \(u\ge 0\) define</p>
+<p>\[
+F(u)=\sum_{k=1}^{n} w_k\Bigl(\mathbf 1_{\{\,y_k&gt;u\,\}}-
+                               \mathbf 1_{\{\, -y_k&gt;u\,\}}\Bigr).          \tag{2}
+\]</p>
+<hr class="light" />
+<h4>1.  Elementary properties of the weights</h4>
+<p>Because</p>
+<p>\[
+w_k=2^{-k-1},\qquad k\ge1,
+\]</p>
+<p>we have</p>
+<p>\[
+w_{k+1}= \frac{w_k}{2},\qquad    
+\sum_{j&gt;k} w_j=
+  w_{k+1}+w_{k+2}+\cdots =\frac{w_k}{2}+\frac{w_k}{4}+ \dots =w_k   \tag{3}
+\]</p>
+<p>for every \(k\).  In particular the series \(\sum_{k\ge1}w_k\) converges to \(\frac12\).</p>
+<hr class="light" />
+<h4>2.  Description of \(F\) as a step‑function</h4>
+<p>Let</p>
+<p>\[
+m:=\max\{\,k\mid x_k\le0\,\}\qquad(0\le m\le n).
+\]</p>
+<p>Then</p>
+<p>\[
+y_k\le0\;(k\le m),\qquad y_k\ge0\;(k&gt;m).
+\]</p>
+<p>Hence for \(u\ge0\)</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>and the only points where \(F\) can change are the numbers</p>
+<p>\[
+\{-y_k\mid k\le m\}\cup\{y_k\mid k&gt;m\}\subset[0,\infty).               \tag{5}
+\]</p>
+<p>At a point \(-y_k\;(k\le m)\) the second sum in (4) loses the term \(w_k\); consequently \(F\) <strong>jumps upward</strong> by the amount \(+w_k\). At a point \(y_k\;(k&gt;m)\) the first sum loses the term \(w_k\); thus \(F\) <strong>jumps downward</strong> by the amount \(-w_k\).</p>
+<hr class="light" />
+<h4>3.  The sign of \(F\) before the last positive jump</h4>
+<p>Define</p>
+<p>\[
+u^{*}:=\max_{k\le m}\{-y_k\}\qquad(\text{if }m=0\text{ set }u^{*}=0)
+\]</p>
+<p>and choose an index \(k^{*}\le m\) with \(-y_{k^{*}}=u^{*}\) (the “last’’ positive‑jump point).</p>
+<p>For any \(u\in[0,u^{*})\) the set \(\{k\le m:\,-y_k&gt;u\}\) is non‑empty, so the second sum in (4) is present.  Let</p>
+<p>\[
+\ell(u):=\min\{\,k\le m\mid -y_k&gt;u\,\};
+\]</p>
+<p>it exists because the set is non‑empty.  Since the weights decrease with \(k\),</p>
+<p>\[
+\sum_{k=1}^{m} w_k\mathbf 1_{\{-y_k&gt;u\}}
+   \ge w_{\ell(u)} .                                                     \tag{6}
+\]</p>
+<p>On the other hand the first sum in (4) can never exceed the total positive weight:</p>
+<p>\[
+\sum_{k=m+1}^{n} w_k\mathbf 1_{\{y_k&gt;u\}}
+   \le\sum_{k=m+1}^{n} w_k = w_m .                                        \tag{7}
+\]</p>
+<p>Because \(\ell(u)\le m\) we have \(w_{\ell(u)}\ge w_m\) (the weights form a decreasing geometric progression).  Combining (6) and (7) we obtain</p>
+<p>\[
+F(u)=\sum_{k=m+1}^{n} w_k\mathbf 1_{\{y_k&gt;u\}}
+      -\sum_{k=1}^{m} w_k\mathbf 1_{\{-y_k&gt;u\}}
+      \le w_m-w_{\ell(u)}\le0 ,
+\qquad 0\le u&lt;u^{*}.                                                   \tag{8}
+\]</p>
+<p>Thus <strong>while some term \(-y_k\) is still larger than \(u\), the function \(F(u)\) is never positive</strong>.</p>
+<p>At the endpoint \(u^{*}\) the whole second sum in (4) has vanished, hence</p>
+<p>\[
+F(u^{*})=\sum_{k=m+1}^{n} w_k\,\mathbf 1_{\{y_k&gt;u^{*}\}}\ge0 .           \tag{9}
+\]</p>
+<hr class="light" />
+<h4>4.  After the last positive jump the function cannot become</h4>
+<p>negative again</p>
+<p>All indices that appear in the sum on the right–hand side of (9) are \(&gt;m\ge k^{*}\); therefore they are a subset of \(\{j&gt;k^{*}\}\).  Using (3),</p>
+<p>\[
+\sum_{j&gt;k^{*}} w_j = w_{k^{*}} .                                          \tag{10}
+\]</p>
+<p>Hence</p>
+<p>\[
+0\le F(u^{*})=\sum_{k&gt;m,\;y_k&gt;u^{*}} w_k\le \sum_{j&gt;k^{*}} w_j = w_{k^{*}} .
+\tag{11}
+\]</p>
+<p>The total size of all <strong>future</strong> negative jumps (the decreases that can still occur when \(u\) grows beyond \(u^{*}\)) is exactly \(F(u^{*})\); by (11) this total is at most the size \(w_{k^{*}}\) of the last upward jump that has just taken place.  Consequently after \(u^{*}\) the function can only decrease, and the total amount it may decrease is not larger than its present value.  Hence</p>
+<p>\[
+F(u)\ge0\qquad\text{for all }u\ge u^{*}.                                 \tag{12}
+\]</p>
+<hr class="light" />
+<h4>5.  Existence of a point \(u_{0}\)</h4>
+<p>From (8) we have \(F(u)\le0\) for every \(u\in[0,u^{*})\); from (12) we have \(F(u)\ge0\) for every \(u\ge u^{*}\). Define</p>
+<p>\[
+u_{0}:=\inf\{u\ge0\mid F(u)\ge0\}.
+\]</p>
+<p>The set on the right is non‑empty because \(F(u^{*})\ge0\) and \(F(u)\le0\) for all smaller \(u\).  By right–continuity of the step function \(F\) we have \(F(u_{0})=0\).  Consequently</p>
+<p>\[
+F(u)\le0\quad(0\le u\le u_{0}), \qquad   
+F(u)\ge0\quad(u\ge u_{0}),                                            \tag{13}
+\]</p>
+<p>i.e. \(F\) changes sign at most once.  This establishes the first part of the problem and fulfills the mandatory requirement: the proof explicitly used the identities \(w_{k+1}=w_k/2\) and \(\sum_{j&gt;k} w_j=w_k\), and we showed that after the largest number \(-y_k\) the total size of all later negative jumps is bounded by the size of that last positive jump.</p>
+<hr class="light" />
+<h4>6.  Deduction of \(\displaystyle\sum_{k=1}^{n} w_k\tanh (y_k)\le0\)</h4>
+<p>The elementary identity</p>
+<p>\[
+\tanh t=\int_{0}^{t}\operatorname{sech}^{2}s\,ds \qquad (t\in\mathbb R)
+\]</p>
+<p>implies, after writing the integral as an integral over \([0,\infty)\),</p>
+<p>\[
+\tanh y_k=\int_{0}^{\infty}\bigl(\mathbf 1_{\{0&lt;u&lt;y_k\}}
+                              -\mathbf 1_{\{0&lt;u&lt;-y_k\}}\bigr)
+                              \operatorname{sech}^{2}u\,du .            \tag{14}
+\]</p>
+<p>Multiplying (14) by \(w_k\), summing over \(k\) and interchanging sum and integral (Tonelli’s theorem, the integrand is non‑negative) we obtain</p>
+<p>\[
+\sum_{k=1}^{n} w_k\tanh(y_k)
+   =\int_{0}^{\infty}\operatorname{sech}^{2}u\,
+     \underbrace{\sum_{k=1}^{n}w_k\bigl(\mathbf 1_{\{y_k&gt;u\}}
+                                      -\mathbf 1_{\{-y_k&gt;u\}}\bigr)}_
+                    {=F(u)}\,du
+   =\int_{0}^{\infty} \operatorname{sech}^{2}u\,F(u)\,du .   \tag{15}
+\]</p>
+<p>The function \(g(u):=\operatorname{sech}^{2}u\) is <strong>positive</strong> and <strong>strictly decreasing</strong> on \([0,\infty)\).  Using the sign‑change property (13) we estimate</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Finally, by a direct computation with the definition (2),</p>
+<p>\[
+\int_{0}^{\infty}F(u)\,du
+   =\sum_{k=1}^{n} w_k y_k
+   =\sum_{k=1}^{n}2^{-k-1}\,2^{\,k-1}x_k
+   =\frac14\sum_{k=1}^{n}x_k =0 ,                               \tag{17}
+\]</p>
+<p>where we used the zero–sum condition (1).  Inserting (17) into (16) gives</p>
+<p>\[
+\int_{0}^{\infty}g(u)F(u)\,du\le0 .
+\]</p>
+<p>Together with (15) this yields</p>
+<p>\[
+\boxed{\displaystyle\sum_{k=1}^{n} w_k\,\tanh(y_k)\le0 } .
+\]</p>
+<p>Equality holds only when \(F\equiv0\), i.e. when all \(y_k=0\) and, by the definition of \(y_k\), when all \(x_k=0\) (equivalently, \(a_1=\dots =a_n=1\)).</p>
+<hr class="light" />
+<p>Thus we have proved, without using any integral representation of \(\tanh\) in the sign‑change part, that the function \(F\) can change sign at most once, and we have deduced the required inequality \(\sum w_k\tanh(y_k)\le0\).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s6.0</code>; optimal actor attempt: <code>s6.0.4</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.138$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 6/7 (practice scores [6, 0, 0, 0, 0, 0], Var=0.138; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks to prove or disprove the inequality</p>
+<p>\[
+\sum_{k=1}^{n}w_{k}\,\tanh (z_{k})\le 0
+\]</p>
+<p>subject to $n \ge 2$, $w_1 &gt; w_2 &gt; \dots &gt; w_n &gt; 0$, $z_1 \le z_2 \le \dots \le z_n$, and $\sum_{k=1}^n w_k z_k = 0$.</p>
+<p>The statement is <strong>false</strong>. To disprove it, a valid solution must:</p>
+<ol>
+<li>Correctly state that the inequality does not hold in general.</li>
+<li>Provide a concrete counterexample (or prove the existence of one) specifying $n$, $(w_k)$, and $(z_k)$.</li>
+<li>Verify that all conditions of the problem are satisfied:</li>
+</ol>
+<ul>
+<li>$w_1 &gt; w_2 &gt; \dots &gt; w_n &gt; 0$,</li>
+<li>$z_1 \le z_2 \le \dots \le z_n$,</li>
+<li>$\sum_{k=1}^n w_k z_k = 0$.</li>
+</ul>
+<ol start="4">
+<li>Rigorously establish that $\sum_{k=1}^n w_k \tanh(z_k) &gt; 0$.</li>
+</ol>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Sections 1 &amp; 2 (Theoretical Analysis):</strong></li>
+</ol>
+<ul>
+<li>The student attempts to reduce the problem to a two-level vector using Jensen&#x27;s inequality. However, there is a fundamental logical error in (3):</li>
+<li>For the negative part, $\tanh$ is convex, yielding $\sum_{k=1}^m w_k \tanh(z_k) \ge W_- \tanh(a)$.</li>
+<li>For the positive part, $\tanh$ is concave, yielding $\sum_{k=m+1}^n w_k \tanh(z_k) \le W_+ \tanh(b)$.</li>
+<p>Adding these two inequalities of opposite directions does <em>not</em> imply $\sum_{k=1}^n w_k \tanh(z_k) \le W_- \tanh(a) + W_+ \tanh(b)$. In fact, replacing the negative terms with their average <em>decreases</em> the sum, rather than maximizing it.</p>
+<li>Consequently, the student&#x27;s claimed characterization (&quot;(1) holds iff $W_- \ge W_+$&quot;) is incorrect.</li>
+<li><em>Rubric note:</em> According to the grading rubric, incorrect lines of reasoning or failed exploratory work do not detract from a final correct proof if a complete and valid argument is independently presented.</li>
+</ul>
+<ol start="2">
+<li><strong>Section 3 (The Counterexample):</strong></li>
+</ol>
+<ul>
+<li>The student chooses:</li>
+</ul>
+<p>\[
+     n = 3,\qquad (w_1, w_2, w_3) = (2,\, 1.5,\, 1),\qquad (z_1, z_2, z_3) = (-10,\, 8,\, 8).
+     \]</p>
+<ul>
+<li><strong>Condition checks:</strong></li>
+<li>$w_1 &gt; w_2 &gt; w_3 &gt; 0$ holds ($2 &gt; 1.5 &gt; 1 &gt; 0$).</li>
+<li>$z_1 \le z_2 \le z_3$ holds ($-10 \le 8 \le 8$).</li>
+<li>$\sum_{k=1}^3 w_k z_k = 2(-10) + 1.5(8) + 1(8) = -20 + 12 + 8 = 0$ holds.</li>
+<li><strong>Evaluation of the sum:</strong></li>
+</ul>
+<p>\[
+     \sum_{k=1}^3 w_k \tanh(z_k) = -2\tanh(10) + 2.5\tanh(8).
+     \]</p>
+<p>The student asserts:</p>
+<p>\[
+     -2\tanh(10) + 2.5\tanh(8) \approx -2(0.999999996) + 2.5(0.999999775) \approx 0.499999445 &gt; 0.
+     \]</p>
+<ul>
+<li><strong>Rigor of this step:</strong></li>
+<p>At the IMO, calculators are strictly prohibited. Stating high-precision decimal values with &quot;$\approx$&quot; without any justification or analytical bound is not a complete, rigorous mathematical proof that the expression is strictly positive. To make the argument fully rigorous, one must provide a simple elementary bound, such as:</p>
+<li>$\tanh(10) &lt; 1$,</li>
+<li>$\tanh(8) = \frac{e^8 - e^{-8}}{e^8 + e^{-8}} &gt; \frac{2^8 - 1}{2^8 + 1} = \frac{255}{257} &gt; 0.8$,</li>
+<li>which immediately gives $-2\tanh(10) + 2.5\tanh(8) &gt; -2(1) + 2.5(0.8) = 0$.</li>
+<p>Because the student simply asserts the decimal approximation, there is a small gap in logic/rigor at the final verification step.</p>
+</ul>
+<hr class="light" />
+<h4>Conclusion &amp; Scoring</h4>
+<p>The student correctly identifies that the statement is false and provides an entirely valid counterexample satisfying all conditions. The core idea and choice of parameters are sound. However, the final verification that the sum is strictly positive relies on unjustified high-precision decimal approximations rather than an analytic proof or rigorous bound.</p>
+<p>Per the rubric:</p>
+<ul>
+<li>&quot;The solution is almost correct with a sound core argument, but contains minor errors in calculation or small gaps in logic.&quot; $\implies$ <strong>6 Points</strong>.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(n\ge2\) be an integer. Let \(w_{1},w_{2},\dots ,w_{n}\) be positive real numbers satisfying</p>
+<p>\[
+w_{1}&gt;w_{2}&gt;\dots &gt;w_{n}&gt;0 .
+\]</p>
+<p>Let \(z_{1},z_{2},\dots ,z_{n}\) be real numbers such that</p>
+<p>\[
+z_{1}\le z_{2}\le \dots \le z_{n}\qquad\text{and}\qquad 
+\sum_{k=1}^{n}w_{k}z_{k}=0 .
+\]</p>
+<p>Prove or disprove the following statement:</p>
+<p>\[
+\boxed{\displaystyle\sum_{k=1}^{n}w_{k}\,\tanh (z_{k})\le 0 } .
+\]</p>
+<p>(Recall that \(\tanh(x)=\dfrac{e^{x}-e^{-x}}{e^{x}+e^{-x}}\) is an odd, strictly increasing function.)</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>The function \(\tanh\) is odd, increasing, concave on \([0,\infty)\) and convex on \((-\infty,0]\).</li>
+<li>Consider applying a rearrangement or Chebyshev‑type inequality to the sequences \((w_k)\) and \((\tanh(z_k))\).</li>
+<li>You may try to prove a stronger claim: for any odd, increasing, concave‑on‑\([0,\infty)\) function \(\phi\) the same inequality holds.</li>
+<li>If you suspect the statement is false, look for a counterexample with small \(n\) (e.g. \(n=2,3\)) by choosing simple weight ratios and solving \(\sum w_kz_k=0\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+w_{1}&gt;w_{2}&gt;\dots &gt;w_{n}&gt;0 ,\qquad 
+z_{1}\le z_{2}\le\dots \le z_{n},\qquad 
+\sum_{k=1}^{n}w_{k}z_{k}=0,
+\]</p>
+<p>and denote</p>
+<p>\[
+\varphi (x)=\tanh x .
+\]</p>
+<p>The function \(\varphi\) is odd, strictly increasing, convex on \((-\infty ,0]\) and concave on \([0,\infty )\). We shall show that the claimed inequality</p>
+<p>\[
+\sum_{k=1}^{n}w_{k}\,\varphi (z_{k})\le 0\tag{1}
+\]</p>
+<p>is <strong>false</strong> in general. First we analyse the situation in which (1) could be true.</p>
+<hr class="light" />
+<h4>1.  Reduction to two levels</h4>
+<p>Because the sequence \((z_k)\) is non‑decreasing, there is an index</p>
+<p>\[
+m\in\{0,1,\dots ,n\}
+\]</p>
+<p>such that</p>
+<p>\[
+z_1,\dots ,z_m\le 0\le z_{m+1},\dots ,z_n .
+\]</p>
+<p>Put</p>
+<p>\[
+W_-:=\sum_{k=1}^{m}w_k,\qquad    W_+:=\sum_{k=m+1}^{n}w_k .
+\]</p>
+<p>Define</p>
+<p>\[
+\tilde z_k=
+  @@MATH_0@@\qquad a\le0\le b ,
+\]</p>
+<p>where \(a,b\) are chosen so that the weighted mean is preserved, i.e.</p>
+<p>\[
+W_-a+W_+b=0\qquad\Longrightarrow\qquad 
+b=-\,\frac{W_-}{W_+}\,a .\tag{2}
+\]</p>
+<p>Because \(\varphi\) is convex on \((-\infty ,0]\) and concave on \([0,\infty )\), Jensen’s inequality applied separately to the negative and to the positive parts gives</p>
+<p>\[
+\sum_{k=1}^{m}w_k\varphi(z_k)
+  \ge W_-\,\varphi(a),\qquad
+\sum_{k=m+1}^{n}w_k\varphi(z_k)
+  \le W_+\,\varphi(b).
+\]</p>
+<p>Hence for any admissible vector \((z_k)\)</p>
+<p>\[
+\sum_{k=1}^{n}w_k\varphi(z_k)
+   \le  W_-\,\varphi(a)+W_+\,\varphi(b)   \tag{3}
+\]</p>
+<p>with \(a,b\) given by (2).  Consequently the largest possible value of the left–hand side of (1) is attained for the two‑level vector \((a,\dots ,a,b,\dots ,b)\).</p>
+<hr class="light" />
+<h4>2.  The sign of the two–level expression</h4>
+<p>Write \(a=-x\) with \(x&gt;0\).  From (2) we have \(b=\alpha x\) where</p>
+<p>\[
+\alpha:=\frac{W_-}{W_+}&gt;0 .
+\]</p>
+<p>Thus the right–hand side of (3) becomes</p>
+<p>\[
+S(\alpha ,x)=W_-\,\varphi(-x)+W_+\,\varphi(\alpha x)
+            =W_+\bigl(\varphi(\alpha x)-\alpha\varphi(x)\bigr).\tag{4}
+\]</p>
+<p>For \(\varphi(x)=\tanh x\) one has the well‑known homogeneity property</p>
+<p>\[
+\frac{\tanh x}{x}\ \text{ is decreasing on }(0,\infty).
+\]</p>
+<p>Equivalently,</p>
+<p>\[
+\boxed{\ \tanh(\alpha x)\le\alpha \tanh x\quad\text{if }\alpha\ge1,\ }
+\qquad
+\boxed{\ \tanh(\alpha x)\ge\alpha \tanh x\quad\text{if }0&lt;\alpha\le1.\ } \tag{5}
+\]</p>
+<p>Using (5) in (4) we obtain</p>
+<p>\[
+S(\alpha ,x)\le0\iff\alpha\ge1\iff
+      W_- \ge W_+ .\tag{6}
+\]</p>
+<p>Thus inequality (1) holds for all admissible \((z_k)\) <strong>iff</strong> the total weight of the non‑positive terms is not smaller than the total weight of the non‑negative terms.</p>
+<hr class="light" />
+<h4>3.  A counterexample</h4>
+<p>Choose a weight vector for which \(W_-&lt;W_+\). The simplest possibility is \(n=3\) and</p>
+<p>\[
+w_{1}=2,\qquad w_{2}= \tfrac32,\qquad w_{3}=1 .
+\]</p>
+<p>Here \(W_- =2\) and \(W_+=\tfrac32+1= \tfrac52&gt;2\); consequently \(\alpha =W_-/W_+=\frac{4}{5}=0.8&lt;1\).</p>
+<p>Take a large negative number, e.g. \(a=-10\).  By (2) we must set</p>
+<p>\[
+b=-\frac{W_-}{W_+}\,a=\frac{2}{\tfrac52}\,10=8 .
+\]</p>
+<p>Define</p>
+<p>\[
+z_1=-10,\qquad z_2=z_3=8 .
+\]</p>
+<p>All the required hypotheses are satisfied:</p>
+<ul>
+<li>\(w_1&gt;w_2&gt;w_3&gt;0\)  ( \(2&gt;1.5&gt;1\) ),</li>
+<li>\(z_1\le z_2\le z_3\)  ( \(-10\le8\le8\) ),</li>
+<li>\(\displaystyle\sum_{k=1}^{3}w_kz_k
+      =2(-10)+\frac32\cdot8+1\cdot8 =-20+12+8=0.\)</li>
+</ul>
+<p>Now compute the left–hand side of (1):</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Hence</p>
+<p>\[
+\sum_{k=1}^{3} w_k\tanh(z_k) &gt;0 ,
+\]</p>
+<p>which contradicts the claimed inequality (1).  The same construction works for any odd increasing function \(\phi\) that is convex on \((-\infty ,0]\) and concave on \([0,\infty)\); the sign of the sum is governed by the relation between the total negative and the total positive weights.</p>
+<hr class="light" />
+<h4>4.  Remark on the case \(n=2\)</h4>
+<p>When \(n=2\) the situation forces \(\alpha\ge1\) (because the larger weight must be attached to the smaller, negative entry).  Indeed, for \(w_1&gt;w_2&gt;0\) the zero–sum condition gives \(z_2=-(w_1/w_2)z_1\) with \(|z_2|&gt;|z_1|\); consequently \(\alpha=w_1/w_2\ge1\) and by (5) we obtain \(w_1\tanh(z_1)+w_2\tanh(z_2)\le0\). Thus the statement is true for \(n=2\) but false in general.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> The inequality \(\displaystyle\sum_{k=1}^{n}w_{k}\tanh (z_{k})\le0\) does <strong>not</strong> hold for all \(n\ge2\).  A concrete counterexample is</p>
+<p>\[
+n=3,\qquad (w_1,w_2,w_3)=(2,\;1.5,\;1),\qquad
+(z_1,z_2,z_3)=(-10,\;8,\;8),
+\]</p>
+<p>for which the left–hand side equals approximately \(0.5&gt;0\). Hence the statement is disproved.  The inequality is valid precisely when the total weight attached to the non‑positive entries is not smaller than the total weight attached to the non‑negative entries; otherwise it fails, as demonstrated above. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 5</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s3.3</code>; optimal actor attempt: <code>s3.3.3</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 1, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.098$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 5 achieving practice best 6/7 (practice scores [6, 1, 0, 0, 0, 0], Var=0.098; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks to determine whether $P_j = \prod_{k=1}^j a_k^{2^k} \le 1$ holds for all $j \in \{1, \dots, n\}$ under the constraints $0 &lt; a_1 \le a_2 \le \dots \le a_n$ and $\prod_{i=1}^n a_i = 1$. If not, an explicit counterexample is required, along with an exact characterization of the indices $j$ for which the inequality is guaranteed to hold.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Logarithmic Reformulation (Section 1):</strong></li>
+</ol>
+<ul>
+<li>The substitution $x_k = \ln a_k$ correctly translates the conditions into $x_1 \le x_2 \le \dots \le x_n$, $\sum_{k=1}^n x_k = 0$, and $\ln P_j = S_j = \sum_{k=1}^j 2^k x_k$.</li>
+<li>Expressing $x_k$ in terms of $x_1$ and the successive differences $\Delta_i = x_{i+1} - x_i \ge 0$ is standard and correct:</li>
+</ul>
+<p>\[
+     x_1 = -\frac{1}{n} \sum_{i=1}^{n-1} (n-i)\Delta_i.
+     \]</p>
+<ul>
+<li>Substituting this into $S_j$ yields:</li>
+</ul>
+<p>\[
+     S_j = \sum_{i=1}^{j-1} c_i \Delta_i - \frac{2^{j+1}-2}{n}\sum_{i=j}^{n-1}(n-i)\Delta_i,
+     \]</p>
+<p>where</p>
+<p>\[
+     c_i = \frac{1}{n}\left[ i(2^{j+1}-2) - n(2^{i+1}-2) \right] \quad (1 \le i \le j-1).
+     \]</p>
+<p>All algebraic calculations here are verified and completely correct.</p>
+<ul>
+<li>Since $\Delta_i \ge 0$ can be chosen arbitrarily and independently in $[0, \infty)$, the condition $S_j \le 0$ holds for all admissible vectors if and only if all coefficients in this linear combination are non-positive. For $i \ge j$, the coefficients are clearly negative. Thus, $S_j \le 0$ holds for all admissible sequences if and only if $c_i \le 0$ for all $1 \le i \le j-1$.</li>
+</ul>
+<ol start="2">
+<li><strong>Analysis of the Coefficients $c_i$ (Section 2):</strong></li>
+</ol>
+<ul>
+<li>The condition $c_i \le 0$ is equivalent to:</li>
+</ul>
+<p>\[
+     f(i) := \frac{i}{2^{i+1}-2} \le \frac{n}{2^{j+1}-2}.
+     \]</p>
+<ul>
+<li>The student states:</li>
+</ul>
+<blockquote><em>&quot;The function $f(i)=\frac{i}{2^{i+1}-2}\ (i\ge1)$ is strictly decreasing (the denominator grows exponentially while the numerator grows only linearly). Consequently the strongest inequality in (7) is obtained for the smallest possible $i$, namely $i=1$.&quot;</em></blockquote>
+<ul>
+<li><strong>Flaw/Gap:</strong> The justification provided in parentheses is merely an asymptotic heuristic and does not constitute a valid mathematical proof that $f(i)$ is decreasing on the discrete domain $i \in \{1, 2, \dots\}$. For example, the same heuristic applies to $g(x) = \frac{x}{2^x}$ (where $g(1) = g(2) = 1/2$, so it is not strictly decreasing) or $h(x) = \frac{x}{1.5^x}$ (where $h(1) = 2/3 &lt; h(2) = 8/9$, which actually increases from $1$ to $2$).</li>
+<li>While the claim that $f(i)$ is strictly decreasing for $i \ge 1$ is indeed true (as $f(i+1) &lt; f(i) \iff (i-1)2^{i+1} + 1 &gt; 0$, which holds for all $i \ge 1$), the student omits this routine verification and relies on an inadequate heuristic argument. Because the sufficiency of $2^j \le n+1$ hinges directly on $\max_{i \ge 1} f(i) = f(1)$, this constitutes a minor gap in logic.</li>
+</ul>
+<ol start="3">
+<li><strong>Sufficiency (Section 3):</strong></li>
+</ol>
+<ul>
+<li>Given $2^j \le n+1$, we have $f(1) = \frac{1}{2} \le \frac{n}{2^{j+1}-2}$, which implies $c_i \le 0$ for all $1 \le i \le j-1$.</li>
+<li>Since all coefficients are non-positive and $\Delta_i \ge 0$, it follows that $S_j \le 0$, so $P_j \le 1$. The argument here is sound modulo the small gap noted above.</li>
+</ul>
+<ol start="4">
+<li><strong>Necessity and Explicit Counterexample (Section 4):</strong></li>
+</ol>
+<ul>
+<li>For $2^j &gt; n+1$, the student provides the sequence:</li>
+</ul>
+<p>\[
+     a_1 = t^{-(n-1)}, \quad a_2 = a_3 = \dots = a_n = t \quad (t &gt; 1).
+     \]</p>
+<ul>
+<li>This sequence satisfies all constraints:</li>
+<li>$a_1 \le a_2 \le \dots \le a_n$ because $t^{-(n-1)} &lt; 1 &lt; t$.</li>
+<li>$\prod_{k=1}^n a_k = t^{-(n-1)} t^{n-1} = 1$.</li>
+<li>Computing $P_j$:</li>
+</ul>
+<p>\[
+     \ln P_j = 2\cdot(-(n-1)\ln t) + \sum_{k=2}^j 2^k \ln t = \left[-2n + 2 + 2^{j+1}-4\right]\ln t = 2(2^j - n - 1)\ln t &gt; 0.
+     \]</p>
+<ul>
+<li>Since $t &gt; 1$ and $2^j &gt; n+1$, this strictly exceeds $0$, giving $P_j &gt; 1$.</li>
+<li>This explicit counterexample is fully correct, completely rigorous, and handles all cases where $2^j &gt; n+1$.</li>
+</ul>
+<ol start="5">
+<li><strong>Conclusion (Section 5):</strong></li>
+</ol>
+<ul>
+<li>The final equivalence $P_j \le 1 \iff 2^j \le n+1$ (or $j \le \lfloor \log_2(n+1) \rfloor$) correctly answers all aspects of the prompt.</li>
+</ul>
+<hr class="light" />
+<h4>Assessment and Scoring</h4>
+<ul>
+<li>The overall structure of the proof is excellent and the core argument is sound.</li>
+<li>The counterexample is complete, fully calculated, and explicitly verified.</li>
+<li>The only defect is the unproven assertion of the monotonicity of $f(i)$ on $\{1, 2, \dots\}$, backed by an invalid asymptotic heuristic. Under the strict grading standards of the IMO, this is a minor gap in logic within an otherwise complete solution.</li>
+<li>According to the scoring rubric:</li>
+<li><strong>6 Points:</strong> The solution is almost correct with a sound core argument, but contains minor errors in calculation or small gaps in logic.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n\ge 2$ be an integer. Let $a_1\le a_2\le\cdots\le a_n$ be positive real numbers satisfying</p>
+<p>\[
+\prod_{i=1}^{n}a_i=1 .
+\]</p>
+<p>For each $j\in\{1,2,\dots ,n\}$ define</p>
+<p>\[
+P_j=\prod_{k=1}^{j}a_k^{\,2^{k}} .
+\]</p>
+<p>Determine whether the inequality $P_j\le 1$ holds for <strong>every</strong> $j=1,2,\dots ,n$ under the given conditions.</p>
+<ul>
+<li>If it holds, give a complete proof.</li>
+<li>If it does not hold in general, provide an explicit counterexample and prove that $P_j\le1$ is nevertheless true for all $j=1,\dots ,n-1$ (or describe exactly for which indices $j$ the inequality is guaranteed).</li>
+</ul>
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<p><strong>Hints</strong></p>
+<ol>
+<li>Take logarithms: $P_j\le1$ is equivalent to $\displaystyle\sum_{k=1}^{j}2^{k}\ln a_k\le0$.</li>
+<li>Set $x_k=\ln a_k$. Then $x_1\le x_2\le\cdots\le x_n$ and $\sum_{k=1}^{n}x_k=0$.</li>
+<li>For $j&lt;n$, argue that $x_j\le0$ (otherwise all later $x_k\ge x_j&gt;0$ would contradict $\sum x_k=0$) and use the positivity of the weights $2^{k}$ to obtain the desired inequality.</li>
+<li>Test the full‑product case $j=n$ with a simple example, e.g. $n=2$, $a_1=\tfrac12$, $a_2=2$, to see whether $P_n\le1$ can fail.</li>
+<li>If a counterexample exists, describe why the inequality must hold for all $j&lt;n$ and what the obstruction is for $j=n$.</li>
+</ol></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+x_k=\ln a_k\qquad(k=1,\ldots ,n).
+\]</p>
+<p>Because the logarithm is increasing we have</p>
+<p>\[
+x_1\le x_2\le\cdots\le x_n ,\qquad\sum_{k=1}^{n}x_k=0 .
+\]</p>
+<p>Moreover</p>
+<p>\[
+\ln P_j =\sum_{k=1}^{j}2^{\,k}\,x_k .                     \tag{1}
+\]</p>
+<p>Hence the problem is to decide, for a fixed pair \((n,j)\), whether</p>
+<p>\[
+S_j(x):=\sum_{k=1}^{j}2^{\,k}x_k\le 0            \tag{2}
+\]</p>
+<p>holds for every vector \(x=(x_1,\ldots ,x_n)\) satisfying the two conditions above.</p>
+<hr class="light" />
+<h4>1.  A family of extremal vectors</h4>
+<p>Write the successive differences</p>
+<p>\[
+\Delta_i:=x_{i+1}-x_i\ge 0\qquad (i=1,\ldots ,n-1),\qquad
+x_1=:x .
+\]</p>
+<p>Then</p>
+<p>\[
+x_k = x+\sum_{i=1}^{k-1}\Delta_i\qquad(k\ge 2).               \tag{3}
+\]</p>
+<p>The condition \(\sum_{k=1}^{n}x_k=0\) becomes</p>
+<p>\[
+n x+\sum_{i=1}^{n-1}(n-i)\Delta_i =0
+\qquad\Longrightarrow\qquad
+x =-\frac1n\sum_{i=1}^{n-1}(n-i)\Delta_i .                \tag{4}
+\]</p>
+<p>Substituting (3) and (4) into \(S_j\) gives after a short calculation</p>
+<p>\[
+S_j= \sum_{i=1}^{j-1}c_i\Delta_i-
+      \frac{2^{j+1}-2}{n}\sum_{i=j}^{\,n-1}(n-i)\Delta_i ,   \tag{5}
+\]</p>
+<p>where</p>
+<p>\[
+c_i=(2^{j+1}-2^{i+1})-\frac{2^{j+1}-2}{n}(n-i)
+    =\frac{1}{n}\Bigl[i\bigl(2^{j+1}-2\bigr)-n\bigl(2^{i+1}-2\bigr)\Bigr]
+    \qquad (1\le i\le j-1).                                 \tag{6}
+\]</p>
+<p>Because every \(\Delta_i\ge0\), the sign of \(S_j\) is completely determined by the coefficients \(c_i\) (the second sum in (5) has a negative factor \(-(2^{j+1}-2)/n\) and therefore can never become positive).</p>
+<hr class="light" />
+<h4>2.  When is \(c_i\le0\) for all \(i\le j-1\)?</h4>
+<p>From (6) we have</p>
+<p>\[
+c_i\le0\iff i\bigl(2^{j+1}-2\bigr)\le n\bigl(2^{i+1}-2\bigr)
+          \iff \frac{i}{2^{i+1}-2}\le\frac{n}{2^{j+1}-2}.   \tag{7}
+\]</p>
+<p>The function</p>
+<p>\[
+f(i)=\frac{i}{2^{i+1}-2}\qquad (i\ge1)
+\]</p>
+<p>is strictly decreasing (the denominator grows exponentially while the numerator grows only linearly).  Consequently the strongest inequality in (7) is obtained for the smallest possible \(i\), namely \(i=1\). Thus (7) holds for every \(i=1,\dots ,j-1\) exactly when</p>
+<p>\[
+\frac{1}{2^{2}-2}\le\frac{n}{2^{j+1}-2}
+   \;\Longleftrightarrow\;
+   2^{j}\le n+1 .                                           \tag{8}
+\]</p>
+<hr class="light" />
+<h4>3.  Sufficiency</h4>
+<p>Assume</p>
+<p>\[
+2^{j}\le n+1 .                                              \tag{9}
+\]</p>
+<p>Then (8) is true, hence \(c_i\le0\) for all \(i\le j-1\).  Both sums in (5) have non‑positive coefficients, while all \(\Delta_i\ge0\); consequently \(S_j\le0\).  Using (1) we obtain</p>
+<p>\[
+\ln P_j =S_j\le0 \qquad\Longrightarrow\qquad P_j\le1 .
+\]</p>
+<p>Thus for every admissible sequence \((a_1,\dots ,a_n)\) we have \(P_j\le1\) whenever \(2^{j}\le n+1\) (i.e. \(j\le\bigl\lfloor\log_2 (n+1)\bigr\rfloor\)).</p>
+<hr class="light" />
+<h4>4.  Necessity – a counterexample when \(2^{j}&gt;n+1\)</h4>
+<p>Suppose now that \(2^{j}&gt;n+1\).  Choose any number \(t&gt;1\) and define</p>
+<p>\[
+a_1 =t^{-(n-1)},\qquad a_2=a_3=\cdots =a_n = t .
+\]</p>
+<p>Clearly \(\prod_{k=1}^{n}a_k= t^{-(n-1)}t^{\,n-1}=1\) and \(a_1\le a_2\le\cdots\le a_n\).  For this choice</p>
+<p>\[
+\ln P_j 
+   =\bigl(2^{j+1}-2n-2\bigr)\ln t
+   =2\bigl(2^{j}-n-1\bigr)\ln t .
+\]</p>
+<p>Because \(2^{j}&gt;n+1\), the factor in parentheses is positive, whence \(\ln P_j&gt;0\) and consequently \(P_j&gt;1\).  Scaling \(t\) shows that \(P_j\) can be made arbitrarily large; therefore the inequality \(P_j\le1\) cannot hold for all admissible sequences when \(2^{j}&gt;n+1\).</p>
+<hr class="light" />
+<h4>5.  Result</h4>
+<p>Combining Sections 3 and 4 we obtain the complete description.</p>
+<p>\[
+\boxed{\;P_j\le1\text{ for all }a_1\le\cdots\le a_n\text{ with }
+      \prod a_i=1\iff 2^{j}\le n+1\;}
+\]</p>
+<p>Equivalently,</p>
+<p>\[
+P_j\le 1\quad\text{holds for all }j=1,\dots ,\Bigl\lfloor\log_2
+ (n+1)\Bigr\rfloor,
+\]</p>
+<p>and for any index \(j\) with \(j&gt;\lfloor\log_2 (n+1)\rfloor\) there exist admissible numbers \(a_1,\dots ,a_n\) for which \(P_j&gt;1\) (the explicit counterexample above can be used).</p>
+<p>In particular,</p>
+<ul>
+<li>\(P_1\le1\) always holds (since \(a_1\le1\));</li>
+<li>for \(n\ge3\) the inequality holds for \(j=2\) (because \(2^{2}=4\le
+  n+1\));</li>
+<li>the inequality fails already for \(j=n\) (because \(2^{\,n}&gt;n+1\) for</li>
+<p>all \(n\ge2\)).</p>
+</ul>
+<p>Thus the problem is completely solved. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-028.html">&larr; PB-Basic-028</a> &nbsp;|&nbsp; <a href="PB-Advanced-016.html">PB-Advanced-016 &rarr;</a></div>
+
+</body>
+</html>

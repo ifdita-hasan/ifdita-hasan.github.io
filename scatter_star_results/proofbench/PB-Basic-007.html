@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-007 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-006.html">&larr; PB-Basic-006</a> &nbsp;|&nbsp; <a href="PB-Basic-023.html">PB-Basic-023 &rarr;</a></div>
+<h1>PB-Basic-007 <span class="note">(IMO-medium, Algebra)</span></h1>
+<p class="note">Source: (Modified)  Taiwan TST 2024, 3J Day2 P6 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-007</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Algebra</td></tr>
+    <tr><th>Source</th><td>(Modified)  Taiwan TST 2024, 3J Day2 P6</td></tr>
+    <tr><th>Confirmed in</th><td>Round 1 (arm: <code>retry</code>, internal attempt ID: <code>retry.s31.2.1</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution reveals that it is complete, elegant, and mathematically rigorous. Below is the detailed verification:</p>
+<h4>Step-by-Step Verification:</h4>
+<ol>
+<li><strong>Bounding terms for $n \ge 3$ (Section 1):</strong></li>
+</ol>
+<ul>
+<li>The representation $f(x) = a_0 + x g(x)$ where $g(x) = \sum_{k=1}^n a_k x^{k-1}$ is correct.</li>
+<li>From $f(a_{i-1}) = a_i$, we obtain $a_i - a_0 = a_{i-1} g(a_{i-1})$ for all $i = 1, \dots, n$.</li>
+<li>Setting $M = \max_{0 \le k \le n-1} |a_k|$ and selecting $j \in \{0, \dots, n-1\}$ such that $|a_j| = M$, the student assumes $M \ge 2$.</li>
+<li>Using the reverse triangle inequality and bounding the remaining terms:</li>
+</ul>
+<p>\[
+     |g(a_j)| \ge 3M^{n-1} - \sum_{k=1}^{n-1} M \cdot M^{k-1} = 3M^{n-1} - M\frac{M^{n-1}-1}{M-1} \ge M^{n-1}
+     \]</p>
+<p>This inequality holds strictly for all $M \ge 2$.</p>
+<ul>
+<li>Multiplying by $|a_j| = M$, we get $|a_{j+1} - a_0| = |a_j g(a_j)| \ge M^n$.</li>
+<li>If $j \le n-2$, then $a_{j+1}, a_0 \in \{a_0, \dots, a_{n-1}\}$, which yields $|a_{j+1} - a_0| \le 2M$. Thus $M^n \le 2M \implies M^{n-1} \le 2$, which is impossible for $M \ge 2, n \ge 3$.</li>
+<li>If $j = n-1$, then $a_{j+1} = a_n = 3$, which yields $|a_n - a_0| \le 3 + M$. Thus $M^n \le 3 + M$, which is also impossible for $M \ge 2, n \ge 3$.</li>
+<li>Hence, $M \le 1$, proving $|a_k| \le 1$ for all $k \le n-1$.</li>
+</ul>
+<ol start="2">
+<li><strong>Non-existence for $n \ge 3$ (Section 2):</strong></li>
+</ol>
+<ul>
+<li>Since $a_n = 3$, $a_{n-1} \neq 0$ (otherwise $a_n = f(0) = a_0 \in \{-1, 0, 1\}$), so $a_{n-1} \in \{-1, 1\}$.</li>
+<li><strong>Case $a_{n-1} = 1$:</strong> We have $f(1) = a_n = 3$. Hence, $1$ cannot appear in $a_0, \dots, a_{n-2}$, forcing $a_i \in \{-1, 0\}$. Since $f(a_{n-2}) = a_{n-1} = 1$ and $f(0) = a_0 \in \{-1, 0\}$, we must have $a_{n-2} = -1$ and $f(-1) = 1$. Consequently, $-1$ cannot appear earlier, giving $a_0 = \dots = a_{n-3} = 0$. But $a_0 = 0$ implies $a_k = 0$ for all $k$, contradicting $a_{n-2} = -1$.</li>
+<li><strong>Case $a_{n-1} = -1$:</strong> Completely symmetric and similarly ruled out.</li>
+</ul>
+<ol start="3">
+<li><strong>Small cases $n = 1$ and $n = 2$ (Section 3):</strong></li>
+</ol>
+<ul>
+<li>For $n=1$, $4a_0 = 3$ yields no integer solution.</li>
+<li>For $n=2$, the system yields the quartic $24a_1^4 - 2a_1^3 - 38a_1^2 + a_1 + 15 = 0$, whose only integer solution is $a_1 = 1$, giving $(a_0, a_1, a_2) = (-1, 1, 3)$, which is verified.</li>
+</ul>
+<p>All parts of the argument are fully justified, and the conclusion is complete.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Determine all positive integers $n$ and integer sequences $a_0, a_1,\ldots, a_n$ such that $a_n = 3$ and</p>
+<p>\[f(a_{i-1}) = a_i\]</p>
+<p>for all $i = 1,2,\ldots,n$, where $f(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+f(x)=a_{n}x^{\,n}+a_{n-1}x^{\,n-1}+\dots +a_{1}x+a_{0},
+\qquad a_{n}=3 ,
+\]
+
+and assume  
+
+\[
+a_{i}=f(a_{i-1})\qquad (i=1,2,\dots ,n).          \tag{1}
+\]
+
+All numbers are integers and \(n\) is a positive integer.  
+We shall determine all admissible pairs \((n,\,(a_{0},a_{1},\dots ,a_{n}))\).
+
+--------------------------------------------------------------------
+### 1.  A bound for the first \(n\) terms when \(n\ge 3\)
+
+Write  
+
+\[
+f(x)=a_{0}+x\,g(x),\qquad 
+g(x)=a_{1}+a_{2}x+\dots +a_{n}x^{\,n-1}
+      =\sum_{k=1}^{n}a_{k}x^{k-1}.              \tag{2}
+\]
+
+From (1) we obtain for every \(i\ge 1\)
+
+\[
+a_{i}=a_{0}+a_{i-1}g(a_{i-1})\quad\Longrightarrow\quad
+a_{i}-a_{0}=a_{i-1}g(a_{i-1}).                 \tag{3}
+\]
+
+Consequently  
+
+\[
+a_{i-1}\mid a_{i}-a_{0}\qquad (i=1,\dots ,n). \tag{4}
+\]
+
+Now put  
+
+\[
+M:=\max_{0\le k\le n-1}\lvert a_{k}\rvert ,\qquad 
+j\in\{0,1,\dots ,n-1\}\text{ with }\lvert a_{j}\rvert=M .
+\]
+
+If \(M\le 1\) we are done.  
+Assume for a contradiction that \(M\ge 2\).
+
+From (2),
+
+\[
+g(a_{j})=3a_{j}^{\,n-1}+ \sum_{k=1}^{n-1}a_{k}a_{j}^{\,k-1}.
+\]
+
+Using \(|u+v|\ge |u|-|v|\) and \(|a_{k}|\le M,\ |a_{j}|=M\),
+
+\[
+\begin{aligned}
+|g(a_{j})|
+&amp;\ge 3M^{\,n-1}-\sum_{k=1}^{n-1}M\cdot M^{\,k-1}
+   =3M^{\,n-1}-M\!\sum_{k=0}^{n-2}M^{k}   \\
+&amp;=3M^{\,n-1}-M\frac{M^{\,n-1}-1}{M-1}
+   =M^{\,n-1}+\frac{(M-2)M^{\,n-1}+M}{M-1}\ge M^{\,n-1}.
+\end{aligned}
+\tag{5}
+\]
+
+Multiplying (5) by \(|a_{j}|=M\) and using (3) with \(i=j\) we obtain  
+
+\[
+|a_{j+1}-a_{0}|=|a_{j}g(a_{j})|\ge M\cdot M^{\,n-1}=M^{\,n}. \tag{6}
+\]
+
+Two cases have to be considered.
+
+*If \(j\le n-2\).*  
+Both \(a_{j+1}\) and \(a_{0}\) belong to \(\{a_{0},\dots ,a_{n-1}\}\); hence  
+
+\[
+|a_{j+1}-a_{0}|\le |a_{j+1}|+|a_{0}|\le 2M . \tag{7}
+\]
+
+From (6) and (7),
+
+\[
+M^{\,n}\le 2M\quad\Longrightarrow\quad M^{\,n-1}\le 2 .
+\]
+
+Since \(M\ge2\) and \(n\ge3\), the left‑hand side is at least \(2^{2}=4\), a contradiction.
+
+*If \(j=n-1\).*  
+Then \(a_{j+1}=a_{n}=3\).  Using \(|a_{0}|\le M\),
+
+\[
+|a_{j+1}-a_{0}|=|3-a_{0}|\le 3+M . \tag{8}
+\]
+
+Together with (6) we get  
+
+\[
+M^{\,n}\le 3+M .
+\]
+
+For \(M\ge2\) and \(n\ge3\) the left‑hand side is at least \(2^{3}=8\) whereas the right‑hand
+side is at most \(5\); again a contradiction.
+
+Thus the assumption \(M\ge2\) is impossible, and we conclude  
+
+\[
+\boxed{|a_{k}|\le1\qquad\text{for all }k=0,1,\dots ,n-1}\qquad (n\ge3). \tag{9}
+\]
+
+--------------------------------------------------------------------
+### 2.  Non‑existence for \(n\ge3\)
+
+Because of (9) every term \(a_{k}\;(k\le n-1)\) belongs to  
+
+\[
+S:=\{-1,0,1\}.
+\]
+
+Since \(a_{n}=3\) we cannot have \(a_{n-1}=0\) (otherwise
+\(a_{n}=f(0)=a_{0}\in S\)).  Hence  
+
+\[
+a_{n-1}\in\{-1,1\}.                                   \tag{10}
+\]
+
+--------------------------------------------------------------------
+#### 2.1   The case \(a_{n-1}=1\)
+
+From the definition of \(f\),
+
+\[
+f(1)=3+\sum_{k=0}^{n-1}a_{k}=3,
+\qquad\text{so }     \sum_{k=0}^{n-1}a_{k}=0.          \tag{11}
+\]
+
+If a term equal to \(1\) appeared among \(a_{0},\dots ,a_{n-2}\),
+then the next term would be \(f(1)=3\), contradicting the
+necessity that all terms before the last one lie in \(S\).
+Thus  
+
+\[
+a_{i}\in\{-1,0\}\quad(i=0,\dots ,n-2).                \tag{12}
+\]
+
+Since the last term is \(1\), the preceding one must satisfy  
+
+\[
+a_{n-2}=f^{-1}(1).
+\]
+
+The only possible pre‑image of \(1\) is \(-1\), because
+\(f(0)=a_{0}\in\{-1,0\}\) and \(f(1)=3\neq1\).
+Hence \(a_{n-2}=-1\) and \(f(-1)=1\).
+
+But then \(-1\) occurs at index \(n-2\) and consequently
+\(1\) appears at index \(n-1\); any earlier occurrence of \(-1\) would
+already produce a \(1\) earlier, which is impossible by (12).
+Thus all indices \(0,\dots ,n-3\) must be \(0\).
+If \(a_{0}=0\), then \(a_{1}=f(0)=a_{0}=0\), and by induction
+\(a_{i}=0\) for every \(i\le n-3\); in particular
+\(a_{n-2}=0\), contradicting \(a_{n-2}=-1\).
+Hence the case \(a_{n-1}=1\) cannot occur.
+
+--------------------------------------------------------------------
+#### 2.2   The case \(a_{n-1}=-1\)
+
+Now \(f(-1)=3\); writing this with (2) gives  
+
+\[
+3(-1)^{n}+\sum_{k=0}^{n-1}(-1)^{k}a_{k}=3\quad\Longrightarrow\quad
+\sum_{k=0}^{n-1}(-1)^{k}a_{k}=3-3(-1)^{n}.          \tag{13}
+\]
+
+If a term equal to \(-1\) appeared among \(a_{0},\dots ,a_{n-2}\),
+the next term would be \(3\), again contradicting (9).
+Thus  
+
+\[
+a_{i}\in\{0,1\}\quad(i=0,\dots ,n-2).                \tag{14}
+\]
+
+Since the last term is \(-1\), the preceding one must satisfy
+\(f(1)=-1\); consequently \(a_{n-2}=1\) and  
+
+\[
+f(1)=-1.                                            \tag{15}
+\]
+
+If any index \(i&lt;n-2\) satisfied \(a_{i}=1\), then by (15) we would
+obtain a \(-1\) earlier than index \(n-1\), again impossible.
+Hence  
+
+\[
+a_{i}=0\qquad(i=0,1,\dots ,n-3).                      \tag{16}
+\]
+
+But \(a_{0}=0\) forces \(a_{1}=f(0)=a_{0}=0\), and by induction
+\(a_{i}=0\) for all \(i\le n-3\); this contradicts \(a_{n-2}=1\).
+Therefore the case \(a_{n-1}=-1\) is also impossible.
+
+--------------------------------------------------------------------
+From the two sub‑cases we have proved:
+
+\[
+\boxed{\text{No solution exists for }n\ge 3.}
+\]
+
+--------------------------------------------------------------------
+### 3.  The cases \(n=1\) and \(n=2\)
+
+*\(n=1\).*  
+Here \(f(x)=3x+a_{0}\).  From (1) we need \(a_{1}=3=f(a_{0})=3a_{0}+a_{0}=4a_{0}\),
+hence \(a_{0}=3/4\), not an integer.  So no solution for \(n=1\).
+
+*\(n=2\).*  
+Now  
+
+\[
+f(x)=3x^{2}+a_{1}x+a_{0},
+\qquad a_{2}=3.
+\]
+
+The system (1) reads  
+
+\[
+\begin{cases}
+a_{1}=3a_{0}^{2}+a_{1}a_{0}+a_{0},\\[2pt]
+3   =3a_{1}^{2}+a_{1}^{2}+a_{0}=4a_{1}^{2}+a_{0}.
+\end{cases}
+\tag{17}
+\]
+
+From the second equation \(a_{0}=3-4a_{1}^{2}\).
+Substituting this into the first equation gives the quartic
+
+\[
+24a_{1}^{4}-2a_{1}^{3}-38a_{1}^{2}+a_{1}+15=0 .
+\]
+
+By the rational–root test any integer solution must divide \(15\);
+checking \(a_{1}=\pm1,\pm3,\pm5,\pm15\) we find the unique integer root
+\(a_{1}=1\).  Consequently \(a_{0}=3-4\cdot1^{2}=-1\).
+
+Thus the only triple solving (17) is \((a_{0},a_{1},a_{2})=(-1,1,3)\).
+A direct verification shows that it indeed satisfies
+\(a_{1}=f(a_{0})\) and \(a_{2}=f(a_{1})=3\).
+
+--------------------------------------------------------------------
+### 4.  Conclusion
+
+The analysis yields
+
+* no solution for \(n=1\);
+* exactly one solution for \(n=2\), namely  
+
+\[
+\boxed{\,n=2,\qquad (a_{0},a_{1},a_{2})=(-1,\,1,\,3)\,};
+\]
+
+* no solution for any \(n\ge3\).
+
+Hence the pair \((n,a_{0},a_{1},\dots ,a_{n})\) satisfying the given
+recurrence exists **iff** \(n=2\) and the sequence equals \((-1,1,3)\). \(\square\)" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+f(x)=a_{n}x^{\,n}+a_{n-1}x^{\,n-1}+\dots +a_{1}x+a_{0},
+\qquad a_{n}=3 ,
+\]</p>
+<p>and assume</p>
+<p>\[
+a_{i}=f(a_{i-1})\qquad (i=1,2,\dots ,n).          \tag{1}
+\]</p>
+<p>All numbers are integers and \(n\) is a positive integer. We shall determine all admissible pairs \((n,\,(a_{0},a_{1},\dots ,a_{n}))\).</p>
+<hr class="light" />
+<h4>1.  A bound for the first \(n\) terms when \(n\ge 3\)</h4>
+<p>Write</p>
+<p>\[
+f(x)=a_{0}+x\,g(x),\qquad 
+g(x)=a_{1}+a_{2}x+\dots +a_{n}x^{\,n-1}
+      =\sum_{k=1}^{n}a_{k}x^{k-1}.              \tag{2}
+\]</p>
+<p>From (1) we obtain for every \(i\ge 1\)</p>
+<p>\[
+a_{i}=a_{0}+a_{i-1}g(a_{i-1})\quad\Longrightarrow\quad
+a_{i}-a_{0}=a_{i-1}g(a_{i-1}).                 \tag{3}
+\]</p>
+<p>Consequently</p>
+<p>\[
+a_{i-1}\mid a_{i}-a_{0}\qquad (i=1,\dots ,n). \tag{4}
+\]</p>
+<p>Now put</p>
+<p>\[
+M:=\max_{0\le k\le n-1}\lvert a_{k}\rvert ,\qquad 
+j\in\{0,1,\dots ,n-1\}\text{ with }\lvert a_{j}\rvert=M .
+\]</p>
+<p>If \(M\le 1\) we are done. Assume for a contradiction that \(M\ge 2\).</p>
+<p>From (2),</p>
+<p>\[
+g(a_{j})=3a_{j}^{\,n-1}+ \sum_{k=1}^{n-1}a_{k}a_{j}^{\,k-1}.
+\]</p>
+<p>Using \(|u+v|\ge |u|-|v|\) and \(|a_{k}|\le M,\ |a_{j}|=M\),</p>
+<p>\[
+@@MATH_0@@
+\tag{5}
+\]</p>
+<p>Multiplying (5) by \(|a_{j}|=M\) and using (3) with \(i=j\) we obtain</p>
+<p>\[
+|a_{j+1}-a_{0}|=|a_{j}g(a_{j})|\ge M\cdot M^{\,n-1}=M^{\,n}. \tag{6}
+\]</p>
+<p>Two cases have to be considered.</p>
+<p><em>If \(j\le n-2\).</em> Both \(a_{j+1}\) and \(a_{0}\) belong to \(\{a_{0},\dots ,a_{n-1}\}\); hence</p>
+<p>\[
+|a_{j+1}-a_{0}|\le |a_{j+1}|+|a_{0}|\le 2M . \tag{7}
+\]</p>
+<p>From (6) and (7),</p>
+<p>\[
+M^{\,n}\le 2M\quad\Longrightarrow\quad M^{\,n-1}\le 2 .
+\]</p>
+<p>Since \(M\ge2\) and \(n\ge3\), the left‑hand side is at least \(2^{2}=4\), a contradiction.</p>
+<p><em>If \(j=n-1\).</em> Then \(a_{j+1}=a_{n}=3\).  Using \(|a_{0}|\le M\),</p>
+<p>\[
+|a_{j+1}-a_{0}|=|3-a_{0}|\le 3+M . \tag{8}
+\]</p>
+<p>Together with (6) we get</p>
+<p>\[
+M^{\,n}\le 3+M .
+\]</p>
+<p>For \(M\ge2\) and \(n\ge3\) the left‑hand side is at least \(2^{3}=8\) whereas the right‑hand side is at most \(5\); again a contradiction.</p>
+<p>Thus the assumption \(M\ge2\) is impossible, and we conclude</p>
+<p>\[
+\boxed{|a_{k}|\le1\qquad\text{for all }k=0,1,\dots ,n-1}\qquad (n\ge3). \tag{9}
+\]</p>
+<hr class="light" />
+<h4>2.  Non‑existence for \(n\ge3\)</h4>
+<p>Because of (9) every term \(a_{k}\;(k\le n-1)\) belongs to</p>
+<p>\[
+S:=\{-1,0,1\}.
+\]</p>
+<p>Since \(a_{n}=3\) we cannot have \(a_{n-1}=0\) (otherwise \(a_{n}=f(0)=a_{0}\in S\)).  Hence</p>
+<p>\[
+a_{n-1}\in\{-1,1\}.                                   \tag{10}
+\]</p>
+<hr class="light" />
+<h4>2.1   The case \(a_{n-1}=1\)</h4>
+<p>From the definition of \(f\),</p>
+<p>\[
+f(1)=3+\sum_{k=0}^{n-1}a_{k}=3,
+\qquad\text{so }     \sum_{k=0}^{n-1}a_{k}=0.          \tag{11}
+\]</p>
+<p>If a term equal to \(1\) appeared among \(a_{0},\dots ,a_{n-2}\), then the next term would be \(f(1)=3\), contradicting the necessity that all terms before the last one lie in \(S\). Thus</p>
+<p>\[
+a_{i}\in\{-1,0\}\quad(i=0,\dots ,n-2).                \tag{12}
+\]</p>
+<p>Since the last term is \(1\), the preceding one must satisfy</p>
+<p>\[
+a_{n-2}=f^{-1}(1).
+\]</p>
+<p>The only possible pre‑image of \(1\) is \(-1\), because \(f(0)=a_{0}\in\{-1,0\}\) and \(f(1)=3\neq1\). Hence \(a_{n-2}=-1\) and \(f(-1)=1\).</p>
+<p>But then \(-1\) occurs at index \(n-2\) and consequently \(1\) appears at index \(n-1\); any earlier occurrence of \(-1\) would already produce a \(1\) earlier, which is impossible by (12). Thus all indices \(0,\dots ,n-3\) must be \(0\). If \(a_{0}=0\), then \(a_{1}=f(0)=a_{0}=0\), and by induction \(a_{i}=0\) for every \(i\le n-3\); in particular \(a_{n-2}=0\), contradicting \(a_{n-2}=-1\). Hence the case \(a_{n-1}=1\) cannot occur.</p>
+<hr class="light" />
+<h4>2.2   The case \(a_{n-1}=-1\)</h4>
+<p>Now \(f(-1)=3\); writing this with (2) gives</p>
+<p>\[
+3(-1)^{n}+\sum_{k=0}^{n-1}(-1)^{k}a_{k}=3\quad\Longrightarrow\quad
+\sum_{k=0}^{n-1}(-1)^{k}a_{k}=3-3(-1)^{n}.          \tag{13}
+\]</p>
+<p>If a term equal to \(-1\) appeared among \(a_{0},\dots ,a_{n-2}\), the next term would be \(3\), again contradicting (9). Thus</p>
+<p>\[
+a_{i}\in\{0,1\}\quad(i=0,\dots ,n-2).                \tag{14}
+\]</p>
+<p>Since the last term is \(-1\), the preceding one must satisfy \(f(1)=-1\); consequently \(a_{n-2}=1\) and</p>
+<p>\[
+f(1)=-1.                                            \tag{15}
+\]</p>
+<p>If any index \(i&lt;n-2\) satisfied \(a_{i}=1\), then by (15) we would obtain a \(-1\) earlier than index \(n-1\), again impossible. Hence</p>
+<p>\[
+a_{i}=0\qquad(i=0,1,\dots ,n-3).                      \tag{16}
+\]</p>
+<p>But \(a_{0}=0\) forces \(a_{1}=f(0)=a_{0}=0\), and by induction \(a_{i}=0\) for all \(i\le n-3\); this contradicts \(a_{n-2}=1\). Therefore the case \(a_{n-1}=-1\) is also impossible.</p>
+<hr class="light" />
+<p>From the two sub‑cases we have proved:</p>
+<p>\[
+\boxed{\text{No solution exists for }n\ge 3.}
+\]</p>
+<hr class="light" />
+<h4>3.  The cases \(n=1\) and \(n=2\)</h4>
+<p><em>\(n=1\).</em> Here \(f(x)=3x+a_{0}\).  From (1) we need \(a_{1}=3=f(a_{0})=3a_{0}+a_{0}=4a_{0}\), hence \(a_{0}=3/4\), not an integer.  So no solution for \(n=1\).</p>
+<p><em>\(n=2\).</em> Now</p>
+<p>\[
+f(x)=3x^{2}+a_{1}x+a_{0},
+\qquad a_{2}=3.
+\]</p>
+<p>The system (1) reads</p>
+<p>\[
+@@MATH_1@@
+\tag{17}
+\]</p>
+<p>From the second equation \(a_{0}=3-4a_{1}^{2}\). Substituting this into the first equation gives the quartic</p>
+<p>\[
+24a_{1}^{4}-2a_{1}^{3}-38a_{1}^{2}+a_{1}+15=0 .
+\]</p>
+<p>By the rational–root test any integer solution must divide \(15\); checking \(a_{1}=\pm1,\pm3,\pm5,\pm15\) we find the unique integer root \(a_{1}=1\).  Consequently \(a_{0}=3-4\cdot1^{2}=-1\).</p>
+<p>Thus the only triple solving (17) is \((a_{0},a_{1},a_{2})=(-1,1,3)\). A direct verification shows that it indeed satisfies \(a_{1}=f(a_{0})\) and \(a_{2}=f(a_{1})=3\).</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The analysis yields</p>
+<ul>
+<li>no solution for \(n=1\);</li>
+<li>exactly one solution for \(n=2\), namely</li>
+</ul>
+<p>\[
+\boxed{\,n=2,\qquad (a_{0},a_{1},a_{2})=(-1,\,1,\,3)\,};
+\]</p>
+<ul>
+<li>no solution for any \(n\ge3\).</li>
+</ul>
+<p>Hence the pair \((n,a_{0},a_{1},\dots ,a_{n})\) satisfying the given recurrence exists <strong>iff</strong> \(n=2\) and the sequence equals \((-1,1,3)\). \(\square\)</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-007, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s31.2</code>; optimal actor attempt: <code>s31.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 6, 6, 6, 6, 6]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 1 (retry 7/7 vs. control 6/7, baseline 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>1. Analyze the Problem</h4>
+<p>The problem considers an integer $n \ge 3$ and integers $a_0, a_1, \dots, a_n$ such that:</p>
+<ul>
+<li>$a_n = 3$,</li>
+<li>$f(x) = 3x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0$,</li>
+<li>$a_i = f(a_{i-1})$ for each $i \in \{1, 2, \dots, n\}$.</li>
+</ul>
+<p>We are asked to prove that $|a_k| \le 1$ for all $k \in \{0, 1, \dots, n-1\}$, or provide a counterexample if the statement is false.</p>
+<p>The key to a successful proof is bounding the growth of the terms. Since $f(x) = a_0 + x g(x)$ with $g(x) = \sum_{k=1}^n a_k x^{k-1}$, we have $a_i - a_0 = a_{i-1} g(a_{i-1})$. If we let $M = \max_{0 \le k \le n-1} |a_k|$ and assume $M \ge 2$, we can choose an index $j \in \{0, \dots, n-1\}$ such that $|a_j| = M$. Estimating $|g(a_j)|$ from below gives $|g(a_j)| \ge M^{n-1}$, which leads to $|a_{j+1} - a_0| \ge M^n$. A critical step is bounding $|a_{j+1} - a_0|$ from above:</p>
+<ol>
+<li>If $j \le n-2$, then $a_{j+1} \in \{a_0, \dots, a_{n-1}\}$, so $|a_{j+1} - a_0| \le 2M$, implying $M^n \le 2M \implies M^{n-1} \le 2$, which is impossible for $M \ge 2$ and $n \ge 3$.</li>
+<li>If $j = n-1$, then $a_{j+1} = a_n = 3$, so $|a_{j+1} - a_0| \le 3 + M$, implying $M^n \le 3 + M$, which is also impossible for $M \ge 2$ and $n \ge 3$.</li>
+</ol>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Reformulation):</strong></li>
+<li>Defines $g(x) = \sum_{k=1}^n a_k x^{k-1}$. Then $f(x) = a_0 + x g(x)$.</li>
+<li>For each $i \in \{1, \dots, n\}$, $a_i = f(a_{i-1}) = a_0 + a_{i-1} g(a_{i-1})$, so $a_i - a_0 = a_{i-1} g(a_{i-1})$.</li>
+<li>This is completely standard and algebraically correct.</li>
+</ul>
+<ul>
+<li><strong>Section 2 (Setup for Contradiction):</strong></li>
+<li>Defines $M = \max_{0 \le k \le n-1} |a_k|$.</li>
+<li>Observes that if $M \le 1$, the claim holds.</li>
+<li>Assumes $M \ge 2$ and chooses $j \in \{0, \dots, n-1\}$ such that $|a_j| = M$.</li>
+<li>Correct and well-defined since $M$ is an integer.</li>
+</ul>
+<ul>
+<li><strong>Section 3 (Lower bound on $|g(a_j)|$):</strong></li>
+<li>Writes $g(a_j) = 3 a_j^{n-1} + \sum_{k=1}^{n-1} a_k a_j^{k-1}$.</li>
+<li>Uses the triangle inequality $|u+v| \ge |u| - |v|$:</li>
+</ul>
+<p>$$|g(a_j)| \ge 3|a_j|^{n-1} - \sum_{k=1}^{n-1} |a_k| |a_j|^{k-1} \ge 3M^{n-1} - M \sum_{k=1}^{n-1} M^{k-1} = 3M^{n-1} - M \frac{M^{n-1}-1}{M-1}.$$</p>
+<ul>
+<li>Simplifies:</li>
+</ul>
+<p>$$3M^{n-1} - M \frac{M^{n-1}-1}{M-1} = \frac{2M^n - 3M^{n-1} + M}{M-1} = M^{n-1} + \frac{(M-2)M^{n-1} + M}{M-1} \ge M^{n-1}.$$</p>
+<p>Since $M \ge 2$, $(M-2)M^{n-1} \ge 0$ and $M &gt; 0$, the inequality $|g(a_j)| \ge M^{n-1}$ is fully justified and correct.</p>
+<ul>
+<li>Then multiplies by $|a_j| = M$ to obtain $|a_j g(a_j)| \ge M^n$.</li>
+<li>States: <em>&quot;using (4) with $i=j$ we obtain $|a_{j+1} - a_0| = |a_j g(a_j)| \ge M^n$&quot;</em>.</li>
+<li><em>Note:</em> Writing &quot;$i=j$&quot; instead of &quot;$i=j+1$&quot; is a minor typographical slip, but the formula $|a_{j+1} - a_0| = |a_j g(a_j)|$ written immediately after is completely correct (it corresponds to $i = j+1 \in \{1, \dots, n\}$).</li>
+</ul>
+<ul>
+<li><strong>Section 4 (Upper bound and Case Analysis):</strong></li>
+<li>Sub-case (a) ($j \le n-2$): $j+1 \le n-1$, so $|a_{j+1}| \le M$. Hence $|a_{j+1} - a_0| \le 2M$. This yields $M^n \le 2M \implies M^{n-1} \le 2$, which contradicts $M \ge 2$ and $n \ge 3$ ($M^{n-1} \ge 2^2 = 4$). Fully correct.</li>
+<li>Sub-case (b) ($j = n-1$): $j+1 = n$, so $a_{j+1} = a_n = 3$. Hence $|a_{j+1} - a_0| \le 3 + M$. This yields $M^n \le 3 + M$. For $M=2$, $2^n \ge 8 &gt; 5 = 3+2$. For $M \ge 3$, $M^n \ge M^3 &gt; 3+M$. Hence this is impossible for all $M \ge 2, n \ge 3$. Fully correct.</li>
+<li>This fixes the gap in the starting proof where $j=n-1$ was not distinguished.</li>
+</ul>
+<ul>
+<li><strong>Section 5 (Conclusion):</strong></li>
+<li>Concludes that $M \le 1$, meaning $|a_k| \le 1$ for all $k \in \{0, 1, \dots, n-1\}$.</li>
+</ul>
+<hr class="light" />
+<h4>3. Assessment and Score</h4>
+<p>The proposed solution is complete, fully rigorous, and correctly handles all cases, including the edge case $j = n-1$ which was missing in the reference starting proof. The minor typographical slip of writing $i=j$ instead of $i=j+1$ before the equation $|a_{j+1} - a_0| = |a_j g(a_j)|$ is inconsequential. Under IMO standards, this is a complete and correct solution.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(n\ge 3\) be an integer.  Let integers \(a_{0},a_{1},\dots ,a_{n}\) satisfy</p>
+<p>\[
+a_{n}=3,\qquad 
+f(x)=3x^{n}+a_{n-1}x^{\,n-1}+a_{n-2}x^{\,n-2}+\cdots +a_{1}x+a_{0},
+\]</p>
+<p>and</p>
+<p>\[
+a_{i}=f(a_{i-1})\qquad\text{for }i=1,2,\dots ,n .
+\]</p>
+<p>Prove that</p>
+<p>\[
+|a_{k}|\le 1\qquad\text{for every }k\in\{0,1,\dots ,n-1\}.
+\]</p>
+<p>If the statement is false, exhibit a concrete counter‑example \((n,a_{0},\dots ,a_{n})\) satisfying the recurrence with some \(|a_{k}|&gt;1\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Provide a complete, rigorous proof that the bound \(|a_{k}|\le1\) holds for all admissible sequences, <strong>or</strong> give an explicit integer example that violates it.</li>
+<li>The proof must treat the case where the maximal absolute value \(M:=\max_{0\le k\le n-1}|a_{k}|\) is attained at the index \(j=n-1\); you must either show this cannot occur or derive a contradiction for that case.</li>
+<li>No external results may be invoked without proof; the solution must be self‑contained.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write \(f(x)=a_{0}+x\,g(x)\) where \(g(x)=a_{1}+a_{2}x+\dots +3x^{\,n-1}\).</li>
+<li>From the recurrence deduce \(a_{i-1}\mid (a_{i}-a_{0})\) for all \(i\ge1\).</li>
+<li>Let \(M=\max_{0\le k\le n-1}|a_{k}|\) and choose an index \(j\) with \(|a_{j}|=M\). Obtain a lower bound for \(|a_{j}g(a_{j})|\) in terms of \(M\) and \(n\).</li>
+<li>Compare this lower bound with an upper bound for \(|a_{j+1}-a_{0}|\). Remember that \(a_{n}=3\) may appear when \(j=n-1\).</li>
+<li>Show that the only way to avoid a contradiction is \(M\le1\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+f(x)=3x^{n}+a_{n-1}x^{\,n-1}+a_{n-2}x^{\,n-2}+\cdots +a_{1}x+a_{0},
+\qquad     a_{n}=3,
+\]</p>
+<p>and assume that</p>
+<p>\[
+a_{i}=f(a_{i-1})\qquad (i=1,2,\dots ,n) .\tag{1}
+\]</p>
+<p>All numbers \(a_{0},a_{1},\dots ,a_{n}\) are integers and \(n\ge 3\).</p>
+<hr class="light" />
+<h4>1.  A convenient rewriting</h4>
+<p>Write</p>
+<p>\[
+f(x)=a_{0}+x\,g(x),\qquad 
+g(x)=a_{1}+a_{2}x+\cdots +a_{n}x^{\,n-1}
+      =\sum_{k=1}^{n}a_{k}x^{k-1}.             \tag{2}
+\]</p>
+<p>Then (1) becomes</p>
+<p>\[
+a_{i}=a_{0}+a_{i-1}\,g(a_{i-1})\qquad (i=1,\dots ,n). \tag{3}
+\]</p>
+<p>Hence, for each \(i\ge1\),</p>
+<p>\[
+a_{i}-a_{0}=a_{i-1}g(a_{i-1}) .                \tag{4}
+\]</p>
+<p>In particular</p>
+<p>\[
+a_{i-1}\mid a_{i}-a_{0} \qquad (i=1,\dots ,n). \tag{5}
+\]</p>
+<hr class="light" />
+<h4>2.  Assume a large entry exists</h4>
+<p>Define</p>
+<p>\[
+M=\max_{0\le k\le n-1}|a_{k}|.
+\]</p>
+<p>If \(M\le1\) we already have the desired bound \(|a_{k}|\le1\) for \(k=0,\dots ,n-1\). Suppose, for a contradiction, that</p>
+<p>\[
+M\ge2 .
+\]</p>
+<p>Choose an index \(j\in\{0,1,\dots ,n-1\}\) such that \(|a_{j}|=M\).</p>
+<hr class="light" />
+<h4>3.  A lower bound for \(|g(a_{j})|\)</h4>
+<p>From (2),</p>
+<p>\[
+g(a_{j})=3a_{j}^{\,n-1}+ \sum_{k=1}^{n-1}a_{k}a_{j}^{\,k-1}.
+\]</p>
+<p>Using the elementary inequality \(|u+v|\ge |u|-|v|\) and \(|a_{k}|\le M,\ |a_{j}|=M\),</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>The finite geometric sum satisfies</p>
+<p>\[
+1+M+\dots +M^{\,n-2}= \frac{M^{\,n-1}-1}{M-1}\qquad (M\neq1),    \tag{6}
+\]</p>
+<p>which is proved by the elementary identity \((M-1)(1+M+\dots +M^{\,n-2})=M^{\,n-1}-1\).</p>
+<p>Substituting (6) yields</p>
+<p>\[
+|g(a_{j})|
+\ge 3M^{\,n-1}
+     -M\frac{M^{\,n-1}-1}{M-1}
+   =M^{\,n-1}+ \frac{(M-2)M^{\,n-1}+M}{M-1}.        \tag{7}
+\]</p>
+<p>Since \(M\ge2\), both terms on the right‑hand side of (7) are non‑negative, therefore</p>
+<p>\[
+|g(a_{j})|\ge M^{\,n-1}. \tag{8}
+\]</p>
+<p>Multiplying (8) by \(|a_{j}|=M\) and using (4) with \(i=j\) we obtain</p>
+<p>\[
+|a_{j+1}-a_{0}|
+   =|a_{j}g(a_{j})|
+   \ge M\cdot M^{\,n-1}=M^{\,n}.                     \tag{9}
+\]</p>
+<hr class="light" />
+<h4>4.  Upper bound for \(|a_{j+1}-a_{0}|\)</h4>
+<p>Two possibilities have to be examined.</p>
+<h4>(a)  The index \(j\) is <strong>not</strong> the last one, i.e. \(j\le n-2\).</h4>
+<p>Then both \(a_{j+1}\) and \(a_{0}\) belong to the set \(\{a_{0},a_{1},\dots ,a_{n-1}\}\); consequently</p>
+<p>\[
+|a_{j+1}|\le M,\qquad |a_{0}|\le M .
+\]</p>
+<p>Hence by the triangle inequality</p>
+<p>\[
+|a_{j+1}-a_{0}|\le |a_{j+1}|+|a_{0}|\le 2M .      \tag{10}
+\]</p>
+<p>Combining (9) and (10) we get</p>
+<p>\[
+M^{\,n}\le 2M\qquad\Longrightarrow\qquad M^{\,n-1}\le 2 .
+\]</p>
+<p>Because \(n\ge3\) and \(M\ge2\), the left‑hand side satisfies \(M^{\,n-1}\ge 2^{2}=4&gt;2\), a contradiction.</p>
+<h4>(b)  The index \(j\) <strong>is</strong> the last one, i.e. \(j=n-1\).</h4>
+<p>Now \(a_{j+1}=a_{n}=3\) (given).  Using \(|a_{0}|\le M\),</p>
+<p>\[
+|a_{j+1}-a_{0}|=|3-a_{0}|\le 3+|a_{0}|\le 3+M . \tag{11}
+\]</p>
+<p>Together with (9) we obtain</p>
+<p>\[
+M^{\,n}\le 3+M .                                   \tag{12}
+\]</p>
+<p>For \(M\ge2\) and \(n\ge3\) we have \(M^{\,n}\ge 2^{3}=8\) while \(3+M\le5\) when \(M=2\) and \(3+M\le6\) when \(M=3\); for larger \(M\) the inequality is even more impossible.  Thus (12) cannot hold.</p>
+<p>Both sub‑cases lead to contradictions; therefore the assumption \(M\ge2\) is false.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>Consequently \(M\le1\); that is,</p>
+<p>\[
+|a_{k}|\le1\qquad\text{for every }k\in\{0,1,\dots ,n-1\}.
+\]</p>
+<p>Since the \(a_{k}\) are integers, each of them must be \(-1,0\) or \(1\). Thus the statement of the problem is true, and no counter‑example exists.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s31.3</code>; optimal actor attempt: <code>s31.3.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.188$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 7, 7, 0, 0, 0], Var=0.188; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Method and Verification</h4>
+<p>The problem asks for all integer sequences $(a_0, a_1, a_2, a_3)$ satisfying $a_3 = 3$, $f(x) = a_3x^3 + a_2x^2 + a_1x + a_0$, and $f(a_{i-1}) = a_i$ for $i=1,2,3$.</p>
+<h4>Step 1: Modulo 2 Reduction</h4>
+<p>For any integer $x$, we have $x^3 \equiv x^2 \equiv x \pmod 2$. Therefore,</p>
+<p>\[
+f(x) = a_3x^3 + a_2x^2 + a_1x + a_0 \equiv (a_3 + a_2 + a_1)x + a_0 \pmod 2.
+\]</p>
+<p>Let $p_i = a_i \bmod 2 \in \{0, 1\}$. Since $a_3 = 3$, we have $p_3 = 1$. Defining $\sigma \equiv a_3 + a_2 + a_1 \equiv 1 + p_2 + p_1 \pmod 2$, the relation $a_i = f(a_{i-1})$ gives</p>
+<p>\[
+p_i \equiv \sigma p_{i-1} + p_0 \pmod 2 \quad \text{for } i = 1, 2, 3.
+\]</p>
+<h4>Step 2: Parity Analysis</h4>
+<p>The proposed solution divides the analysis into two exhaustive cases based on $p_0$:</p>
+<ul>
+<li><strong>Case A ($p_0 = 0$):</strong></li>
+<li>$p_1 \equiv \sigma \cdot 0 + 0 = 0$</li>
+<li>$p_2 \equiv \sigma \cdot 0 + 0 = 0$</li>
+<li>$p_3 \equiv \sigma \cdot 0 + 0 = 0$, which contradicts $p_3 = 1$.</li>
+<p>Thus, no solutions exist when $a_0$ is even.</p>
+</ul>
+<ul>
+<li><strong>Case B ($p_0 = 1$):</strong></li>
+<li>$p_1 \equiv \sigma(1) + 1 \equiv (1 + p_2 + p_1) + 1 \equiv p_2 + p_1 \pmod 2 \implies p_2 \equiv 0 \pmod 2$.</li>
+<li>With $p_2 = 0$, we have $\sigma \equiv 1 + p_1 \pmod 2$.</li>
+<li>Substituting this into the second equation $p_2 \equiv \sigma p_1 + p_0 \pmod 2$ yields:</li>
+</ul>
+<p>\[
+    0 \equiv (1 + p_1)p_1 + 1 \equiv p_1^2 + p_1 + 1 \equiv 2p_1 + 1 \equiv 1 \pmod 2,
+    \]</p>
+<p>which is an immediate contradiction. Thus, no solutions exist when $a_0$ is odd.</p>
+<h4>Conclusion</h4>
+<p>Both cases lead to contradictions, meaning no such integers $a_0, a_1, a_2, a_3$ exist. The proposed argument is fully rigorous, elegant, and completely correct.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let integers \(a_0,a_1,a_2,a_3\) satisfy</p>
+<p>\[
+a_3=3,\qquad 
+f(x)=a_3x^{3}+a_2x^{2}+a_1x+a_0,
+\]</p>
+<p>and the recurrence</p>
+<p>\[
+f(a_{i-1})=a_i\qquad(i=1,2,3).
+\]</p>
+<p>Determine all such triples \((a_0,a_1,a_2,a_3)\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Prove that no integer triple \((a_0,a_1,a_2,a_3)\) satisfies the conditions (i.e. the answer is “none”).</li>
+<li>Your proof must not contain the absolute‑value symbol “\(|\cdot|\)” nor any argument that bounds the size of the numbers.</li>
+<li>Your proof must contain at least one genuine congruence statement of the form \(X\equiv Y\pmod m\) with \(m\ge2\) (e.g. a parity or modulo‑\(4\) argument).</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Reduce the recurrence modulo 2. This forces either all \(a_i\) to be odd or an alternating odd/even pattern; the latter is incompatible with \(a_3=3\).</li>
+<li>Assuming all three \(a_i\) are odd, examine the equation \(a_{i}=f(a_{i-1})\) modulo 4. Use that for odd \(x\), \(x^{2}\equiv1\pmod4\) and \(x^{3}\equiv x\pmod4\) to show \(f(x)\) is even, contradicting the oddness of the \(a_i\).</li>
+</ul>
+<p>These steps give a contradiction without any size estimates.</p>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+f(x)=a_{3}x^{3}+a_{2}x^{2}+a_{1}x+a_{0},\qquad a_{3}=3,
+\]</p>
+<p>and suppose that for integers \(a_{0},a_{1},a_{2},a_{3}\)</p>
+<p>\[
+a_{1}=f(a_{0}),\qquad a_{2}=f(a_{1}),\qquad a_{3}=f(a_{2})=3 .
+\tag{1}
+\]</p>
+<p>We shall obtain a contradiction using only congruences; no absolute values or size estimates are employed.</p>
+<hr class="light" />
+<h4>1.  Reduction of \(f(x)\) modulo 2</h4>
+<p>For any integer \(x\) we have</p>
+<p>\[
+x^{2}\equiv x\pmod 2 ,\qquad x^{3}\equiv x\pmod 2 .
+\]</p>
+<p>Hence</p>
+<p>\[
+f(x)=a_{3}x^{3}+a_{2}x^{2}+a_{1}x+a_{0}
+      \equiv (a_{3}+a_{2}+a_{1})x+a_{0}\pmod 2 .
+\tag{2}
+\]</p>
+<p>Write</p>
+<p>\[
+p_{i}\equiv a_{i}\pmod 2\qquad (i=0,1,2,3),
+\]</p>
+<p>so that \(p_{i}\in\{0,1\}\). Because \(a_{3}=3\) is odd, \(p_{3}=1\). Denote</p>
+<p>\[
+\sigma\equiv a_{3}+a_{2}+a_{1}\pmod 2=1+p_{2}+p_{1}\in\{0,1\}.
+\tag{3}
+\]</p>
+<p>From (2) and the recurrence (1) we obtain for \(i=1,2,3\)</p>
+<p>\[
+p_{i}\equiv\sigma\,p_{i-1}+p_{0}\pmod 2 .
+\tag{4}
+\]</p>
+<p>Thus the three equalities</p>
+<p>\[
+@@MATH_0@@
+\qquad\text{hold with }\; \sigma=1+p_{2}+p_{1}.
+\tag{5}
+\]</p>
+<hr class="light" />
+<h4>2.  Solving the parity equations</h4>
+<p>We consider the two possibilities for \(p_{0}\).</p>
+<hr class="light" />
+<h4>Case A:  \(p_{0}=0\)  (i.e. \(a_{0}\) even)</h4>
+<p>From the first equation in (5) we get \(p_{1}=0\). Then the second equation yields \(p_{2}=0\). Consequently the third equation gives \(p_{3}=0\), contradicting \(p_{3}=1\).  Hence this case is impossible.</p>
+<hr class="light" />
+<h4>Case B:  \(p_{0}=1\)  (i.e. \(a_{0}\) odd)</h4>
+<p>Now the first equation in (5) reads</p>
+<p>\[
+p_{1}\equiv\sigma+1\pmod 2 .
+\tag{6}
+\]</p>
+<p>Since \(\sigma=1+p_{2}+p_{1}\), (6) becomes</p>
+<p>\[
+p_{1}\equiv(1+p_{2}+p_{1})+1\equiv p_{2}+p_{1}\pmod 2,
+\]</p>
+<p>and therefore</p>
+<p>\[
+p_{2}\equiv0 .
+\tag{7}
+\]</p>
+<p>Thus \(a_{2}\) must be even. With \(p_{2}=0\) we have \(\sigma=1+p_{1}\). Insert this value of \(\sigma\) and \(p_{0}=1\) into the second equation of (5):</p>
+<p>\[
+p_{2}\equiv(1+p_{1})p_{1}+1\pmod 2 .
+\]</p>
+<p>Because \(p_{2}=0\) by (7) and \(p_{1}^{2}\equiv p_{1}\pmod 2\),</p>
+<p>\[
+0\equiv p_{1}+p_{1}+1\equiv1\pmod 2,
+\]</p>
+<p>which is impossible.  Hence Case B also leads to a contradiction.</p>
+<hr class="light" />
+<p>Since both exhaustive possibilities for the parity of \(a_{0}\) are impossible, there exist <strong>no</strong> integers \(a_{0},a_{1},a_{2},a_{3}\) satisfying the three equations (1) together with \(a_{3}=3\).</p>
+<hr class="light" />
+<h4>3.  Conclusion</h4>
+<p>The system</p>
+<p>\[
+a_{3}=3,\qquad 
+a_{1}=f(a_{0}),\; a_{2}=f(a_{1}),\; a_{3}=f(a_{2}),
+\]</p>
+<p>has no integer solution.  Consequently the answer to the problem is</p>
+<p>\[
+\boxed{\text{none}} .
+\]</p>
+<p>All reasoning used only congruences (in particular the crucial congruence \(f(x)\equiv (a_{3}+a_{2}+a_{1})x+a_{0}\pmod 2\)); no absolute‑value symbols or magnitude bounds appear.  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s30.1</code>; optimal actor attempt: <code>s30.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 7]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 7, 7], Var=0.000; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Evaluation Process</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks whether the claim <em>&quot;For every integer $x$ with $|x|&gt;1$ one has $|f(x)|&gt;3$ for any polynomial $f(x) = 3x^n + a_{n-1}x^{n-1} + \dots + a_0$ with $n \ge 2$, $a_i \in \mathbb{Z}$, and $a_0 \in \{-1, 1\}$&quot;</em> is true or false. If false, the student must provide a specific counterexample triple $(n, x, (a_{n-1}, \dots, a_0))$ with $n \ge 2$, $|x| &gt; 1$, $a_0 \in \{-1, 1\}$, and $f(x) = 3$ (or $-3$), and verify all required conditions.</p>
+</ol>
+<ol start="2">
+<li><strong>Verification of the Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Counterexample choice:</strong> The student chooses $n = 2$, $x = 2$, $a_1 = -5$, $a_0 = 1$, giving the polynomial $f(t) = 3t^2 - 5t + 1$.</li>
+<li><strong>Condition checks:</strong></li>
+<li>$n = 2 \ge 2$ holds.</li>
+<li>$x = 2$ is an integer with $|x| = 2 &gt; 1$ holds.</li>
+<li>The coefficients are $3, -5, 1$, all of which are integers.</li>
+<li>The leading coefficient is $3$.</li>
+<li>The constant term is $a_0 = 1 \in \{-1, 1\}$.</li>
+<li><strong>Evaluation:</strong></li>
+</ul>
+<p>$$f(2) = 3(2)^2 - 5(2) + 1 = 12 - 10 + 1 = 3$$</p>
+<p>Thus, $|f(2)| = 3 \ngtr 3$, directly disproving the claim and fulfilling the explicit condition $f(x) = 3$.</p>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The proposed solution is complete, precise, and meets every single instruction and condition specified in the problem statement without any flaws.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n\ge 2$ be an integer.  Consider integer‑coefficient polynomials of the form</p>
+<p>\[
+f(x)=3x^{\,n}+a_{n-1}x^{\,n-1}+\dots +a_{1}x+a_{0},
+\qquad a_{0}\in\{-1,\,1\}.
+\]</p>
+<p><em>Claim.</em>  For every integer $x$ with $|x|&gt;1$ one has $|f(x)|&gt;3$.</p>
+<p>Determine whether the claim is true.</p>
+<p><em>If you think the claim is false</em>, exhibit a specific triple</p>
+<p>\[
+\bigl(n,\;x,\;(a_{n-1},a_{n-2},\dots ,a_{1},a_{0})\bigr)
+\]</p>
+<p>satisfying the conditions $n\ge2$, $|x|&gt;1$, $a_{0}\in\{-1,1\}$ and $f(x)=3$ (or $f(x)=-3$).  Verify explicitly that your polynomial has integer coefficients, that the constant term is $\pm1$, and that $|f(x)|\le3$.</p>
+<p><em>If you think the claim is true</em>, give a complete, rigorous proof that for every $n\ge2$ and every integer $x$ with $|x|&gt;1$ the inequality $|f(x)|&gt;3$ holds for all choices of integers $a_{1},\dots ,a_{n-1}$ with $a_{0}=\pm1$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>If you claim the statement is false, you must provide a concrete example as described and check all required conditions step by step.</li>
+<li>If you claim the statement is true, you must present a proof that works for all admissible $n$, $x$, and coefficient choices; the proof must not rely on any unproven conjecture outside the problem statement.</li>
+</ol>
+<p>Any answer violating these requirements receives 0 points, regardless of its quality.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Start with the smallest possible degree $n=2$ and the smallest $|x|&gt;1$, namely $x=2$.</li>
+<li>The equation $f(2)=3$ becomes $3\cdot 2^{2}+a_{1}\cdot2+a_{0}=3$, i.e. $12+2a_{1}+a_{0}=3$.</li>
+<p>Use $a_{0}=1$ or $a_{0}=-1$ to solve for an integer $a_{1}$.</p>
+<li>If you obtain a valid polynomial, you have a counterexample, disproving the claim.</li>
+<li>If you cannot find a counterexample for $n=2$, consider larger $n$; remember you have $n$ coefficients to adjust, giving many degrees of freedom.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>The claim is false.</strong></p>
+<p>We give an explicit counterexample that satisfies all the conditions of the problem.</p>
+<hr class="light" />
+<h4>1. Choice of the parameters</h4>
+<p>Take</p>
+<p>\[
+n=2,\qquad x=2,\qquad (a_{1},a_{0})=(-5,\,1).
+\]</p>
+<p>Define</p>
+<p>\[
+f(t)=3t^{2}+a_{1}t+a_{0}=3t^{2}-5t+1 .
+\]</p>
+<hr class="light" />
+<h4>2. Verification of the admissibility conditions</h4>
+<p>| Condition | Verification | |-----------|--------------| | \(n\ge 2\) | \(n=2\) satisfies the inequality. | | \(x\) is an integer with \(|x|&gt;1\) | \(x=2\) is an integer and \(|2|=2&gt;1\). | | All coefficients are integers | The coefficients are \(3,-5,1\), all integers. | | Constant term \(a_{0}\) belongs to \(\{-1,1\}\) | \(a_{0}=1\in\{-1,1\}\). |</p>
+<p>All requirements are met.</p>
+<hr class="light" />
+<h4>3. Evaluation of the polynomial at the chosen integer</h4>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Hence</p>
+<p>\[
+|f(2)| = |3| = 3 .
+\]</p>
+<p>The statement of the problem demands that for <strong>every</strong> integer \(x\) with \(|x|&gt;1\) we must have \(|f(x)|&gt;3\). Our polynomial \(f\) violates this requirement at the integer \(x=2\) because \(|f(2)|=3\) (not larger than 3).</p>
+<hr class="light" />
+<h4>4. Conclusion</h4>
+<p>Since we have exhibited a polynomial of the prescribed form and an integer \(x\) with \(|x|&gt;1\) for which \(|f(x)|\le 3\), the universal claim “for every integer \(x\) with \(|x|&gt;1\) one has \(|f(x)|&gt;3\)” is <strong>false</strong>.</p>
+<p>(For completeness, the same method also yields \(f(2)=-3\) by choosing \((a_{1},a_{0})=(-7,-1)\); any of these examples suffices.)</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-006.html">&larr; PB-Basic-006</a> &nbsp;|&nbsp; <a href="PB-Basic-023.html">PB-Basic-023 &rarr;</a></div>
+
+</body>
+</html>

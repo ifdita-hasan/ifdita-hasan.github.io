@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-011 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-027.html">&larr; PB-Advanced-027</a> &nbsp;|&nbsp; <a href="PB-Advanced-014.html">PB-Advanced-014 &rarr;</a></div>
+<h1>PB-Advanced-011 <span class="note">(IMO-medium, Algebra)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-011</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Algebra</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 5 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-011/x0.3</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>Based on the provided solution and grading guidelines, here is the detailed evaluation:</p>
+<h4>1. Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Surjectivity (Step 1):</strong></li>
+<p>The student chooses $x &gt; 1$ and sets $y = \frac{x-1}{f(x)} &gt; 0$, which yields $yf(x) + 1 = x$. Substituting this into the assertion $P(x,y)$ gives:</p>
+</ul>
+<p>$$f\left(\frac{1}{x} + f(y)\right) = x - 1$$</p>
+<p>Since $x - 1$ takes all positive real values as $x$ ranges over $(1, \infty)$, the function $f$ is surjective onto $\mathbb{R}^+$. This step is completely correct and rigorous.</p>
+<ul>
+<li><strong>Injectivity (Step 2):</strong></li>
+<p>Assuming $f(a) = f(b)$ with $a \neq b$, comparing $P(a,y)$ and $P(b,y)$ combined with surjectivity yields:</p>
+</ul>
+<p>$$f\left(t + \frac{1}{a}\right) = f\left(t + \frac{1}{b}\right) \quad \forall t &gt; 0$$</p>
+<p>This establishes that $f$ is eventually periodic with period $d = \frac{1}{b} - \frac{1}{a} \neq 0$. Choosing $x_0$ such that $f(x_0) = 1$ and comparing $P(x_0, y)$ and $P(x_0, y+d)$ for sufficiently large $y$ yields:</p>
+<p>$$(y+d)f(y+1) = yf(y+1) \implies d = 0$$</p>
+<p>which is a contradiction. Hence $f$ is injective. This argument is fully sound and complete.</p>
+<ul>
+<li><strong>Determining the Solution (Steps 3, 4, and 5):</strong></li>
+<p>Setting $y=1$ in the original equation and applying injectivity gives $f(x) = \frac{1}{x} + d$ for some constant $d \ge 0$. Substituting this back into the original equation directly leads to $dy = d$ for all $y &gt; 0$, forcing $d = 0$. Finally, the student verifies that $f(x) = \frac{1}{x}$ is indeed a valid solution.</p>
+</ul>
+<h4>2. Conclusion</h4>
+<p>The proof is complete, fully rigorous, and correct in every step.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that $$yf(yf(x)+1) = f(\frac{1}{x} + f(y))$$ for all $x, y \in \mathbb{R}^+$</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+P(x,y):\qquad y\,f\bigl(yf(x)+1\bigr)=f\!\Bigl(\frac1x+f(y)\Bigr)\qquad(x,y&gt;0)
+\]
+
+and denote the codomain by \(\mathbb R^{+}\).
+
+--------------------------------------------------------------------
+### 1.  Surjectivity of \(f\)
+
+Fix \(x&gt;1\) and put  
+
+\[
+y=\frac{x-1}{f(x)}&gt;0 .
+\]
+
+Then \(yf(x)+1=x\).  Using \(P(x,y)\) we obtain  
+
+\[
+y\,f(x)=f\!\Bigl(\frac1x+f(y)\Bigr).
+\tag{1}
+\]
+
+Since \(y\,f(x)=x-1\), (1) gives  
+
+\[
+f\!\Bigl(\frac1x+f(y)\Bigr)=x-1\qquad (x&gt;1).
+\tag{2}
+\]
+
+For any \(t&gt;0\) choose \(x=t+1\;(&gt;1)\).  Because \(f\) is onto \(\mathbb R^{+}\) (the right‑hand side of (2) takes every positive value), (2) shows that for each \(t&gt;0\) there exists a positive number
+\(
+u=\frac1{x}+f\!\bigl(\frac{t}{f(t+1)}\bigr)
+\)
+such that \(f(u)=t\).
+Hence  
+
+\[
+\boxed{\operatorname{Im}f=\mathbb R^{+}} .                                            \tag{3}
+\]
+
+In particular \(f\) is unbounded above.
+
+--------------------------------------------------------------------
+### 2.  Injectivity of \(f\)
+
+Assume that \(a\neq b\) and \(f(a)=f(b)=c\) for some \(a,b,c&gt;0\).
+From \(P(a,y)\) and \(P(b,y)\) we obtain, for every \(y&gt;0\),
+
+\[
+y\,f(yc+1)=f\!\Bigl(\frac1a+f(y)\Bigr)=f\!\Bigl(\frac1b+f(y)\Bigr).     \tag{4}
+\]
+
+Because of surjectivity (3), the numbers \(f(y)\) run through all
+\(\mathbb R^{+}\); thus (4) yields  
+
+\[
+f\!\Bigl(t+\frac1a\Bigr)=f\!\Bigl(t+\frac1b\Bigr)\qquad\forall\,t&gt;0 .
+\tag{5}
+\]
+
+Set  
+
+\[
+d:=\frac1b-\frac1a\neq0 .
+\]
+
+Equation (5) becomes  
+
+\[
+f(u+d)=f(u)\qquad\forall u&gt;\frac1a .                                           \tag{6}
+\]
+
+Thus \(f\) is **periodic with non‑zero period \(d\) on a half‑line**.
+Choose \(x_{0}&gt;0\) such that \(f(x_{0})=1\); such an \(x_{0}\) exists by (3).
+Put \(x:=x_{0}\) in (6); then for all sufficiently large \(y\)
+
+\[
+f(y+d)=f(y).                                                                   \tag{7}
+\]
+
+Now apply \(P(x_{0},y)\) and \(P(x_{0},y+d)\).  
+Because \(f(x_{0})=1\), we have \(y f(y+1)=f\!\bigl(\frac1{x_{0}}+f(y)\bigr)\) and
+
+\[
+(y+d)f(y+d+1)=f\!\Bigl(\frac1{x_{0}}+f(y+d)\Bigr).\tag{8}
+\]
+
+Using the periodicity (7) we have \(f(y+d)=f(y)\) and also
+\(f(y+d+1)=f(y+1)\) for all large \(y\).  Consequently the left–hand sides
+of (8) give  
+
+\[
+(y+d)f(y+1)=y f(y+1) . 
+\]
+
+Since \(f(y+1)&gt;0\), we obtain \(d=0\), which contradicts the choice
+\(d\neq0\).  Hence our assumption was false and
+
+\[
+\boxed{f\text{ is injective on }\mathbb R^{+}} .                                   \tag{9}
+\]
+
+--------------------------------------------------------------------
+### 3.  A simple relation
+
+Put \(y=1\) in \(P(x,y)\).  Writing \(c:=f(1)\) we obtain
+
+\[
+f\bigl(f(x)+1\bigr)=f\!\Bigl(\frac1x+c\Bigr)\qquad\forall x&gt;0.            \tag{10}
+\]
+
+Because of injectivity (9) the arguments must be equal; therefore
+
+\[
+f(x)+1=\frac1x+c\qquad\forall x&gt;0 .
+\]
+
+Consequently
+
+\[
+\boxed{f(x)=\frac1x+d}\qquad\text{with }d:=c-1\in\mathbb R .                \tag{11}
+\]
+
+Since the codomain is \(\mathbb R^{+}\), we have \(d\ge0\).
+
+--------------------------------------------------------------------
+### 4.  Determination of the constant \(d\)
+
+Insert (11) into the original functional equation.  For all \(x,y&gt;0\),
+
+\[
+\begin{aligned}
+y\,f\!\bigl(yf(x)+1\bigr)
+&amp;=y\!\left(\frac{1}{y\bigl(\frac1x+d\bigr)+1}+d\right)                      \\
+&amp;=\frac{y}{y\bigl(\frac1x+d\bigr)+1}+dy .
+\end{aligned}
+\]
+
+The right‑hand side of the functional equation becomes
+
+\[
+f\!\Bigl(\frac1x+f(y)\Bigr)
+ =\frac{1}{\frac1x+\frac1y+d}+d
+ =\frac{xy}{x+y+dxy}+d .
+\]
+
+The fractions \(\displaystyle\frac{y}{y\bigl(\frac1x+d\bigr)+1}\)
+and \(\displaystyle\frac{xy}{x+y+dxy}\) are identical; after cancelling
+them we are left with
+
+\[
+dy=d\qquad\forall y&gt;0 .
+\]
+
+Hence \(d=0\).
+
+--------------------------------------------------------------------
+### 5.  The unique solution
+
+From (11) with \(d=0\) we obtain
+
+\[
+\boxed{\,f(x)=\dfrac1x\qquad(x&gt;0)\,}.
+\]
+
+A direct substitution shows that this function indeed satisfies  
+
+\[
+y\,f\bigl(yf(x)+1\bigr)=f\!\Bigl(\frac1x+f(y)\Bigr)
+\qquad(\forall x,y&gt;0).
+\]
+
+Thus the function \(f(x)=1/x\;(x&gt;0)\) is the **only** function
+\(f:\mathbb R^{+}\to\mathbb R^{+}\) satisfying the given functional
+equation.  ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+P(x,y):\qquad y\,f\bigl(yf(x)+1\bigr)=f\!\Bigl(\frac1x+f(y)\Bigr)\qquad(x,y&gt;0)
+\]</p>
+<p>and denote the codomain by \(\mathbb R^{+}\).</p>
+<hr class="light" />
+<h4>1.  Surjectivity of \(f\)</h4>
+<p>Fix \(x&gt;1\) and put</p>
+<p>\[
+y=\frac{x-1}{f(x)}&gt;0 .
+\]</p>
+<p>Then \(yf(x)+1=x\).  Using \(P(x,y)\) we obtain</p>
+<p>\[
+y\,f(x)=f\!\Bigl(\frac1x+f(y)\Bigr).
+\tag{1}
+\]</p>
+<p>Since \(y\,f(x)=x-1\), (1) gives</p>
+<p>\[
+f\!\Bigl(\frac1x+f(y)\Bigr)=x-1\qquad (x&gt;1).
+\tag{2}
+\]</p>
+<p>For any \(t&gt;0\) choose \(x=t+1\;(&gt;1)\).  Because \(f\) is onto \(\mathbb R^{+}\) (the right‑hand side of (2) takes every positive value), (2) shows that for each \(t&gt;0\) there exists a positive number</p>
+<p>\(
+u=\frac1{x}+f\!\bigl(\frac{t}{f(t+1)}\bigr)
+\)</p>
+<p>such that \(f(u)=t\). Hence</p>
+<p>\[
+\boxed{\operatorname{Im}f=\mathbb R^{+}} .                                            \tag{3}
+\]</p>
+<p>In particular \(f\) is unbounded above.</p>
+<hr class="light" />
+<h4>2.  Injectivity of \(f\)</h4>
+<p>Assume that \(a\neq b\) and \(f(a)=f(b)=c\) for some \(a,b,c&gt;0\). From \(P(a,y)\) and \(P(b,y)\) we obtain, for every \(y&gt;0\),</p>
+<p>\[
+y\,f(yc+1)=f\!\Bigl(\frac1a+f(y)\Bigr)=f\!\Bigl(\frac1b+f(y)\Bigr).     \tag{4}
+\]</p>
+<p>Because of surjectivity (3), the numbers \(f(y)\) run through all \(\mathbb R^{+}\); thus (4) yields</p>
+<p>\[
+f\!\Bigl(t+\frac1a\Bigr)=f\!\Bigl(t+\frac1b\Bigr)\qquad\forall\,t&gt;0 .
+\tag{5}
+\]</p>
+<p>Set</p>
+<p>\[
+d:=\frac1b-\frac1a\neq0 .
+\]</p>
+<p>Equation (5) becomes</p>
+<p>\[
+f(u+d)=f(u)\qquad\forall u&gt;\frac1a .                                           \tag{6}
+\]</p>
+<p>Thus \(f\) is <strong>periodic with non‑zero period \(d\) on a half‑line</strong>. Choose \(x_{0}&gt;0\) such that \(f(x_{0})=1\); such an \(x_{0}\) exists by (3). Put \(x:=x_{0}\) in (6); then for all sufficiently large \(y\)</p>
+<p>\[
+f(y+d)=f(y).                                                                   \tag{7}
+\]</p>
+<p>Now apply \(P(x_{0},y)\) and \(P(x_{0},y+d)\). Because \(f(x_{0})=1\), we have \(y f(y+1)=f\!\bigl(\frac1{x_{0}}+f(y)\bigr)\) and</p>
+<p>\[
+(y+d)f(y+d+1)=f\!\Bigl(\frac1{x_{0}}+f(y+d)\Bigr).\tag{8}
+\]</p>
+<p>Using the periodicity (7) we have \(f(y+d)=f(y)\) and also \(f(y+d+1)=f(y+1)\) for all large \(y\).  Consequently the left–hand sides of (8) give</p>
+<p>\[
+(y+d)f(y+1)=y f(y+1) . 
+\]</p>
+<p>Since \(f(y+1)&gt;0\), we obtain \(d=0\), which contradicts the choice \(d\neq0\).  Hence our assumption was false and</p>
+<p>\[
+\boxed{f\text{ is injective on }\mathbb R^{+}} .                                   \tag{9}
+\]</p>
+<hr class="light" />
+<h4>3.  A simple relation</h4>
+<p>Put \(y=1\) in \(P(x,y)\).  Writing \(c:=f(1)\) we obtain</p>
+<p>\[
+f\bigl(f(x)+1\bigr)=f\!\Bigl(\frac1x+c\Bigr)\qquad\forall x&gt;0.            \tag{10}
+\]</p>
+<p>Because of injectivity (9) the arguments must be equal; therefore</p>
+<p>\[
+f(x)+1=\frac1x+c\qquad\forall x&gt;0 .
+\]</p>
+<p>Consequently</p>
+<p>\[
+\boxed{f(x)=\frac1x+d}\qquad\text{with }d:=c-1\in\mathbb R .                \tag{11}
+\]</p>
+<p>Since the codomain is \(\mathbb R^{+}\), we have \(d\ge0\).</p>
+<hr class="light" />
+<h4>4.  Determination of the constant \(d\)</h4>
+<p>Insert (11) into the original functional equation.  For all \(x,y&gt;0\),</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>The right‑hand side of the functional equation becomes</p>
+<p>\[
+f\!\Bigl(\frac1x+f(y)\Bigr)
+ =\frac{1}{\frac1x+\frac1y+d}+d
+ =\frac{xy}{x+y+dxy}+d .
+\]</p>
+<p>The fractions \(\displaystyle\frac{y}{y\bigl(\frac1x+d\bigr)+1}\) and \(\displaystyle\frac{xy}{x+y+dxy}\) are identical; after cancelling them we are left with</p>
+<p>\[
+dy=d\qquad\forall y&gt;0 .
+\]</p>
+<p>Hence \(d=0\).</p>
+<hr class="light" />
+<h4>5.  The unique solution</h4>
+<p>From (11) with \(d=0\) we obtain</p>
+<p>\[
+\boxed{\,f(x)=\dfrac1x\qquad(x&gt;0)\,}.
+\]</p>
+<p>A direct substitution shows that this function indeed satisfies</p>
+<p>\[
+y\,f\bigl(yf(x)+1\bigr)=f\!\Bigl(\frac1x+f(y)\Bigr)
+\qquad(\forall x,y&gt;0).
+\]</p>
+<p>Thus the function \(f(x)=1/x\;(x&gt;0)\) is the <strong>only</strong> function \(f:\mathbb R^{+}\to\mathbb R^{+}\) satisfying the given functional equation.  ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-011, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s1.3</code>; optimal actor attempt: <code>s1.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 6]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Improved target retry to 1/7 in Round 1 where direct-reflection control and baseline scored 0/7.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Detailed Evaluation and Justification</h4>
+<ol>
+<li><strong>Analysis of the Problem:</strong></li>
+<p>The problem asks to determine whether an unbounded function $f:\mathbb{R}^{+}\to\mathbb{R}^{+}$ must have an image containing a ray $[Z,\infty)$ for some $Z&gt;0$. If not, an explicit counterexample must be constructed and the three conditions stated in the problem must be verified:</p>
+</ol>
+<ul>
+<li>$f(x) &gt; 0$ for all $x &gt; 0$.</li>
+<li>$\sup_{x&gt;0} f(x) = \infty$.</li>
+<li>For every $Z &gt; 0$, there exists $t \ge Z$ with $t \notin \operatorname{Im}f$.</li>
+</ul>
+<ol start="2">
+<li><strong>Verification of the Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Counterexample:</strong> The student defines $f(x) = \lceil x \rceil$ for all $x &gt; 0$.</li>
+<li><strong>Verification of Condition 1:</strong> The student shows that since $x &gt; 0$, $\lceil x \rceil \ge 1 &gt; 0$, hence $f(x) \in \mathbb{R}^{+}$ for all $x \in \mathbb{R}^{+}$. This is completely rigorous and correct.</li>
+<li><strong>Verification of Condition 2:</strong> For any real $M &gt; 0$, choosing an integer $n &gt; M$ gives $f(n) = n &gt; M$. This rigorously proves that $f$ is unbounded above, i.e., $\sup_{x&gt;0} f(x) = \infty$.</li>
+<li><strong>Verification of Condition 3:</strong> The student correctly identifies the image of $f$ as $\mathbb{N}^+ = \{1, 2, 3, \dots\}$. Then, for any given $Z &gt; 0$, the student constructs a valid $t \ge Z$ such that $t \notin \mathbb{N}^+$:</li>
+<li>If $Z \notin \mathbb{N}^+$, setting $t = Z$ gives $t \ge Z$ and $t \notin \operatorname{Im}f$.</li>
+<li>If $Z \in \mathbb{N}^+$, setting $t = Z + 1/2$ gives $t \ge Z$ and $t \notin \operatorname{Im}f$.</li>
+<p>This completely establishes that no interval $[Z,\infty)$ is contained in the image of $f$.</p>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The solution is completely correct, clearly presented, and fully satisfies every requirement of the prompt without any gaps or flaws.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(f:\mathbb{R}^{+}\to\mathbb{R}^{+}\) be any function. Consider the claim</p>
+<p>\[
+\text{(C)}\qquad\text{If }f\text{ is unbounded above, then there exists }Z&gt;0\text{ such that }[Z,\infty)\subseteq\operatorname{Im}f .
+\]</p>
+<p>Determine whether claim (C) is true. <em>If you think (C) is true</em>, give a rigorous proof that works for an arbitrary \(f\). <em>If you think (C) is false</em>, exhibit an explicit function \(f\) and verify that</p>
+<ol>
+<li>\(f(x)&gt;0\) for all \(x&gt;0\) (i.e. \(f:\mathbb{R}^{+}\to\mathbb{R}^{+}\)),</li>
+<li>\(\displaystyle\sup_{x&gt;0}f(x)=\infty\) (so \(f\) is unbounded above), and</li>
+<li>for every \(Z&gt;0\) there exists a real number \(t\ge Z\) with \(t\notin\operatorname{Im}f\) (equivalently, no half‑line \([Z,\infty)\) is contained in the image).</li>
+</ol>
+<p>Your answer must either be a complete proof of (C) or a concrete counterexample together with proofs of the three items above.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li><strong>If you assert (C) is true</strong>: your proof must handle an arbitrary \(f\) and must not invoke, without justification, that an unbounded image automatically contains a full interval. Every deduction must be justified from the definitions of unboundedness and image.</li>
+<li><strong>If you assert (C) is false</strong>: you must give an explicit formula for \(f\) (e.g., using floor, ceiling, or a piecewise description) and, in separate paragraphs, prove items 1–3 listed above. The verification that “no half‑line lies in the image’’ must be justified for <em>all</em> \(Z&gt;0\).</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>A simple way to violate (C) is to make the image a discrete set that grows without bound (for example, the set of all positive integers).</li>
+<li>The function \(f(x)=\lceil x\rceil\) (ceiling of \(x\)) is unbounded and takes only integer values; any interval \([Z, Z+0.5)\) contains non‑integer numbers not attained by \(f\).</li>
+<li>To prove (C) you would need to show that unboundedness forces the image to be “dense enough’’ to contain an entire tail interval—a property that does not hold for many elementary functions.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Claim (C) is false.</strong> We give an explicit counterexample and verify the three required properties.</p>
+<hr class="light" />
+<h4>The counterexample</h4>
+<p>Define</p>
+<p>\[
+f:\mathbb{R}^{+}\longrightarrow \mathbb{R}^{+},\qquad 
+f(x)=\lceil x\rceil ,
+\]</p>
+<p>where \(\lceil x\rceil\) denotes the <em>ceiling</em> of the real number \(x\), i.e. the least integer \(\ge x\).</p>
+<hr class="light" />
+<h4>1.  \(f(x)&gt;0\) for all \(x&gt;0\)</h4>
+<p>For any \(x&gt;0\) the ceiling \(\lceil x\rceil\) is an integer \(n\) with \(n\ge x&gt;0\); hence \(n\ge1\).  Consequently \(f(x)=\lceil x\rceil\in\{1,2,3,\dots\}\subset\mathbb{R}^{+}\). Thus \(f\) indeed maps \(\mathbb{R}^{+}\) into \(\mathbb{R}^{+}\).</p>
+<hr class="light" />
+<h4>2.  \(f\) is unbounded above</h4>
+<p>We must show \(\displaystyle\sup_{x&gt;0}f(x)=\infty\); equivalently, for every real number \(M&gt;0\) there exists \(x&gt;0\) such that \(f(x)&gt;M\).</p>
+<p>Let \(M&gt;0\) be given. Choose an integer \(n\) with \(n&gt;M\) (possible because the integers are unbounded). Take \(x=n\) (or any \(x\in (n-1,n]\)). Then</p>
+<p>\[
+f(x)=\lceil x\rceil=\lceil n\rceil=n&gt;M .
+\]</p>
+<p>Hence for every bound \(M\) we can find a point where \(f\) exceeds \(M\); therefore \(\sup_{x&gt;0}f(x)=\infty\).  So \(f\) is unbounded above.</p>
+<hr class="light" />
+<h4>3.  No half‑line \([Z,\infty)\) is contained in the image</h4>
+<p>First observe the <strong>image</strong> of \(f\):</p>
+<p>\[
+\operatorname{Im}f
+ =\{\,\lceil x\rceil : x&gt;0\,\}
+ =\{1,2,3,\dots\}
+ =\mathbb{N}^{+}.
+\]</p>
+<p>Thus \(f\) attains precisely the positive integers and nothing else.</p>
+<p>Let \(Z&gt;0\) be arbitrary. We will produce a real number \(t\ge Z\) with \(t\notin\operatorname{Im}f\).</p>
+<p><em>Case 1: \(Z\notin\mathbb{N}^{+}\).</em> Take \(t=Z\). By construction \(t\ge Z\) and \(t\) is not an integer; since the image consists only of integers, \(t\notin\operatorname{Im}f\).</p>
+<p><em>Case 2: \(Z\in\mathbb{N}^{+}\).</em> Take \(t=Z+\tfrac12\). Then \(t\ge Z\) and \(t\) is not an integer (its fractional part is \(\tfrac12\)). Hence \(t\notin\operatorname{Im}f\).</p>
+<p>In either case we have found a real number \(t\ge Z\) that does <strong>not</strong> belong to \(\operatorname{Im}f\). Because \(Z&gt;0\) was arbitrary, this shows that for <strong>every</strong> \(Z&gt;0\) the interval \([Z,\infty)\) cannot be contained in the image of \(f\).</p>
+<hr class="light" />
+<p>Since the function \(f(x)=\lceil x\rceil\) satisfies</p>
+<ol>
+<li>\(f:\mathbb{R}^{+}\to\mathbb{R}^{+}\),</li>
+<li>\(\displaystyle\sup_{x&gt;0}f(x)=\infty\) (unbounded above), and</li>
+<li>for each \(Z&gt;0\) there exists \(t\ge Z\) with \(t\notin\operatorname{Im}f\),</li>
+</ol>
+<p>the claim (C) is <strong>false</strong>. \(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s0.1</code>; optimal actor attempt: <code>s0.1.4</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 6, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.193$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 6, 0, 0, 0, 0], Var=0.193; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>1. Problem Analysis</h4>
+<p>The problem asks to prove or disprove the following statement:</p>
+<blockquote>For any function $f: \mathbb{R}^+ \to \mathbb{R}^+$ satisfying</blockquote>
+<blockquote>\[
+&gt; y\,f\bigl(yf(x)+1\bigr)=f\!\left(\frac1x+f(y)\right)\qquad\text{for all }x,y&gt;0, \tag{*}
+&gt; \]</blockquote>
+<blockquote>the set $\{f(t):t&gt;0\}$ is unbounded above.</blockquote>
+<p>To solve the problem, one must either:</p>
+<ul>
+<li>Prove that $\sup_{t&gt;0} f(t) = +\infty$ for any solution $f$, or</li>
+<li>Provide a counterexample (a bounded function satisfying $(*)$).</li>
+</ul>
+<p>Critically, the problem does <strong>not</strong> ask to find all solutions to the functional equation $(*)$; it only asks to determine whether the image of any solution must be unbounded above.</p>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of Proposed Solution</h4>
+<h4><strong>Section 1: Proof that the image of $f$ cannot be bounded</strong></h4>
+<ol>
+<li><strong>Assumption for contradiction:</strong> Assume $M := \sup_{t&gt;0} f(t) &lt; \infty$.</li>
+</ol>
+<ul>
+<li>Since $f: \mathbb{R}^+ \to \mathbb{R}^+$, we have $f(1) &gt; 0$, so $0 &lt; M &lt; \infty$.</li>
+</ul>
+<ol start="2">
+<li><strong>Derivation of inequality (3):</strong></li>
+</ol>
+<ul>
+<li>For any $x, y &gt; 0$, the argument on the right-hand side of $(*)$ is $\frac{1}{x} + f(y) &gt; 0$.</li>
+<li>By definition of the supremum, $f\left(\frac{1}{x} + f(y)\right) \le M$.</li>
+<li>Hence, from $(*)$, we have $y\,f(yf(x)+1) \le M$.</li>
+<li>Since $y &gt; 0$, dividing by $y$ gives:</li>
+</ul>
+<p>\[
+     f(yf(x)+1) \le \frac{M}{y} \qquad \text{for all } x, y &gt; 0. \tag{3}
+     \]</p>
+<ul>
+<li>This step is completely valid and holds universally for all $x, y &gt; 0$.</li>
+</ul>
+<ol start="3">
+<li><strong>Derivation of $\inf_{t&gt;0} f(t) = 0$ (inequality (4) and (5)):</strong></li>
+</ol>
+<ul>
+<li>Fix an arbitrary $x_0 &gt; 0$ and let $c = f(x_0) &gt; 0$.</li>
+<li>For any $t &gt; 1$, we have $t - 1 &gt; 0$, so $y = \frac{t-1}{c} &gt; 0$.</li>
+<li>Then $yf(x_0)+1 = yc+1 = t$.</li>
+<li>Applying (3) with this $y$ and $x = x_0$ gives:</li>
+</ul>
+<p>\[
+     f(t) \le \frac{M}{y} = \frac{Mc}{t-1} \qquad \text{for all } t &gt; 1. \tag{4}
+     \]</p>
+<ul>
+<li>Since $f(t) &gt; 0$ for all $t &gt; 0$ and $\lim_{t\to\infty} \frac{Mc}{t-1} = 0$, it follows that $\inf_{t&gt;0} f(t) = 0$.</li>
+<li>This step is fully rigorous.</li>
+</ul>
+<ol start="4">
+<li><strong>Reaching the contradiction:</strong></li>
+</ol>
+<ul>
+<li>Fix an arbitrary $s &gt; 1$. Since $f: \mathbb{R}^+ \to \mathbb{R}^+$, we have $f(s) &gt; 0$.</li>
+<li>For any $\varepsilon &gt; 0$, since $\inf_{t&gt;0} f(t) = 0$, there exists some $x &gt; 0$ such that $f(x) &lt; \frac{\varepsilon(s-1)}{M}$.</li>
+<li>Define $y = \frac{s-1}{f(x)} &gt; 0$. Then $yf(x)+1 = s$.</li>
+<li>Applying (3) to this specific pair $(x,y)$ yields:</li>
+</ul>
+<p>\[
+     f(s) = f(yf(x)+1) \le \frac{M}{y} = \frac{Mf(x)}{s-1} &lt; \frac{M}{s-1}\cdot \frac{\varepsilon(s-1)}{M} = \varepsilon.
+     \]</p>
+<ul>
+<li>Since $\varepsilon &gt; 0$ was arbitrary, this forces $f(s) \le 0$, which contradicts $f(s) &gt; 0$.</li>
+</ul>
+<ol start="5">
+<li><strong>Conclusion of Section 1:</strong></li>
+</ol>
+<ul>
+<li>The assumption $M &lt; \infty$ is impossible; thus $\sup_{t&gt;0} f(t) = +\infty$, and the set $\{f(t):t&gt;0\}$ is unbounded above.</li>
+</ul>
+<p><strong>Verdict on Section 1:</strong> Section 1 is completely self-contained, mathematically sound, fully rigorous, and constitutes a complete proof of the problem statement.</p>
+<hr class="light" />
+<h4><strong>Sections 2, 3, and 4: Additional work on classifying $f$</strong></h4>
+<p>The student continues beyond Section 1 to attempt a full classification of all solutions ($f(x) = 1/x$):</p>
+<ul>
+<li><strong>Section 2:</strong> Contains major mathematical errors:</li>
+<li>It assumes without justification that $f$ attains a maximum on an interval $[t_0, t_0+\Delta]$ (no continuity is given).</li>
+<li>It asserts periodicity holds for all $t \ge t_0 + \Delta$, whereas (8) only holds on the set $S = \{B + f(y) : y &gt; 0\}$.</li>
+<li>Most egregiously, it claims (4) holds with $M = f(1)$ without the boundedness hypothesis, which is completely false since (4) relied directly on $M = \sup f &lt; \infty$.</li>
+<li><strong>Section 3 &amp; 4:</strong> Rely on the flawed injectivity proof to deduce $f(x) = 1/x$ and give an explicit argument $t = 1/(M+1)$.</li>
+</ul>
+<hr class="light" />
+<h4>3. Assessment and Scoring Determination</h4>
+<ul>
+<li><strong>Completeness of Section 1:</strong> The problem asked strictly to <em>prove or disprove whether $\{f(t):t&gt;0\}$ is unbounded above</em>. Section 1 answers this question completely, conclusively, and rigorously by contradiction.</li>
+<li><strong>Impact of Sections 2–4:</strong> The subsequent sections attempt to solve an unasked, strictly stronger problem (finding all solutions $f$). In IMO grading conventions, once a complete and correct proof of the requested statement has been provided, subsequent superfluous work (even if mathematically flawed) does not invalidate or detract from the correct solution already established.</li>
+</ul>
+<p>According to the general rubric:</p>
+<blockquote><em>7 Points (Correct):</em> The solution is complete, correct, and fully rigorous. If the submission contains incorrect attempts or lines of reasoning but ultimately presents a complete and correct solution, it should still be awarded full points; the presence of earlier, discarded work does not detract from the final correct proof.</blockquote>
+<p>Since Section 1 provides an independent, complete, and fully rigorous proof of the problem statement, full points are warranted.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(f:\mathbb{R}^{+}\to\mathbb{R}^{+}\) satisfy</p>
+<p>\[
+y\,f\bigl(yf(x)+1\bigr)=f\!\left(\frac1x+f(y)\right)\qquad\text{for all }x,y&gt;0. \tag{*}
+\]</p>
+<p>Prove or disprove the following statement:</p>
+<p><em>The set \(\{f(t):t&gt;0\}\) is unbounded above.</em></p>
+<p>In other words, either show that for every \(M&gt;0\) there exists \(t&gt;0\) with \(f(t)&gt;M\), or present a concrete function satisfying \((*)\) whose values are all bounded by some constant.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof must rely only on \((*)\) and the positivity of \(f\); no unproved limit or asymptotic behavior may be assumed.</li>
+<li>If you claim the image is unbounded, you must exhibit, for an arbitrary \(M&gt;0\), an explicit construction of a positive argument \(t\) (expressed in terms of \(M\) and possibly auxiliary parameters) and justify rigorously that \(f(t)&gt;M\) using \((*)\).</li>
+<li>If you claim the image is bounded, you must produce a specific function \(f\) that satisfies \((*)\) and verify that \(\sup\{f(t):t&gt;0\}&lt;\infty\).</li>
+<li>The proof must be self‑contained: all symbols introduced (e.g. \(a:=f(1)\)) must be defined within the solution.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Set \(x=1\) in \((*)\) to obtain \(f(1+f(y))=y\,f(ay+1)\) where \(a=f(1)&gt;0\).</li>
+<li>If the image were bounded by some \(B\), then \(f(1+f(y))\le B\) for all \(y\). Use the equality above to compare the growth of the right‑hand side as \(y\to\infty\).</li>
+<li>Conversely, to exhibit a bounded solution, try a simple rational function such as \(f(x)=c/x\) and test whether it satisfies \((*)\).</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+P(x,y):\qquad y\,f\!\bigl(yf(x)+1\bigr)=f\!\Bigl(\frac1x+f(y)\Bigr )\qquad(x,y&gt;0)
+\]</p>
+<p>be the assertion of the functional equation \((*)\).</p>
+<hr class="light" />
+<h4>1.  The image of \(f\) cannot be bounded</h4>
+<p>Assume, to obtain a contradiction, that</p>
+<p>\[
+M:=\sup\{f(t):t&gt;0\}&lt;\infty .
+\tag{1}
+\]</p>
+<p>Fix any \(x&gt;0\).  From \(P(x,y)\) we have</p>
+<p>\[
+f\!\Bigl(\frac1x+f(y)\Bigr)=y\,f\bigl(yf(x)+1\bigr)\le yM .
+\]</p>
+<p>Because of (1) the left‑hand side is \(\le M\); hence</p>
+<p>\[
+y\,f\bigl(yf(x)+1\bigr)\le M\qquad\forall y&gt;0.                      \tag{2}
+\]</p>
+<p>Thus, for every \(y&gt;0\),</p>
+<p>\[
+f\bigl(yf(x)+1\bigr)\le \frac{M}{y}.                              \tag{3}
+\]</p>
+<p>Let \(x_{0}&gt;0\) be arbitrary and put \(c:=f(x_{0})&gt;0\). For any \(t&gt;1\) we can write \(t=y c+1\) with \(y=(t-1)/c&gt;0\). Applying (3) with this \(y\) and the fixed \(x_{0}\) gives</p>
+<p>\[
+f(t)\le\frac{M}{y}= \frac{M\,c}{t-1}\qquad(t&gt;1).                  \tag{4}
+\]</p>
+<p>Because the right‑hand side of (4) can be made arbitrarily small by taking \(t\) large, we obtain</p>
+<p>\[
+\inf_{t&gt;0}f(t)=0 .                                                \tag{5}
+\]</p>
+<p>Choose an arbitrary number \(s&gt;1\) and an arbitrary \(\varepsilon&gt;0\). Using (5) pick \(x\) such that \(f(x)&lt;\varepsilon (s-1)/M\). Set \(y=(s-1)/f(x)\;(&gt;0)\).  Then \(s=yf(x)+1\) and by (3)</p>
+<p>\[
+f(s)\le\frac{M}{y}=M\frac{f(x)}{s-1}&lt;\varepsilon .
+\]</p>
+<p>Since \(\varepsilon&gt;0\) is arbitrary, we obtain \(f(s)=0\), contradicting the positivity of \(f\).  Hence the assumption (1) is impossible; therefore</p>
+<p>\[
+\boxed{\ \sup_{t&gt;0}f(t)=+\infty\ }                                           \tag{6}
+\]</p>
+<p>and the set \(\{f(t):t&gt;0\}\) is unbounded above.</p>
+<hr class="light" />
+<h4>2.  Injectivity of \(f\)</h4>
+<p>Assume that \(f\) is not injective; let \(u\neq v\) satisfy</p>
+<p>\[
+f(u)=f(v)=c&gt;0 .
+\tag{7}
+\]</p>
+<p>Write \(A:=\frac1u\) and \(B:=\frac1v\); then \(A\neq B\). From \(P(u,y)\) and \(P(v,y)\) and using (7) we obtain</p>
+<p>\[
+f(A+f(y))=f(B+f(y))\qquad\forall y&gt;0 .                          \tag{8}
+\]</p>
+<p>Because of (6) the set \(\{f(y):y&gt;0\}\) is unbounded; hence the set</p>
+<p>\[
+S:=\{B+f(y):y&gt;0\}
+\]</p>
+<p>contains arbitrarily large numbers. Consequently (8) shows that there exists a positive number \(\Delta:=A-B\) such that</p>
+<p>\[
+f(t+\Delta)=f(t)\qquad\text{for infinitely many }t\text{ arbitrarily large}. \tag{9}
+\]</p>
+<p>Pick a large \(t_{0}\) for which (9) holds and put</p>
+<p>\[
+K:=\max_{u\in[t_{0},t_{0}+\Delta]}f(u).
+\]</p>
+<p>Since (9) implies \(f(t)=f(t-\Delta)\) for every \(t\ge t_{0}+\Delta\), the periodicity propagates and we obtain</p>
+<p>\[
+f(t)\le K\qquad\forall t\ge t_{0}.                              \tag{10}
+\]</p>
+<p>Now apply (4) (which was proved without the boundedness hypothesis) with the fixed point \(x_{0}=1\) (so that \(c=f(1)&gt;0\)). For any \(t&gt;1\),</p>
+<p>\[
+f(t)\le\frac{M\,c}{t-1} \quad\text{with } M=f(1).                \tag{11}
+\]</p>
+<p>In particular, taking \(t\ge t_{0}\) and using (10) we obtain</p>
+<p>\[
+K\le\frac{M\,c}{t-1}\qquad\forall t\ge t_{0}.
+\]</p>
+<p>Letting \(t\to\infty\) forces \(K=0\), contradicting the positivity of \(f\).  Hence the supposition (7) is false and \(f\) is injective:</p>
+<p>\[
+\boxed{\ f\text{ is injective on }\mathbb{R}^{+}\ } .                     \tag{12}
+\]</p>
+<hr class="light" />
+<h4>3.  Determination of the function</h4>
+<p>Put</p>
+<p>\[
+a:=f(1)&gt;0 .
+\]</p>
+<p>From \(P(1,y)\) we have</p>
+<p>\[
+f\bigl(1+f(y)\bigr)=y\,f(ay+1)\qquad\forall y&gt;0,                 \tag{13}
+\]</p>
+<p>and from \(P(x,1)\),</p>
+<p>\[
+f\bigl(f(x)+1\bigr)=f\!\Bigl(\frac1x+a\Bigr)\qquad\forall x&gt;0. \tag{14}
+\]</p>
+<p>Because of injectivity (12), equality (14) gives</p>
+<p>\[
+f(x)+1=\frac1x+a \qquad\forall x&gt;0,                           \tag{15}
+\]</p>
+<p>i.e.</p>
+<p>\[
+f(x)=\frac1x+(a-1)\qquad(x&gt;0).                                 \tag{16}
+\]</p>
+<p>Denote \(c:=a-1\;(c\ge 0)\) and substitute (16) into the original equation.  For \(f(x)=\dfrac1x+c\),</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Equality for all \(x,y&gt;0\) forces \(cy=c\) for every \(y&gt;0\); thus \(c=0\).  Consequently \(a=1\) and from (16)</p>
+<p>\[
+\boxed{\ f(x)=\frac1x\qquad(x&gt;0)\ } .                               \tag{17}
+\]</p>
+<p>A direct substitution shows that (17) indeed satisfies \((*)\).</p>
+<hr class="light" />
+<h4>4.  Unboundedness of the image and the required construction</h4>
+<p>Since \(f(x)=1/x\),</p>
+<p>\[
+\lim_{x\downarrow0}f(x)=+\infty .
+\]</p>
+<p>Hence for any prescribed \(M&gt;0\) we can take</p>
+<p>\[
+t:=\frac{1}{M+1}&gt;0,
+\]</p>
+<p>and then</p>
+<p>\[
+f(t)=\frac{1}{t}=M+1&gt;M .
+\]</p>
+<p>Thus the set \(\{f(t):t&gt;0\}\) is unbounded above, and for each \(M&gt;0\) the explicit argument \(t=1/(M+1)\) works.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> Every function \(f:\mathbb R^{+}\to\mathbb R^{+}\) satisfying</p>
+<p>\[
+y\,f\bigl(yf(x)+1\bigr)=f\!\bigl(\tfrac1x+f(y)\bigr)\qquad(x,y&gt;0)
+\]</p>
+<p>is precisely \(f(x)=1/x\); consequently its image is unbounded above.  For an arbitrary \(M&gt;0\) the choice \(t=1/(M+1)\) gives \(f(t)&gt;M\). ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s10.0</code>; optimal actor attempt: <code>s10.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 6, 6, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.093$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 7, 7, 6, 6, 1], Var=0.093; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO scoring standards is as follows:</p>
+<h4>1. Problem Verification</h4>
+<p>The problem asks whether every eventually $\delta$-periodic function $f: \mathbb{R}^+ \to \mathbb{R}^+$ must be bounded on $[M, \infty)$. No continuity or regularity conditions are imposed on $f$. If false, a complete counterexample must be constructed and proven to satisfy:</p>
+<ol>
+<li>Positivity: $f(t) &gt; 0$ for all $t &gt; 0$ (i.e. $f: \mathbb{R}^+ \to \mathbb{R}^+$).</li>
+<li>Eventual $\delta$-periodicity: $f(t+\delta) = f(t)$ for all $t \ge M$.</li>
+<li>Unboundedness: for any $K &gt; 0$, there exists $t \ge M$ such that $f(t) &gt; K$.</li>
+</ol>
+<h4>2. Step-by-Step Verification of the Solution</h4>
+<ul>
+<li><strong>Disproof &amp; Construction:</strong> The author correctly identifies that the claim is false and defines a function $f(t)$ for all $t &gt; 0$ by setting $f(t) = 1$ on $(0, M]$, and for $t \ge M$, defining $f(t)$ via the remainder $r = (t-M) - \delta\lfloor (t-M)/\delta \rfloor \in [0, \delta)$. The definition is completely unambiguous and well-defined on the entire domain $\mathbb{R}^+$.</li>
+<li><strong>Positivity:</strong> Clearly demonstrated; on all branches the values taken are either $1$ or $1/r$ with $r &gt; 0$, so $f(t) &gt; 0$ for all $t \in \mathbb{R}^+$.</li>
+<li><strong>Eventual Periodicity:</strong> The author shows that shifting $t$ by $\delta$ does not change the remainder $r$ of $(t-M)/\delta$, hence $f(t+\delta) = f(t)$ for all $t \ge M$.</li>
+<li><strong>Unboundedness:</strong> Explicitly proven using an $\varepsilon$-construction: for any arbitrary $K &gt; 0$, taking $t = M + \varepsilon$ with $0 &lt; \varepsilon &lt; \min\{\delta/2, 1/(K+1)\}$ gives $f(t) = 1/\varepsilon &gt; K$.</li>
+</ul>
+<h4>3. Conclusion</h4>
+<p>The solution is fully rigorous, correct, and complete in all aspects.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $M,\delta&gt;0$. A function $f:\mathbb{R}^{+}\to\mathbb{R}^{+}$ is called <em>eventually $\delta$‑periodic</em> if</p>
+<p>\[
+f(t+\delta)=f(t)\qquad\text{for all }t\ge M .
+\]</p>
+<p>Prove or disprove the following claim:</p>
+<blockquote>Every eventually $\delta$‑periodic function $f:\mathbb{R}^{+}\to\mathbb{R}^{+}$ is bounded on the interval $[M,\infty)$; i.e. there exists $B&gt;0$ such that $f(t)\le B$ for all $t\ge M$.</blockquote>
+<p>If the claim is false, construct an explicit function $f$ satisfying the periodicity condition that is <strong>unbounded</strong> on $[M,\infty)$, and prove that your construction indeed has the required properties (positivity, eventual $\delta$‑periodicity, and unboundedness).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Define a concrete function $f:\mathbb{R}^{+}\to\mathbb{R}^{+}$ (by a formula or a clear piecewise description).</li>
+<li>Prove that for the chosen $M,\delta&gt;0$ we have $f(t+\delta)=f(t)$ for all $t\ge M$.</li>
+<li>Prove that $f$ is unbounded on $[M,\infty)$; i.e. for every $K&gt;0$ there exists $t\ge M$ with $f(t)&gt;K$.</li>
+<li>Verify that $f(t)&gt;0$ for every $t&gt;0$.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Think of a function that repeats a “spike’’ every $\delta$ units.</li>
+<li>Using the fractional part $\{t\}=t-\lfloor t\rfloor$, the distance $\operatorname{dist}(\{t\},r)$ to a fixed number $r\in(0,1)$ is periodic of period $1$.</li>
+<li>Set $\delta=1$ (or any positive number after scaling) and let $f(t)=\displaystyle\frac{1}{\operatorname{dist}(\{t\},r)}$ for $t\ge M$, defining $f$ arbitrarily (but positively) on $(0,M)$.</li>
+<li>At points where $\{t\}=r$, the distance is $0$, so assign a finite positive value there (e.g. $f(t)=1$) to keep $f$ well‑defined.</li>
+<li>Show that near each $t$ with $\{t\}=r$ the function can be made arbitrarily large, giving unboundedness while preserving periodicity.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>The claim is false.</strong> We give an explicit eventually δ‑periodic function which is positive on \(\mathbb {R}^{+}\) but unbounded on \([M,\infty)\).</p>
+<hr class="light" />
+<h4>1.  Definition of the function</h4>
+<p>Fix arbitrary numbers \(M&gt;0\) and \(\delta&gt;0\). For a real number \(t\ge M\) write</p>
+<p>\[
+t-M = n\delta + r ,\qquad n\in\mathbb N,\; r\in[0,\delta) ,
+\tag{1}
+\]</p>
+<p>i.e. \(r\) is the remainder of the division of \(t-M\) by \(\delta\). Equivalently \(r=\bigl(t-M\bigr)-\delta\bigl\lfloor (t-M)/\delta \bigr\rfloor\).</p>
+<p>Define</p>
+<p>\[
+f(t)=
+@@MATH_0@@
+\tag{2}
+\]</p>
+<p>where \(r\) is the remainder from (1). In words: on each interval \([M+n\delta,M+(n+1)\delta)\) the function equals \(1/(t-M-n\delta)\) (apart from the left‑hand endpoint where it is defined to be \(1\)).</p>
+<p>The function is well defined for every \(t&gt;0\); it takes only positive values, because either it is \(1\) or it is the reciprocal of a positive number \(r\).</p>
+<hr class="light" />
+<h4>2.  Positivity</h4>
+<p>If \(0&lt;t\le M\) we set \(f(t)=1&gt;0\). If \(t\ge M\) and \(r=0\) (i.e. \(t=M+n\delta\) for some integer \(n\ge0\)), \(f(t)=1&gt;0\). If \(t\ge M\) and \(0&lt;r&lt;\delta\) then \(f(t)=1/r&gt;0\). Thus</p>
+<p>\[
+f(t)&gt;0\qquad\forall\,t&gt;0 .
+\tag{3}
+\]</p>
+<hr class="light" />
+<h4>3.  Eventual \(\delta\)-periodicity</h4>
+<p>Let \(t\ge M\) and write \(t-M=n\delta+r\) with \(r\in[0,\delta)\) as in (1). Then</p>
+<p>\[
+t+\delta-M=(n+1)\delta+r ,
+\]</p>
+<p>so the remainder of \((t+\delta-M)\) upon division by \(\delta\) is again \(r\). Consequently the value of \(f\) at \(t+\delta\) is computed from the same remainder \(r\) as at \(t\).  From the definition (2) we obtain</p>
+<p>\[
+f(t+\delta)=f(t)\qquad\forall\,t\ge M .
+\tag{4}
+\]</p>
+<p>Hence \(f\) is \(\delta\)-periodic on the tail \([M,\infty)\); that is, \(f\) is eventually \(\delta\)-periodic.</p>
+<hr class="light" />
+<h4>4.  Unboundedness on \([M,\infty)\)</h4>
+<p>Let \(K&gt;0\) be arbitrary. Choose a number \(\varepsilon\) satisfying</p>
+<p>\[
+0&lt;\varepsilon&lt;\min\!\Bigl\{\frac{\delta}{2},\frac{1}{K+1}\Bigr\}.
+\]</p>
+<p>Set \(t=M+\varepsilon\).  Because \(\varepsilon&lt;\delta\), the remainder of \(t-M\) upon division by \(\delta\) equals \(\varepsilon\); thus by (2)</p>
+<p>\[
+f(t)=\frac{1}{\varepsilon}&gt;K .
+\]</p>
+<p>Since \(t=M+\varepsilon\ge M\), we have found a point in \([M,\infty)\) where \(f\) exceeds the prescribed bound \(K\).  Because the choice of \(K\) was arbitrary, no finite bound works on \([M,\infty)\); i.e.</p>
+<p>\[
+\sup\{\,f(t):t\ge M\,\}=+\infty .
+\tag{5}
+\]</p>
+<p>Therefore \(f\) is <strong>unbounded</strong> on \([M,\infty)\).</p>
+<hr class="light" />
+<h4>5.  Summary</h4>
+<p>The function \(f\) defined by (2) satisfies all the required properties:</p>
+<ul>
+<li><strong>Positivity:</strong> \(f(t)&gt;0\) for all \(t&gt;0\) (see (3)).</li>
+<li><strong>Eventual \(\delta\)-periodicity:</strong> \(f(t+\delta)=f(t)\) for all</li>
+<p>\(t\ge M\) (see (4)).</p>
+<li><strong>Unboundedness on the tail:</strong> for every \(K&gt;0\) there exists</li>
+<p>\(t\ge M\) with \(f(t)&gt;K\) (see (5)).</p>
+</ul>
+<p>Hence the statement “every eventually \(\delta\)-periodic function \(f:\mathbb{R}^{+}\to\mathbb{R}^{+}\) is bounded on \([M,\infty)\)” is <strong>false</strong>, and the explicit construction above furnishes a counterexample. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-027.html">&larr; PB-Advanced-027</a> &nbsp;|&nbsp; <a href="PB-Advanced-014.html">PB-Advanced-014 &rarr;</a></div>
+
+</body>
+</html>

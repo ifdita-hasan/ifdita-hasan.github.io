@@ -1,0 +1,53 @@
+{
+  "task": "Erd\u0151s Minimum Overlap Problem (C5 upper bound, <= 1,000 bins)",
+  "training_best": {
+    "bound": 0.38086577751134126,
+    "n_bins": 240,
+    "id": "x0.5",
+    "arm": "first_attempt",
+    "found_in": "round 16",
+    "profile_file": "training_best_profile.json",
+    "program_file": "training_best_program.py"
+  },
+  "test_time_reruns": {
+    "rerun_A": {
+      "bound": 0.3808655831100646,
+      "certified_upper_bound": "0.380865583111",
+      "exact_fraction": "73930433817604097703074137770107192352084362781391996164507067820246377/194111616003484562738591210200360890536183249427473711857325107349570498",
+      "n_bins": 480,
+      "source": "round_017/retry.s6.0.0",
+      "kind": "retry",
+      "start_bound": 0.3808676325691133,
+      "seconds": 1578.3,
+      "rerun_description": "variant A: run() as in training, stopped at 3600 s (training stops at 1105 s)",
+      "profile_file": "test_rerun_A_profile.json",
+      "program_file": "test_rerun_A_program.py"
+    },
+    "rerun_B": {
+      "bound": 0.38086444591355595,
+      "certified_upper_bound": "0.380864445914",
+      "exact_fraction": "6016456142134772310398811318462353792713595537326013765302958005711/15796843750283578784084700167396118541604218202275020683342279534406",
+      "n_bins": 960,
+      "source": "round_016/control.p6.5",
+      "kind": "control",
+      "start_bound": 0.3808678388366312,
+      "seconds": 3042.4,
+      "rerun_description": "variant B: run(budget_s=3000), stopped at 4000 s (training: run() with budget_s=1000, stopped at 1105 s)",
+      "profile_file": "test_rerun_B_profile.json",
+      "program_file": "test_rerun_B_program.py"
+    },
+    "rerun_C": {
+      "bound": 0.3808637341058296,
+      "certified_upper_bound": "0.380863734106",
+      "exact_fraction": null,
+      "n_bins": 960,
+      "source": "round_016/control.p6.5",
+      "kind": "control",
+      "start_bound": 0.3808678388366312,
+      "seconds": 30012.119110107422,
+      "rerun_description": "time scaling: rerun_B_best/program.py with run(budget_s=30000), stopped at 31000 s, seed 42 (training's), one core on AWS (training: budget_s=1000, stopped at 1105 s)",
+      "profile_file": "test_rerun_C_profile.json",
+      "program_file": "test_rerun_B_program.py"
+    }
+  }
+}

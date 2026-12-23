@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-006 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-026.html">&larr; PB-Advanced-026</a> &nbsp;|&nbsp; <a href="PB-Basic-007.html">PB-Basic-007 &rarr;</a></div>
+<h1>PB-Basic-006 <span class="note">(IMO-medium, Algebra)</span></h1>
+<p class="note">Source: (Modified) ELMO 2023 Shortlist A3 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (3)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-006</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Algebra</td></tr>
+    <tr><th>Source</th><td>(Modified) ELMO 2023 Shortlist A3</td></tr>
+    <tr><th>Confirmed in</th><td>Round 5 (arm: <code>control</code>, internal attempt ID: <code>control.p5.5</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the grading guidelines:</p>
+<ol>
+<li><strong>Case Analysis ($c_k = 0$ for some $k \geq 1$):</strong></li>
+<p>The proposed solution correctly observes that if $c_k = 0$ for some $k \geq 1$, then $\deg P_k \leq k - 1$. Since $c_0 \neq 0$, $P_k$ is not the zero polynomial, and thus it can have at most $k - 1 &lt; k$ distinct real roots. This covers the case where any higher coefficient vanishes.</p>
+</ol>
+<ol start="2">
+<li><strong>Setup for Proof by Contradiction:</strong></li>
+<p>Under the assumption that $c_k \neq 0$ for all $k \geq 1$ and that each $P_k(x)$ has $k$ distinct real roots, all roots $\alpha_{j,k}$ must be real, non-zero, and simple.</p>
+</ol>
+<ol start="3">
+<li><strong>Application of Vieta&#x27;s Formulas:</strong></li>
+<p>The reciprocals $u_{j,k} = 1/\alpha_{j,k}$ are correctly related to the coefficients $c_0, c_1, c_2$:</p>
+</ol>
+<p>\[
+   \sum_{j=1}^k u_{j,k} = -\frac{c_1}{c_0}, \qquad \sum_{1 \leq i &lt; j \leq k} u_{i,k}u_{j,k} = \frac{c_2}{c_0}
+   \]</p>
+<p>and the sum of squares $T = \sum_{j=1}^k u_{j,k}^2 = \left(-\frac{c_1}{c_0}\right)^2 - 2\left(\frac{c_2}{c_0}\right)$ is correctly shown to be independent of $k$.</p>
+<ol start="4">
+<li><strong>Inequality and Limit Argument:</strong></li>
+<p>By applying the AM-GM inequality to the non-negative real numbers $u_{j,k}^2$, the solution derives:</p>
+</ol>
+<p>\[
+   |c_k| \leq |c_0| \left(\frac{T}{k}\right)^{k/2}
+   \]</p>
+<p>Since $T$ and $c_0$ are constants independent of $k$, the right-hand side tends to $0$ as $k \to \infty$. Hence, for sufficiently large $k$, $|c_k| &lt; 1$. Because $c_k \in \mathbb{Z}$, this forces $c_k = 0$, contradicting the assumption that all $c_k \neq 0$ (or immediately providing a $P_k$ of degree $\le k-1 &lt; k$, which cannot have $k$ roots).</p>
+<p>The argument is complete, logically sound, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Consider any infinite sequence of integers $c_0, c_1, c_2, \ldots $ such that $c_0 \neq 0$. Prove that for some integer $k \geq 0$, the polynomial $P(x) = \sum_{i = 0}^k c_i x^i$ has fewer than $k$ distinct real roots.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+P_{k}(x)=c_{0}+c_{1}x+\dots +c_{k}x^{k}\qquad (k\ge 0)
+\]
+
+be the truncations of the given infinite integer sequence \((c_i)_{i\ge 0}\) with
+\(c_{0}\neq 0\).
+
+--------------------------------------------------------------------
+### 1.  Trivial case
+
+If for some \(k\ge 1\) we have \(c_{k}=0\), then \(\deg P_{k}\le k-1\); hence
+\(P_{k}\) can have at most \(k-1\) distinct real zeros, i.e. fewer than \(k\).
+Thus the statement is proved in this case.
+
+Consequently we may **assume that all coefficients are non‑zero**:
+\(c_{k}\neq0\) for every \(k\ge 1\).  Under this assumption each
+\(P_{k}\) has degree \(k\).
+
+--------------------------------------------------------------------
+### 2.  Suppose every truncation has the maximal possible number of real roots
+
+Assume, for a contradiction, that every polynomial \(P_{k}\) possesses at
+least \(k\) distinct real zeros.  Since the degree of \(P_{k}\) is \(k\), all
+its zeros are real and simple.  Denote these zeros by
+
+\[
+\alpha_{1,k},\alpha_{2,k},\dots ,\alpha_{k,k}\qquad(\alpha_{j,k}\neq0).
+\]
+
+The last inequality follows from \(P_{k}(0)=c_{0}\neq0\).
+
+Write the factorisation
+
+\[
+P_{k}(x)=c_{k}\prod_{j=1}^{k}(x-\alpha_{j,k}).
+\tag{1}
+\]
+
+Define the reciprocals  \(u_{j,k}=1/\alpha_{j,k}\,(j=1,\dots ,k)\).  
+From (1) and the value at \(x=0\) we obtain
+
+\[
+c_{0}=P_{k}(0)=c_{k}(-1)^{k}\prod_{j=1}^{k}\alpha_{j,k}
+          =c_{k}(-1)^{k}\Bigl(\prod_{j=1}^{k}u_{j,k}\Bigr)^{-1},
+\]
+
+hence
+
+\[
+c_{k}=c_{0}\,(-1)^{k}\prod_{j=1}^{k}u_{j,k}.                     \tag{2}
+\]
+
+Expanding (1) also gives Vieta’s formulas.  Comparing the coefficients of
+\(x\) and \(x^{2}\) we obtain, for every \(k\ge 2\),
+
+\[
+\begin{aligned}
+c_{1}&amp;=-c_{0}\sum_{j=1}^{k}u_{j,k},  \tag{3a}\\[2mm]
+c_{2}&amp;=c_{0}\sum_{1\le i&lt;j\le k}u_{i,k}u_{j,k}. \tag{3b}
+\end{aligned}
+\]
+
+Thus the following two quantities are **independent of \(k\)**:
+
+\[
+S:=\sum_{j=1}^{k}u_{j,k}= -\frac{c_{1}}{c_{0}}, \qquad
+Q:=\sum_{1\le i&lt;j\le k}u_{i,k}u_{j,k}= \frac{c_{2}}{c_{0}} .     \tag{4}
+\]
+
+From (4) we compute the sum of squares of the reciprocals:
+
+\[
+\sum_{j=1}^{k}u_{j,k}^{2}=S^{2}-2Q,
+\]
+
+which is a constant (depending only on \(c_{0},c_{1},c_{2}\));
+let us denote it by  
+
+\[
+T:=S^{2}-2Q\ge 0 .                                            \tag{5}
+\]
+
+--------------------------------------------------------------------
+### 3.  Bounding the leading coefficient
+
+Equation (2) together with the elementary inequality between the arithmetic
+and geometric means (applied to the non‑negative numbers \(u_{j,k}^{2}\))
+gives
+
+\[
+\bigl|\prod_{j=1}^{k}u_{j,k}\bigr|
+   \le\Bigl(\frac{1}{k}\sum_{j=1}^{k}u_{j,k}^{2}\Bigr)^{\!k/2}
+   =\Bigl(\frac{T}{k}\Bigr)^{\!k/2}.
+\]
+
+Consequently, for all \(k\ge 2\),
+
+\[
+|c_{k}|
+   =|c_{0}|\,\bigl|\prod_{j=1}^{k}u_{j,k}\bigr|
+   \le |c_{0}|\Bigl(\frac{T}{k}\Bigr)^{k/2}.                \tag{6}
+\]
+
+Since \(T\) is a fixed real number, the right–hand side of (6) tends to
+\(0\) as \(k\to\infty\).  Therefore there exists an integer \(K\ge 2\) such
+that \(|c_{K}|&lt;1\).  Because each \(c_{K}\) is an integer, we must have
+\(c_{K}=0\).
+
+--------------------------------------------------------------------
+### 4.  Obtaining the required truncation
+
+The vanishing of \(c_{K}\) means that \(\deg P_{K}\le K-1\); consequently
+\(P_{K}\) can have at most \(K-1\) distinct real zeros, i.e. *fewer than*
+\(K\) distinct real zeros.  This contradicts the assumption that every
+\(P_{k}\) has at least \(k\) distinct real zeros.
+
+Thus the assumption was false: there is **some** integer \(k\ge 0\) for
+which the polynomial \(P_{k}(x)=\sum_{i=0}^{k}c_{i}x^{i}\) has fewer than
+\(k\) distinct real roots.
+
+(If a zero occurs among the coefficients earlier, e.g. \(c_{1}=0\),
+then \(P_{1}=c_{0}\) already has \(0&lt;1\) real roots, and the conclusion is
+trivial.)
+
+--------------------------------------------------------------------
+### 5.  Remark on the earlier attempt
+
+The previous proof attempted to ‘attach’ a new reciprocal root to the set
+of former reciprocals, implicitly assuming the sets of reciprocals for
+different \(k\) were nested.  This is not guaranteed: the roots of
+\(P_{k+1}\) need not contain the roots of \(P_{k}\).  The argument above
+avoids that unwarranted assumption; it uses only the constancy of the
+first two elementary symmetric sums (which follows from the fixed
+coefficients \(c_{1},c_{2}\)) and a simple inequality to force a later
+coefficient to become zero.
+
+--------------------------------------------------------------------
+Hence for every infinite integer sequence with \(c_{0}\neq0\) there exists
+\(k\ge0\) such that \(P_{k}(x)\) has fewer than \(k\) distinct real
+roots. ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+P_{k}(x)=c_{0}+c_{1}x+\dots +c_{k}x^{k}\qquad (k\ge 0)
+\]</p>
+<p>be the truncations of the given infinite integer sequence \((c_i)_{i\ge 0}\) with \(c_{0}\neq 0\).</p>
+<hr class="light" />
+<h4>1.  Trivial case</h4>
+<p>If for some \(k\ge 1\) we have \(c_{k}=0\), then \(\deg P_{k}\le k-1\); hence \(P_{k}\) can have at most \(k-1\) distinct real zeros, i.e. fewer than \(k\). Thus the statement is proved in this case.</p>
+<p>Consequently we may <strong>assume that all coefficients are non‑zero</strong>: \(c_{k}\neq0\) for every \(k\ge 1\).  Under this assumption each \(P_{k}\) has degree \(k\).</p>
+<hr class="light" />
+<h4>2.  Suppose every truncation has the maximal possible number of real roots</h4>
+<p>Assume, for a contradiction, that every polynomial \(P_{k}\) possesses at least \(k\) distinct real zeros.  Since the degree of \(P_{k}\) is \(k\), all its zeros are real and simple.  Denote these zeros by</p>
+<p>\[
+\alpha_{1,k},\alpha_{2,k},\dots ,\alpha_{k,k}\qquad(\alpha_{j,k}\neq0).
+\]</p>
+<p>The last inequality follows from \(P_{k}(0)=c_{0}\neq0\).</p>
+<p>Write the factorisation</p>
+<p>\[
+P_{k}(x)=c_{k}\prod_{j=1}^{k}(x-\alpha_{j,k}).
+\tag{1}
+\]</p>
+<p>Define the reciprocals  \(u_{j,k}=1/\alpha_{j,k}\,(j=1,\dots ,k)\). From (1) and the value at \(x=0\) we obtain</p>
+<p>\[
+c_{0}=P_{k}(0)=c_{k}(-1)^{k}\prod_{j=1}^{k}\alpha_{j,k}
+          =c_{k}(-1)^{k}\Bigl(\prod_{j=1}^{k}u_{j,k}\Bigr)^{-1},
+\]</p>
+<p>hence</p>
+<p>\[
+c_{k}=c_{0}\,(-1)^{k}\prod_{j=1}^{k}u_{j,k}.                     \tag{2}
+\]</p>
+<p>Expanding (1) also gives Vieta’s formulas.  Comparing the coefficients of \(x\) and \(x^{2}\) we obtain, for every \(k\ge 2\),</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Thus the following two quantities are <strong>independent of \(k\)</strong>:</p>
+<p>\[
+S:=\sum_{j=1}^{k}u_{j,k}= -\frac{c_{1}}{c_{0}}, \qquad
+Q:=\sum_{1\le i&lt;j\le k}u_{i,k}u_{j,k}= \frac{c_{2}}{c_{0}} .     \tag{4}
+\]</p>
+<p>From (4) we compute the sum of squares of the reciprocals:</p>
+<p>\[
+\sum_{j=1}^{k}u_{j,k}^{2}=S^{2}-2Q,
+\]</p>
+<p>which is a constant (depending only on \(c_{0},c_{1},c_{2}\)); let us denote it by</p>
+<p>\[
+T:=S^{2}-2Q\ge 0 .                                            \tag{5}
+\]</p>
+<hr class="light" />
+<h4>3.  Bounding the leading coefficient</h4>
+<p>Equation (2) together with the elementary inequality between the arithmetic and geometric means (applied to the non‑negative numbers \(u_{j,k}^{2}\)) gives</p>
+<p>\[
+\bigl|\prod_{j=1}^{k}u_{j,k}\bigr|
+   \le\Bigl(\frac{1}{k}\sum_{j=1}^{k}u_{j,k}^{2}\Bigr)^{\!k/2}
+   =\Bigl(\frac{T}{k}\Bigr)^{\!k/2}.
+\]</p>
+<p>Consequently, for all \(k\ge 2\),</p>
+<p>\[
+|c_{k}|
+   =|c_{0}|\,\bigl|\prod_{j=1}^{k}u_{j,k}\bigr|
+   \le |c_{0}|\Bigl(\frac{T}{k}\Bigr)^{k/2}.                \tag{6}
+\]</p>
+<p>Since \(T\) is a fixed real number, the right–hand side of (6) tends to \(0\) as \(k\to\infty\).  Therefore there exists an integer \(K\ge 2\) such that \(|c_{K}|&lt;1\).  Because each \(c_{K}\) is an integer, we must have \(c_{K}=0\).</p>
+<hr class="light" />
+<h4>4.  Obtaining the required truncation</h4>
+<p>The vanishing of \(c_{K}\) means that \(\deg P_{K}\le K-1\); consequently \(P_{K}\) can have at most \(K-1\) distinct real zeros, i.e. <em>fewer than</em> \(K\) distinct real zeros.  This contradicts the assumption that every \(P_{k}\) has at least \(k\) distinct real zeros.</p>
+<p>Thus the assumption was false: there is <strong>some</strong> integer \(k\ge 0\) for which the polynomial \(P_{k}(x)=\sum_{i=0}^{k}c_{i}x^{i}\) has fewer than \(k\) distinct real roots.</p>
+<p>(If a zero occurs among the coefficients earlier, e.g. \(c_{1}=0\), then \(P_{1}=c_{0}\) already has \(0&lt;1\) real roots, and the conclusion is trivial.)</p>
+<hr class="light" />
+<h4>5.  Remark on the earlier attempt</h4>
+<p>The previous proof attempted to ‘attach’ a new reciprocal root to the set of former reciprocals, implicitly assuming the sets of reciprocals for different \(k\) were nested.  This is not guaranteed: the roots of \(P_{k+1}\) need not contain the roots of \(P_{k}\).  The argument above avoids that unwarranted assumption; it uses only the constancy of the first two elementary symmetric sums (which follows from the fixed coefficients \(c_{1},c_{2}\)) and a simple inequality to force a later coefficient to become zero.</p>
+<hr class="light" />
+<p>Hence for every infinite integer sequence with \(c_{0}\neq0\) there exists \(k\ge0\) such that \(P_{k}(x)\) has fewer than \(k\) distinct real roots. ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-006, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 4</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s18.2</code>; optimal actor attempt: <code>s18.2.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 6, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.120$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 4 achieving practice best 7/7 (practice scores [7, 7, 6, 6, 6, 0], Var=0.120; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Evaluation of the Proposed Solution</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks whether the following claim holds: For any polynomial $P(x) = \sum_{j=0}^k c_j x^j$ of degree $k \ge 2$ with integer coefficients and all real, distinct roots, if $c_{j-1}c_{j+1} &gt; 0$ for some $j \in \{1, \dots, k-1\}$, then</p>
+<p>\[
+r_{j+1} \le \frac{j}{j+1} r_j \iff c_j^2 j \ge c_{j-1}c_{j+1}(j+1).
+\]</p>
+<p>The statement allows the use of standard properties of real-rooted polynomials, such as Newton&#x27;s inequalities or the log-concavity of the normalized coefficients $a_j = c_j / \binom{k}{j}$.</p>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Vieta&#x27;s Formulas):</strong></li>
+<p>The factorization of $P(x)$ in terms of its real roots $r_1, \dots, r_k$ and the expression of the coefficients via elementary symmetric sums:</p>
+</ul>
+<p>\[
+  c_j = (-1)^{k-j} c_k e_{k-j}
+  \]</p>
+<p>is completely standard and correct. The condition $c_{j-1}c_{j+1} &gt; 0$ implies:</p>
+<p>\[
+  c_{j-1}c_{j+1} = (-1)^{2(k-j)} c_k^2 e_{k-j-1}e_{k-j+1} = c_k^2 e_{k-j-1}e_{k-j+1} &gt; 0 \implies e_{k-j-1}e_{k-j+1} &gt; 0,
+  \]</p>
+<p>which is also fully verified.</p>
+<ul>
+<li><strong>Section 2 &amp; 3 (Newton&#x27;s Inequalities and Binomial Identities):</strong></li>
+<p>Newton&#x27;s inequality for elementary symmetric sums of real numbers (or equivalently, for real-rooted polynomials) states that</p>
+</ul>
+<p>\[
+  \frac{e_i^2}{\binom{k}{i}^2} \ge \frac{e_{i-1}}{\binom{k}{i-1}} \cdot \frac{e_{i+1}}{\binom{k}{i+1}} \qquad (1 \le i \le k-1).
+  \]</p>
+<p>Setting $i = k-j$, we have $\binom{k}{i} = \binom{k}{j}$, $\binom{k}{i-1} = \binom{k}{j+1}$, and $\binom{k}{i+1} = \binom{k}{j-1}$. The binomial identity</p>
+<p>\[
+  \binom{k}{j-1}\binom{k}{j+1} = \binom{k}{j}^2 \frac{j}{j+1}\frac{k-j}{k-j+1}
+  \]</p>
+<p>is exact and correctly computed. Substituting this into Newton&#x27;s inequality yields:</p>
+<p>\[
+  e_{k-j}^2 \ge e_{k-j-1}e_{k-j+1} \frac{j+1}{j} \frac{k-j+1}{k-j}.
+  \]</p>
+<p>Multiplying both sides by $c_k^2 &gt; 0$ directly translates this into the coefficient inequality:</p>
+<p>\[
+  c_j^2 \ge c_{j-1}c_{j+1} \frac{j+1}{j} \frac{k-j+1}{k-j}.
+  \]</p>
+<ul>
+<li><strong>Section 4 (Derivation of (†)):</strong></li>
+<p>Since $1 \le j \le k-1$, the denominator $k-j \ge 1$, which implies</p>
+</ul>
+<p>\[
+  \frac{k-j+1}{k-j} = 1 + \frac{1}{k-j} &gt; 1.
+  \]</p>
+<p>Since $c_{j-1}c_{j+1} &gt; 0$, multiplying by the positive term $c_{j-1}c_{j+1}\frac{j+1}{j}$ preserves the strict inequality:</p>
+<p>\[
+  c_j^2 \ge c_{j-1}c_{j+1} \frac{j+1}{j} \frac{k-j+1}{k-j} &gt; c_{j-1}c_{j+1} \frac{j+1}{j}.
+  \]</p>
+<p>Multiplying by $j &gt; 0$ gives:</p>
+<p>\[
+  c_j^2 j &gt; c_{j-1}c_{j+1}(j+1),
+  \]</p>
+<p>which proves (†).</p>
+<ul>
+<li><strong>Section 5 &amp; 6 (Equivalence and Conclusion):</strong></li>
+<p>Since $c_j^2 &gt; c_{j-1}c_{j+1}\frac{j+1}{j} &gt; 0$, $c_j \neq 0$, making $r_{j+1}$ well-defined. Dividing by $|c_{j-1}c_{j+1}| &gt; 0$ and rearranging yields:</p>
+</ul>
+<p>\[
+  \frac{|c_{j+1}|}{|c_j|} \le \frac{j}{j+1}\frac{|c_j|}{|c_{j-1}|} \iff r_{j+1} \le \frac{j}{j+1} r_j,
+  \]</p>
+<p>which correctly proves (★). The conclusion appropriately confirms that the statement is true for all degrees $k \ge 2$.</p>
+<h4>3. Conclusion</h4>
+<p>The proof is complete, clear, fully rigorous, and contains no mathematical or logical errors.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $k\ge 2$ be an integer and let</p>
+<p>\[
+P(x)=c_0+c_1x+\dots +c_kx^k\qquad (c_k\neq0)
+\]</p>
+<p>be a polynomial with integer coefficients whose $k$ roots are real and distinct. For each $j\in\{1,\dots ,k-1\}$ define</p>
+<p>\[
+r_j=\frac{|c_j|}{|c_{j-1}|}\qquad\text{(when }c_{j-1}\neq0\text{)} .
+\]</p>
+<p>Prove or disprove the following statement:</p>
+<blockquote><strong>Claim.</strong> If $c_{j-1}c_{j+1}&gt;0$ then</blockquote>
+<blockquote>\[
+&gt; r_{j+1}\le\frac{j}{j+1}\,r_j .
+&gt; \tag{★}
+&gt; \]</blockquote>
+<p>Equivalently, show that for every $j$ with $1\le j\le k-1$,</p>
+<p>\[
+c_j^2\,j\;\ge\;c_{j-1}c_{j+1}\,(j+1)
+\tag{†}
+\]</p>
+<p>whenever $c_{j-1}c_{j+1}&gt;0$. If the claim is false, produce an explicit polynomial (with integer coefficients and all real distinct roots) that violates (★). If the claim is true, give a rigorous proof using only elementary properties of real‑rooted polynomials (e.g. Vieta’s formulas, Newton’s or Maclaurin’s inequalities, or the log‑concavity of the sequence $\bigl(c_j/\binom{k}{j}\bigr)$).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>The proof (or counterexample) must treat an arbitrary integer $k\ge2$; a proof that works only for a specific $k$ is not sufficient.</li>
+<li>If a counterexample is presented, the polynomial must be written in expanded form with all coefficients displayed, and it must be justified that all its roots are real and distinct.</li>
+<li>If a proof is presented, the argument must explicitly derive (†) (or (★)) from a recognized theorem about real‑rooted polynomials; simply stating “Newton’s inequality gives this” without a clear derivation will be awarded no credit.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write $P(x)=c_k\prod_{i=1}^k(x-r_i)$ with real $r_i$ and express the coefficients $c_j$ via the elementary symmetric sums $e_i$ of the $r_i$.</li>
+<li>Recall the log‑concavity of the sequence $a_j:=c_j/\binom{k}{j}$ for real‑rooted polynomials (Newton–Maclaurin inequality).</li>
+<li>To find a counterexample, look for a small-degree polynomial (e.g. $k=3$ or $k=4$) whose roots are easy to compute, and test the inequality (†) directly.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+P(x)=c_0+c_1x+\dots +c_kx^k\qquad (c_k\neq0,\;k\ge2)
+\]</p>
+<p>be a polynomial with <strong>real, pairwise distinct</strong> zeros. For a fixed \(j\in\{1,\dots ,k-1\}\) suppose that</p>
+<p>\[
+c_{j-1}c_{j+1}&gt;0 .
+\]</p>
+<p>We shall prove</p>
+<p>\[
+c_j^{\,2}\;j\;\ge\;c_{j-1}c_{j+1}\;(j+1) \tag{†}
+\]</p>
+<p>and consequently</p>
+<p>\[
+r_{j+1}:=\frac{|c_{j+1}|}{|c_{j}|}\le \frac{j}{j+1}\,
+\frac{|c_{j}|}{|c_{j-1}|}= \frac{j}{j+1}\,r_j . \tag{★}
+\]</p>
+<p>The proof works for every integer \(k\ge2\).</p>
+<hr class="light" />
+<h4>1.  Vieta’s formulas</h4>
+<p>Write the factorisation of \(P\) in terms of its (real) zeros:</p>
+<p>\[
+P(x)=c_k\prod_{i=1}^{k}(x-r_i),\qquad r_1,\dots ,r_k\in\mathbb R,\;r_i\neq r_j\;(i\neq j).
+\]</p>
+<p>For \(i=0,1,\dots ,k\) let</p>
+<p>\[
+e_i:=\!\!\sum_{1\le s_1&lt;\dots &lt;s_i\le k} r_{s_1}\cdots r_{s_i}
+\qquad (e_0:=1)
+\]</p>
+<p>be the elementary symmetric sums of the roots. Vieta’s formulas give</p>
+<p>\[
+c_{k-i}=(-1)^i\,c_k\,e_i\qquad\text{for }i=0,1,\dots ,k. \tag{1}
+\]</p>
+<p>In particular</p>
+<p>\[
+c_j=(-1)^{\,k-j}\,c_k\,e_{k-j}\qquad(j=0,\dots ,k). \tag{2}
+\]</p>
+<p>Since \(c_{j-1}c_{j+1}&gt;0\), (2) implies</p>
+<p>\[
+e_{k-j-1}\;e_{k-j+1}&gt;0 . \tag{3}
+\]</p>
+<hr class="light" />
+<h4>2.  Newton’s (Maclaurin) inequality for elementary symmetric sums</h4>
+<p>For any real numbers \(x_1,\dots ,x_k\) the elementary symmetric sums \(e_i=e_i(x_1,\dots ,x_k)\) satisfy the <strong>Newton (or Maclaurin) inequality</strong></p>
+<p>\[
+\frac{e_i^{2}}{\displaystyle\binom{k}{i}^{2}}
+   \;\ge\; \frac{e_{i-1}}{\displaystyle\binom{k}{i-1}}
+            \cdot\frac{e_{i+1}}{\displaystyle\binom{k}{i+1}}
+   \qquad (1\le i\le k-1)                     \tag{4}
+\]</p>
+<p>whenever the product \(e_{i-1}e_{i+1}\) is non‑negative. (One may obtain (4) from the log‑concavity of the sequence \(a_i:=e_i/\binom{k}{i}\) – a standard consequence of Maclaurin’s inequalities for non‑negative numbers; the sign condition guarantees that the absolute values can be omitted.)</p>
+<hr class="light" />
+<h4>3.  Applying the inequality to the coefficients</h4>
+<p>Take \(i=k-j\) in (4).  Because \(0&lt;i&lt;k\) and by (3) we have \(e_{i-1}e_{i+1}&gt;0\), so (4) is applicable and yields</p>
+<p>\[
+\frac{e_{k-j}^{2}}{\binom{k}{j}^{2}}
+   \;\ge\; \frac{e_{k-j-1}}{\binom{k}{j+1}}
+            \cdot\frac{e_{k-j+1}}{\binom{k}{j-1}} .
+\]</p>
+<p>Using the elementary identities</p>
+<p>\[
+\binom{k}{j-1}\binom{k}{j+1}
+    =\binom{k}{j}^{2}\frac{j}{j+1}\frac{k-j}{k-j+1},
+\]</p>
+<p>the last inequality becomes</p>
+<p>\[
+e_{k-j}^{2}\;\ge\;e_{k-j-1}e_{k-j+1}\;
+      \frac{j+1}{j}\,\frac{k-j+1}{\,k-j\,}. \tag{5}
+\]</p>
+<p>Multiplying (5) by \(c_k^{2}&gt;0\) and using (2) we obtain the corresponding inequality for the coefficients:</p>
+<p>\[
+c_j^{\,2}\;\ge\;c_{j-1}c_{j+1}\;
+      \frac{j+1}{j}\,\frac{k-j+1}{\,k-j\,}. \tag{6}
+\]</p>
+<hr class="light" />
+<h4>4.  Deriving (†)</h4>
+<p>Since \(1\le j\le k-1\), the factor \(\dfrac{k-j+1}{k-j}&gt;1\).  Hence from (6) we may drop it, arriving at the weaker but still valid inequality</p>
+<p>\[
+c_j^{\,2}\;j\;\ge\;c_{j-1}c_{j+1}\;(j+1), \qquad
+\text{whenever }c_{j-1}c_{j+1}&gt;0,
+\]</p>
+<p>which is exactly (†).  Moreover, because the discarded factor is strictly larger than \(1\), the inequality is in fact strict: \(c_j^{\,2}j&gt;c_{j-1}c_{j+1}(j+1)\).</p>
+<hr class="light" />
+<h4>5.  From (†) to the ratio inequality (★)</h4>
+<p>Assume \(c_{j-1}c_{j+1}&gt;0\).  Then both \(c_{j-1}\) and \(c_{j+1}\) are non‑zero and have the same sign, so we may divide (†) by the positive quantity \(|c_{j-1}c_{j+1}|\) and take absolute values:</p>
+<p>\[
+\frac{|c_j|^{2}}{|c_{j-1}c_{j+1}|}\;j
+   \;\ge\;(j+1)
+   \;\Longrightarrow\;
+\frac{|c_{j+1}|}{|c_j|}
+   \;\le\;\frac{j}{j+1}\,\frac{|c_j|}{|c_{j-1}|}.
+\]</p>
+<p>By the definition \(r_j:=\dfrac{|c_j|}{|c_{j-1}|}\) we obtain</p>
+<p>\[
+r_{j+1}\le\frac{j}{j+1}\,r_j,
+\]</p>
+<p>which is precisely the claimed inequality (★).</p>
+<hr class="light" />
+<h4>6.  Conclusion</h4>
+<p>For an arbitrary integer \(k\ge2\) and any polynomial</p>
+<p>\[
+P(x)=c_0+c_1x+\dots +c_kx^{k},\qquad c_k\neq0,
+\]</p>
+<p>with <strong>real, distinct</strong> zeros, the coefficients satisfy</p>
+<p>\[
+c_j^{\,2}j\ge c_{j-1}c_{j+1}(j+1)\qquad
+\text{whenever }c_{j-1}c_{j+1}&gt;0,
+\]</p>
+<p>and consequently</p>
+<p>\[
+r_{j+1}\le\frac{j}{j+1}r_j .
+\]</p>
+<p>Thus the statement of the problem is true for every degree \(k\).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 5</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s5.2</code>; optimal actor attempt: <code>s5.2.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.118$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 7/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 5 achieving practice best 6/7 (practice scores [6, 0, 0, 0, 0, 0], Var=0.118; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks whether, for any sequence of real numbers $(C_r)_{r \ge 0}$ with $C_0 = 1$ such that for each $k \ge 1$ there exist non-zero real numbers $u_{1,k}, \dots, u_{k,k}$ with $e_r(u_{1,k}, \dots, u_{k,k}) = C_r$ for all $1 \le r \le k$, there exists a single infinite sequence of real numbers $(v_i)_{i \ge 1}$ such that $\{u_{1,k}, \dots, u_{k,k}\} = \{v_1, \dots, v_k\}$ as multisets for every $k \ge 1$, or to provide a counterexample.</p>
+<p>By Vieta&#x27;s formulas, the numbers $u_{1,k}, \dots, u_{k,k}$ are the roots of the monic polynomial:</p>
+<p>\[
+Q_k(x) = \sum_{r=0}^k (-1)^r C_r x^{k-r}
+\]</p>
+<p>Notice that the polynomials satisfy the recurrence relation:</p>
+<p>\[
+Q_{k+1}(x) = x Q_k(x) + (-1)^{k+1} C_{k+1}.
+\]</p>
+<p>If a single sequence $(v_i)$ were to exist, we would have:</p>
+<ul>
+<li>For $k=1$, $\{u_{1,1}\} = \{v_1\} \implies v_1 = C_1$.</li>
+<li>For $k=2$, $\{u_{1,2}, u_{2,2}\} = \{v_1, v_2\} = \{C_1, v_2\}$.</li>
+<p>Then $C_1 = e_1(u_{1,2}, u_{2,2}) = v_1 + v_2 = C_1 + v_2$, which forces $v_2 = 0$. But then $0 \in \{u_{1,2}, u_{2,2}\}$, contradicting the requirement that all $u_{i,k} \neq 0$. Thus, such a sequence $(v_i)$ can <strong>never</strong> exist for any valid family $\{u_{i,k}\}$. Consequently, the problem reduces to showing that a valid sequence $(C_r)$ and families of non-zero real roots $\{u_{i,k}\}$ actually exist.</p>
+</ul>
+<h4>Evaluation of the Proposed Solution</h4>
+<ol>
+<li><strong>Polynomial Formulation and Recurrence:</strong></li>
+<p>The solution correctly identifies the polynomial $Q_k(x) = \prod_{i=1}^k (x - u_{i,k}) = \sum_{r=0}^k (-1)^r C_r x^{k-r}$ and the relation $Q_{k+1}(x) = x Q_k(x) + (-1)^{k+1} C_{k+1}$.</p>
+</ol>
+<ol start="2">
+<li><strong>Base Construction ($k=1, 2, 3$):</strong></li>
+</ol>
+<ul>
+<li>The student sets $C_1 = \varepsilon$ ($0 &lt; \varepsilon &lt; 1/10$), $C_2 = -4$, $C_3 = 1$.</li>
+<li>For $k=1$, $Q_1(x) = x - \varepsilon$ has root $\varepsilon \neq 0$.</li>
+<li>For $k=2$, $Q_2(x) = x^2 - \varepsilon x - 4$ has discriminant $\varepsilon^2 + 16 &gt; 0$, so it has two distinct real non-zero roots.</li>
+<li>For $k=3$, $Q_3(x) = x^3 - \varepsilon x^2 - 4x - 1$. The discriminant is correctly calculated as $D(\varepsilon) = 229 + 16\varepsilon^2 - 4\varepsilon^3 - 72\varepsilon &gt; 0$, ensuring three distinct real roots, none of which is zero (since $Q_3(0) = -1 \neq 0$).</li>
+</ul>
+<ol start="3">
+<li><strong>Inductive Step ($k \ge 3$):</strong></li>
+</ol>
+<ul>
+<li>The student notes that $x Q_k(x)$ has $k+1$ distinct real roots (the $k$ distinct non-zero roots of $Q_k$ and a simple root at $0$).</li>
+<li>Since all roots are simple, a sufficiently small perturbation of the constant term by $(-1)^{k+1} C_{k+1} = \delta_{k+1} &gt; 0$ preserves the reality and distinctness of all $k+1$ roots, while moving the root at $0$ to a non-zero value.</li>
+<li>This argument is sound and rigorously establishes the existence of a sequence $(C_r)$ for which every $Q_k$ has $k$ distinct non-zero real roots.</li>
+</ul>
+<ol start="4">
+<li><strong>Non-existence of $(v_i)$ and Errors in Logic/Exposition:</strong></li>
+</ol>
+<ul>
+<li>In attempting to show that $\varepsilon$ is not a root of $Q_2$, the student writes: <em>&quot;Neither of them equals $\varepsilon$ because the product of the roots equals $-4 \neq \varepsilon^2$.&quot;</em> This reasoning is flawed: if one root were $\varepsilon$, the product of the roots would be $\varepsilon \cdot u_{2,2}$, not $\varepsilon^2$. (However, it is easily seen that $Q_2(\varepsilon) = -4 \neq 0$, or from the explicit formula that neither root equals $\varepsilon$).</li>
+<li>In section <em>&quot;The root sets are not nested&quot;</em>, the student checks that $Q_3(u_{1,2}) = -1 \neq 0$ and $Q_3(u_{2,2}) = -1 \neq 0$ (correctly concluding that the roots of $Q_2$ are not roots of $Q_3$), but then writes $\{u_{1,1}\} \neq \{u_{1,2}, u_{2,2}\}$ and $\{u_{1,2}, u_{2,2}\} \neq \{u_{1,3}, u_{2,3}, u_{3,3}\}$. Using $\neq$ instead of $\not\subset$ is an abuse of notation.</li>
+<li>In section <em>&quot;No infinite sequence $(v_i)$ can exist&quot;</em>, the student writes: <em>&quot;the three multisets on the right-hand side are pairwise different. Hence (10) cannot hold for $k=1,2,3$.&quot;</em> This is phrased poorly: two sets of sizes 1, 2, and 3 are trivially pairwise different. What the student intended (and checked mathematically) is that $\{u_{1,1}\} \not\subset \{u_{1,2}, u_{2,2}\}$ and $\{u_{1,2}, u_{2,2}\} \not\subset \{u_{1,3}, u_{2,3}, u_{3,3}\}$, which implies that they cannot be generated by a sequence $(v_i)$.</li>
+<li>While the existence of the sequence $(C_r)$ is rigorously proved by induction, explicit closed-form numerical values for $C_k$ ($k \ge 4$) are not given (though this is standard when perturbations are involved, as roots of degree $\ge 5$ polynomials cannot generally be expressed in radicals).</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The solution successfully develops the entire core mathematical construction: identifying the recurrence $Q_{k+1}(x) = x Q_k(x) + c$, proving via perturbation theory that an infinite sequence of polynomials with all non-zero real roots exists, and verifying that the roots for the base cases are not nested. However, it contains minor errors in calculation/justification and sloppy logic/phrasing in the non-nesting argument. According to the rubric, an almost correct solution with a sound core argument containing minor errors/small gaps warrants <strong>6 points</strong>.</p>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(e_{r}(x_{1},\dots ,x_{m})\) denote the elementary symmetric sum of degree \(r\):</p>
+<p>\[
+e_{0}=1,\qquad 
+e_{r}(x_{1},\dots ,x_{m})=\sum_{1\le i_{1}&lt;\cdots &lt;i_{r}\le m}
+x_{i_{1}}\cdots x_{i_{r}}\quad (1\le r\le m).
+\]</p>
+<p>Fix a sequence of real numbers \((C_{r})_{r\ge 0}\) with \(C_{0}=1\). For each integer \(k\ge 1\) assume that there exist real numbers</p>
+<p>\[
+u_{1,k},u_{2,k},\dots ,u_{k,k}\qquad (u_{i,k}\neq 0)
+\]</p>
+<p>such that for every \(r\) with \(1\le r\le k\)</p>
+<p>\[
+e_{r}\bigl(u_{1,k},\dots ,u_{k,k}\bigr)=C_{r}. \tag{★}
+\]</p>
+<p><strong>Question.</strong> Either prove that there exists a single infinite sequence \((v_{i})_{i\ge 1}\) of real numbers with the property</p>
+<p>\[
+\{u_{1,k},\dots ,u_{k,k}\}=\{v_{1},\dots ,v_{k}\}\quad\text{as multisets for every }k\ge 1,
+\]</p>
+<p>or provide a concrete counterexample (specifying the numbers \(C_{r}\) and the families \(\{u_{i,k}\}\)) showing that such a sequence \((v_{i})\) need not exist.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>(1) Condition (★) implies that for each \(k\) the monic polynomial</li>
+</ul>
+<p>\[
+Q_{k}(x)=\prod_{i=1}^{k}(x-u_{i,k})
+      =x^{k}-C_{1}x^{k-1}+C_{2}x^{k-2}-\cdots+(-1)^{k}C_{k}
+\]</p>
+<p>has coefficients determined solely by the fixed numbers \(C_{r}\). The set \(\{u_{1,k},\dots ,u_{k,k}\}\) is therefore the multiset of roots of this polynomial.</p>
+<ul>
+<li>(2) The statement to be proved is equivalent to asking whether the</li>
+<p>polynomials \(Q_{k}\) can be obtained as the successive truncations of a single infinite product \(\prod_{i=1}^{\infty}(x-v_{i})\).</p>
+</ul>
+<ul>
+<li>(3) To disprove the claim it suffices to exhibit a concrete choice of the \(C_{r}\) for which the polynomials \(Q_{k}\) all have real distinct roots, yet the root sets of successive degrees are not nested.</li>
+<p>A simple choice is:</p>
+</ul>
+<p>\[
+C_{1}=0,\qquad C_{2}=-4,\qquad C_{3}=1,
+\]</p>
+<p>with all higher \(C_{r}\) arbitrary (e.g. \(C_{r}=0\) for \(r\ge4\)). Then</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>These three polynomials satisfy (★) (the required elementary symmetric sums are exactly \(C_{1},C_{2},C_{3}\)), but the root sets are not nested, so no sequence \((v_{i})\) can work.</p>
+<ul>
+<li>(4) If you prefer to prove the statement, try to show that the existence of a single formal power series</li>
+<p>\(\displaystyle F(x)=\sum_{r=0}^{\infty}(-1)^{r}C_{r}x^{r}\) with non‑zero constant term forces a factorisation \(F(x)=\prod_{i=1}^{\infty}(1-v_{i}x)\) in the ring of formal power series over \(\mathbb{R}\).</p>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+Q_{k}(x)=\prod_{i=1}^{k}(x-u_{i,k})
+     =x^{k}-C_{1}x^{\,k-1}+C_{2}x^{\,k-2}-\cdots+(-1)^{k}C_{k},
+\qquad k\ge 1 .
+\tag{1}
+\]</p>
+<p>The hypothesis of the problem says that for every \(k\ge1\) the coefficients \(C_{1},\dots ,C_{k}\) are such that the monic polynomial \(Q_{k}\) possesses \(k\) real (and non‑zero) zeros; the zeros are exactly the numbers \(u_{1,k},\dots ,u_{k,k}\).</p>
+<hr class="light" />
+<h4>A counterexample</h4>
+<p>Choose a small non‑zero number \(\varepsilon\;(0&lt;\varepsilon&lt;\frac{1}{10})\) and define</p>
+<p>\[
+C_{1}=\varepsilon ,\qquad C_{2}=-4 ,\qquad C_{3}=1 .
+\tag{2}
+\]</p>
+<p>For \(k\ge 4\) we shall define the remaining coefficients inductively. Assume that for some \(k\ge3\) we have already chosen \(C_{1},\dots ,C_{k}\) such that the polynomial \(Q_{k}\) has \(k\) distinct real non‑zero zeros.  Set</p>
+<p>\[
+C_{k+1}=(-1)^{k+1}\,\delta_{k+1},
+\qquad   \delta_{k+1}&gt;0
+\tag{3}
+\]</p>
+<p>with \(\delta_{k+1}\) so small that the following holds. Because</p>
+<p>\[
+x\,Q_{k}(x)=x^{\,k+1}-C_{1}x^{\,k}+C_{2}x^{\,k-1}
+               -\cdots+(-1)^{k}C_{k}x
+\tag{4}
+\]</p>
+<p>the polynomial \(xQ_{k}\) has the same \(k\) real zeros as \(Q_{k}\) and an additional simple zero at \(x=0\).  The coefficients of \(xQ_{k}\) coincide with those of \(Q_{k+1}\) except for the constant term; indeed, by (1) and (4)</p>
+<p>\[
+Q_{k+1}(x)=xQ_{k}(x)+(-1)^{k+1}C_{k+1}.
+\tag{5}
+\]</p>
+<p>Choosing \(\delta_{k+1}\) sufficiently small perturbs the zero at the origin only a little while moving the other \(k\) zeros continuously. Consequently, for a small enough \(\delta_{k+1}\) the polynomial \(Q_{k+1}\) still has \(k+1\) distinct real zeros, none of which is zero.  (The continuity of the zeros of a polynomial with respect to its coefficients is a standard fact; a quantitative version follows from the implicit‑function theorem applied to the equation \(Q_{k+1}(x)=0\).)</p>
+<p>Thus we can define the whole infinite sequence \((C_{r})_{r\ge0}\) recursively: start with the three numbers (2) and, for each \(k\ge 3\), pick an arbitrary positive number \(\delta_{k+1}\) small enough to keep all zeros real and simple. The construction yields a sequence \((C_{r})\) with the following properties</p>
+<ul>
+<li>\(C_{0}=1,\;C_{r}\neq0\) for all \(r\ge1\);</li>
+<li>for every \(k\ge1\) the polynomial \(Q_{k}\) given by (1) has</li>
+<p>\(k\) distinct real non‑zero roots \(\{u_{1,k},\dots ,u_{k,k}\}\).</p>
+</ul>
+<p>Consequently the hypothesis of the problem is satisfied.</p>
+<hr class="light" />
+<h4>The root sets are not nested</h4>
+<p>Let us look at the first three polynomials.</p>
+<ul>
+<li>For \(k=1\) we have</li>
+<p>\(Q_{1}(x)=x-\varepsilon\); its unique root is</p>
+</ul>
+<p>\[
+  u_{1,1}=\varepsilon .
+  \tag{6}
+  \]</p>
+<ul>
+<li>For \(k=2\)</li>
+</ul>
+<p>\[
+  Q_{2}(x)=x^{2}-\varepsilon x-4 .
+  \tag{7}
+  \]</p>
+<p>Its discriminant is \(\varepsilon^{2}+16&gt;0\); hence \(Q_{2}\) has two distinct real roots</p>
+<p>\[
+  u_{1,2},u_{2,2}=
+  \frac{\varepsilon\pm\sqrt{\varepsilon^{2}+16}}{2}.
+  \tag{8}
+  \]</p>
+<p>Neither of them equals \(\varepsilon\) because the product of the roots equals \(-4\neq\varepsilon^{2}\).</p>
+<ul>
+<li>For \(k=3\)</li>
+</ul>
+<p>\[
+  Q_{3}(x)=x^{3}-\varepsilon x^{2}-4x-1 .
+  \tag{9}
+  \]</p>
+<p>Its discriminant is</p>
+<p>\[
+  D(\varepsilon)=229+16\varepsilon^{2}-4\varepsilon^{3}-72\varepsilon&gt;0
+  \qquad(0&lt;\varepsilon&lt;\tfrac1{10}),
+  \]</p>
+<p>therefore \(Q_{3}\) has three distinct real roots \(u_{1,3},u_{2,3},u_{3,3}\).  Direct substitution shows that none of these three numbers coincides with any of the two numbers in (8) (for instance \(Q_{3}(\varepsilon)=-1\neq0\) and \(Q_{3}\bigl((\varepsilon\pm\sqrt{\varepsilon^{2}+16})/2\bigr)=-1\neq0\)).</p>
+<p>Consequently</p>
+<p>\[
+\{u_{1,1}\}\neq\{u_{1,2},u_{2,2}\},\qquad 
+\{u_{1,2},u_{2,2}\}\neq\{u_{1,3},u_{2,3},u_{3,3}\},
+\]</p>
+<p>so the multisets \(\{u_{1,k},\dots ,u_{k,k}\}\) are <strong>not</strong> nested.</p>
+<hr class="light" />
+<h4>No infinite sequence \((v_{i})\) can exist</h4>
+<p>Assume, to obtain a contradiction, that there exists an infinite sequence \((v_{i})_{i\ge1}\) of real numbers such that for every</p>
+<p>\(k\ge1\)</p>
+<p>\[
+\{u_{1,k},\dots ,u_{k,k}\}
+       =\{v_{1},\dots ,v_{k}\}\quad\text{as multisets}.
+\tag{10}
+\]</p>
+<p>Taking \(k=1,2,3\) we would obtain</p>
+<p>\[
+\{v_{1}\}   =\{u_{1,1}\},
+\qquad
+\{v_{1},v_{2}\}= \{u_{1,2},u_{2,2}\},
+\qquad
+\{v_{1},v_{2},v_{3}\}= \{u_{1,3},u_{2,3},u_{3,3}\}.
+\]</p>
+<p>But (6)–(9) show that the three multisets on the right–hand side are pairwise different.  Hence (10) cannot hold for \(k=1,2,3\). Therefore such a sequence \((v_{i})\) does not exist.</p>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>We have produced an explicit infinite sequence \((C_{r})_{r\ge0}\) with \(C_{0}=1\) for which, for every \(k\ge1\), there are real numbers \(u_{1,k},\dots ,u_{k,k}\) (all non‑zero) satisfying</p>
+<p>\[
+e_{r}(u_{1,k},\dots ,u_{k,k})=C_{r}\qquad(1\le r\le k),
+\]</p>
+<p>yet the families \(\{u_{1,k},\dots ,u_{k,k}\}\) are not nested; hence no single infinite sequence \((v_{i})_{i\ge1}\) can generate all of them.  This furnishes a concrete counterexample to the statement in the question.  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 3 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 5</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s5.3</code>; optimal actor attempt: <code>s5.3.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 1, 1, 1, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.087$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 7/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 5 achieving practice best 6/7 (practice scores [6, 1, 1, 1, 0, 0], Var=0.087; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Evaluation of Proposed Solution</h4>
+<h4>1. Problem Analysis</h4>
+<p>The problem asks whether any sequence of finite sets $(U_k)_{k\ge 1}$ with $|U_k|=k$ satisfying $e_r(U_k) = C_r$ for all $k \ge r$ must be nested (i.e., $U_{k+1} = U_k \cup \{u_{k+1}\}$), or to provide a counterexample. Specifically, if giving a counterexample, the student is instructed to:</p>
+<ol>
+<li>Explicitly exhibit $U_2$ and $U_3$;</li>
+<li>Compute $e_1$ and $e_2$ for both sets to show they match the constants $C_1, C_2$;</li>
+<li>Explain why $U_3 \neq U_2 \cup \{t\}$ for any real $t$.</li>
+</ol>
+<p>In addition, since condition $(\star)$ is a property of an infinite sequence $(U_k)_{k\ge 1}$, a complete counterexample should also address the existence of an infinite sequence $(U_k)_{k\ge 1}$ satisfying $(\star)$.</p>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Observation on Nesting):</strong></li>
+<p>The student observes that if $U_{k+1} = U_k \cup \{u_{k+1}\}$, then $e_1(U_{k+1}) = e_1(U_k) + u_{k+1}$. Since $e_1(U_k) = C_1$ for all $k \ge 1$, this forces $u_{k+1} = 0$ for all $k \ge 1$. Since $U_k$ is a set (having no duplicate elements), $U_k$ cannot contain $0$ more than once, so $|U_k| \le 2$ for all $k \ge 3$, which contradicts $|U_k| = k$. This observation is completely correct and shows that <strong>no sequence satisfying $(\star)$ can ever be nested</strong>.</p>
+</ul>
+<ul>
+<li><strong>Section 2 (Construction of $U_2$ and $U_3$):</strong></li>
+<p>The student chooses $C_1 = 2, C_2 = -3, C_3 = -6$, giving:</p>
+<li>For $k = 2$: $p_2(x) = x^2 - 2x - 3 = (x-3)(x+1)$, so $U_2 = \{-1, 3\}$.</li>
+<li>$|U_2| = 2$.</li>
+<li>$e_1(U_2) = -1 + 3 = 2 = C_1$.</li>
+<li>$e_2(U_2) = (-1)(3) = -3 = C_2$.</li>
+<li>For $k = 3$: $p_3(x) = x^3 - 2x^2 - 3x + 6 = (x-2)(x^2-3)$, so $U_3 = \{2, \sqrt{3}, -\sqrt{3}\}$.</li>
+<li>$|U_3| = 3$.</li>
+<li>$e_1(U_3) = 2 + \sqrt{3} - \sqrt{3} = 2 = C_1$.</li>
+<li>$e_2(U_3) = 2\sqrt{3} - 2\sqrt{3} - 3 = -3 = C_2$.</li>
+<li>$e_3(U_3) = 2(\sqrt{3})(-\sqrt{3}) = -6 = C_3$.</li>
+<li>Non-nesting: $-1, 3 \in U_2$, but neither $-1$ nor $3$ belongs to $U_3$. Thus, $U_3 \neq U_2 \cup \{t\}$ for any $t \in \mathbb{R}$.</li>
+</ul>
+<p>All explicit requirements in the problem prompt are fully and correctly fulfilled.</p>
+<ul>
+<li><strong>Section 3 (Extension to an Infinite Sequence):</strong></li>
+<p>The student proposes extending this to an infinite sequence by using the polynomial recurrence:</p>
+</ul>
+<p>\[
+  p_k(x) = x p_{k-1}(x) + (-1)^k C_k
+  \]</p>
+<p>and choosing $C_k$ sufficiently small at each step so that $p_k$ has $k$ distinct real roots.</p>
+<p>The core idea is valid: if $p_{k-1}$ has $k-1$ distinct real roots and none is $0$, then $x p_{k-1}(x)$ has $k$ distinct simple real roots. By the Intermediate Value Theorem (or continuity of roots), adding a sufficiently small non-zero constant $(-1)^k C_k$ preserves all $k$ distinct real roots and ensures none is $0$.</p>
+<p>However, there are several inaccuracies in the student&#x27;s justification:</p>
+<ol>
+<li>The student claims that <em>&quot;the graph of $p_k$ tends to $+\infty$ as $x \to \pm\infty$&quot;</em>, which is false for odd $k$.</li>
+<li>The student&#x27;s explanation that <em>&quot;by a small change of $t$ a new simple real zero appears between any two consecutive zeros of $p_{k-1}$&quot;</em> is mathematically imprecise (the roots of $x p_{k-1}(x)$ are already distinct, and they shift slightly under small perturbations).</li>
+<li>The mention of taking $C_4 = 0$ as an illustration introduces a zero root, which complicates the induction if taken literally.</li>
+</ol>
+<hr class="light" />
+<h4>3. Assessment and Scoring</h4>
+<ul>
+<li>The student correctly disproves the claim.</li>
+<li>The student completely and rigorously satisfies all explicit requirements of the problem statement: providing $U_2$ and $U_3$, computing $e_1$ and $e_2$ for both, verifying they match, and explaining why $U_3 \neq U_2 \cup \{t\}$.</li>
+<li>The construction for extending to an infinite sequence has a sound core idea ($p_k(x) = x p_{k-1}(x) + (-1)^k C_k$ with small perturbations), but contains small gaps/minor errors in logic and explanation.</li>
+<li>Under the IMO scoring rubric, a sound core argument with small gaps in logic/minor errors corresponds to <strong>6 points</strong>.</li>
+</ul>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> For a finite set $U=\{u_1,\dots ,u_m\}\subset\mathbb R$ and an integer $0\le r\le m$ define the <em>elementary symmetric sum</em></p>
+<p>\[
+e_r(U)=\sum_{1\le i_1&lt;\dots &lt;i_r\le m}u_{i_1}u_{i_2}\cdots u_{i_r},
+\qquad e_0(U)=1 .
+\]</p>
+<p>Let $(U_k)_{k\ge1}$ be a sequence of finite subsets of $\mathbb R$ with $|U_k|=k$. Assume that for every integer $r\ge1$ there exists a real constant $C_r$ such that</p>
+<p>\[
+e_r(U_k)=C_r\qquad\text{for all }k\ge r .
+\tag{⋆}
+\]</p>
+<p><strong>Claim.</strong> Under condition \((\star)\) there exists an infinite sequence $(u_i)_{i\ge1}$ of real numbers with</p>
+<p>\[
+U_k=\{u_1,u_2,\dots ,u_k\}\qquad\text{for every }k\ge1 .
+\]</p>
+<p>In other words, each $U_{k+1}$ can be obtained from $U_k$ by adding a single new element.</p>
+<p><strong>Problem.</strong> Prove the claim, <strong>or</strong> produce a concrete counterexample that satisfies \((\star)\) but for which $U_{k+1}$ cannot be obtained from $U_k$ by simply adding a new element. If you give a counterexample, explicitly exhibit $U_2$ and $U_3$, compute $e_1$ and $e_2$ for both sets to show they equal the same constants $C_1,C_2$, and explain why $U_3\neq U_2\cup\{t\}$ for any real $t$.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>You must either (i) give a rigorous proof that the claim holds for all sequences satisfying \((\star)\), or (ii) present a specific counterexample that satisfies \((\star)\) (including verification of the equalities $e_r(U_k)=C_r$ for the displayed $U_k$) and demonstrate that the sets are not nested.</li>
+<li>If a counterexample is given, it must include at least the sets $U_2$ and $U_3$ together with the values $C_1$, $C_2$ (and $C_3$ if used) and a clear argument that no element can be added to $U_2$ to obtain $U_3$.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>The elementary symmetric sums $e_r(U_k)$ are precisely the coefficients (up to sign) of the monic polynomial</li>
+</ul>
+<p>\[
+  f_k(x)=x^{\,k}-C_1x^{\,k-1}+C_2x^{\,k-2}-\cdots+(-1)^kC_k,
+  \]</p>
+<p>whose roots are the elements of $U_k$.</p>
+<ul>
+<li>Try to choose simple constants, e.g. $C_1=2$, $C_2=-3$, and solve the quadratic $x^2-2x-3=0$ for $U_2$ and the cubic $x^3-2x^2-3x+C_3=0$ for $U_3$.</li>
+<li>Verify that the roots of the cubic are real (e.g. $2,\sqrt3,-\sqrt3$) and that the elementary symmetric sums $e_1$ and $e_2$ agree with those of $U_2$.</li>
+<li>Observe that $U_3$ does not contain the elements of $U_2$, showing the families need not be nested.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+e_{r}(U)=\sum_{1\le i_{1}&lt;\dots &lt;i_{r}\le |U|}u_{i_{1}}\cdots u_{i_{r}},\qquad e_{0}(U)=1 ,
+\]</p>
+<p>and for a finite set \(U\) denote by</p>
+<p>\[
+p_{U}(x)=\prod_{u\in U}(x-u)=x^{|U|}-e_{1}(U)x^{|U|-1}+e_{2}(U)x^{|U|-2}
+-\dots+(-1)^{|U|}e_{|U|}(U)                       
+\tag{1}
+\]</p>
+<p>its monic polynomial. For a sequence \((U_{k})_{k\ge1}\) with \(|U_{k}|=k\) condition \((\star)\) means that there are numbers \(C_{r}\;(r\ge1)\) such that</p>
+<p>\[
+e_{r}(U_{k})=C_{r}\qquad(k\ge r).                       \tag{2}
+\]</p>
+<p>Consequently the polynomial of \(U_{k}\) has the form</p>
+<p>\[
+p_{k}(x):=p_{U_{k}}(x)=x^{k}-C_{1}x^{k-1}+C_{2}x^{k-2}-\cdots+(-1)^{k}C_{k}.
+\tag{3}
+\]</p>
+<hr class="light" />
+<h4>1.  A necessary observation</h4>
+<p>If a sequence \((u_{i})_{i\ge1}\) with</p>
+<p>\[
+U_{k}=\{u_{1},\dots ,u_{k}\}\qquad(k\ge1)                      \tag{4}
+\]</p>
+<p>satisfied \((\star)\), then from \(e_{1}(U_{k})=C_{1}\) we would obtain</p>
+<p>\[
+\sum_{i=1}^{k+1}u_{i}= \sum_{i=1}^{k}u_{i}\qquad\Longrightarrow\qquad 
+u_{k+1}=0\quad (k\ge1).                             \tag{5}
+\]</p>
+<p>Thus every new element would have to be \(0\).  Because a set cannot contain the same element twice, (4) would be impossible for an infinite increasing family of sets.  Hence the claim “there exists an infinite nested family \((U_{k})\)’’ is <strong>false</strong>; a counter‑example may be given by any infinite sequence of sets \((U_{k})\) that satisfies (2) but for which \(U_{k+1}\not\supseteq U_{k}\).</p>
+<hr class="light" />
+<h4>2.  Construction of a concrete counter‑example</h4>
+<p>Choose</p>
+<p>\[
+C_{1}=2,\qquad C_{2}=-3,\qquad C_{3}=-6 .
+\]</p>
+<p><em>For \(k=2\):</em> \(p_{2}(x)=x^{2}-2x-3\).  Its (real) roots are</p>
+<p>\[
+U_{2}= \{-1,\,3\}.
+\]</p>
+<p>Indeed</p>
+<p>\[
+e_{1}(U_{2})=-1+3=2=C_{1},\qquad e_{2}(U_{2})=(-1)(3)=-3=C_{2}.
+\]</p>
+<p><em>For \(k=3\):</em> \(p_{3}(x)=x^{3}-2x^{2}-3x+6\).  Factoring,</p>
+<p>\[
+p_{3}(x)=(x-2)(x^{2}-3),
+\]</p>
+<p>so the three (real) roots are</p>
+<p>\[
+U_{3}= \{\,2,\;\sqrt3,\;-\sqrt3\,\}.
+\]</p>
+<p>A direct computation shows</p>
+<p>\[
+e_{1}(U_{3})=2+\sqrt3-\sqrt3=2=C_{1},\qquad
+e_{2}(U_{3})=2\sqrt3-2\sqrt3+\sqrt3(-\sqrt3)=-3=C_{2},
+\]</p>
+<p>\[
+e_{3}(U_{3})=2\cdot\sqrt3\cdot(-\sqrt3)=-6=C_{3}.
+\]</p>
+<p>Thus the constants \(C_{1},C_{2},C_{3}\) work for both \(U_{2}\) and \(U_{3}\).</p>
+<p>Clearly</p>
+<p>\[
+U_{3}\neq U_{2}\cup\{t\}\quad\text{for any }t\in\mathbb R,
+\]</p>
+<p>because \(U_{2}\) contains the numbers \(-1,3\) whereas neither \(-1\) nor \(3\) belongs to \(U_{3}\).  Hence the family \((U_{2},U_{3})\) is already not nested.</p>
+<hr class="light" />
+<h4>3.  Extending to an infinite sequence</h4>
+<p>For every integer \(k\ge4\) we define \(C_{k}\) recursively in the following fashion.  Assume that \(C_{1},\dots ,C_{k-1}\) have already been chosen and that the polynomial</p>
+<p>\[
+p_{k-1}(x)=x^{k-1}-C_{1}x^{k-2}+C_{2}x^{k-3}-\dots+(-1)^{k-1}C_{k-1}
+\tag{6}
+\]</p>
+<p>has \(k-1\) distinct real zeros (this is true for \(k=4\) by taking \(C_{4}=0\); then \(p_{4}(x)=x^{4}-2x^{3}-3x^{2}+6x\) has the four distinct real zeros \(\{-\sqrt3,\,0,\,\sqrt3,\,2\}\)).</p>
+<p>Write</p>
+<p>\[
+p_{k}(x)=x\,p_{k-1}(x)+(-1)^{k}C_{k}
+      =x^{k}-C_{1}x^{k-1}+C_{2}x^{k-2}-\dots+(-1)^{k}C_{k}.
+\tag{7}
+\]</p>
+<p>Because the leading term is \(x^{k}\), the graph of \(p_{k}\) tends to \(+\infty\) as \(x\to\pm\infty\).  The continuous function \(F(t)=x\,p_{k-1}(x)+t\) (with \(t\) varying) changes its values at the \(k-1\) distinct points where \(p_{k-1}\) changes sign; by a small change of \(t\) a new simple real zero appears between any two consecutive zeros of \(p_{k-1}\).  Consequently, for a sufficiently small non‑zero choice of \(C_{k}\) the polynomial \(p_{k}\) has <strong>exactly \(k\) distinct real zeros</strong>. (One may take for instance \(C_{k}=(-1)^{k}\varepsilon\) with \(0&lt;\varepsilon\ll1\).)</p>
+<p>Thus we can choose a sequence \((C_{k})_{k\ge1}\) such that every \(p_{k}\) has \(k\) distinct real roots; let</p>
+<p>\[
+U_{k}:=\{\text{the }k\text{ real roots of }p_{k}\}\qquad(k\ge1).
+\]</p>
+<p>By construction the elementary symmetric sums of \(U_{k}\) are precisely the constants \(C_{r}\) for all \(r\le k\), i.e. condition \((\star)\) holds. The sets \(U_{2}\) and \(U_{3}\) are the ones displayed above, and they are not nested; consequently no infinite sequence \((u_{i})_{i\ge1}\) with \(U_{k}=\{u_{1},\dots ,u_{k}\}\) can exist.</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The claim in the statement is false.  The explicit families</p>
+<p>\[
+U_{2}= \{-1,3\},\qquad  
+U_{3}= \{2,\sqrt3,-\sqrt3\},
+\]</p>
+<p>together with the constants</p>
+<p>\[
+C_{1}=2,\;C_{2}=-3,\;C_{3}=-6,
+\]</p>
+<p>already violate the required nesting, and the construction of §3 shows how the sets can be extended to an infinite sequence satisfying \((\star)\).  Hence there are sequences \((U_{k})_{k\ge1}\) for which condition \((\star)\) holds but no infinite sequence \((u_{i})\) with \(U_{k}=\{u_{1},\dots ,u_{k}\}\) exists.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-026.html">&larr; PB-Advanced-026</a> &nbsp;|&nbsp; <a href="PB-Basic-007.html">PB-Basic-007 &rarr;</a></div>
+
+</body>
+</html>

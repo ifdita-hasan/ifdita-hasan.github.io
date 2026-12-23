@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-027 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-011.html">PB-Advanced-011 &rarr;</a></div>
+<h1>PB-Advanced-027 <span class="note">(IMO-hard, Combinatorics)</span></h1>
+<p class="note">Source: USAMO 2025 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-027</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-hard, Combinatorics</td></tr>
+    <tr><th>Source</th><td>USAMO 2025</td></tr>
+    <tr><th>Confirmed in</th><td>Round 38 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-027/x0.6</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the International Mathematical Olympiad (IMO) standards and grading guidelines follows.</p>
+<h4>1. Analysis of the Strategy and Equivalence (Lemma 1)</h4>
+<ul>
+<li>The student correctly identifies that Alice has a winning strategy and specifies the appropriate choice of $S$: the complement of the closed disk of diameter $PQ$, i.e., $S = \mathbb{R}^2 \setminus \mathscr{D}_{PQ}$.</li>
+<li>The student rigorously proves that this choice of $S$ makes the road-building rule $(\star)$ equivalent to the standard definition of the <strong>Gabriel graph</strong>: a road connects cities $A$ and $B$ if and only if the closed disk $\mathscr{D}_{AB}$ with diameter $AB$ contains no other city of $C$.</li>
+</ul>
+<h4>2. Proof of Planarity (Lemma 2)</h4>
+<ul>
+<li>The planarity proof considers two edges $AB$ and $CD$ intersecting at an interior point $X$, forming a convex quadrilateral $ACBD$ with diagonals $AB$ and $CD$.</li>
+<li>The interior angles of $ACBD$ are $\angle CAD, \angle ACB, \angle CBD, \angle BDA$.</li>
+<li>Since $AB$ and $CD$ are Gabriel edges, all other cities must lie outside their respective closed Gabriel disks, implying all four angles are strictly less than $90^\circ$.</li>
+<li>Their sum is strictly less than $360^\circ$, which contradicts the fact that the sum of angles in a convex quadrilateral is $360^\circ$.</li>
+<li>This argument is completely correct and rigorous.</li>
+</ul>
+<h4>3. Proof of Connectivity (Lemma 3)</h4>
+<ul>
+<li>The student establishes connectivity via an elegant potential function on walks:</li>
+</ul>
+<p>$$\Phi(W) = \sum_{i=0}^{m-1} |v_i v_{i+1}|^2$$</p>
+<ul>
+<li>Because the distance between any two distinct cities is strictly greater than $1$ (condition B1), every step has length $&gt; 1$, and thus $\Phi(W) &gt; m$ (where $m$ is the number of steps).</li>
+<li>Whenever a step $uv$ is not a Gabriel edge, an intermediate city $w \in \mathscr{D}_{uv} \setminus \{u,v\}$ is inserted between $u$ and $v$. By the Pythagorean inequality (or law of cosines), $|uw|^2 + |wv|^2 \le |uv|^2$, which guarantees that the potential $\Phi$ never increases: $\Phi(W&#x27;) \le \Phi(W)$.</li>
+<li>At each insertion, the number of steps increases by $1$. Consequently, after $k$ insertions,</li>
+</ul>
+<p>$$k + 1 = m_k &lt; \Phi_k \le \Phi_0 = |AB|^2$$</p>
+<p>This yields a hard upper bound on the number of insertions: $k \le \lfloor |AB|^2 \rfloor - 1$.</p>
+<ul>
+<li>Thus, the insertion process must terminate in finitely many steps, resulting in a walk from $A$ to $B$ in which every step is an edge of the Gabriel graph.</li>
+<li><em>Remark on the stray claim:</em> The student remarks parenthetically that $w$ cannot have appeared earlier in the walk due to collinearity; while this deduction is technically flawed, it is completely superfluous to the argument. The potential bound and termination hold for any walk regardless of whether vertices repeat, and any walk between two vertices in a graph guarantees a path between them.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The proposed solution is complete, correct, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Alice the architect and Bob the builder play a game. First, Alice chooses two points $P$ and $Q$ in the plane and a subset $S$ of the plane, which are announced to Bob. Next, Bob marks infinitely many points in the plane, designating each a city. He may not place two cities within distance at most one unit of each other, and no three cities he places may be collinear. Finally, roads are constructed between the cities as follows: for each pair $A,B$ of cities, they are connected with a road along the line segment $AB$ if and only if the following condition holds: For every city $C$ distinct from $A$ and $B$, there exists $R\in S$ such that $\triangle PQR$ is directly similar to either $\triangle ABC$ or $\triangle BAC$. Alice wins the game if</p>
+<p>(i) the resulting roads allow for travel between any pair of cities via a finite sequence of roads and</p>
+<p>(ii) no two roads cross.</p>
+<p>Otherwise, Bob wins. Determine, with proof, which player has a winning strategy. (Note: $\triangle UVW$ is directly similar to $\triangle XYZ$ if there exists a sequence of rotations, translations, and dilations sending $U$ to $X$, $V$ to $Y$, and $W$ to $Z$.)</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="**Notation and the rules of the game**
+
+Bob may place an infinite set  
+
+\[
+C\subset\mathbb {R}^{2}\qquad (\text{the “cities’’})
+\]
+
+subject to  
+
+\[
+\tag{B1}|XY|&gt;1\qquad\text{for all distinct }X,Y\in C,
+\]
+\[
+\tag{B2}\text{no three points of }C\text{ are collinear}.
+\]
+
+For two distinct cities \(A,B\) a road is drawn on the segment \(\overline{AB}\) iff  
+
+\[
+\forall C\in C\setminus\{A,B\}\;\exists R\in S\text{ such that }\triangle PQR
+\text{ is directly similar to }\triangle ABC\text{ or }\triangle BAC .\tag{★}
+\]
+
+Alice wins the game when the resulting road‑graph is (i) connected and
+(ii) planar (no two roads cross).  We shall exhibit a choice of
+\(P,Q,S\) that forces the road‑graph to be the **Gabriel graph** of the
+set \(C\); the Gabriel graph is known to be planar and connected, so
+Alice will win whatever Bob does.
+
+--------------------------------------------------------------------
+### 1.  From the road rule to the Gabriel graph
+
+For two distinct points \(X,Y\) write  
+
+\[
+\mathscr D_{XY}:=\bigl\{Z\in\mathbb R^{2}\;:\;
+|XZ|^{2}+|YZ|^{2}\le |XY|^{2}\bigr\}.
+\]
+
+\(\mathscr D_{XY}\) is the closed disc having \(\overline{XY}\) as a
+diameter (the “Gabriel disc’’ of \(X,Y\)).  
+
+--------------------------------------------------------------------
+#### Lemma 1  
+Let  
+
+\[
+\boxed{S:=\mathbb R^{2}\setminus\mathscr D_{PQ}
+      =\{R\in\mathbb R^{2}:\;|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\}} .\tag{1}
+\]
+
+For any two distinct cities \(A,B\) the condition \((★)\) is equivalent
+to  
+
+\[
+\forall C\in C\setminus\{A,B\}\qquad
+|AC|^{2}+|BC|^{2}&gt;|AB|^{2},\tag{2}
+\]
+
+i.e. the closed disc \(\mathscr D_{AB}\) contains no city.
+Consequently the road‑graph equals the Gabriel graph  
+
+\[
+G(C):=\bigl\{\{A,B\}\subset C\;:\;
+\mathscr D_{AB}\cap C=\varnothing\bigr\}. \tag{3}
+\]
+
+*Proof.*  
+For an *ordered* pair \((A,B)\) there is a unique orientation‑preserving
+similarity  
+
+\[
+f_{AB}:\mathbb R^{2}\longrightarrow\mathbb R^{2},\qquad
+f_{AB}(P)=A,\quad f_{AB}(Q)=B,
+\]
+
+the dilation factor being \(\lambda_{AB}=|AB|/|PQ|&gt;0\).
+The similarity \(g_{AB}\) obtained by interchanging the images of \(P\) and
+\(Q\) has the same factor \(\lambda_{AB}\).
+
+For any point \(R\),
+
+\[
+\tag{4}
+|f_{AB}(R)A|^{2}+|f_{AB}(R)B|^{2}
+   =\lambda_{AB}^{2}\bigl(|PR|^{2}+|QR|^{2}\bigr)
+   =|AB|^{2}\frac{|PR|^{2}+|QR|^{2}}{|PQ|^{2}},
+\]
+
+and the same equality holds for \(g_{AB}\).
+
+* (★) ⇒ (2).  
+Take a city \(C\neq A,B\) and a witness \(R\in S\) given by \((★)\).
+If the similarity that realises \((★)\) sends \(P\) to \(A\) we have
+\(R=f_{AB}^{-1}(C)\); otherwise \(R=g_{AB}^{-1}(C)\).
+Applying (4) we obtain  
+
+\[
+|AC|^{2}+|BC|^{2}
+   =|AB|^{2}\frac{|PR|^{2}+|QR|^{2}}{|PQ|^{2}}
+   &gt;|AB|^{2},
+\]
+
+because \(R\in S\) means \(|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\).  Hence (2).
+
+* (2) ⇒ (★).  
+Conversely, let \(C\neq A,B\) be a city.
+Set \(R:=f_{AB}^{-1}(C)\) (or \(R:=g_{AB}^{-1}(C)\); we may choose the
+one that sends \(P\) to the first endpoint of the ordered pair).
+From (2) we have \(|AC|^{2}+|BC|^{2}&gt;|AB|^{2}\); inserting this inequality
+into (4) yields \(|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\), i.e. \(R\in S\).
+By construction \(\triangle PQR\) is directly similar to \(\triangle
+ABC\) (or \(\triangle BAC\)), so \((★)\) holds.
+
+Thus (★) holds exactly for those pairs \(\{A,B\}\) whose Gabriel disc
+\(\mathscr D_{AB}\) is empty of cities; (3) follows. ∎
+
+
+
+--------------------------------------------------------------------
+### 2.  The Gabriel graph is planar
+
+--------------------------------------------------------------------
+#### Lemma 2 (planarity)  
+If \(\{A,B\},\{C,D\}\in G(C)\) then the interiors of the two
+segments \(\overline{AB}\) and \(\overline{CD}\) are disjoint.
+
+*Proof.*  Suppose the interiors intersect at a point \(X\).
+The four points are distinct; because the two segments intersect, the
+quadrilateral \(A\,C\,B\,D\) (taken in this cyclic order) is convex and
+\(AB\) and \(CD\) are its diagonals.
+
+A point \(Z\) lies on the boundary of a Gabriel disc \(\mathscr D_{XY}\)
+iff \(\angle XZY=90^{\circ}\); it lies inside \(\mathscr D_{XY}\) iff that
+angle exceeds \(90^{\circ}\).
+
+Since \(\{A,B\}\in G(C)\), the disc \(\mathscr D_{AB}\) contains no city,
+hence for every city \(Z\neq A,B\)
+
+\[
+\angle AZB\le 90^{\circ}.
+\]
+
+In particular  
+
+\[
+\angle A C B\le 90^{\circ},\qquad
+\angle A D B\le 90^{\circ}.                     \tag{5}
+\]
+
+From \(\{C,D\}\in G(C)\) we analogously obtain  
+
+\[
+\angle C A D\le 90^{\circ},\qquad
+\angle C B D\le 90^{\circ}.                     \tag{6}
+\]
+
+The four angles in (5)–(6) are precisely the interior angles of the
+convex quadrilateral \(A\,C\,B\,D\); their sum therefore is \(360^{\circ}\).
+Because each of them is at most \(90^{\circ}\), the only possibility is
+that every one equals \(90^{\circ}\).  Consequently the points \(C\) and
+\(D\) would lie on the boundary of \(\mathscr D_{AB}\) and the points
+\(A\) and \(B\) on the boundary of \(\mathscr D_{CD}\).  By the definition
+(3) of the Gabriel graph a point on the *closed* disc forbids the edge,
+so at least one of the inequalities (5)–(6) must be strict, contradicting
+the sum \(360^{\circ}\).  Hence the interiors cannot intersect. ∎
+
+
+
+--------------------------------------------------------------------
+### 3.  The Gabriel graph of any admissible infinite set of cities is
+connected
+
+--------------------------------------------------------------------
+We give a self‑contained proof that works for an arbitrary infinite set
+\(C\) satisfying (B1)–(B2).
+
+For a finite walk  
+
+\[
+W=(v_{0},v_{1},\dots ,v_{m})\qquad(v_{i}\in C)
+\]
+
+call two successive vertices \(v_{i},v_{i+1}\) a **step**.
+Define the **potential**
+\[
+\Phi(W):=\sum_{i=0}^{m-1}|v_{i}v_{i+1}|^{2}. \tag{7}
+\]
+
+Because of (B1) each step has length \(&gt;1\), whence  
+
+\[
+\Phi(W)&gt;\text{(number of steps of }W). \tag{8}
+\]
+
+--------------------------------------------------------------------
+#### Lemma 3 (connectivity)  
+For any two distinct cities \(A,B\in C\) there exists a walk from \(A\) to
+\(B\) all of whose steps are edges of the Gabriel graph \(G(C)\); hence
+\(G(C)\) is connected.
+
+*Proof.*  
+Start with the one‑step walk \(W_{0}=(A,B)\); its potential is
+\(\Phi(W_{0})=|AB|^{2}\).
+
+Assume we already have a walk \(W\) from \(A\) to \(B\).  
+If every step of \(W\) already belongs to \(G(C)\) we are finished.
+Otherwise pick a step \(\{u,v\}\) that is **not** a Gabriel edge.
+By definition of \(G(C)\) the closed disc \(\mathscr D_{uv}\) contains a
+city \(w\neq u,v\).  Condition (B2) guarantees that \(w\) is not collinear
+with \(u\) and \(v\); therefore \(w\) is distinct from all vertices that
+already occur in the walk (otherwise three collinear points would appear
+in the walk).
+
+Insert \(w\) between \(u\) and \(v\) and obtain a new walk
+
+\[
+W&#x27;=(\dots ,u,w,v,\dots).
+\]
+
+Two cases are possible.
+
+*Interior insertion.*  
+If \(w\) lies **inside** \(\mathscr D_{uv}\) then the angle \(\angle uwv\) is
+strictly larger than \(90^{\circ}\).  By the law of cosines
+
+\[
+|uv|^{2}=|uw|^{2}+|wv|^{2}-2|uw||wv|\cos\!\angle uwv
+       &gt;|uw|^{2}+|wv|^{2}.
+\]
+
+Consequently \(\Phi(W&#x27;)=\Phi(W)-|uv|^{2}+|uw|^{2}+|wv|^{2}&lt;\Phi(W)\).
+
+*Boundary insertion.*  
+If \(w\) lies **on** the boundary of \(\mathscr D_{uv}\) then
+\(\angle uwv=90^{\circ}\) and the same computation gives
+\(|uv|^{2}=|uw|^{2}+|wv|^{2}\); hence \(\Phi(W&#x27;)=\Phi(W)\).
+
+In either case the number of steps increases by exactly one.
+Because of (8) we always have
+\[
+\#\text{steps}(W&#x27;)\;&lt;\;\Phi(W&#x27;) .
+\tag{9}
+\]
+
+Let \(\Phi_{k}\) and \(m_{k}\) denote respectively the potential and the
+number of steps after \(k\) insertions.  The sequence \(\Phi_{k}\) is
+non‑increasing, while \(m_{k}=1+k\) grows by one each time.
+From (9) we obtain the uniform bound  
+
+\[
+1+k=m_{k}&lt;\Phi_{k}\le\Phi_{0}=|AB|^{2},
+\]
+
+hence \(k\le\bigl\lfloor|AB|^{2}\bigr\rfloor-1\).  In particular only
+finitely many insertions are possible; therefore the procedure must stop
+after a finite number \(k\) of steps.
+
+When it stops, every step of the resulting walk is a Gabriel edge; the
+walk therefore contains a path in \(G(C)\) joining \(A\) to \(B\).
+Since \(A,B\) were arbitrary, the Gabriel graph \(G(C)\) is connected. ∎
+
+
+
+--------------------------------------------------------------------
+### 4.  Alice’s winning strategy
+
+Alice proceeds as follows.
+
+1. Choose any two distinct points, for instance  
+
+   \[
+   P=(0,0),\qquad Q=(2,0).
+   \]
+
+2. Announce the set  
+
+   \[
+   S:=\mathbb R^{2}\setminus\mathscr D_{PQ}
+      =\bigl\{R\in\mathbb R^{2}\;:\;|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\bigr\}.
+   \]
+
+   (The set is a perfectly legal subset of the plane; no further
+   restriction is imposed on Alice’s choice.)
+
+Bob now places his infinite collection \(C\) of cities satisfying (B1)
+and (B2).  Such a set exists, e.g.  
+
+\[
+C=\{(n,n^{2})\;:\;n\in\mathbb Z\}.
+\]
+
+By Lemma&amp;nbsp;1, with Alice’s choice (1) the road‑building rule \((★)\)
+creates precisely the Gabriel graph \(G(C)\) of the cities.
+Lemma&amp;nbsp;2 shows that no two edges of \(G(C)\) intersect, and
+Lemma&amp;nbsp;3 shows that \(G(C)\) is connected.  Hence the road network
+produced after Bob’s move satisfies both of Alice’s winning
+conditions:
+
+* any pair of cities can be linked by a finite sequence of roads,
+* the interiors of any two roads are disjoint.
+
+Because the argument holds for **every** admissible set of cities that
+Bob may choose, Bob can never force a loss.  Therefore Alice has a
+winning strategy.
+
+--------------------------------------------------------------------
+**Conclusion.**  
+Alice wins the game: by announcing the complement of the closed disc
+with diameter \(PQ\) she forces the roads to be exactly the (planar and
+connected) Gabriel graph of the cities, and this graph always fulfils
+the required conditions.  Consequently Bob has no winning strategy. ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p><strong>Notation and the rules of the game</strong></p>
+<p>Bob may place an infinite set</p>
+<p>\[
+C\subset\mathbb {R}^{2}\qquad (\text{the “cities’’})
+\]</p>
+<p>subject to</p>
+<p>\[
+\tag{B1}|XY|&gt;1\qquad\text{for all distinct }X,Y\in C,
+\]</p>
+<p>\[
+\tag{B2}\text{no three points of }C\text{ are collinear}.
+\]</p>
+<p>For two distinct cities \(A,B\) a road is drawn on the segment \(\overline{AB}\) iff</p>
+<p>\[
+\forall C\in C\setminus\{A,B\}\;\exists R\in S\text{ such that }\triangle PQR
+\text{ is directly similar to }\triangle ABC\text{ or }\triangle BAC .\tag{★}
+\]</p>
+<p>Alice wins the game when the resulting road‑graph is (i) connected and (ii) planar (no two roads cross).  We shall exhibit a choice of \(P,Q,S\) that forces the road‑graph to be the <strong>Gabriel graph</strong> of the set \(C\); the Gabriel graph is known to be planar and connected, so Alice will win whatever Bob does.</p>
+<hr class="light" />
+<h4>1.  From the road rule to the Gabriel graph</h4>
+<p>For two distinct points \(X,Y\) write</p>
+<p>\[
+\mathscr D_{XY}:=\bigl\{Z\in\mathbb R^{2}\;:\;
+|XZ|^{2}+|YZ|^{2}\le |XY|^{2}\bigr\}.
+\]</p>
+<p>\(\mathscr D_{XY}\) is the closed disc having \(\overline{XY}\) as a diameter (the “Gabriel disc’’ of \(X,Y\)).</p>
+<hr class="light" />
+<h4>Lemma 1</h4>
+<p>Let</p>
+<p>\[
+\boxed{S:=\mathbb R^{2}\setminus\mathscr D_{PQ}
+      =\{R\in\mathbb R^{2}:\;|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\}} .\tag{1}
+\]</p>
+<p>For any two distinct cities \(A,B\) the condition \((★)\) is equivalent to</p>
+<p>\[
+\forall C\in C\setminus\{A,B\}\qquad
+|AC|^{2}+|BC|^{2}&gt;|AB|^{2},\tag{2}
+\]</p>
+<p>i.e. the closed disc \(\mathscr D_{AB}\) contains no city. Consequently the road‑graph equals the Gabriel graph</p>
+<p>\[
+G(C):=\bigl\{\{A,B\}\subset C\;:\;
+\mathscr D_{AB}\cap C=\varnothing\bigr\}. \tag{3}
+\]</p>
+<p><em>Proof.</em> For an <em>ordered</em> pair \((A,B)\) there is a unique orientation‑preserving similarity</p>
+<p>\[
+f_{AB}:\mathbb R^{2}\longrightarrow\mathbb R^{2},\qquad
+f_{AB}(P)=A,\quad f_{AB}(Q)=B,
+\]</p>
+<p>the dilation factor being \(\lambda_{AB}=|AB|/|PQ|&gt;0\). The similarity \(g_{AB}\) obtained by interchanging the images of \(P\) and \(Q\) has the same factor \(\lambda_{AB}\).</p>
+<p>For any point \(R\),</p>
+<p>\[
+\tag{4}
+|f_{AB}(R)A|^{2}+|f_{AB}(R)B|^{2}
+   =\lambda_{AB}^{2}\bigl(|PR|^{2}+|QR|^{2}\bigr)
+   =|AB|^{2}\frac{|PR|^{2}+|QR|^{2}}{|PQ|^{2}},
+\]</p>
+<p>and the same equality holds for \(g_{AB}\).</p>
+<ul>
+<li>(★) ⇒ (2).</li>
+<p>Take a city \(C\neq A,B\) and a witness \(R\in S\) given by \((★)\). If the similarity that realises \((★)\) sends \(P\) to \(A\) we have \(R=f_{AB}^{-1}(C)\); otherwise \(R=g_{AB}^{-1}(C)\). Applying (4) we obtain</p>
+</ul>
+<p>\[
+|AC|^{2}+|BC|^{2}
+   =|AB|^{2}\frac{|PR|^{2}+|QR|^{2}}{|PQ|^{2}}
+   &gt;|AB|^{2},
+\]</p>
+<p>because \(R\in S\) means \(|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\).  Hence (2).</p>
+<ul>
+<li>(2) ⇒ (★).</li>
+<p>Conversely, let \(C\neq A,B\) be a city. Set \(R:=f_{AB}^{-1}(C)\) (or \(R:=g_{AB}^{-1}(C)\); we may choose the one that sends \(P\) to the first endpoint of the ordered pair). From (2) we have \(|AC|^{2}+|BC|^{2}&gt;|AB|^{2}\); inserting this inequality into (4) yields \(|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\), i.e. \(R\in S\). By construction \(\triangle PQR\) is directly similar to \(\triangle
+ABC\) (or \(\triangle BAC\)), so \((★)\) holds.</p>
+</ul>
+<p>Thus (★) holds exactly for those pairs \(\{A,B\}\) whose Gabriel disc \(\mathscr D_{AB}\) is empty of cities; (3) follows. ∎</p>
+<hr class="light" />
+<h4>2.  The Gabriel graph is planar</h4>
+<hr class="light" />
+<h4>Lemma 2 (planarity)</h4>
+<p>If \(\{A,B\},\{C,D\}\in G(C)\) then the interiors of the two segments \(\overline{AB}\) and \(\overline{CD}\) are disjoint.</p>
+<p><em>Proof.</em>  Suppose the interiors intersect at a point \(X\). The four points are distinct; because the two segments intersect, the quadrilateral \(A\,C\,B\,D\) (taken in this cyclic order) is convex and \(AB\) and \(CD\) are its diagonals.</p>
+<p>A point \(Z\) lies on the boundary of a Gabriel disc \(\mathscr D_{XY}\) iff \(\angle XZY=90^{\circ}\); it lies inside \(\mathscr D_{XY}\) iff that angle exceeds \(90^{\circ}\).</p>
+<p>Since \(\{A,B\}\in G(C)\), the disc \(\mathscr D_{AB}\) contains no city, hence for every city \(Z\neq A,B\)</p>
+<p>\[
+\angle AZB\le 90^{\circ}.
+\]</p>
+<p>In particular</p>
+<p>\[
+\angle A C B\le 90^{\circ},\qquad
+\angle A D B\le 90^{\circ}.                     \tag{5}
+\]</p>
+<p>From \(\{C,D\}\in G(C)\) we analogously obtain</p>
+<p>\[
+\angle C A D\le 90^{\circ},\qquad
+\angle C B D\le 90^{\circ}.                     \tag{6}
+\]</p>
+<p>The four angles in (5)–(6) are precisely the interior angles of the convex quadrilateral \(A\,C\,B\,D\); their sum therefore is \(360^{\circ}\). Because each of them is at most \(90^{\circ}\), the only possibility is that every one equals \(90^{\circ}\).  Consequently the points \(C\) and \(D\) would lie on the boundary of \(\mathscr D_{AB}\) and the points \(A\) and \(B\) on the boundary of \(\mathscr D_{CD}\).  By the definition (3) of the Gabriel graph a point on the <em>closed</em> disc forbids the edge, so at least one of the inequalities (5)–(6) must be strict, contradicting the sum \(360^{\circ}\).  Hence the interiors cannot intersect. ∎</p>
+<hr class="light" />
+<h4>3.  The Gabriel graph of any admissible infinite set of cities is</h4>
+<p>connected</p>
+<hr class="light" />
+<p>We give a self‑contained proof that works for an arbitrary infinite set \(C\) satisfying (B1)–(B2).</p>
+<p>For a finite walk</p>
+<p>\[
+W=(v_{0},v_{1},\dots ,v_{m})\qquad(v_{i}\in C)
+\]</p>
+<p>call two successive vertices \(v_{i},v_{i+1}\) a <strong>step</strong>. Define the <strong>potential</strong></p>
+<p>\[
+\Phi(W):=\sum_{i=0}^{m-1}|v_{i}v_{i+1}|^{2}. \tag{7}
+\]</p>
+<p>Because of (B1) each step has length \(&gt;1\), whence</p>
+<p>\[
+\Phi(W)&gt;\text{(number of steps of }W). \tag{8}
+\]</p>
+<hr class="light" />
+<h4>Lemma 3 (connectivity)</h4>
+<p>For any two distinct cities \(A,B\in C\) there exists a walk from \(A\) to \(B\) all of whose steps are edges of the Gabriel graph \(G(C)\); hence \(G(C)\) is connected.</p>
+<p><em>Proof.</em> Start with the one‑step walk \(W_{0}=(A,B)\); its potential is \(\Phi(W_{0})=|AB|^{2}\).</p>
+<p>Assume we already have a walk \(W\) from \(A\) to \(B\). If every step of \(W\) already belongs to \(G(C)\) we are finished. Otherwise pick a step \(\{u,v\}\) that is <strong>not</strong> a Gabriel edge. By definition of \(G(C)\) the closed disc \(\mathscr D_{uv}\) contains a city \(w\neq u,v\).  Condition (B2) guarantees that \(w\) is not collinear with \(u\) and \(v\); therefore \(w\) is distinct from all vertices that already occur in the walk (otherwise three collinear points would appear in the walk).</p>
+<p>Insert \(w\) between \(u\) and \(v\) and obtain a new walk</p>
+<p>\[
+W&#x27;=(\dots ,u,w,v,\dots).
+\]</p>
+<p>Two cases are possible.</p>
+<p><em>Interior insertion.</em> If \(w\) lies <strong>inside</strong> \(\mathscr D_{uv}\) then the angle \(\angle uwv\) is strictly larger than \(90^{\circ}\).  By the law of cosines</p>
+<p>\[
+|uv|^{2}=|uw|^{2}+|wv|^{2}-2|uw||wv|\cos\!\angle uwv
+       &gt;|uw|^{2}+|wv|^{2}.
+\]</p>
+<p>Consequently \(\Phi(W&#x27;)=\Phi(W)-|uv|^{2}+|uw|^{2}+|wv|^{2}&lt;\Phi(W)\).</p>
+<p><em>Boundary insertion.</em> If \(w\) lies <strong>on</strong> the boundary of \(\mathscr D_{uv}\) then \(\angle uwv=90^{\circ}\) and the same computation gives \(|uv|^{2}=|uw|^{2}+|wv|^{2}\); hence \(\Phi(W&#x27;)=\Phi(W)\).</p>
+<p>In either case the number of steps increases by exactly one. Because of (8) we always have</p>
+<p>\[
+\#\text{steps}(W&#x27;)\;&lt;\;\Phi(W&#x27;) .
+\tag{9}
+\]</p>
+<p>Let \(\Phi_{k}\) and \(m_{k}\) denote respectively the potential and the number of steps after \(k\) insertions.  The sequence \(\Phi_{k}\) is non‑increasing, while \(m_{k}=1+k\) grows by one each time. From (9) we obtain the uniform bound</p>
+<p>\[
+1+k=m_{k}&lt;\Phi_{k}\le\Phi_{0}=|AB|^{2},
+\]</p>
+<p>hence \(k\le\bigl\lfloor|AB|^{2}\bigr\rfloor-1\).  In particular only finitely many insertions are possible; therefore the procedure must stop after a finite number \(k\) of steps.</p>
+<p>When it stops, every step of the resulting walk is a Gabriel edge; the walk therefore contains a path in \(G(C)\) joining \(A\) to \(B\). Since \(A,B\) were arbitrary, the Gabriel graph \(G(C)\) is connected. ∎</p>
+<hr class="light" />
+<h4>4.  Alice’s winning strategy</h4>
+<p>Alice proceeds as follows.</p>
+<ol>
+<li>Choose any two distinct points, for instance</li>
+</ol>
+<p>\[
+   P=(0,0),\qquad Q=(2,0).
+   \]</p>
+<ol start="2">
+<li>Announce the set</li>
+</ol>
+<p>\[
+   S:=\mathbb R^{2}\setminus\mathscr D_{PQ}
+      =\bigl\{R\in\mathbb R^{2}\;:\;|PR|^{2}+|QR|^{2}&gt;|PQ|^{2}\bigr\}.
+   \]</p>
+<p>(The set is a perfectly legal subset of the plane; no further restriction is imposed on Alice’s choice.)</p>
+<p>Bob now places his infinite collection \(C\) of cities satisfying (B1) and (B2).  Such a set exists, e.g.</p>
+<p>\[
+C=\{(n,n^{2})\;:\;n\in\mathbb Z\}.
+\]</p>
+<p>By Lemma 1, with Alice’s choice (1) the road‑building rule \((★)\) creates precisely the Gabriel graph \(G(C)\) of the cities. Lemma 2 shows that no two edges of \(G(C)\) intersect, and Lemma 3 shows that \(G(C)\) is connected.  Hence the road network produced after Bob’s move satisfies both of Alice’s winning conditions:</p>
+<ul>
+<li>any pair of cities can be linked by a finite sequence of roads,</li>
+<li>the interiors of any two roads are disjoint.</li>
+</ul>
+<p>Because the argument holds for <strong>every</strong> admissible set of cities that Bob may choose, Bob can never force a loss.  Therefore Alice has a winning strategy.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> Alice wins the game: by announcing the complement of the closed disc with diameter \(PQ\) she forces the roads to be exactly the (planar and connected) Gabriel graph of the cities, and this graph always fulfils the required conditions.  Consequently Bob has no winning strategy. ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-027, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 30</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s22.3</code>; optimal actor attempt: <code>s22.3.5</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.139$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 30 while direct-reflection control stayed at 1/7 (baseline 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Evaluation of the Proposed Solution</h4>
+<h4>1. Problem Analysis</h4>
+<p>The problem asks whether the Gabriel graph $G(C)$ is always connected for any infinite set $C \subset \mathbb{R}^2$ satisfying:</p>
+<ol>
+<li>$|XY| &gt; 1$ for all distinct $X, Y \in C$;</li>
+<li>No three points of $C$ are collinear.</li>
+</ol>
+<p>The Gabriel graph has vertex set $C$, and an edge exists between distinct $A, B \in C$ if and only if the open disc $D_{AB}$ with diameter $AB$ contains no points of $C$, i.e., $D_{AB} \cap C = \varnothing$.</p>
+<h4>2. Detailed Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (Geometry of $D_{AB}$):</strong></li>
+<p>The proposed solution notes that $Z \in D_{XY} \iff |XZ|^2 + |ZY|^2 &lt; |XY|^2$. This is directly equivalent to the problem&#x27;s definition of $D_{AB}$. This step is correct.</p>
+</ul>
+<ul>
+<li><strong>Section 3 (Potential of a Path and Lower Bound):</strong></li>
+<p>For any path $P = (p_0, p_1, \dots, p_m)$ where consecutive vertices are distinct points in $C$, the potential is defined as:</p>
+</ul>
+<p>$$\Phi(P) = \sum_{i=0}^{m-1} |p_i p_{i+1}|^2$$</p>
+<p>Since $p_i, p_{i+1} \in C$ with $p_i \neq p_{i+1}$, condition (1) ensures $|p_i p_{i+1}| &gt; 1$, which implies $|p_i p_{i+1}|^2 &gt; 1$. Since there are $m$ edges, each contributing strictly more than $1$, we have $\Phi(P) &gt; m$. This step is correct.</p>
+<ul>
+<li><strong>Section 4 (Reduction Step):</strong></li>
+<p>Given a path with an edge $\{p_i, p_{i+1}\}$ that is not a Gabriel edge, there exists $q \in D_{p_i p_{i+1}} \cap C$. Inserting $q$ replaces $\{p_i, p_{i+1}\}$ with $\{p_i, q\}$ and $\{q, p_{i+1}\}$.</p>
+<li>Since $q \in D_{p_i p_{i+1}}$, $q$ cannot equal $p_i$ or $p_{i+1}$ (as the disc is open and $p_i, p_{i+1}$ lie on its boundary: $|p_i p_i|^2 + |p_i p_{i+1}|^2 = |p_i p_{i+1}|^2 \not&lt; |p_i p_{i+1}|^2$).</li>
+<li>Hence, all consecutive points in the new path remain distinct elements of $C$.</li>
+<li>The new potential satisfies:</li>
+</ul>
+<p>$$\Phi(P&#x27;) = \Phi(P) - |p_i p_{i+1}|^2 + |p_i q|^2 + |q p_{i+1}|^2 &lt; \Phi(P)$$</p>
+<ul>
+<li>The number of edges increases by exactly $1$.</li>
+<p>This step is correct.</p>
+</ul>
+<ul>
+<li><strong>Section 5 (Termination):</strong></li>
+<p>Starting with $P_0 = (A, B)$ (where $\Phi(P_0) = |AB|^2$ and $m_0 = 1$), after $t$ reduction steps, the path $P_t$ has $m_t = 1 + t$ edges and strictly decreasing potential:</p>
+</ul>
+<p>$$1 + t = m_t &lt; \Phi(P_t) &lt; \Phi(P_0) = |AB|^2$$</p>
+<p>This yields $t &lt; |AB|^2 - 1$. Since $t$ is an integer bounded above by a fixed constant, the reduction procedure must terminate after at most $\lfloor |AB|^2 - 1 \rfloor$ steps. This step is correct.</p>
+<ul>
+<li><strong>Sections 6 &amp; 7 (Connectivity):</strong></li>
+<p>When the process terminates, no edge in the path can be reduced, meaning $D_{uv} \cap C = \varnothing$ for every edge $\{u, v\}$ in the path. Thus, every edge of the resulting path belongs to the Gabriel graph $G(C)$. Since the path connects $A$ and $B$, $A$ and $B$ belong to the same connected component of $G(C)$. Since $A, B \in C$ were arbitrary, $G(C)$ is connected. This conclusion is sound and fully justified.</p>
+</ul>
+<h4>3. Assessment and Conclusion</h4>
+<p>The proposed solution provides a complete, self-contained, and remarkably elegant potential-based proof that the Gabriel graph is connected. Every step is rigorously justified, and the argument fulfills all constraints specified in the problem statement.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let</p>
+<p>\[
+|XY| \;=\; \text{Euclidean distance between points }X,Y\in\mathbb R^{2},
+\]</p>
+<p>and for two distinct points \(A,B\) define</p>
+<p>\[
+D_{AB}\;=\;\Bigl\{\,X\in\mathbb R^{2}:
+|AX|^{2}+|BX|^{2}&lt;|AB|^{2}\Bigr\},
+\]</p>
+<p>the interior of the (open) disc that has the segment \(AB\) as a diameter.</p>
+<p>For a set \(C\subset\mathbb R^{2}\) the <strong>Gabriel graph</strong> \(G(C)\) is the simple graph whose vertex set is \(C\) and in which \(\{A,B\}\) (\(A\neq B\)) is an edge iff</p>
+<p>\[
+D_{AB}\cap C=\varnothing .
+\tag{⋆}
+\]</p>
+<p>Consider an <strong>infinite</strong> point set \(C\subset\mathbb R^{2}\) satisfying</p>
+<ol>
+<li>\(|XY|&gt;1\) for every distinct \(X,Y\in C\) (strictly more than one unit apart);</li>
+<li>no three points of \(C\) are collinear.</li>
+</ol>
+<p><strong>Claim.</strong> Either prove that for <strong>every</strong> such set \(C\) the Gabriel graph \(G(C)\) is connected, or disprove the claim by exhibiting a concrete set \(C\) that satisfies (1)–(2) and for which \(G(C)\) is disconnected.</p>
+<p>When you prove the claim, your argument must be <strong>self‑contained</strong>: you may use elementary Euclidean geometry, the definition (⋆) and basic combinatorial reasoning, but you may <strong>not</strong> invoke the existence of an Euclidean minimum‑spanning tree, the Delaunay triangulation, or any other non‑trivial result whose proof you do not give in your solution.</p>
+<p>When you disprove the claim, you must explicitly describe the infinite set \(C\) (for instance by a formula or a constructive algorithm) and verify that it satisfies (1)–(2).  Then you must prove that \(G(C)\) is disconnected, i.e. exhibit two points \(A,B\in C\) that lie in different connected components and argue that no finite sequence of Gabriel edges can join them (equivalently, show that every edge \(\{X,Y\}\) with \(X\in\) the component of \(A\) and \(Y\in\) the component of \(B\) fails condition (⋆)).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>State clearly whether you are proving the claim or giving a counterexample.</li>
+<li>If you give a counterexample, list the coordinates (or an explicit rule) of all points of \(C\), and prove that conditions (1) and (2) hold.  Then prove rigorously that \(G(C)\) is disconnected.</li>
+<li>If you prove the claim, produce a proof that, for arbitrary \(A,B\in C\), a finite</li>
+<p>sequence \(A=v_{0},v_{1},\dots ,v_{k}=B\) with each \(\{v_{i},v_{i+1}\}\) satisfying (⋆) can be constructed.  The proof must not rely on any theorem whose proof is omitted (in particular, no appeal to the existence of an EMST or to Delaunay triangulations).</p>
+<li>All arguments must be written in complete, rigorous mathematical language; any step left without justification will cause loss of credit.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>For a positive proof, try the following iterative idea: if \(\{A,B\}\) is not a Gabriel edge, pick a point \(C\in D_{AB}\cap C\); show that \(|AC|&lt;|AB|\) and \(|CB|&lt;|AB|\).  Repeating this process produces a sequence of points whose successive distances strictly decrease, which forces termination after finitely many steps and yields a Gabriel‑edge path from \(A\) to \(B\).</li>
+</ul>
+<ul>
+<li>For a counterexample, consider arranging the points in two infinite “interleaved’’ families (for example, points lying on two curves or on two concentric circles) so that for every pair \(A\) from the first family and \(B\) from the second family the interior disc \(D_{AB}\) always contains a third point of the set.  Ensure that (1) and (2) are satisfied by choosing the families far enough apart and by perturbing the points slightly to avoid collinearity.</li>
+</ul>
+<ul>
+<li>Remember that condition (1) gives you local finiteness: any bounded region contains only finitely many points.  This can be useful when arguing that a decreasing‑distance process cannot continue indefinitely.</li>
+</ul>
+<ul>
+<li>When checking disconnectedness, it suffices to exhibit a <em>cut</em>: a partition of \(C\) into two non‑empty subsets \(C_{1},C_{2}\) such that every pair \(\{X,Y\}\) with \(X\in C_{1},Y\in C_{2}\) violates (⋆).</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Statement.</strong> Let</p>
+<p>\[
+C\subset\mathbb {R}^{2}
+\]</p>
+<p>be an infinite set satisfying</p>
+<ol>
+<li>\(|XY|&gt;1\) for every two distinct points \(X,Y\in C\);</li>
+</ol>
+<ol start="2">
+<li>no three points of \(C\) are collinear.</li>
+</ol>
+<p>Then the Gabriel graph \(G(C)\) is connected; i.e. for any two \(A,B\in C\) there exists a finite sequence</p>
+<p>\[
+A=v_{0},v_{1},\dots ,v_{k}=B,\qquad v_{i}\in C,
+\]</p>
+<p>such that each unordered pair \(\{v_{i},v_{i+1}\}\) satisfies</p>
+<p>\[
+D_{v_{i}v_{i+1}}\cap C=\varnothing .\tag{★}
+\]</p>
+<p>The proof uses only elementary Euclidean geometry and a simple combinatorial argument; no external theorem (e.g. about Delaunay triangulations or Euclidean minimum spanning trees) is invoked.</p>
+<hr class="light" />
+<h4>1.  Geometry of the disc \(D_{AB}\)</h4>
+<p>For distinct points \(A,B\in\mathbb R^{2}\) the set</p>
+<p>\[
+D_{AB}= \{\,X\in\mathbb R^{2}\;:\;|AX|^{2}+|BX|^{2}&lt;|AB|^{2}\,\}
+\]</p>
+<p>is the interior of the Euclidean disc whose centre is the midpoint of \(AB\) and whose radius equals \(|AB|/2\) (the disc having \(AB\) as a diameter). Consequently, for any three points \(X,Y,Z\),</p>
+<p>\[
+Z\in D_{XY}\qquad\Longleftrightarrow\qquad 
+|XZ|^{2}+|ZY|^{2}&lt;|XY|^{2}. \tag{1}
+\]</p>
+<p>The implication “\(\Rightarrow\)” follows directly from the definition of \(D_{XY}\); the converse is immediate because the right‑hand side of (1) is exactly the defining inequality of \(D_{XY}\).</p>
+<hr class="light" />
+<h4>2.  A useful finiteness property</h4>
+<p>Condition (1) says that any two distinct points of \(C\) are at distance \(&gt;1\).  Hence the closed discs of radius \(1/2\) centred at the points of \(C\) are pairwise disjoint.  Consequently, for every real number \(R&gt;0\) the closed disc of radius \(R\) contains at most</p>
+<p>\[
+\frac{\pi R^{2}}{\pi (1/2)^{2}} = 4R^{2}
+\]</p>
+<p>points of \(C\).  In particular every bounded region of the plane meets \(C\) in a <em>finite</em> set.  (We shall use only the weaker fact that each edge of a path has length \(&gt;1\); the finiteness of bounded regions will be mentioned for completeness.)</p>
+<hr class="light" />
+<h4>3.  Potential of a path</h4>
+<p>For a finite ordered list</p>
+<p>\[
+P=(p_{0},p_{1},\dots ,p_{m})\qquad(p_{i}\in C)
+\]</p>
+<p>with consecutive points distinct we call the ordered pair a <strong>path</strong>, its <strong>edges</strong> being the unordered pairs \(\{p_{i},p_{i+1}\}\) \((0\le i&lt;m)\). Define the <strong>potential</strong> (or energy) of a path by</p>
+<p>\[
+\Phi(P)=\sum_{i=0}^{m-1}|p_{i}p_{i+1}|^{2}\; .
+\tag{2}
+\]</p>
+<p>Because of condition (1),</p>
+<p>\[
+|p_{i}p_{i+1}|&gt;1\quad\Longrightarrow\quad |p_{i}p_{i+1}|^{2}&gt;1  .
+\tag{3}
+\]</p>
+<p>Hence, if a path contains \(m\) edges, then</p>
+<p>\[
+\Phi(P)&gt;\,m .\tag{4}
+\]</p>
+<hr class="light" />
+<h4>4.  A reduction step</h4>
+<p>Assume a path \(P=(p_{0},\dots ,p_{i},p_{i+1},\dots ,p_{m})\) contains an edge \(\{p_{i},p_{i+1}\}\) that is <strong>not</strong> a Gabriel edge, i.e.</p>
+<p>\[
+D_{p_{i}p_{i+1}}\cap C\neq\varnothing .
+\]</p>
+<p>Choose a point</p>
+<p>\[
+q\in D_{p_{i}p_{i+1}}\cap C .
+\]</p>
+<p>We obtain a new path</p>
+<p>\[
+P&#x27;=(p_{0},\dots ,p_{i},q,p_{i+1},\dots ,p_{m})
+\]</p>
+<p>by inserting \(q\) between \(p_{i}\) and \(p_{i+1}\). The new path has exactly one more edge than \(P\).</p>
+<p>Using (1) with \(X=p_{i},\;Y=p_{i+1},\;Z=q\),</p>
+<p>\[
+|p_{i}q|^{2}+|qp_{i+1}|^{2}&lt;|p_{i}p_{i+1}|^{2}.
+\]</p>
+<p>Consequently, by (2),</p>
+<p>\[
+\Phi(P&#x27;)=\Phi(P)-|p_{i}p_{i+1}|^{2}+|p_{i}q|^{2}+|qp_{i+1}|^{2}
+          &lt;\Phi(P).                                          \tag{5}
+\]</p>
+<p>Thus <strong>every insertion strictly decreases the potential</strong> while increasing the number of edges by one.</p>
+<hr class="light" />
+<h4>5.  Termination of the reduction process</h4>
+<p>Fix two distinct points \(A,B\in C\) and start with the trivial path</p>
+<p>\[
+P_{0}=(A,B),\qquad\Phi(P_{0})=|AB|^{2}.
+\]</p>
+<p>While the current path contains a non‑Gabriel edge, perform the reduction step of §4.  Let \(P_{t}\) be the path after \(t\) such insertions; denote by \(m_{t}\) the number of its edges. Because each step inserts exactly one new edge we have</p>
+<p>\[
+m_{t}=1+t .\tag{6}
+\]</p>
+<p>From (5) we obtain \(\Phi(P_{t})&lt;\Phi(P_{0})=|AB|^{2}\) for every \(t\ge 1\).  Combining this inequality with the lower bound (4) yields</p>
+<p>\[
+1+t=m_{t}&lt;\Phi(P_{t})&lt;|AB|^{2},
+\]</p>
+<p>hence</p>
+<p>\[
+t&lt;|AB|^{2}-1 .
+\]</p>
+<p>Since the right‑hand side is a finite real number, only finitely many steps are possible; the procedure must stop after at most \(\bigl\lfloor|AB|^{2}\bigr\rfloor-1\) insertions.</p>
+<hr class="light" />
+<h4>6.  The obtained path consists only of Gabriel edges</h4>
+<p>When the procedure stops, the resulting path \(P\) contains <strong>no</strong> edge whose disc meets \(C\); otherwise the reduction step would still be applicable.  Therefore each edge of the final path satisfies condition (★); in other words the edge set of the final path is a subset of the edge set of the Gabriel graph \(G(C)\).</p>
+<p>The algorithm may have produced a path that visits a vertex more than once.  If a vertex appears at two different positions, delete the segment of the path between the two occurrences; the remaining list is still a path from \(A\) to \(B\) and, because deletion removes at least one positive term from the sum (2), the resulting path still satisfies (★) for all its edges.  Hence we may assume that the final path is simple (has no repeated vertices).</p>
+<p>Consequently there exists a <strong>finite Gabriel‑edge path</strong> joining the arbitrary points \(A\) and \(B\).</p>
+<hr class="light" />
+<h4>7.  Connectivity of the Gabriel graph</h4>
+<p>Since the above construction works for <em>any</em> ordered pair \((A,B)\) of distinct points of \(C\), every two vertices of the Gabriel graph \(G(C)\) are linked by a path whose edges belong to \(G(C)\).  Therefore \(G(C)\) is a connected graph.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> For every infinite set \(C\subset\mathbb R^{2}\) satisfying</p>
+<ul>
+<li>\(|XY|&gt;1\) for all distinct \(X,Y\in C\), and</li>
+<li>no three points of \(C\) are collinear,</li>
+</ul>
+<p>the Gabriel graph \(G(C)\) is connected.  The proof uses only the definition of the disc \(D_{AB}\), elementary geometry (Lemma (1)), and a straightforward combinatorial argument based on the decreasing potential \(\Phi\).  No appeal to Euclidean minimum‑spanning trees, Delaunay triangulations or any other non‑trivial external result is made. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 32</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s26.2</code>; optimal actor attempt: <code>s26.2.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 1, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.134$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 6/7 (baseline: 6/7)</td></tr>
+    <tr><th>Summary</th><td>High-variance synthetic exploration (Var=0.134, practice 7/7) reaching 6/7 on target retry in Round 32.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO scoring standards is detailed below.</p>
+<h4>Problem Analysis</h4>
+<p>The problem asks whether the Gabriel graph $G(C) = (C, E)$ of an infinite set $C \subset \mathbb{R}^2$ satisfying:</p>
+<ol>
+<li>$|XY| &gt; 1$ for all distinct $X, Y \in C$,</li>
+<li>No three points of $C$ are collinear,</li>
+</ol>
+<p>is always connected. The definition of a Gabriel edge is that the open disc $D_{AB}$ having diameter $AB$, defined by $\{Z \in \mathbb{R}^2 : |AZ|^2 + |BZ|^2 &lt; |AB|^2\}$, contains no other point of $C$.</p>
+<h4>Verification of the Proposed Solution</h4>
+<p>The student provides a constructive proof that $G(C)$ is always connected using a potential function:</p>
+<ol>
+<li><strong>Potential Function (§1):</strong></li>
+<p>For any walk $W = (v_0, v_1, \dots, v_m)$ with $v_i \in C$ and $v_i \neq v_{i+1}$, the potential is defined as $\Phi(W) = \sum_{i=0}^{m-1} |v_i v_{i+1}|^2$. By condition (1), every consecutive pair satisfies $|v_i v_{i+1}| &gt; 1$, which rigorously yields $\Phi(W) &gt; m$.</p>
+</ol>
+<ol start="2">
+<li><strong>Improving Step (§2):</strong></li>
+<p>If an edge $(x, y)$ in the walk is not a Gabriel edge, by definition there exists a city $z \in C \cap D_{xy}$. Replacing $(x, y)$ with $(x, z, y)$ yields a strictly lower potential:</p>
+</ol>
+<p>\[
+   \Phi(W&#x27;) - \Phi(W) = |xz|^2 + |zy|^2 - |xy|^2 &lt; 0
+   \]</p>
+<p>because $z \in D_{xy}$. Since $z \in D_{xy}$ implies $z \neq x$ and $z \neq y$, both new consecutive pairs consist of distinct cities of $C$.</p>
+<ol start="3">
+<li><strong>Termination (§3):</strong></li>
+<p>Starting with $W_0 = (A, B)$, after $n$ improving steps, the walk $W_n$ has $n+1$ edges. Thus:</p>
+</ol>
+<p>\[
+   n+1 &lt; \Phi(W_n) \le \Phi(W_0) = |AB|^2.
+   \]</p>
+<p>This immediately bounds the number of steps by $n &lt; |AB|^2 - 1$. Hence, the replacement process must terminate after finitely many steps. Upon termination, no non-Gabriel edge can remain, so every edge of the final walk $W_k$ is an edge in $E$.</p>
+<ol start="4">
+<li><strong>Walk to Simple Path (§4–§5):</strong></li>
+<p>Removing cycles from a finite walk to obtain a simple path is standard and correct. This establishes that $A$ and $B$ are connected in $G(C)$ for any two cities $A, B \in C$.</p>
+</ol>
+<ol start="5">
+<li><strong>Remarks (§6):</strong></li>
+<p>The observation that condition (2) is not required for the argument is insightful and mathematically correct (condition (2) is a standard general-position hypothesis often needed when working with Delaunay triangulations, but unnecessary for this direct potential-based proof).</p>
+</ol>
+<p>The reasoning is fully sound, elegant, and complete without any logical gaps.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(C\subset\mathbb R^{2}\) be an infinite set of points (called <em>cities</em>) that satisfies the following two conditions</p>
+<ol>
+<li>\(|XY|&gt;1\) for every two distinct points \(X,Y\in C\);</li>
+<li>No three points of \(C\) are collinear.</li>
+</ol>
+<p>For distinct \(A,B\in C\) denote by</p>
+<p>\[
+D_{AB}:=\bigl\{Z\in\mathbb R^{2}\;:\;|AZ|^{2}+|BZ|^{2}&lt;|AB|^{2}\bigr\}
+\]</p>
+<p>the open disc having \(AB\) as a diameter.</p>
+<p>The <strong>Gabriel graph</strong> of \(C\) is the graph \(G(C)=(C,E)\) whose edge set is</p>
+<p>\[
+E:=\bigl\{\{A,B\}\subset C \;:\; C\cap D_{AB}=\varnothing\bigr\}.
+\]</p>
+<p>(Thus \(\{A,B\}\) is an edge exactly when the open disc with diameter \(AB\) contains no other city.)</p>
+<p><strong>Problem.</strong> Prove or disprove the following claim:</p>
+<blockquote>For every infinite set \(C\) satisfying (1) and (2) the Gabriel graph \(G(C)\) is connected; i.e., for any two cities \(A,B\in C\) there exists a finite sequence</blockquote>
+<blockquote>\[
+&gt; A=v_{0},v_{1},\dots ,v_{k}=B\qquad(k\ge 1)
+&gt; \]</blockquote>
+<blockquote>of distinct cities such that \(\{v_{i},v_{i+1}\}\in E\) for all \(0\le i&lt;k\).</blockquote>
+<p>If you find a counterexample, describe the set \(C\) explicitly and explain why its Gabriel graph is disconnected. If you prove the claim, give a rigorous argument (you may use any standard results from Euclidean geometry, planar graphs, or spanning‑tree theory).</p>
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>The solution must address the statement exactly as written: either a complete proof of connectivity for <strong>all</strong> sets satisfying (1)–(2) or a concrete counterexample together with a detailed verification that the counterexample satisfies (1)–(2) and that its Gabriel graph is not connected.</li>
+<li>If you provide a proof, you must justify every logical implication; no unproved “obvious” steps may be left implicit.</li>
+<li>If you provide a counterexample, you must prove that the set is infinite, that it obeys the distance‑&gt;1 and non‑collinearity conditions, and that there is no Gabriel path joining two points taken from different components of the graph.</li>
+<li>No reference to the original “Alice‑Bob” game may be made; all definitions required to understand the problem are given above.</li>
+</ul>
+<p><strong>Hints</strong></p>
+<ul>
+<li>For a proof attempt, consider the potential function \(\Phi(v_{0},\dots ,v_{k})=\sum_{i=0}^{k-1}|v_{i}v_{i+1}|^{2}\) used in the attempted solution and examine whether the “decrease‑while‑edges‑increase” argument works for every infinite configuration.</li>
+<li>To look for a counterexample, try to construct two infinite subsets of the plane that are far apart yet each individually satisfies the distance and non‑collinearity requirements. Think about how the disc \(D_{AB}\) behaves when \(A\) and \(B\) lie in different subsets.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+C\subset\mathbb {R}^{2}
+\qquad\text{satisfy}\qquad  
+@@MATH_0@@
+\]</p>
+<p>For \(A,B\in C\) put</p>
+<p>\[
+D_{AB}:=\bigl\{Z\in\mathbb R^{2}\;:\;|AZ|^{2}+|BZ|^{2}&lt;|AB|^{2}\bigr\},
+\]</p>
+<p>the open disc having \(AB\) as diameter, and let</p>
+<p>\[
+E:=\bigl\{\{A,B\}\subset C\;:\; C\cap D_{AB}=\varnothing\bigr\}.
+\]</p>
+<p>Thus \((C,E)\) is the <em>Gabriel graph</em> \(G(C)\). We shall prove that \(G(C)\) is connected; i.e. for any two cities \(A,B\in C\) there is a finite sequence</p>
+<p>\[
+A=v_{0},v_{1},\dots ,v_{k}=B\qquad(k\ge 1)
+\]</p>
+<p>of <strong>distinct</strong> cities with \(\{v_{i},v_{i+1}\}\in E\) for all \(0\le i&lt;k\).</p>
+<hr class="light" />
+<h4>1.  A potential function</h4>
+<p>For a finite walk (a sequence of not necessarily distinct vertices)</p>
+<p>\[
+W=(v_{0},v_{1},\dots ,v_{m})\qquad (m\ge 1)
+\]</p>
+<p>define</p>
+<p>\[
+\Phi (W):=\sum_{i=0}^{m-1}|v_{i}v_{i+1}|^{2}.
+\]</p>
+<p>Because of condition (1), every edge of any walk has length strictly larger than \(1\); therefore for a walk with \(m\) edges</p>
+<p>\[
+\Phi (W)&gt;\;m. \tag{1}
+\]</p>
+<hr class="light" />
+<h4>2.  A single improving step</h4>
+<p>Assume that a walk \(W=(\dots ,x,y,\dots )\) contains a pair of consecutive vertices \(x,y\) such that \(\{x,y\}\notin E\); equivalently \(C\cap D_{xy}\neq\varnothing\). Choose a city \(z\in C\cap D_{xy}\) (the disc is open, so \(z\neq x,y\)).</p>
+<p>Replace the sub‑walk \((x,y)\) by the two‑edge walk \((x,z,y)\); the new walk is</p>
+<p>\[
+W&#x27;=(\dots ,x,z,y,\dots ).
+\]</p>
+<p>Since \(z\in D_{xy}\),</p>
+<p>\[
+|xz|^{2}+|zy|^{2}&lt;|xy|^{2},
+\]</p>
+<p>hence</p>
+<p>\[
+\Phi (W)-\Phi (W&#x27;)
+   =|xy|^{2}-\bigl(|xz|^{2}+|zy|^{2}\bigr)&gt;0. \tag{2}
+\]</p>
+<p>Thus the operation <strong>strictly decreases</strong> the potential \(\Phi\). The number of edges grows by exactly one.</p>
+<hr class="light" />
+<h4>3.  Repeated improvement must stop after finitely many steps</h4>
+<p>Fix two distinct cities \(A,B\in C\) and start with the trivial walk</p>
+<p>\[
+W_{0}=(A,B).
+\]</p>
+<p>If \(\{A,B\}\in E\) we are finished. Otherwise apply the operation described in §2 to a non‑Gabriel edge of the current walk. Inductively we obtain a sequence of walks</p>
+<p>\[
+W_{0},W_{1},W_{2},\dots
+\]</p>
+<p>with the following properties for each \(n\ge 0\):</p>
+<ul>
+<li>\(W_{n}\) connects \(A\) with \(B\);</li>
+<li>the number of edges of \(W_{n}\) equals \(n+1\);</li>
+<li>\(\Phi (W_{n+1})&lt;\Phi (W_{n})\) (by (2)).</li>
+</ul>
+<p>Because of (1) we have for every \(n\)</p>
+<p>\[
+\Phi (W_{n})&gt; \text{(#edges of }W_{n}) = n+1 .\tag{3}
+\]</p>
+<p>The sequence \(\bigl(\Phi (W_{n})\bigr)_{n}\) is strictly decreasing and bounded below by \(0\); hence it converges to a finite limit. If the process never stopped, the number of edges \(n+1\) would tend to \(+\infty\), contradicting (3), which says that \(\Phi (W_{n})\) must stay <strong>larger</strong> than \(n+1\). Consequently the improvement procedure must terminate after a finite number \(k\) of steps.</p>
+<p>When it stops, the obtained walk</p>
+<p>\[
+W_{k}=(v_{0},v_{1},\dots ,v_{k})
+\]</p>
+<p>has the property that <strong>every</strong> consecutive pair \(\{v_{i},v_{i+1}\}\) belongs to \(E\); otherwise another improving step would be possible. Thus \(W_{k}\) is a walk from \(A\) to \(B\) consisting only of Gabriel edges.</p>
+<hr class="light" />
+<h4>4.  From a walk to a simple path</h4>
+<p>The walk \(W_{k}\) may contain repeated vertices. If a vertex occurs twice, delete the closed sub‑walk that starts at the first occurrence and ends at the second one. Deleting a sub‑walk removes at least one positive term from the sum defining \(\Phi\); consequently the resulting walk still satisfies \(\Phi\le\Phi (W_{k})\) and still consists exclusively of Gabriel edges. Repeating this deletion as long as repetitions exist yields a <strong>simple path</strong></p>
+<p>\[
+A=v_{0},v_{1},\dots ,v_{s}=B
+\]</p>
+<p>of distinct vertices with \(\{v_{i},v_{i+1}\}\in E\) for all \(0\le i&lt;s\).</p>
+<hr class="light" />
+<h4>5.  Connectivity of the Gabriel graph</h4>
+<p>The construction works for arbitrary \(A,B\in C\); hence for any two cities there exists a Gabriel path joining them.  Therefore the Gabriel graph \(G(C)=(C,E)\) is connected.</p>
+<hr class="light" />
+<h4>6.  Remarks on the hypotheses</h4>
+<p><em>Condition (1)</em> (\(|XY|&gt;1\)) is used only in inequality (1), which guarantees a positive lower bound for each summand of \(\Phi\) and hence forces the improving process to stop after finitely many steps. <em>Condition (2)</em> (no three collinear points) is not needed for the argument; it is part of the problem’s statement and is respected by the construction.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> For every infinite set \(C\subset\mathbb R^{2}\) satisfying</p>
+<p>\[
+|XY|&gt;1\quad\text{for all distinct }X,Y\in C,\qquad\text{and}
+\qquad\text{no three points of }C\text{ are collinear},
+\]</p>
+<p>the Gabriel graph \(G(C)\) is connected.  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 25</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s20.0</code>; optimal actor attempt: <code>s20.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.250$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 25 achieving practice best 7/7 (practice scores [7, 7, 7, 0, 0, 0], Var=0.250; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks whether the closed Gabriel graph $G(C)$ of a set of points $C \subset \mathbb{R}^2$ with no three collinear points is always planar (i.e., whether the interiors of any two distinct edges are disjoint). The Gabriel graph $G(C)$ contains an edge $\{A, B\}$ if and only if the closed disc $D_{AB}$ with diameter $AB$ contains no other point of $C$.</p>
+<p>A complete solution must either:</p>
+<ol>
+<li>Provide an explicit counterexample of a point set with crossing edges, or</li>
+<li>Prove that crossing edges cannot exist using self-contained arguments (without merely citing the planarity of Delaunay triangulations).</li>
+</ol>
+<hr class="light" />
+<h4>Step-by-Step Verification of Proposed Solution</h4>
+<ol>
+<li><strong>Lemma 1 &amp; Lemma 2 (Angle formulation of the disc condition):</strong></li>
+</ol>
+<ul>
+<li>For any distinct non-collinear points $A, B, Z$, by the law of cosines:</li>
+</ul>
+<p>\[
+     |AB|^2 = |AZ|^2 + |BZ|^2 - 2|AZ||BZ|\cos\angle AZB.
+     \]</p>
+<p>Hence, $|AZ|^2 + |BZ|^2 \le |AB|^2 \iff \cos\angle AZB \le 0 \iff \angle AZB \ge 90^\circ$.</p>
+<ul>
+<li>Since no three points of $C$ are collinear, any third point $Z \in C \setminus \{A, B\}$ forms a non-degenerate triangle with $A$ and $B$.</li>
+<li>Thus, $D_{AB} \cap C = \{A, B\}$ if and only if for all $Z \in C \setminus \{A, B\}$, $\angle AZB &lt; 90^\circ$.</li>
+<li><strong>Status:</strong> Complete and fully correct.</li>
+</ul>
+<ol start="2">
+<li><strong>Lemma 3 &amp; Lemma 4 (Convex quadrilateral and angle sum):</strong></li>
+</ol>
+<ul>
+<li>The solution establishes that if two segments $AB$ and $CD$ have intersecting interiors, their endpoints form a convex quadrilateral whose diagonals are $AB$ and $CD$.</li>
+<li>The ordering of the vertices along the perimeter of the convex quadrilateral is alternating between the endpoints of the diagonals, i.e., $A, D, B, C$.</li>
+<li>The sum of interior angles of any convex quadrilateral is $360^\circ$.</li>
+<li><strong>Status:</strong> Complete and fully correct.</li>
+</ul>
+<ol start="3">
+<li><strong>Lemma 5 (Edges sharing an endpoint):</strong></li>
+</ol>
+<ul>
+<li>If two edges share a vertex, their interiors cannot intersect unless their endpoints are collinear, which is precluded by the assumption that no three points of $C$ are collinear.</li>
+<li><strong>Status:</strong> Complete and fully correct.</li>
+</ul>
+<ol start="4">
+<li><strong>Main Theorem (Contradiction via angle sum):</strong></li>
+</ol>
+<ul>
+<li>Supposing two edges $\{A, B\}$ and $\{C, D\}$ have intersecting interiors:</li>
+<li>They cannot share an endpoint by Lemma 5.</li>
+<li>Therefore, $A, B, C, D$ are four distinct points forming a convex quadrilateral with diagonals $AB$ and $CD$.</li>
+<li>Since $\{A, B\} \in G(C)$, the remaining points $C, D \in C$ satisfy $\angle ACB &lt; 90^\circ$ and $\angle ADB &lt; 90^\circ$.</li>
+<li>Since $\{C, D\} \in G(C)$, the remaining points $A, B \in C$ satisfy $\angle CAD &lt; 90^\circ$ and $\angle CBD &lt; 90^\circ$.</li>
+<li>These four angles are precisely the four interior angles of the quadrilateral $ADBC$.</li>
+<li>Summing the four strict inequalities gives:</li>
+</ul>
+<p>\[
+       \angle CAD + \angle CBD + \angle ACB + \angle ADB &lt; 4 \times 90^\circ = 360^\circ.
+       \]</p>
+<ul>
+<li>This directly contradicts the fact that the sum of interior angles of a convex quadrilateral is $360^\circ$.</li>
+<li><strong>Status:</strong> Complete, fully rigorous, and entirely elementary.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>The proposed solution is self-contained, mathematically sound, covers all cases, and is written with exceptional clarity and rigor.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(C\subset\mathbb{R}^{2}\) be any (finite or infinite) set of points such that no three points of \(C\) are collinear. For two distinct points \(A,B\in C\) define the closed disc</p>
+<p>\[
+D_{AB}:=\{Z\in\mathbb{R}^{2}\;:\;|AZ|^{2}+|BZ|^{2}\le |AB|^{2}\},
+\]</p>
+<p>i.e. the closed disc whose boundary is the circle having \(AB\) as a diameter (Thales’ circle).</p>
+<p>The <strong>closed Gabriel graph</strong> of \(C\) is the graph</p>
+<p>\[
+G(C)=\bigl\{\,\{A,B\}\subset C \;\big|\; D_{AB}\cap C=\{A,B\}\,\bigr\}.
+\]</p>
+<p>In words, \(\{A,B\}\) is an edge exactly when the closed disc with \(AB\) as a diameter contains no other point of \(C\).</p>
+<p><strong>Problem.</strong> Prove (or disprove) the following statement:</p>
+<blockquote>For every set \(C\) as above, the graph \(G(C)\) is planar; that is, if \(\{A,B\}\) and \(\{C,D\}\) are two distinct edges of \(G(C)\), then the interiors of the line segments \(AB\) and \(CD\) are disjoint.</blockquote>
+<p>You may use only elementary Euclidean geometry (properties of circles, distances, angles, etc.). If you claim planarity by invoking another known planar structure (e.g. the Delaunay triangulation), you must prove the required inclusion in a self‑contained way within your answer. A counterexample consisting of an explicit point set \(C\) together with two crossing edges of \(G(C)\) also counts as a valid disproof.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Supply either a complete rigorous proof that no two edges of \(G(C)\) intersect in their interiors, or a concrete counterexample (explicit coordinates for the points of \(C\) and the two crossing edges).</li>
+<li>Every auxiliary geometric claim used in a proof must be proved inside the solution; you may not appeal to “the Gabriel graph is planar” without justification.</li>
+<li>The case where two edges share an endpoint is allowed; you must argue that interior intersections cannot occur in that situation.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Consider what the definition \(D_{AB}\cap C=\{A,B\}\) tells you about any point that lies on the segment \(AB\) or inside the circle with diameter \(AB\).</li>
+<li>If two edges \(AB\) and \(CD\) crossed, examine the four points \(A,B,C,D\) and the circles having \(AB\) and \(CD\) as diameters; one of the points must fall inside the other&#x27;s diametral disc, contradicting the edge definition.</li>
+<li>Alternatively, show that each Gabriel edge is also an edge of the Delaunay triangulation; then give a short proof that the Delaunay triangulation has no crossing edges.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+D_{AB}:=\{Z\in\mathbb {R}^{2}\mid |AZ|^{2}+|BZ|^{2}\le |AB|^{2}\}
+\]</p>
+<p>be the closed disc whose boundary is the circle having \(AB\) as a diameter. For a finite or infinite set \(C\subset\mathbb R^{2}\) with no three points collinear we define</p>
+<p>\[
+G(C)=\bigl\{\{A,B\}\subset C\mid D_{AB}\cap C=\{A,B\}\bigr\}.
+\]</p>
+<p>We prove that the straight–line drawing of \(G(C)\) is planar, i.e. no two different edges have intersecting interiors.</p>
+<hr class="light" />
+<h4>Lemma 1 (Angle–disc correspondence)</h4>
+<p>For three distinct points \(A,B,Z\) let \(\angle AZB\) be the (non‑oriented) angle at \(Z\) of triangle \(AZB\). Then</p>
+<p>\[
+Z\in D_{AB}\qquad\Longleftrightarrow\qquad \angle AZB\ge 90^{\circ}.
+\]</p>
+<p><em>Proof.</em> In \(\triangle AZB\) the law of cosines gives</p>
+<p>\[
+|AB|^{2}=|AZ|^{2}+|BZ|^{2}-2|AZ||BZ|\cos\angle AZB .
+\]</p>
+<p>Hence</p>
+<p>\[
+|AZ|^{2}+|BZ|^{2}\le |AB|^{2}
+\iff -2|AZ||BZ|\cos\angle AZB\ge 0
+\iff \cos\angle AZB\le 0
+\iff \angle AZB\ge 90^{\circ}.
+\tag*{\(\square\)}
+\]</p>
+<p>The boundary of \(D_{AB}\) (the circle with diameter \(AB\)) corresponds to \(\angle AZB=90^{\circ}\); points inside the disc correspond to \(\angle AZB&gt;90^{\circ}\).</p>
+<hr class="light" />
+<h4>Lemma 2 (Gabriel condition in angle form)</h4>
+<p>For an unordered pair \(\{A,B\}\subset C\),</p>
+<p>\[
+\{A,B\}\in G(C)\quad\Longleftrightarrow\quad
+\forall Z\in C\setminus\{A,B\}:\;\angle AZB&lt;90^{\circ}.
+\]</p>
+<p><em>Proof.</em> By definition \(\{A,B\}\in G(C)\) iff \(D_{AB}\cap C=\{A,B\}\). Because of Lemma 1, a point \(Z\neq A,B\) belongs to \(D_{AB}\) exactly when \(\angle AZB\ge90^{\circ}\).  Consequently no point of \(C\setminus\{A,B\}\) may satisfy \(\angle AZB\ge90^{\circ}\); all those angles must be acute.</p>
+<p>\(\square\)</p>
+<hr class="light" />
+<h4>Lemma 3 (Two intersecting segments give a convex quadrilateral)</h4>
+<p>Let \(A,B,C,D\) be four distinct points such that the interiors of the segments \(AB\) and \(CD\) intersect. Then each of the pairs \(\{A,B\},\{C,D\}\) is situated on opposite sides of the line determined by the other segment, and the convex hull of \(\{A,B,C,D\}\) is a convex quadrilateral whose two diagonals are precisely \(AB\) and \(CD\).</p>
+<p><em>Proof.</em> Let \(X\) be a point with</p>
+<p>\[
+X\in (AB)^{\circ}\cap(CD)^{\circ},
+\qquad (AB)^{\circ}=AB\setminus\{A,B\},\;(CD)^{\circ}=CD\setminus\{C,D\}.
+\]</p>
+<p>Write \(X\) as a convex combination of the endpoints of each segment:</p>
+<p>\[
+X=tA+(1-t)B\;(0&lt;t&lt;1),\qquad
+X=sC+(1-s)D\;(0&lt;s&lt;1).
+\tag{1}
+\]</p>
+<p>If \(C\) and \(D\) were on the same side of the line \(AB\), the whole segment \(CD\) would lie on that side, contradicting \(X\in AB\). Hence \(C\) and \(D\) lie on opposite sides of \(AB\).  The same argument applied to the line \(CD\) shows that \(A\) and \(B\) are on opposite sides of \(CD\).</p>
+<p>Consequently each of the four points is an extreme point of the set \(\{A,B,C,D\}\); the convex hull is a quadrilateral. Because the two segments intersect, the intersection point \(X\) lies in the interior of the hull, therefore the hull is <strong>convex</strong> and \(AB,CD\) are its diagonals. \(\square\)</p>
+<hr class="light" />
+<h4>Lemma 4 (Sum of interior angles of a convex quadrilateral)</h4>
+<p>If \(Q\) is a convex quadrilateral, the sum of its interior angles equals \(360^{\circ}\).</p>
+<p><em>Proof.</em> Choose one vertex, say \(A\), and draw the diagonal \(AC\).  The diagonal lies entirely inside the convex quadrilateral, partitioning it into two triangles, \(\triangle ABC\) and \(\triangle ACD\).  The interior angles of \(Q\) appear once in this decomposition: at vertices \(B\) and \(D\) they appear as the corresponding angles of the two triangles, and at \(A\) the diagonal splits the interior angle of \(Q\) into the two angles \(\angle CAB\) and \(\angle
+DAC\).  Adding the angle sums of the two triangles gives</p>
+<p>\[
+\bigl(\text{sum of interior angles of }\triangle ABC\bigr)
++\bigl(\text{sum of interior angles of }\triangle ACD\bigr)=180^{\circ}+180^{\circ}=360^{\circ},
+\]</p>
+<p>which is exactly the sum of the four interior angles of \(Q\). \(\square\)</p>
+<hr class="light" />
+<h4>Lemma 5 (Edges sharing an endpoint cannot intersect interiorly)</h4>
+<p>Let \(\{A,B\},\{A,C\}\subset G(C)\) with \(B\neq C\). The interiors of the segments \(AB\) and \(AC\) are disjoint.</p>
+<p><em>Proof.</em> If a point \(X\neq A\) belonged to both interiors, then \(X\) would be collinear with \(A\) and \(B\) (because it lies on the line through \(A\) and \(B\)) and also collinear with \(A\) and \(C\).  Hence the three distinct points \(A,B,C\) would be collinear, contradicting the hypothesis that no three points of \(C\) are collinear. \(\square\)</p>
+<hr class="light" />
+<h4>Theorem (Planarity of the Gabriel graph)</h4>
+<p>For any set \(C\subset\mathbb R^{2}\) with no three collinear points, the graph \(G(C)\) is planar: no two distinct edges have intersecting interiors.</p>
+<p><em>Proof.</em> Assume, for a contradiction, that there are two different edges \(\{A,B\},\{C,D\}\in G(C)\) whose interiors intersect.</p>
+<p><em>Case 1 – the edges share an endpoint.</em> If the two edges have a common vertex, Lemma 5 shows that their interiors are disjoint, so this case cannot occur.</p>
+<p><em>Case 2 – the edges have no endpoint in common.</em> Thus the four points \(A,B,C,D\) are distinct and the interiors of \(AB\) and \(CD\) intersect.  By Lemma 3 the convex hull of the four points is a convex quadrilateral; denote it by \(Q\).  The two diagonals of \(Q\) are \(AB\) and \(CD\).</p>
+<p>Because \(\{A,B\}\in G(C)\), Lemma 2 yields</p>
+<p>\[
+\angle A C B&lt;90^{\circ},\qquad
+\angle A D B&lt;90^{\circ}. \tag{2}
+\]</p>
+<p>Because \(\{C,D\}\in G(C)\), Lemma 2 yields</p>
+<p>\[
+\angle C A D&lt;90^{\circ},\qquad
+\angle C B D&lt;90^{\circ}. \tag{3}
+\]</p>
+<p>With the vertex ordering of the convex quadrilateral taken as \(A,D,B,C\) (counter‑clockwise) the four interior angles of \(Q\) are exactly the four angles appearing in (2)–(3):</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Hence each interior angle \(\alpha_{X}\) of \(Q\) is <strong>strictly</strong> smaller than \(90^{\circ}\).  Adding the four inequalities we obtain</p>
+<p>\[
+\alpha_{A}+\alpha_{B}+\alpha_{C}+\alpha_{D}&lt;4\cdot90^{\circ}=360^{\circ}.
+\tag{4}
+\]</p>
+<p>But Lemma 4 tells us that for any convex quadrilateral the sum of its interior angles equals exactly \(360^{\circ}\).  Equation (4) contradicts Lemma 4.</p>
+<p>Therefore the assumption that two distinct Gabriel edges intersect in their interiors is impossible.  Consequently no pair of edges of \(G(C)\) intersect interiorly, i.e. the straight‑line drawing of \(G(C)\) is planar. \(\square\)</p>
+<hr class="light" />
+<p>The proof uses only elementary Euclidean facts (law of cosines, Thales’ theorem, basic properties of convex quadrilaterals) and contains a self‑contained justification for every auxiliary claim, fulfilling all the requirements of the problem. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 14</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s22.1</code>; optimal actor attempt: <code>s22.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.222$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 14 achieving practice best 7/7 (practice scores [7, 7, 0, 0, 0, 0], Var=0.222; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>1. Analyze the Problem</h4>
+<p>The problem asks to prove or disprove the following claim:</p>
+<blockquote><em>Claim.</em> In the straight-line drawing of the Gabriel graph $G(C)$ on a point set $C \subset \mathbb{R}^2$ with no three points collinear, no two edges intersect in the interior of their segments (i.e., $G(C)$ is a planar graph).</blockquote>
+<p>Here, an edge $AB$ is in $G(C)$ if and only if the closed disc $D_{AB}$ having segment $AB$ as diameter contains no points of $C \setminus \{A, B\}$.</p>
+<p>A complete solution must:</p>
+<ol>
+<li>Correctly determine that the claim is <strong>true</strong>.</li>
+<li>Show that assuming two edges $AB$ and $CD$ intersect in their interiors leads to a contradiction.</li>
+<li>Rigorously justify the geometry of the four points, the characterization of points lying outside the Gabriel discs, and derive a contradiction.</li>
+</ol>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<h4>Section 1: Geometric Reformulation</h4>
+<ul>
+<li><strong>Lemma 1:</strong> States that for distinct points $A, B, P$, we have $P \in D_{AB} \iff \angle APB \ge 90^\circ$.</li>
+<li><em>Verification:</em> The closed disc $D_{AB}$ on diameter $AB$ is the set of points $P$ satisfying $\vec{PA} \cdot \vec{PB} \le 0$, which is equivalent to $|PA|^2 + |PB|^2 \le |AB|^2$. By the law of cosines, $|AB|^2 = |PA|^2 + |PB|^2 - 2|PA||PB|\cos \angle APB$, so $|PA|^2 + |PB|^2 \le |AB|^2 \iff \cos \angle APB \le 0 \iff \angle APB \ge 90^\circ$.</li>
+<li>This is a well-known consequence/extension of Thales&#x27; theorem and is geometrically and logically sound.</li>
+<li>Consequently, $AB \in E(G(C))$ implies that every other point $P \in C \setminus \{A, B\}$ satisfies $\angle APB &lt; 90^\circ$. This deduction is completely correct.</li>
+</ul>
+<h4>Section 2: Geometry of Two Crossing Edges</h4>
+<ul>
+<li><strong>Assumption for contradiction:</strong> Two distinct Gabriel edges $AB$ and $CD$ intersect at an interior point $X \in \operatorname{int}(AB) \cap \operatorname{int}(CD)$.</li>
+<li>Since no three points of $C$ are collinear, $A, B, C, D$ are distinct points in general position.</li>
+<li><strong>Section 2.1 (Convex position):</strong></li>
+<li>The argument checks whether any point could lie in the interior of the triangle formed by the other three. If, say, $D$ lay inside $\triangle ABC$, the segment $CD$ would be contained inside $\triangle ABC$ (except endpoint $C$) and could not meet the open segment $AB$. Thus, no point can lie inside the convex hull of the other three.</li>
+<li>Hence, the four points $\{A, B, C, D\}$ must form a convex quadrilateral with diagonals $AB$ and $CD$, giving the cyclic order of vertices along the boundary as $A - C - B - D - A$.</li>
+<li>The interior angles of this quadrilateral at vertices $A, C, B, D$ are respectively $\angle DAC, \angle ACB, \angle CBD, \angle BDA$. This step is completely sound.</li>
+<li><strong>Section 2.2 (All four interior angles are acute):</strong></li>
+<li>Since $AB$ is a Gabriel edge and $C, D \in C \setminus \{A, B\}$, we have $\angle ACB &lt; 90^\circ$ and $\angle ADB &lt; 90^\circ$.</li>
+<li>Since $CD$ is a Gabriel edge and $A, B \in C \setminus \{C, D\}$, we have $\angle CAD &lt; 90^\circ$ and $\angle CBD &lt; 90^\circ$.</li>
+<li>These four angles are precisely the four interior angles of the convex quadrilateral $ACBD$.</li>
+<li><strong>Section 2.3 (Contradiction):</strong></li>
+<li>The sum of the interior angles of any Euclidean convex quadrilateral is $360^\circ$.</li>
+<li>Since each of the four angles is strictly less than $90^\circ$, their sum must be strictly less than $4 \times 90^\circ = 360^\circ$, which is a contradiction.</li>
+</ul>
+<h4>Sections 3 &amp; 4: Planarity and Conclusion</h4>
+<ul>
+<li>Since no two edges can cross in their interiors, the straight-line embedding has no edge crossings. The claim is correctly stated and proven to be true.</li>
+</ul>
+<hr class="light" />
+<h4>3. Assessment of Progress and Rigor</h4>
+<p>The proposed solution is concise, elegant, fully rigorous, and completely correct. Every step is clearly explained and mathematically sound.</p>
+<hr class="light" />
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(C\subset\mathbb R^{2}\) be a set of points such that no three points of \(C\) are collinear. For distinct points \(A,B\in C\) define the <em>closed Gabriel disc</em></p>
+<p>\[
+D_{AB}:=\Bigl\{X\in\mathbb R^{2}:\Bigl|X-\frac{A+B}{2}\Bigr|\le\frac{|AB|}{2}\Bigr\},
+\]</p>
+<p>i.e. the closed disc having segment \(AB\) as a diameter. The <strong>Gabriel graph</strong> \(G(C)\) is the graph whose vertex set is \(C\) and whose edges are the unordered pairs \(\{A,B\}\) satisfying</p>
+<p>\[
+D_{AB}\cap\bigl(C\setminus\{A,B\}\bigr)=\varnothing .
+\tag{★}
+\]</p>
+<p>In other words, an edge \(AB\) is present iff the closed disc with diameter \(AB\) contains no other point of \(C\).</p>
+<p><strong>Task.</strong> Prove or disprove the following claim:</p>
+<blockquote><em>Claim.</em> In the straight‑line drawing of \(G(C)\) no two edges intersect in the interior of their segments; equivalently, \(G(C)\) is a planar graph.</blockquote>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof must treat the claim as a <em>prove‑or‑disprove</em> problem; a complete proof of the claim earns full credit, and a valid counterexample (explicit points of \(C\) and two crossing Gabriel edges) also earns full credit.</li>
+<li>The argument may not invoke the Delaunay triangulation, Voronoi diagrams, or any external results about Gabriel graphs.  It must rely only on the definition \((★)\) and elementary Euclidean geometry.</li>
+<li>If you present a counterexample, you must list the coordinates of all points of \(C\) used and verify that each of the two crossing edges satisfies \((★)\) while all other pairs needed for the verification are checked explicitly.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Try to show that if two Gabriel edges \(AB\) and \(CD\) intersect, one of the endpoints must lie inside the Gabriel disc of the other edge, contradicting \((★)\).</li>
+<li>When analyzing distances, consider the perpendicular distance from the midpoint of the longer edge to the line of the shorter edge; be careful about whether the foot of the perpendicular necessarily lies on the segment.</li>
+<li>For a counterexample, look for a configuration where three points form a thin isosceles triangle and a fourth point produces a crossing edge while still leaving the relevant discs empty.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+D_{AB}:=\Bigl\{X\in\mathbb R^{2}\;:\;
+\bigl|X-\tfrac{A+B}{2}\bigr|\le \frac{|AB|}{2}\Bigr\}
+\]</p>
+<p>be the closed disc having the segment \(AB\) as a diameter. The Gabriel graph \(G(C)\) has vertex set \(C\) and an (unordered) edge \(\{A,B\}\) precisely when</p>
+<p>\[
+\tag{★}
+D_{AB}\cap\bigl(C\setminus\{A,B\}\bigr)=\varnothing .
+\]</p>
+<hr class="light" />
+<h4>1.  A geometric reformulation of \((★)\)</h4>
+<p>\[
+\textbf{Lemma 1.}\qquad 
+\text{For distinct points }A,B,P\text{ we have } 
+P\in D_{AB}\;\Longleftrightarrow\;\angle APB\ge 90^{\circ}.
+\]</p>
+<p><em>Proof.</em>  In triangle \(APB\) the law of cosines gives</p>
+<p>\[
+|AB|^{2}=|AP|^{2}+|BP|^{2}
+          -2|AP|\,|BP|\,\cos\angle APB .
+\]</p>
+<p>Hence</p>
+<p>\[
+|AB|^{2}\ge |AP|^{2}+|BP|^{2}
+\;\Longleftrightarrow\;
+-2|AP|\,|BP|\,\cos\angle APB\ge 0
+\;\Longleftrightarrow\;
+\cos\angle APB\le 0
+\;\Longleftrightarrow\;
+\angle APB\ge 90^{\circ}.
+\]</p>
+<p>Because the disc \(D_{AB}\) is closed, the inequality is non‑strict. ∎</p>
+<p>From (★) and Lemma 1 we obtain the following immediate consequence.</p>
+<p>\[
+\tag{1}
+@@MATH_0@@
+\]</p>
+<p>Thus every other vertex of \(C\) sees a Gabriel edge under an acute angle.</p>
+<hr class="light" />
+<h4>2.  Geometry of two crossing edges</h4>
+<p>Assume, for a contradiction, that two distinct Gabriel edges \(AB\) and \(CD\) intersect in the interior of both segments. Let</p>
+<p>\[
+X:=AB\cap CD,\qquad X\notin\{A,B,C,D\}.
+\]</p>
+<p>Because no three points of \(C\) are collinear, the four points \(A,B,C,D\) are pairwise distinct and the intersection point \(X\) lies strictly inside each segment.</p>
+<hr class="light" />
+<h4>2.1  The four points are in convex position</h4>
+<p>Suppose some point, say \(D\), lay inside the triangle formed by the other three points \(A,B,C\). Since a triangle is convex, the segment \(CD\) would be completely contained in that triangle and therefore could not meet the side \(AB\) except possibly at the endpoint \(B\) or \(A\), contradicting the fact that \(X\) is interior to both segments. Hence none of the points lies inside the convex hull of the other three; consequently the convex hull of \(\{A,B,C,D\}\) is a convex quadrilateral. The two intersecting segments are the two diagonals of this quadrilateral; a renumbering gives the cyclic order</p>
+<p>\[
+A\;-\;C\;-\;B\;-\;D\;-\;A .
+\]</p>
+<p>Consequently the interior angles of this convex quadrilateral are</p>
+<p>\[
+\angle ACB,\;\angle CBD,\;\angle BDA,\;\angle DAC .
+\]</p>
+<hr class="light" />
+<h4>2.2  All four interior angles are acute</h4>
+<p>Because \(AB\) is a Gabriel edge, (1) implies</p>
+<p>\[
+\angle ACB&lt;90^{\circ}\quad\text{and}\quad\angle ADB&lt;90^{\circ}.
+\]</p>
+<p>Similarly, from the fact that \(CD\) is a Gabriel edge we obtain</p>
+<p>\[
+\angle CAD&lt;90^{\circ}\quad\text{and}\quad\angle CBD&lt;90^{\circ}.
+\]</p>
+<p>In the cyclic order established above, the four angles just written are exactly the interior angles of the convex quadrilateral \(A\!-\!C\!-\!B\!-\!D\). Hence each interior angle of that quadrilateral is strictly smaller than \(90^{\circ}\).</p>
+<hr class="light" />
+<h4>2.3  Contradiction</h4>
+<p>For any convex quadrilateral the sum of its interior angles equals \(360^{\circ}\). If each of the four interior angles were \(&lt;90^{\circ}\), their sum would be \(&lt;360^{\circ}\), which is impossible. Thus our assumption that two Gabriel edges intersect in their interiors is false.</p>
+<hr class="light" />
+<h4>3.  Planarity of the Gabriel graph</h4>
+<p>We have shown that no two edges of the Gabriel graph can intersect in the interior of their segments.  Therefore the straight‑line drawing of \(G(C)\) is a planar embedding; i.e. \(G(C)\) is a planar graph.</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>The claim is <strong>true</strong>: for any set \(C\subset\mathbb R^{2}\) with no three collinear points, the Gabriel graph \(G(C)\) is planar.  The proof uses only the definition \((★)\) of a Gabriel edge, elementary Euclidean geometry (the law of cosines, Thales’ theorem) and the elementary fact that the interior angles of a convex quadrilateral sum to \(360^{\circ}\).</p>
+<p>∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-011.html">PB-Advanced-011 &rarr;</a></div>
+
+</body>
+</html>

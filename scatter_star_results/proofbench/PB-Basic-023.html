@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-023 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-007.html">&larr; PB-Basic-007</a> &nbsp;|&nbsp; <a href="PB-Basic-028.html">PB-Basic-028 &rarr;</a></div>
+<h1>PB-Basic-023 <span class="note">(IMO-medium, Number theory)</span></h1>
+<p class="note">Source: (Modified) Vietnam TST 2019 P4 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-023</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Number theory</td></tr>
+    <tr><th>Source</th><td>(Modified) Vietnam TST 2019 P4</td></tr>
+    <tr><th>Confirmed in</th><td>Round 11 (arm: <code>retry</code>, internal attempt ID: <code>retry.s20.2.3</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><h4>Detailed Evaluation of the Proposed Solution</h4>
+<p>The problem asks for all positive integer solutions $(a, b, c)$ to the equation:</p>
+<p>\[
+2^a + 1 = 7^b + 2^c.
+\]</p>
+<p>Setting $d = a - c &gt; 0$, the equation is rewritten as:</p>
+<p>\[
+2^c(2^d - 1) = 7^b - 1. \tag{*}
+\]</p>
+<hr class="light" />
+<h4>Step-by-Step Verification</h4>
+<h4>1. The $2$-adic Valuation (Section 1)</h4>
+<ul>
+<li>The student applies the Lifting-the-Exponent Lemma (LTE) for $p=2$ on $7^b - 1$:</li>
+<li>If $b$ is odd: $v_2(7^b - 1) = v_2(7 - 1) = 1$.</li>
+<li>If $b$ is even: $v_2(7^b - 1) = v_2(7 - 1) + v_2(7 + 1) + v_2(b) - 1 = 1 + 3 + v_2(b) - 1 = 3 + v_2(b)$.</li>
+<li>Since $2^d - 1$ is odd, $v_2(\text{LHS}) = c$. Thus,</li>
+</ul>
+<p>\[
+  c = @@MATH_0@@
+  \]</p>
+<ul>
+<li><strong>Status:</strong> Completely correct.</li>
+</ul>
+<h4>2. Congruences Modulo $7$ (Section 2)</h4>
+<ul>
+<li>Reducing equation (*) modulo $7$ gives:</li>
+</ul>
+<p>\[
+  2^c(2^d - 1) \equiv -1 \pmod 7.
+  \]</p>
+<ul>
+<li>Testing the possible residues modulo $3$ for $c$ and $d$:</li>
+<li>If $c \equiv 0 \pmod 3$, $2^d - 1 \equiv -1 \implies 2^d \equiv 0 \pmod 7$, impossible.</li>
+<li>If $c \equiv 1 \pmod 3$, $2(2^d - 1) \equiv 6 \implies 2^d \equiv 4 \pmod 7 \implies d \equiv 2 \pmod 3$.</li>
+<li>If $c \equiv 2 \pmod 3$, $4(2^d - 1) \equiv 6 \implies 2^d \equiv 6 \pmod 7$, impossible.</li>
+<li>Hence, the unique condition is $c \equiv 1 \pmod 3$ and $d \equiv 2 \pmod 3$.</li>
+<li><strong>Status:</strong> Completely correct.</li>
+</ul>
+<h4>3. Case: $b$ is Odd (Section 3)</h4>
+<ul>
+<li>If $b$ is odd, $c = 1$. Then $2(2^d - 1) = 7^b - 1 \implies 2^{d+1} = 7^b + 1$.</li>
+<li>For odd $b$, $v_2(7^b + 1) = v_2(7 + 1) = 3$. (The student writes &quot;Applying the LTE lemma to the odd prime 2 again&quot;, which is a harmless verbal slip, but the valuation $v_2(7^b+1) = 3$ is correct).</li>
+<li>Since $7^b + 1 = 2^{d+1}$, it has no odd prime factors, so $2^{d+1} = 2^3 \implies d = 2$, yielding $b = 1$.</li>
+<li>This gives $(a, b, c) = (3, 1, 1)$, which is verified to be a valid solution.</li>
+<li><strong>Status:</strong> Completely correct.</li>
+</ul>
+<h4>4. Case: $b$ is Even, $b \equiv 2 \pmod 4$ (Section 4.1)</h4>
+<ul>
+<li>Here $k = v_2(b) = 1$, so $c = 3 + 1 = 4$, and $b = 2m$ with $m$ odd.</li>
+<li>Equation (*) becomes:</li>
+</ul>
+<p>\[
+  16(2^d - 1) = 7^{2m} - 1 = (7^m - 1)(7^m + 1).
+  \]</p>
+<ul>
+<li>Dividing by $16 = 2 \times 8$:</li>
+</ul>
+<p>\[
+  2^d - 1 = UV, \quad \text{where } U = \frac{7^m - 1}{2}, \; V = \frac{7^m + 1}{8}.
+  \]</p>
+<ul>
+<li>Both $U$ and $V$ are odd integers, and $4V - U = 1 \implies U = 4V - 1$.</li>
+<li>Substituting $U$:</li>
+</ul>
+<p>\[
+  2^d = UV + 1 = (4V - 1)V + 1 = 4V^2 - V + 1.
+  \]</p>
+<ul>
+<li>For $m = 1$, $V = 1 \implies 2^d = 4 \implies d = 2$, yielding $(a, b, c) = (6, 2, 4)$, which is verified.</li>
+<li>For $m \ge 3$, $V \ge \frac{7^3 + 1}{8} = 43 \ge 2$.</li>
+<li>The student observes that for $V \ge 2$:</li>
+</ul>
+<p>\[
+    (2V - 1)^2 = 4V^2 - 4V + 1 &lt; 4V^2 - V + 1 &lt; 4V^2 = (2V)^2.
+    \]</p>
+<ul>
+<li>Since $7^{2m} \equiv (-1)^m \equiv -1 \pmod 5$, we have $16(2^d - 1) \equiv 7^{2m} - 1 \equiv -2 \equiv 3 \pmod 5 \implies 2^d \equiv 4 \pmod 5 \implies d \equiv 2 \pmod 4$.</li>
+<li>Hence, $d$ is even, making $2^d = (2^{d/2})^2$ the square of an integer.</li>
+<li>But an integer square cannot lie strictly between two consecutive squares $(2V-1)^2$ and $(2V)^2$, yielding a contradiction.</li>
+<li><strong>Status:</strong> Completely correct and very elegant.</li>
+</ul>
+<h4>5. Case: $4 \mid b$ (Section 4.2)</h4>
+<ul>
+<li>Here $k = v_2(b) \ge 2$, so $c = 3 + k \ge 5$.</li>
+<li>Using LTE for $p = 5$:</li>
+</ul>
+<p>\[
+  v_5(7^b - 1) = v_5(7^4 - 1) + v_5(b/4) = 2 + v_5(b/4) \ge 2.
+  \]</p>
+<p>Thus $5^2 \mid 2^d - 1$.</p>
+<ul>
+<li>Since $\text{ord}_5(2) = 4$, $4 \mid d$. By LTE:</li>
+</ul>
+<p>\[
+  v_5(2^d - 1) = v_5(2^4 - 1) + v_5(d/4) = 1 + v_5(d/4) \ge 2 \implies 5 \mid (d/4) \implies 20 \mid d.
+  \]</p>
+<ul>
+<li>Combining $20 \mid d$ with $d \equiv 2 \pmod 3$ gives $d \equiv 20 \pmod{60}$.</li>
+<li>Since $5 \mid d$, $2^5 - 1 = 31 \mid 2^d - 1 \implies 31 \mid 7^b - 1$.</li>
+<li>Since $\text{ord}_{31}(7) = 15$, we have $15 \mid b \implies 3 \mid b$.</li>
+<li>Applying LTE for $p = 3$:</li>
+<li>$v_3(7^b - 1) = v_3(7 - 1) + v_3(b) = 1 + v_3(b) \ge 2$.</li>
+<li>Since $20 \mid d$, $d$ is even, so LTE gives $v_3(2^d - 1) = v_3(2^2 - 1) + v_3(d/2) = 1 + v_3(d/2)$.</li>
+<li>Equating the valuations: $v_3(d/2) = v_3(b) \ge 1 \implies 3 \mid (d/2) \implies 6 \mid d \implies d \equiv 0 \pmod 3$.</li>
+<li>This directly contradicts $d \equiv 2 \pmod 3$. Thus, there are no solutions for $4 \mid b$.</li>
+<li><em>(Note on the minor parenthetical: the student wrote &quot;Since $d$ is even (again by (6) and the fact that $d \equiv 2 \pmod 4$)&quot;, which is a minor copy-paste slip from Section 4.1; however, the fact that $d$ is even was already explicitly established by $20 \mid d$, so the parity claim is completely valid and does not impact the proof.)</em></li>
+<li><strong>Status:</strong> Completely correct.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion and Final Score</h4>
+<p>The solution is complete, fully rigorous, handles all cases thoroughly, identifies all solutions, and verifies them correctly.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Suppose $a,b,c$ are positive integers such that $2^{a}+1=7^{b}+2^{c}$. Find all possible values of $(a,b,c)$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+2^{a}+1=7^{b}+2^{c}\qquad (a,b,c\in \mathbb Z_{&gt;0})                \tag{1}
+\]
+
+and put  
+
+\[
+d:=a-c\;(&gt;0).                           \tag{2}
+\]
+
+Then (1) is equivalent to  
+
+\[
+2^{c}\bigl(2^{d}-1\bigr)=7^{b}-1 . \tag{3}
+\]
+
+--------------------------------------------------------------------
+### 1.  The 2‑adic valuation  
+
+For an odd integer \(x\) the Lifting‑the‑Exponent lemma gives  
+
+\[
+v_{2}(x^{n}-1)=\begin{cases}
+v_{2}(x-1), &amp; n\ {\rm odd},\\[2mm]
+v_{2}(x-1)+v_{2}(x+1)+v_{2}(n)-1, &amp; n\ {\rm even}.
+\end{cases}
+\]
+
+Applying it with \(x=7\) we obtain  
+
+\[
+v_{2}(7^{b}-1)=
+ \begin{cases}
+   v_{2}(7-1)=1, &amp; b\ {\rm odd},\\[2mm]
+   1+3+v_{2}(b)-1=3+v_{2}(b), &amp; b\ {\rm even}. 
+ \end{cases}                                           \tag{4}
+\]
+
+Since the factor \(2^{d}-1\) in (3) is odd, the highest power of \(2\) dividing
+the right–hand side is exactly \(2^{c}\); consequently  
+
+\[
+c=v_{2}(7^{b}-1)=
+\begin{cases}
+1,&amp; b\ {\rm odd},\\[2mm]
+3+v_{2}(b),&amp; b\ {\rm even}.                     \tag{5}
+\end{cases}
+\]
+
+--------------------------------------------------------------------
+### 2.  Congruences modulo \(7\)
+
+Because \(2^{3}\equiv1\pmod 7\), the residues of powers of \(2\) modulo \(7\) depend only on the exponent modulo \(3\).  
+Reducing (3) modulo \(7\) yields  
+
+\[
+2^{c}\bigl(2^{d}-1\bigr)\equiv-1\pmod 7 .
+\]
+
+Checking the nine possibilities \((c\bmod3,\ d\bmod3)\) one finds the unique
+solution  
+
+\[
+c\equiv1\pmod3,\qquad d\equiv2\pmod3.      \tag{6}
+\]
+
+--------------------------------------------------------------------
+### 3.  The case \(b\) odd  
+
+If \(b\) is odd, then from (5) \(c=1\).  Equation (3) becomes  
+
+\[
+2\bigl(2^{d}-1\bigr)=7^{b}-1,\qquad\text{i.e.}\qquad 2^{d+1}=7^{b}+1 .
+\]
+
+Applying the LTE lemma to the odd prime \(2\) again,
+\(v_{2}(7^{b}+1)=v_{2}(7+1)=3\) (because \(b\) is odd).  Hence  
+
+\[
+d+1=3\Longrightarrow d=2,\qquad 
+7^{b}=2^{3}-1=7\Longrightarrow b=1 .
+\]
+
+With \(c=1\) we obtain \(a=c+d=3\).  Thus  
+
+\[
+(a,b,c)=(3,1,1)
+\]
+
+is a solution.
+
+--------------------------------------------------------------------
+### 4.  The case \(b\) even  
+
+Write  
+
+\[
+b=2^{k}m ,\qquad m\ {\rm odd},\qquad k:=v_{2}(b)\ge1 .
+\]
+
+From (5) we have  
+
+\[
+c=3+k .                                          \tag{7}
+\]
+
+--------------------------------------------------------------------
+#### 4.1  Subcase \(k=1\)  (i.e. \(b\equiv2\pmod4\))
+
+Then \(c=4\) and (3) reads  
+
+\[
+16\bigl(2^{d}-1\bigr)=7^{2m}-1 .                \tag{8}
+\]
+
+Factor the right–hand side:
+
+\[
+7^{2m}-1=(7^{m}-1)(7^{m}+1).
+\]
+
+Because \(m\) is odd, \(7^{m}\equiv7\pmod8\);
+hence \(7^{m}-1\) is divisible by \(2\) but not by \(4\), while
+\(7^{m}+1\) is divisible by \(8\).  Dividing (8) by the exact power
+\(2^{4}=16\) gives  
+
+\[
+2^{d}-1=\frac{7^{m}-1}{2}\cdot\frac{7^{m}+1}{8}.          \tag{9}
+\]
+
+Set  
+
+\[
+U:=\frac{7^{m}-1}{2},\qquad V:=\frac{7^{m}+1}{8}.
+\]
+
+Both \(U\) and \(V\) are odd integers and a short computation shows  
+
+\[
+V=\frac{U+1}{4}.                                 \tag{10}
+\]
+
+Consequently
+
+\[
+2^{d}=UV+1=\frac{U(U+1)}{4}+1=4V^{2}-V+1 .          \tag{11}
+\]
+
+Since \(m\) is odd, \(U\equiv3\pmod4\); therefore \(V\) is a positive integer.
+If \(m=1\) then \(U=3,\;V=1\) and (11) gives \(2^{d}=4\), i.e. \(d=2\).
+Together with \(c=4\) we obtain  
+
+\[
+(a,b,c)=(c+d,b,c)=(6,2,4).
+\]
+
+Assume now that \(m\ge3\); then \(V\ge2\).
+For any integer \(V\ge2\),
+
+\[
+(2V-1)^{2}=4V^{2}-4V+1&lt;4V^{2}-V+1&lt;(2V)^{2}=4V^{2},
+\]
+
+so the number \(4V^{2}-V+1\) lies strictly between two consecutive
+squares and therefore cannot be a perfect square.
+Because \(d\equiv2\pmod4\) (see (6) and the fact that \(5\mid7^{2m}+1\))
+the exponent \(d\) is even; thus \(2^{d}\) is a perfect square,
+contradicting the inequality above.
+Hence \(m\) cannot exceed \(1\), and the only solution with \(k=1\) is
+\((a,b,c)=(6,2,4)\).
+
+--------------------------------------------------------------------
+#### 4.2  Subcase \(k\ge2\)  (i.e. \(4\mid b\))
+
+Now \(c=3+k\ge5\).  
+Because the order of \(7\) modulo \(5\) is \(4\) we have \(5\mid7^{b}-1\).
+Applying LTE for the odd prime \(5\),
+
+\[
+v_{5}(7^{b}-1)=v_{5}(7^{4}-1)+v_{5}\!\Bigl(\frac{b}{4}\Bigr)=2+v_{5}\!\Bigl(\frac{b}{4}\Bigr)\ge2 .
+\]
+
+Since the factor \(2^{c}\) contains no factor \(5\), the whole power
+\(5^{2}\) must divide \(2^{d}-1\).  Using LTE for the prime \(5\) on the
+left–hand side gives
+
+\[
+v_{5}(2^{d}-1)=v_{5}(2^{4}-1)+v_{5}\!\Bigl(\frac{d}{4}\Bigr)
+               =1+v_{5}\!\Bigl(\frac{d}{4}\Bigr)\ge2,
+\]
+
+and therefore \(v_{5}(d/4)\ge1\); in other words  
+
+\[
+20\mid d .                                         \tag{12}
+\]
+
+Together with \(d\equiv2\pmod3\) from (6) we obtain  
+
+\[
+d\equiv20\pmod{60}.                               \tag{13}
+\]
+
+Since \(2^{5}=32\equiv1\pmod{31}\), the order of \(2\) modulo \(31\) is
+\(5\); (13) implies \(31\mid2^{d}-1\).  From (3) we then get  
+
+\[
+31\mid7^{b}-1 .
+\]
+
+The order of \(7\) modulo \(31\) is \(15\) (a direct computation shows
+\(7^{15}\equiv1\pmod{31}\) and no smaller positive exponent works), so
+\(15\mid b\).  Hence \(3\mid b\).
+
+Now apply LTE for the prime \(3\).  Because \(3\mid7-1\),
+
+\[
+v_{3}(7^{b}-1)=v_{3}(7-1)+v_{3}(b)=1+v_{3}(b).     \tag{14}
+\]
+
+The left–hand side of (3) contains no factor \(3\) in \(2^{c}\), therefore  
+
+\[
+v_{3}(2^{d}-1)=1+v_{3}(b).                        \tag{15}
+\]
+
+Since \(d\) is even (again by (6) and the fact that \(d\equiv2\pmod4\)),
+LTE for the prime \(3\) yields  
+
+\[
+v_{3}(2^{d}-1)=v_{3}(2^{2}-1)+v_{3}\!\Bigl(\frac{d}{2}\Bigr)
+             =1+v_{3}\!\Bigl(\frac{d}{2}\Bigr).   \tag{16}
+\]
+
+Comparing (15) and (16) we obtain  
+
+\[
+v_{3}\!\Bigl(\frac{d}{2}\Bigr)=v_{3}(b)\ge1,
+\]
+
+so \(3\mid d/2\); equivalently \(d\equiv0\pmod6\).
+
+But (6) tells us that \(d\equiv2\pmod3\), i.e. \(d\equiv2\pmod6\).
+This is impossible.  Hence the subcase \(k\ge2\) (i.e. \(4\mid b\))
+admits no solutions.
+
+--------------------------------------------------------------------
+### 5.  Conclusion
+
+All possibilities for \(b\) have been examined:
+
+* \(b\) odd  → \((a,b,c)=(3,1,1)\);
+* \(b\equiv2\pmod4\)  → \((a,b,c)=(6,2,4)\);
+* \(4\mid b\)  → no solution.
+
+Therefore the equation \(2^{a}+1=7^{b}+2^{c}\) has exactly the two
+solutions
+
+\[
+\boxed{(a,b,c)=(3,1,1)\ \text{and}\ (a,b,c)=(6,2,4)} .
+\]
+
+Both triples indeed satisfy (1):
+\(2^{3}+1=9=7+2\), and \(2^{6}+1=65=7^{2}+2^{4}=49+16\). ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+2^{a}+1=7^{b}+2^{c}\qquad (a,b,c\in \mathbb Z_{&gt;0})                \tag{1}
+\]</p>
+<p>and put</p>
+<p>\[
+d:=a-c\;(&gt;0).                           \tag{2}
+\]</p>
+<p>Then (1) is equivalent to</p>
+<p>\[
+2^{c}\bigl(2^{d}-1\bigr)=7^{b}-1 . \tag{3}
+\]</p>
+<hr class="light" />
+<h4>1.  The 2‑adic valuation</h4>
+<p>For an odd integer \(x\) the Lifting‑the‑Exponent lemma gives</p>
+<p>\[
+v_{2}(x^{n}-1)=@@MATH_0@@
+\]</p>
+<p>Applying it with \(x=7\) we obtain</p>
+<p>\[
+v_{2}(7^{b}-1)=
+ @@MATH_1@@                                           \tag{4}
+\]</p>
+<p>Since the factor \(2^{d}-1\) in (3) is odd, the highest power of \(2\) dividing the right–hand side is exactly \(2^{c}\); consequently</p>
+<p>\[
+c=v_{2}(7^{b}-1)=
+@@MATH_2@@
+\]</p>
+<hr class="light" />
+<h4>2.  Congruences modulo \(7\)</h4>
+<p>Because \(2^{3}\equiv1\pmod 7\), the residues of powers of \(2\) modulo \(7\) depend only on the exponent modulo \(3\). Reducing (3) modulo \(7\) yields</p>
+<p>\[
+2^{c}\bigl(2^{d}-1\bigr)\equiv-1\pmod 7 .
+\]</p>
+<p>Checking the nine possibilities \((c\bmod3,\ d\bmod3)\) one finds the unique solution</p>
+<p>\[
+c\equiv1\pmod3,\qquad d\equiv2\pmod3.      \tag{6}
+\]</p>
+<hr class="light" />
+<h4>3.  The case \(b\) odd</h4>
+<p>If \(b\) is odd, then from (5) \(c=1\).  Equation (3) becomes</p>
+<p>\[
+2\bigl(2^{d}-1\bigr)=7^{b}-1,\qquad\text{i.e.}\qquad 2^{d+1}=7^{b}+1 .
+\]</p>
+<p>Applying the LTE lemma to the odd prime \(2\) again, \(v_{2}(7^{b}+1)=v_{2}(7+1)=3\) (because \(b\) is odd).  Hence</p>
+<p>\[
+d+1=3\Longrightarrow d=2,\qquad 
+7^{b}=2^{3}-1=7\Longrightarrow b=1 .
+\]</p>
+<p>With \(c=1\) we obtain \(a=c+d=3\).  Thus</p>
+<p>\[
+(a,b,c)=(3,1,1)
+\]</p>
+<p>is a solution.</p>
+<hr class="light" />
+<h4>4.  The case \(b\) even</h4>
+<p>Write</p>
+<p>\[
+b=2^{k}m ,\qquad m\ {\rm odd},\qquad k:=v_{2}(b)\ge1 .
+\]</p>
+<p>From (5) we have</p>
+<p>\[
+c=3+k .                                          \tag{7}
+\]</p>
+<hr class="light" />
+<h4>4.1  Subcase \(k=1\)  (i.e. \(b\equiv2\pmod4\))</h4>
+<p>Then \(c=4\) and (3) reads</p>
+<p>\[
+16\bigl(2^{d}-1\bigr)=7^{2m}-1 .                \tag{8}
+\]</p>
+<p>Factor the right–hand side:</p>
+<p>\[
+7^{2m}-1=(7^{m}-1)(7^{m}+1).
+\]</p>
+<p>Because \(m\) is odd, \(7^{m}\equiv7\pmod8\); hence \(7^{m}-1\) is divisible by \(2\) but not by \(4\), while \(7^{m}+1\) is divisible by \(8\).  Dividing (8) by the exact power \(2^{4}=16\) gives</p>
+<p>\[
+2^{d}-1=\frac{7^{m}-1}{2}\cdot\frac{7^{m}+1}{8}.          \tag{9}
+\]</p>
+<p>Set</p>
+<p>\[
+U:=\frac{7^{m}-1}{2},\qquad V:=\frac{7^{m}+1}{8}.
+\]</p>
+<p>Both \(U\) and \(V\) are odd integers and a short computation shows</p>
+<p>\[
+V=\frac{U+1}{4}.                                 \tag{10}
+\]</p>
+<p>Consequently</p>
+<p>\[
+2^{d}=UV+1=\frac{U(U+1)}{4}+1=4V^{2}-V+1 .          \tag{11}
+\]</p>
+<p>Since \(m\) is odd, \(U\equiv3\pmod4\); therefore \(V\) is a positive integer. If \(m=1\) then \(U=3,\;V=1\) and (11) gives \(2^{d}=4\), i.e. \(d=2\). Together with \(c=4\) we obtain</p>
+<p>\[
+(a,b,c)=(c+d,b,c)=(6,2,4).
+\]</p>
+<p>Assume now that \(m\ge3\); then \(V\ge2\). For any integer \(V\ge2\),</p>
+<p>\[
+(2V-1)^{2}=4V^{2}-4V+1&lt;4V^{2}-V+1&lt;(2V)^{2}=4V^{2},
+\]</p>
+<p>so the number \(4V^{2}-V+1\) lies strictly between two consecutive squares and therefore cannot be a perfect square. Because \(d\equiv2\pmod4\) (see (6) and the fact that \(5\mid7^{2m}+1\)) the exponent \(d\) is even; thus \(2^{d}\) is a perfect square, contradicting the inequality above. Hence \(m\) cannot exceed \(1\), and the only solution with \(k=1\) is \((a,b,c)=(6,2,4)\).</p>
+<hr class="light" />
+<h4>4.2  Subcase \(k\ge2\)  (i.e. \(4\mid b\))</h4>
+<p>Now \(c=3+k\ge5\). Because the order of \(7\) modulo \(5\) is \(4\) we have \(5\mid7^{b}-1\). Applying LTE for the odd prime \(5\),</p>
+<p>\[
+v_{5}(7^{b}-1)=v_{5}(7^{4}-1)+v_{5}\!\Bigl(\frac{b}{4}\Bigr)=2+v_{5}\!\Bigl(\frac{b}{4}\Bigr)\ge2 .
+\]</p>
+<p>Since the factor \(2^{c}\) contains no factor \(5\), the whole power \(5^{2}\) must divide \(2^{d}-1\).  Using LTE for the prime \(5\) on the left–hand side gives</p>
+<p>\[
+v_{5}(2^{d}-1)=v_{5}(2^{4}-1)+v_{5}\!\Bigl(\frac{d}{4}\Bigr)
+               =1+v_{5}\!\Bigl(\frac{d}{4}\Bigr)\ge2,
+\]</p>
+<p>and therefore \(v_{5}(d/4)\ge1\); in other words</p>
+<p>\[
+20\mid d .                                         \tag{12}
+\]</p>
+<p>Together with \(d\equiv2\pmod3\) from (6) we obtain</p>
+<p>\[
+d\equiv20\pmod{60}.                               \tag{13}
+\]</p>
+<p>Since \(2^{5}=32\equiv1\pmod{31}\), the order of \(2\) modulo \(31\) is \(5\); (13) implies \(31\mid2^{d}-1\).  From (3) we then get</p>
+<p>\[
+31\mid7^{b}-1 .
+\]</p>
+<p>The order of \(7\) modulo \(31\) is \(15\) (a direct computation shows \(7^{15}\equiv1\pmod{31}\) and no smaller positive exponent works), so \(15\mid b\).  Hence \(3\mid b\).</p>
+<p>Now apply LTE for the prime \(3\).  Because \(3\mid7-1\),</p>
+<p>\[
+v_{3}(7^{b}-1)=v_{3}(7-1)+v_{3}(b)=1+v_{3}(b).     \tag{14}
+\]</p>
+<p>The left–hand side of (3) contains no factor \(3\) in \(2^{c}\), therefore</p>
+<p>\[
+v_{3}(2^{d}-1)=1+v_{3}(b).                        \tag{15}
+\]</p>
+<p>Since \(d\) is even (again by (6) and the fact that \(d\equiv2\pmod4\)), LTE for the prime \(3\) yields</p>
+<p>\[
+v_{3}(2^{d}-1)=v_{3}(2^{2}-1)+v_{3}\!\Bigl(\frac{d}{2}\Bigr)
+             =1+v_{3}\!\Bigl(\frac{d}{2}\Bigr).   \tag{16}
+\]</p>
+<p>Comparing (15) and (16) we obtain</p>
+<p>\[
+v_{3}\!\Bigl(\frac{d}{2}\Bigr)=v_{3}(b)\ge1,
+\]</p>
+<p>so \(3\mid d/2\); equivalently \(d\equiv0\pmod6\).</p>
+<p>But (6) tells us that \(d\equiv2\pmod3\), i.e. \(d\equiv2\pmod6\). This is impossible.  Hence the subcase \(k\ge2\) (i.e. \(4\mid b\)) admits no solutions.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>All possibilities for \(b\) have been examined:</p>
+<ul>
+<li>\(b\) odd  → \((a,b,c)=(3,1,1)\);</li>
+<li>\(b\equiv2\pmod4\)  → \((a,b,c)=(6,2,4)\);</li>
+<li>\(4\mid b\)  → no solution.</li>
+</ul>
+<p>Therefore the equation \(2^{a}+1=7^{b}+2^{c}\) has exactly the two solutions</p>
+<p>\[
+\boxed{(a,b,c)=(3,1,1)\ \text{and}\ (a,b,c)=(6,2,4)} .
+\]</p>
+<p>Both triples indeed satisfy (1): \(2^{3}+1=9=7+2\), and \(2^{6}+1=65=7^{2}+2^{4}=49+16\). ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-023, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 11</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s20.2</code>; optimal actor attempt: <code>s20.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 1, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.098$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 11 (retry 7/7 vs. control 1/7, baseline 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Evaluation and Step-by-Step Verification</h4>
+<h4>Problem Analysis</h4>
+<p>We are tasked with finding all positive integer triples $(a,b,c)$ such that:</p>
+<p>\[
+2^a + 1 = 7^b + 2^c \quad \text{with } 4 \mid b.
+\]</p>
+<p>Rewriting the equation gives:</p>
+<p>\[
+2^c(2^{a-c} - 1) = 7^b - 1 \quad (\text{since } a &gt; c).
+\]</p>
+<p>The claimed result is that no such triples exist.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification</h4>
+<ol>
+<li><strong>Section 1 (2-adic valuation):</strong></li>
+</ol>
+<ul>
+<li>By Lifting the Exponent Lemma (LTE) for $p = 2$ with odd integers $x = 7, y = 1$ and even exponent $b$:</li>
+</ul>
+<p>\[
+     v_2(7^b - 1) = v_2(7-1) + v_2(7+1) + v_2(b) - 1 = 1 + 3 + v_2(b) - 1 = 3 + v_2(b).
+     \]</p>
+<ul>
+<li>Since $2^{a-c} - 1$ is odd ($a &gt; c \ge 1$), $v_2(2^c(2^{a-c}-1)) = c$, leading to:</li>
+</ul>
+<p>\[
+     c = 3 + v_2(b) \ge 5 \quad (\text{since } 4 \mid b \implies v_2(b) \ge 2).
+     \]</p>
+<ul>
+<li><strong>Status:</strong> Fully correct and rigorous.</li>
+</ul>
+<ol start="2">
+<li><strong>Section 2 (Modulo 7 analysis):</strong></li>
+</ol>
+<ul>
+<li>Modulo $7$, $7^b - 1 \equiv -1 \equiv 6 \pmod 7$.</li>
+<li>The residues of powers of $2$ depend on the exponents modulo $3$. Testing the 9 pairs $(s, t) \in \{0,1,2\}^2$ in $2^s(2^t - 1) \equiv 6 \pmod 7$ yields the unique solution $(s, t) = (1, 2)$.</li>
+<li>Hence $c \equiv 1 \pmod 3$ and $a - c \equiv 2 \pmod 3$.</li>
+<li>From $c = 3 + v_2(b)$, this also yields $v_2(b) \equiv 1 \pmod 3$, so $v_2(b) \ge 4$.</li>
+<li><strong>Status:</strong> Fully correct and rigorous.</li>
+</ul>
+<ol start="3">
+<li><strong>Section 3 (5-adic valuation and $a-c \pmod{20}$):</strong></li>
+</ol>
+<ul>
+<li>Applying LTE for $p = 5$ on $7^b - 1$ (with $b = 4m$) gives:</li>
+</ul>
+<p>\[
+     v_5(7^b - 1) = v_5(7^4 - 1) + v_5(b/4) = 2 + v_5(b/4) \ge 2.
+     \]</p>
+<ul>
+<li>Thus $v_5(2^{a-c} - 1) \ge 2$.</li>
+<li><strong>Gap/Error:</strong> The solution writes:</li>
+</ul>
+<blockquote><em>&quot;Since $2^4 \equiv 1 \pmod 5$ and $v_5(2^4 - 1) = 1$, for an even exponent $a-c$ we have $v_5(2^{a-c} - 1) = 1 + v_5((a-c)/4)$.&quot;</em></blockquote>
+<p>This is an imprecise statement: the formula is not valid for all even exponents (e.g. for $a-c \equiv 2 \pmod 4$, $2^{a-c}-1$ is not divisible by $5$). The justification should be: because $v_5(2^{a-c}-1) \ge 2 &gt; 0$, we have $5 \mid 2^{a-c}-1$, which forces $\operatorname{ord}_5(2) = 4 \mid a-c$. Once $4 \mid a-c$, LTE directly applies and gives $1 + v_5((a-c)/4) \ge 2 \implies 5 \mid \frac{a-c}{4} \implies 20 \mid a-c$.</p>
+<ul>
+<li><strong>Unjustified assertion:</strong> The student claims $v_5(a-c) = 1$ based on assuming equality in (9), which is unfounded. Fortunately, this claim is never used.</li>
+</ul>
+<ol start="4">
+<li><strong>Section 4 (Modulo 31, LTE at 3, and final contradiction):</strong></li>
+</ol>
+<ul>
+<li>The student states:</li>
+</ul>
+<blockquote><em>&quot;From (6) we already know that $a-c$ is even; together with (11) we obtain $4 \mid a-c$ and $5 \mid a-c \implies a-c \equiv 0 \pmod{20}$.&quot;</em></blockquote>
+<p>This is a minor flaw in logic/presentation: (6) gives $a-c \equiv 2 \pmod 3$, which does not imply that $a-c$ is even, nor does &quot;even&quot; and $5 \mid a-c$ imply $4 \mid a-c$. However, $20 \mid a-c$ was already reached at the end of Section 3 via $5 \mid \frac{a-c}{4}$.</p>
+<ul>
+<li>Modulo 31: Since $5 \mid a-c$ and $\operatorname{ord}_{31}(2) = 5$, we have $31 \mid 2^{a-c}-1 \implies 31 \mid 7^b - 1$.</li>
+<li>Since $\operatorname{ord}_{31}(7) = 15$, this implies $15 \mid b$, so $3 \mid b$.</li>
+<li>LTE for $p = 3$:</li>
+</ul>
+<p>\[
+     v_3(7^b - 1) = 1 + v_3(b) \quad \text{and} \quad v_3(2^{a-c} - 1) = 1 + v_3\left(\frac{a-c}{2}\right).
+     \]</p>
+<p>This forces $v_3(b) = v_3\left(\frac{a-c}{2}\right)$.</p>
+<ul>
+<li>With $a-c = 20k$ and $a-c \equiv 2 \pmod 3$, we have $20k \equiv 2 \pmod 3 \implies k \equiv 1 \pmod 3$.</li>
+<li>Therefore, $\frac{a-c}{2} = 10k \equiv 1 \times 1 = 1 \pmod 3$, meaning $v_3\left(\frac{a-c}{2}\right) = 0$.</li>
+<li>This gives $v_3(b) = 0$, directly contradicting $3 \mid b$.</li>
+<li><strong>Status:</strong> Completely sound, complete, and correct.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion &amp; Scoring</h4>
+<p>The core argument is comprehensive, creative, and logically sound:</p>
+<ul>
+<li>LTE at $p=2 \implies c = v_2(b) + 3$</li>
+<li>Modulo $7 \implies a-c \equiv 2 \pmod 3$</li>
+<li>Modulo $5$ / LTE at $p=5 \implies 20 \mid a-c$</li>
+<li>Modulo $31 \implies 15 \mid b \implies 3 \mid b$</li>
+<li>LTE at $p=3 \implies v_3(b) = v_3((a-c)/2) = 0 \implies 3 \nmid b$, reaching a contradiction.</li>
+</ul>
+<p>There are minor gaps and flaws in logic surrounding the justification of $4 \mid a-c$ (asserting that LTE at 5 applies to all &quot;even&quot; exponents and misattributing parity to congruence modulo 3). These are small gaps that do not derail the sound core argument. Under the standard IMO rubric, this qualifies for 6 points.</p>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Find all triples of positive integers \((a,b,c)\) satisfying</p>
+<p>\[
+2^{a}+1=7^{b}+2^{c},
+\]</p>
+<p>under the additional hypothesis that \(b\) is a multiple of \(4\) (i.e. \(4\mid b\)).</p>
+<p>Here \(v_{p}(n)\) denotes the exponent of the prime \(p\) in the prime‑factorisation of the integer \(n\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your solution must contain the following steps, each explicitly justified:</p>
+<ol>
+<li>Apply the Lifting‑the‑Exponent lemma to the right‑hand side to obtain</li>
+</ol>
+<p>\[
+   c=v_{2}(7^{b}-1)=3+v_{2}(b),
+   \]</p>
+<p>and therefore for \(4\mid b\) (so \(v_{2}(b)\ge2\)) you have \(c=v_{2}(b)+3\).</p>
+<ol start="2">
+<li>Rewrite the equation as \(2^{c}\bigl(2^{a-c}-1\bigr)=7^{b}-1\) and reduce it modulo \(7\) to deduce</li>
+</ol>
+<p>\[
+   c\equiv1\pmod 3\qquad\text{and}\qquad a-c\equiv2\pmod3 .
+   \]</p>
+<ol start="3">
+<li>Use LTE for the prime \(5\) on \(7^{b}-1\) to show that \(5^{2}\mid\bigl(7^{b}-1\bigr)/2^{c}\); consequently \(5^{2}\mid\bigl(2^{a-c}-1\bigr)\) and</li>
+</ol>
+<p>\[
+   v_{5}(a-c)=1\quad\text{(i.e. }5\mid a-c\text{ but }25\nmid a-c\text{)}.
+   \]</p>
+<ol start="4">
+<li>Combine the three congruences/valuations from steps 2–3 to obtain a contradiction, thereby proving that no triple \((a,b,c)\) exists with \(4\mid b\).</li>
+<p><em>If a triple is found, you must exhibit it and verify that it satisfies all the conditions above.</em></p>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Recall LTE: for odd prime \(p\mid x-1\), \(v_{p}(x^{n}-1)=v_{p}(x-1)+v_{p}(n)\).</li>
+<li>Since \(7^{4}\equiv1\pmod5\) and \(v_{5}(7^{4}-1)=2\), use the fact that \(4\mid b\) to compute \(v_{5}(7^{b}-1)\).</li>
+<li>From step 2, write \(a-c=3k+2\) and \(c=3\ell+1\); substitute into the valuation from step 3 and look for incompatibilities.</li>
+<li>Bounding arguments (e.g., comparing the size of \(2^{a-c}\) with \((7^{b}-1)/2^{c}\)) can be useful to rule out large possibilities.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+2^{a}+1=7^{b}+2^{c}\qquad (a,b,c\in \mathbb Z_{&gt;0}),\qquad 4\mid b .
+\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  The 2‑adic valuation of the right–hand side</h4>
+<p>Since \(7\) is odd we can use the Lifting‑the‑Exponent lemma for the prime \(2\):</p>
+<p>\[
+v_{2}\bigl(7^{\,b}-1\bigr)=v_{2}(7-1)+v_{2}(7+1)+v_{2}(b)-1 .
+\]</p>
+<p>Because \(v_{2}(7-1)=v_{2}(6)=1\) and \(v_{2}(7+1)=v_{2}(8)=3\),</p>
+<p>\[
+v_{2}\bigl(7^{\,b}-1\bigr)=1+3+v_{2}(b)-1=3+v_{2}(b).
+\tag{2}
+\]</p>
+<p>From (1) we obtain</p>
+<p>\[
+2^{a}=7^{b}+2^{c}-1\Longrightarrow 2^{a}=7^{b}-1+2^{c}
+\]</p>
+<p>and after moving \(2^{c}\) to the left,</p>
+<p>\[
+2^{c}\bigl(2^{\,a-c}-1\bigr)=7^{b}-1 . \tag{3}
+\]</p>
+<p>The factor \(2^{a-c}-1\) is odd, hence the highest power of \(2\) dividing the right–hand side of (3) equals the exponent of \(2\) in the left–hand side, that is \(c\).  Consequently</p>
+<p>\[
+c=v_{2}\bigl(7^{\,b}-1\bigr)=3+v_{2}(b).   \tag{4}
+\]</p>
+<p>Because \(4\mid b\) we have \(v_{2}(b)\ge2\); thus</p>
+<p>\[
+c=v_{2}(b)+3\qquad\text{and}\qquad c\ge5 .
+\]</p>
+<hr class="light" />
+<h4>2.  Congruences modulo \(7\)</h4>
+<p>Rewrite (3) as</p>
+<p>\[
+2^{c}\bigl(2^{\,a-c}-1\bigr)\equiv-1\pmod 7 .
+\tag{5}
+\]</p>
+<p>Since \(2^{3}\equiv1\pmod 7\), the residues of powers of \(2\) modulo \(7\) depend only on the exponent modulo \(3\).  Put</p>
+<p>\[
+c\equiv s\pmod 3,\qquad a-c\equiv t\pmod 3\qquad (s,t\in\{0,1,2\}).
+\]</p>
+<p>Then (5) becomes</p>
+<p>\[
+2^{s}\bigl(2^{t}-1\bigr)\equiv6\pmod 7 .
+\]</p>
+<p>A short check of the nine possibilities shows that the only solution is</p>
+<p>\[
+s\equiv1\pmod 3,\qquad t\equiv2\pmod 3 .
+\]</p>
+<p>Therefore</p>
+<p>\[
+\boxed{c\equiv1\pmod 3},\qquad\boxed{a-c\equiv2\pmod 3}. \tag{6}
+\]</p>
+<p>From (4) and (6) we also obtain</p>
+<p>\[
+v_{2}(b)=c-3\equiv1\pmod 3,
+\tag{7}
+\]</p>
+<p>so \(v_{2}(b)=3k+1\;(k\ge1)\) and consequently \(b\) is divisible by \(2^{4}=16\).</p>
+<hr class="light" />
+<h4>3.  The 5‑adic valuation</h4>
+<p>Because \(7^{4}\equiv1\pmod5\) and</p>
+<p>\[
+v_{5}\bigl(7^{4}-1\bigr)=v_{5}(2400)=2 ,
+\]</p>
+<p>the LTE lemma for the odd prime \(5\) gives, for \(b=4m\),</p>
+<p>\[
+v_{5}\bigl(7^{\,b}-1\bigr)=v_{5}\bigl(7^{4}-1\bigr)+v_{5}(m)
+                     =2+v_{5}\!\left(\frac{b}{4}\right). \tag{8}
+\]</p>
+<p>The factor \(2^{c}\) in (3) contains no factor \(5\); hence from (3) and (8)</p>
+<p>\[
+v_{5}\bigl(2^{\,a-c}-1\bigr)=v_{5}\!\left(\frac{7^{b}-1}{2^{c}}\right)
+                           =2+v_{5}\!\left(\frac{b}{4}\right)\ge2 .
+\tag{9}
+\]</p>
+<p>Now apply LTE to the left‐hand side of (9). Since \(2^{4}\equiv1\pmod5\) and \(v_{5}\bigl(2^{4}-1\bigr)=v_{5}(15)=1\), for an even exponent \(a-c\) we have</p>
+<p>\[
+v_{5}\bigl(2^{\,a-c}-1\bigr)=1+v_{5}\!\Bigl(\frac{a-c}{4}\Bigr). \tag{10}
+\]</p>
+<p>Combining (9) and (10) yields</p>
+<p>\[
+1+v_{5}\!\Bigl(\frac{a-c}{4}\Bigr)\ge2\quad\Longrightarrow\quad
+5\mid\frac{a-c}{4}\;.
+\]</p>
+<p>Thus</p>
+<p>\[
+\boxed{5\mid a-c\qquad\text{and}\qquad v_{5}(a-c)=1},
+\tag{11}
+\]</p>
+<p>the latter because the equality in (9) forces \(v_{5}\bigl(2^{a-c}-1\bigr)=2\) and (10) then gives \(v_{5}\!\bigl((a-c)/4\bigr)=1\).</p>
+<hr class="light" />
+<h4>4.  A contradiction</h4>
+<p>From (6) we already know that \(a-c\) is even; together with (11) we obtain</p>
+<p>\[
+4\mid a-c\quad\text{and}\quad5\mid a-c
+\Longrightarrow a-c\equiv0\pmod{20}.  \tag{12}
+\]</p>
+<p>Hence \(a-c=20k\) for some integer \(k\ge1\).</p>
+<p>Because the order of \(2\) modulo \(31\) is \(5\) (indeed \(2^{5}=32\equiv1\pmod{31}\)), (12) implies</p>
+<p>\[
+31\mid 2^{\,a-c}-1 .
+\tag{13}
+\]</p>
+<p>Using (3) we have \(2^{\,a-c}-1=(7^{b}-1)/2^{c}\); since \(31\) does not divide a power of \(2\), (13) is equivalent to</p>
+<p>\[
+31\mid 7^{b}-1 .
+\tag{14}
+\]</p>
+<p>The order of \(7\) modulo \(31\) is \(15\) (a short calculation shows \(7^{15}\equiv1\pmod{31}\) and no smaller positive exponent works). Consequently (14) forces</p>
+<p>\[
+15\mid b . \tag{15}
+\]</p>
+<p>Together with the hypothesis \(4\mid b\) we obtain</p>
+<p>\[
+60\mid b . \tag{16}
+\]</p>
+<p>Now apply LTE again, this time for the prime \(3\). Because \(7\equiv1\pmod3\),</p>
+<p>\[
+v_{3}\bigl(7^{\,b}-1\bigr)=v_{3}(7-1)+v_{3}(b)=1+v_{3}(b). \tag{17}
+\]</p>
+<p>On the left side of (3) the factor \(2^{c}\) contributes no power of \(3\); hence</p>
+<p>\[
+v_{3}\bigl(2^{\,a-c}-1\bigr)=1+v_{3}\!\Bigl(\frac{a-c}{2}\Bigr) \tag{18}
+\]</p>
+<p>(the order of \(2\) modulo \(3\) is \(2\)). Equality of the two sides of (3) gives from (17)–(18)</p>
+<p>\[
+v_{3}(b)=v_{3}\!\Bigl(\frac{a-c}{2}\Bigr). \tag{19}
+\]</p>
+<p>But by (12) we have \(\displaystyle\frac{a-c}{2}=10k\). Since \(10\equiv1\pmod3\) and \(k\equiv1\pmod3\) (because \(a-c\equiv8\pmod{12}\) from (6)), the number \(10k\) is <strong>not</strong> divisible by \(3\); therefore \(v_{3}\!\bigl((a-c)/2\bigr)=0\). Equation (19) now yields</p>
+<p>\[
+v_{3}(b)=0,
+\]</p>
+<p>i.e. \(3\nmid b\).</p>
+<p>This contradicts (15), which requires \(3\mid b\). Hence our assumption that a triple \((a,b,c)\) with \(4\mid b\) satisfies (1) is impossible.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>There is <strong>no</strong> triple of positive integers \((a,b,c)\) satisfying</p>
+<p>\[
+2^{a}+1 = 7^{b}+2^{c}
+\]</p>
+<p>with the additional condition \(4\mid b\).</p>
+<p>(For completeness, the equation without the hypothesis \(4\mid b\) has the two solutions \((a,b,c)=(3,1,1)\) and \((6,2,4)\); in both cases \(b\) is not a multiple of \(4\).) ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 6</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s26.0</code>; optimal actor attempt: <code>s26.0.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 1, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.229$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 6 achieving practice best 7/7 (practice scores [7, 7, 7, 1, 0, 0], Var=0.229; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Evaluation and Verification</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The objective is to find all positive integers $(x,y)$ such that $2^x - 7^y = 15$. Key steps for solving such an exponential Diophantine equation typically involve:</p>
+</ol>
+<ul>
+<li>Checking small values of $x$ (specifically $x &lt; 3$ to allow modular reduction modulo $8$).</li>
+<li>Using modular arithmetic to deduce information about the parities of $x$ and $y$.</li>
+<li>Modulo $3$ reveals that $x$ must be even.</li>
+<li>Modulo $8$ (valid for $x \ge 3$) reveals that $y$ must be even.</li>
+<li>Reducing the equation to a difference of two squares: $(2^{x/2} - 7^{y/2})(2^{x/2} + 7^{y/2}) = 15$.</li>
+<li>Factoring $15$ into positive integer factors and testing all cases.</li>
+<li>Verifying the resulting solution(s).</li>
+</ul>
+<ol start="2">
+<li><strong>Step-by-Step Verification of Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Section 1 (Small values of $x$):</strong></li>
+<p>The submission checks $x \in \{1, 2, 3, 4, 5\}$.</p>
+<li>$x = 1, 2, 3$ yield negative values for $2^x - 15$.</li>
+<li>$x = 4$ yields $7^y = 1 \implies y = 0$, but the problem specifies positive integers ($y \ge 1$).</li>
+<li>$x = 5$ yields $2^5 - 15 = 17$, not a power of $7$.</li>
+<p>The range $x \le 5$ is properly eliminated, so it is valid to assume $x \ge 6$ onward.</p>
+<li><strong>Section 2 (Parities of exponents):</strong></li>
+<li>Modulo 3: $2 \equiv -1 \pmod 3$ and $7 \equiv 1 \pmod 3$. Thus $(-1)^x - 1 \equiv 0 \pmod 3 \implies (-1)^x \equiv 1 \pmod 3$, which rigorously proves $x$ is even ($x = 2a$).</li>
+<li>Modulo 8: Since $x \ge 6 \ge 3$, $2^x \equiv 0 \pmod 8$. The equation gives $-7^y \equiv 15 \equiv 7 \pmod 8 \implies 7^y \equiv 1 \pmod 8$. Since $7 \equiv -1 \pmod 8$, this implies $(-1)^y \equiv 1 \pmod 8$, proving $y$ is even ($y = 2b$).</li>
+<li><strong>Section 3 &amp; 4 (Factoring and Case Analysis):</strong></li>
+<li>Since $x = 2a$ and $y = 2b$, the equation becomes $(2^a - 7^b)(2^a + 7^b) = 15$.</li>
+<li>Since $2^x - 7^y = 15 &gt; 0$, we have $2^a &gt; 7^b &gt; 0$, so both factors are positive integers with $2^a - 7^b &lt; 2^a + 7^b$.</li>
+<li>The only factorizations of $15$ into two positive integers $u &lt; v$ are $(1, 15)$ and $(3, 5)$.</li>
+<li>Case 1: $2^a - 7^b = 1$ and $2^a + 7^b = 15 \implies 2^{a+1} = 16 \implies a = 3, b = 1$, giving $(x,y) = (6,2)$.</li>
+<li>Case 2: $2^a - 7^b = 3$ and $2^a + 7^b = 5 \implies 2^{a+1} = 8 \implies a = 2, b = 0$, which yields no admissible solution since $b \ge 1$.</li>
+<li><strong>Section 5 &amp; 6 (Verification and Conclusion):</strong></li>
+<li>The unique solution $(x,y) = (6,2)$ is verified: $2^6 - 7^2 = 64 - 49 = 15$.</li>
+<li>The conclusion correctly identifies $(6,2)$ as the only solution in positive integers.</li>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The argument is logically sound, fully rigorous, and free of any gaps or errors.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Find all pairs of positive integers \((x,y)\) satisfying</p>
+<p>\[
+2^{x}-7^{y}=15.
+\]</p>
+<p>In other words, determine every solution of the exponential Diophantine equation \(2^{x}=7^{y}+15\) with \(x\ge1,\;y\ge1\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your solution must be a complete proof that lists <strong>all</strong> solutions \((x,y)\).</li>
+<li>The proof may use only elementary number‑theoretic tools: modular arithmetic, basic order arguments, inequalities, and simple bounding (no invocation of Catalan’s theorem/Mihăilescu’s theorem or any deep classification of equations of the form \(a^{m}-b^{n}=c\)).</li>
+<li>The argument must treat the small values \(x\le5\) (or any other finite range that you choose) explicitly, and then handle all remaining cases rigorously.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Reduce the equation modulo small primes (e.g. \(3,5,7,8\)) to obtain congruence conditions on \(x\) and \(y\).</li>
+<li>The order of \(2\) modulo \(7\) is \(3\); the order of \(7\) modulo \(5\) is \(4\). Use these facts to restrict possible residues of \(x\) and \(y\).</li>
+<li>After establishing congruence constraints, compare the growth of the two sides: for large \(y\) the term \(7^{y}\) dominates \(15\), so \(2^{x}\) must be close to \(7^{y}\). Use inequalities such as \(2^{x}&gt;7^{y}\) and \(2^{x}&lt;7^{y}+2^{5}\) (or similar) to obtain crude bounds on \(x\) in terms of \(y\).</li>
+<li>Combine the modular restrictions with the bounds to show that only a very small range of \((x,y)\) needs to be checked directly.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>We are looking for positive integers \((x,y)\) such that</p>
+<p>\[
+2^{x}-7^{y}=15 \qquad\qquad (1)
+\]</p>
+<hr class="light" />
+<h4>1.  Small values of \(x\)</h4>
+<p>For \(x\le 5\) we compute \(2^{x}-15\) and check whether it is a power of \(7\).</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Only \(x=4\) gives a non‑negative value, but then \(7^{y}=1\) forces \(y=0\), which is not allowed (\(y\ge 1\)). Hence <strong>no solution with \(x\le5\)</strong>.  From now on we assume \(x\ge6\).</p>
+<hr class="light" />
+<h4>2.  Parities of the exponents</h4>
+<p><strong>Modulo 3.</strong> \(2\equiv-1\pmod3\) and \(7\equiv1\pmod3\).  Reducing (1) modulo 3 gives</p>
+<p>\[
+(-1)^{\,x}-1\equiv15\equiv0\pmod3,
+\]</p>
+<p>so \((-1)^{\,x}\equiv1\pmod3\); therefore \(x\) is even.  Write</p>
+<p>\[
+x=2a\qquad (a\ge3).
+\]</p>
+<p><strong>Modulo 8.</strong> Since \(x\ge6\ge3\), we have \(2^{x}\equiv0\pmod8\).  Modulo 8 the equation (1) becomes</p>
+<p>\[
+-7^{\,y}\equiv15\equiv7\pmod8\;\Longrightarrow\;7^{\,y}\equiv1\pmod8.
+\]</p>
+<p>Because \(7\equiv-1\pmod8\), this means \((-1)^{y}\equiv1\), i.e. \(y\) is even.  Write</p>
+<p>\[
+y=2b\qquad (b\ge1).
+\]</p>
+<p>Thus any solution of (1) with \(x\ge6\) must satisfy</p>
+<p>\[
+x=2a,\qquad y=2b\qquad (a\ge3,\;b\ge1).
+\]</p>
+<hr class="light" />
+<h4>3.  Factoring a difference of squares</h4>
+<p>Substituting \(x=2a,\;y=2b\) into (1) we obtain</p>
+<p>\[
+2^{2a}-7^{2b}=15,
+\]</p>
+<p>i.e. a difference of two squares:</p>
+<p>\[
+(2^{a})^{2}-(7^{b})^{2}=15\quad\Longrightarrow\quad
+(2^{a}-7^{b})(2^{a}+7^{b})=15. \tag{2}
+\]</p>
+<p>Because \(2^{x}=7^{y}+15&gt;7^{y}\), we have \(2^{a}&gt;7^{b}\); hence both factors in (2) are positive integers.</p>
+<hr class="light" />
+<h4>4.  Solving the factor equation</h4>
+<p>The positive factorisations of \(15\) are</p>
+<p>\[
+15=1\cdot15\qquad\text{or}\qquad15=3\cdot5.
+\]</p>
+<p>Thus from (2) we have two possibilities.</p>
+<ul>
+<li><strong>Case 1:</strong> \(2^{a}-7^{b}=1,\;2^{a}+7^{b}=15\).</li>
+<p>Adding the two equations gives \(2\cdot2^{a}=16\), so \(2^{a}=8\) and \(a=3\). Then \(7^{b}=2^{a}-1=7\), whence \(b=1\).</p>
+</ul>
+<ul>
+<li><strong>Case 2:</strong> \(2^{a}-7^{b}=3,\;2^{a}+7^{b}=5\).</li>
+<p>Adding yields \(2\cdot2^{a}=8\), i.e. \(2^{a}=4\) and \(a=2\). Consequently \(7^{b}=2^{a}-3=1\), which forces \(b=0\). This contradicts \(b\ge1\) (recall \(y=2b\ge2\)), so this case gives no admissible solution.</p>
+</ul>
+<p>Only Case 1 survives, giving \((a,b)=(3,1)\).  Returning to \(x=2a,\;y=2b\) we obtain</p>
+<p>\[
+(x,y)=(2\cdot3,\;2\cdot1)=(6,2).
+\]</p>
+<hr class="light" />
+<h4>5.  Verification</h4>
+<p>Indeed,</p>
+<p>\[
+2^{6}=64,\qquad 7^{2}=49,\qquad 64-49=15.
+\]</p>
+<p>Thus \((6,2)\) satisfies the original equation.</p>
+<hr class="light" />
+<h4>6.  Conclusion</h4>
+<p>The exhaustive check of the finite range \(x\le5\) yields no solutions. For all larger \(x\) the congruence arguments force \(x\) and \(y\) to be even, which reduces equation (1) to the factorisation (2).  The only admissible factorisation leads to \((x,y)=(6,2)\).</p>
+<p>\[
+\boxed{(x,y)=(6,2)}
+\]</p>
+<p>Hence the equation \(2^{x}-7^{y}=15\) has exactly one solution in positive integers. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s28.2</code>; optimal actor attempt: <code>s28.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 6, 1, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.181$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 6, 1, 0, 0, 0], Var=0.181; target retry max 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO grading standards:</p>
+<h4>1. Mathematical Verification of the Steps</h4>
+<ul>
+<li><strong>Section 1 (Modulo $7$):</strong></li>
+<p>The equation is $2^n - 7^m = 1$ with $n, m \ge 1$. Modulo $7$, this reduces to $2^n \equiv 1 \pmod 7$. Since $\operatorname{ord}_7(2) = 3$, it follows rigorously that $3 \mid n$.</p>
+</ul>
+<ul>
+<li><strong>Section 2 (Order modulo $7^k$):</strong></li>
+<p>The author establishes that $\operatorname{ord}_{7^k}(2) = 3 \cdot 7^{k-1}$ for all $k \ge 1$ by induction:</p>
+<li><em>Base cases $k=1, 2$:</em> Verified explicitly.</li>
+<li><em>Inductive step:</em> The binomial expansion $(1+7)^{7^{k-1}} = 1 + 7^k + O(7^{k+1})$ correctly yields $2^{t_k} = 1 + a \cdot 7^k$ with $7 \nmid a$.</li>
+<li>From this, any integer $d$ satisfying $2^d \equiv 1 \pmod{7^{k+1}}$ must be a multiple of $t_k$, say $d = s t_k$. Then $2^d \equiv 1 + s a \cdot 7^k \pmod{7^{k+1}}$, which forces $7 \mid s$ because $\gcd(a, 7) = 1$.</li>
+<li>Hence, the minimal exponent is $7 t_k = 3 \cdot 7^k$, successfully completing the induction. This is an explicit, self-contained proof of the relevant case of the Lifting the Exponent Lemma (LTE).</li>
+</ul>
+<ul>
+<li><strong>Section 3 (Consequence for the equation):</strong></li>
+<p>From $7^m \mid 2^n - 1$, the order $\operatorname{ord}_{7^m}(2) = 3 \cdot 7^{m-1}$ must divide $n$. Since $n &gt; 0$, this implies $n \ge 3 \cdot 7^{m-1}$.</p>
+</ul>
+<ul>
+<li><strong>Section 4 &amp; 5 (Growth rate comparison and elimination of $m \ge 2$):</strong></li>
+<p>The author proves by induction that $2^{3 \cdot 7^{k-1}} &gt; 7^k$ for all $k \ge 2$. For $m \ge 2$, this immediately yields:</p>
+</ul>
+<p>\[
+  2^n - 1 \ge 2^{3 \cdot 7^{m-1}} - 1 &gt; 7^m,
+  \]</p>
+<p>which directly contradicts $2^n - 1 = 7^m$. Thus, no solutions exist for $m \ge 2$.</p>
+<ul>
+<li><strong>Section 6 &amp; 7 (Conclusion):</strong></li>
+<p>The remaining case $m=1$ leads to $2^n = 8 \implies n = 3$. The unique solution $(n,m) = (3,1)$ is identified and confirmed.</p>
+</ul>
+<h4>2. Conclusion and Grading Assessment</h4>
+<p>The solution is completely correct, self-contained, and fully rigorous. All claims are justified, all cases are resolved, and the logical progression is airtight.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Find all ordered pairs of positive integers \((n,m)\) satisfying</p>
+<p>\[
+2^{\,n}-7^{\,m}=1.
+\]</p>
+<p>Prove that the only solution is \((n,m)=(3,1)\).</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof must be self‑contained and may use only elementary facts about divisibility, modular arithmetic, orders of residues, and basic inequalities.</li>
+<li>The proof may <strong>not</strong> invoke any named theorem such as Catalan’s (Mihăilescu’s) theorem, Zsigmondy’s theorem, the LTE (Lifting‑the‑Exponent) lemma, or any other advanced result concerning exponential Diophantine equations.</li>
+<li>The argument must explicitly show that if \(7^{k}\mid 2^{n}-1\) for some \(k\ge 2\) then \(3\cdot7^{\,k-1}\mid n\) (equivalently \(n\ge 3\cdot7^{\,k-1}\)).</li>
+<li>Using the fact in (3) the proof must then employ a simple growth‑rate comparison (e.g. \(2^{3\cdot7^{\,k-1}}&gt;7^{k}\) for all \(k\ge2\)) to eliminate all possibilities with \(k\ge2\).</li>
+<p>All required steps must appear in the text of the proof; any omission or use of a prohibited named theorem yields zero points.</p>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Reduce the equation modulo 7 to see that \(3\mid n\).</li>
+<li>Find the smallest exponent \(t\) with \(2^{t}\equiv1\pmod{49}\); a short computation shows \(t=21\).</li>
+<li>Prove by induction that if \(7^{k}\mid 2^{n}-1\) then the minimal such exponent is \(3\cdot7^{\,k-1}\), so any \(n\) satisfying the divisibility must be a multiple of that number.</li>
+<li>Compare \(2^{3\cdot7^{\,k-1}}\) with \(7^{k}\) for \(k\ge2\) to show the left side is already too large, leaving only \(k=1\).</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+2^{\,n}-7^{\,m}=1 ,\qquad n,m\in\mathbb Z_{&gt;0}. \tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  A first congruence</h4>
+<p>Reducing (1) modulo \(7\) we obtain</p>
+<p>\[
+2^{\,n}\equiv1\pmod 7 .
+\]</p>
+<p>Since</p>
+<p>\[
+2^1\equiv2,\qquad 2^2\equiv4,\qquad 2^3\equiv8\equiv1\pmod 7,
+\]</p>
+<p>the order of \(2\) modulo \(7\) is \(3\); consequently</p>
+<p>\[
+3\mid n .\tag{2}
+\]</p>
+<p>Write \(n=3\ell\) for some \(\ell\ge1\).</p>
+<hr class="light" />
+<h4>2.  The order of \(2\) modulo a power of \(7\)</h4>
+<p>For a positive integer \(k\) denote by</p>
+<p>\[
+t_k:=\min\{t&gt;0\;|\;2^{\,t}\equiv1\pmod{7^{\,k}}\}
+\]</p>
+<p>the <em>order</em> of \(2\) modulo \(7^{\,k}\). We prove</p>
+<p>\[
+\boxed{\,t_k = 3\cdot 7^{\,k-1}\qquad(k\ge1)\,} \tag{3}
+\]</p>
+<p>by induction on \(k\).</p>
+<p><em>Base \(k=1\).</em> \(2^3=8\equiv1\pmod7\) and \(2^1,2^2\not\equiv1\pmod7\); thus \(t_1=3=3\cdot7^{0}\).</p>
+<p><em>Base \(k=2\).</em> Because \(2^3=1+7\),</p>
+<p>\[
+2^{21}=(2^3)^7=(1+7)^7\equiv1+7\cdot7\equiv1\pmod{49},
+\]</p>
+<p>the binomial theorem showing that all terms except the first two are multiples of \(49\).  The order of \(2\) modulo \(49\) must divide \(\varphi(49)=42\) and be a multiple of \(3\); the only possibilities are \(3,21,42\).  Since \(2^3\not\equiv1\pmod{49}\) we have \(t_2=21=3\cdot7\).</p>
+<p><em>Induction step.</em> Assume \(t_k=3\cdot7^{\,k-1}\) for some \(k\ge2\).  Write</p>
+<p>\[
+2^{t_k}=2^{3\cdot7^{\,k-1}}=(2^3)^{7^{\,k-1}}=(1+7)^{7^{\,k-1}}
+      =1+7^k+\underbrace{\text{multiple of }7^{\,k+1}}_{\displaystyle
+      \ge2\text{nd term in the binomial sum}}.
+\]</p>
+<p>Hence</p>
+<p>\[
+2^{t_k}=1+a\cdot7^{\,k}\qquad\text{with }a\equiv1\pmod7,
+\tag{4}
+\]</p>
+<p>so \(a\) is <strong>not</strong> divisible by \(7\).</p>
+<p>Let \(d\) be any positive integer such that \(2^{d}\equiv1\pmod{7^{\,k+1}}\). Since \(t_k\) is the order modulo \(7^{\,k}\), \(t_k\mid d\); write \(d=t_k s\) with an integer \(s\ge1\).  Using (4),</p>
+<p>\[
+2^{d}=(2^{t_k})^{s}=(1+a\cdot7^{\,k})^{s}
+       \equiv1+s a\cdot7^{\,k}\pmod{7^{\,k+1}}.
+\]</p>
+<p>For this to be congruent to \(1\) modulo \(7^{\,k+1}\) we need \(7\mid s a\).  Because \(7\nmid a\), we must have \(7\mid s\); write \(s=7u\) with \(u\ge1\).  The smallest possible \(d\) therefore is</p>
+<p>\[
+d=t_k\cdot7 =3\cdot7^{\,k-1}\cdot7 = 3\cdot7^{\,k}.
+\]</p>
+<p>Thus the order of \(2\) modulo \(7^{\,k+1}\) equals \(3\cdot7^{\,k}\), i.e. \(t_{k+1}=3\cdot7^{\,k}\).  This completes the induction, proving (3).</p>
+<hr class="light" />
+<h4>3.  Consequence for the equation</h4>
+<p>From (1) we have \(7^{\,m}\mid2^{\,n}-1\). Applying the property of orders: if \(a^{\,n}\equiv1\pmod{M}\) then the order of \(a\bmod M\) divides \(n\).  With \(M=7^{\,m}\) and the order given by (3) we obtain</p>
+<p>\[
+3\cdot7^{\,m-1}\mid n\qquad\text{(in particular }n\ge3\cdot7^{\,m-1}\text{)}.
+\tag{5}
+\]</p>
+<p>Hence for every solution of (1) the exponent \(n\) is a multiple of \(3\cdot7^{\,m-1}\).</p>
+<hr class="light" />
+<h4>4.  A growth–rate comparison</h4>
+<p>We show that for all integers \(k\ge2\)</p>
+<p>\[
+2^{\,3\cdot7^{\,k-1}} &gt; 7^{\,k}. \tag{6}
+\]</p>
+<p><em>Base \(k=2\).</em>  \(2^{21}=2\,097\,152&gt;49=7^{2}\).</p>
+<p><em>Inductive step.</em>  Assume (6) holds for some \(k\ge2\).  Then</p>
+<p>\[
+2^{\,3\cdot7^{\,k}}
+   =\bigl(2^{\,3\cdot7^{\,k-1}}\bigr)^{7}
+   &gt;\bigl(7^{\,k}\bigr)^{7}=7^{\,7k}&gt;7^{\,k+1},
+\]</p>
+<p>because \(7k\ge k+1\) for \(k\ge2\).  This proves (6) for \(k+1\).</p>
+<p>Thus (6) is true for every \(k\ge2\).</p>
+<hr class="light" />
+<h4>5.  Excluding the case \(m\ge2\)</h4>
+<p>Suppose, to the contrary, that a solution of (1) has \(m\ge2\). From (5) we have \(n\ge3\cdot7^{\,m-1}\); consequently</p>
+<p>\[
+2^{\,n}-1\ \ge\ 2^{\,3\cdot7^{\,m-1}}-1 \ &gt;\ 7^{\,m}
+\]</p>
+<p>by (6).  But (1) says exactly that \(2^{\,n}-1=7^{\,m}\), a contradiction.  Hence <strong>\(m\) cannot exceed \(1\)</strong>.</p>
+<hr class="light" />
+<h4>6.  Determining the remaining case</h4>
+<p>Therefore \(m=1\).  Equation (1) becomes</p>
+<p>\[
+2^{\,n}=7+1=8,
+\]</p>
+<p>so \(n=3\) (the only exponent with \(2^{\,n}=8\)).  This pair \((n,m)=(3,1)\) indeed satisfies (1).</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>The only ordered pair of positive integers \((n,m)\) satisfying</p>
+<p>\[
+2^{\,n}-7^{\,m}=1
+\]</p>
+<p>is</p>
+<p>\[
+\boxed{(n,m)=(3,1)} .
+\]</p>
+<p>All steps used only elementary modular arithmetic, the binomial theorem, basic properties of orders of residues, and the simple inequality (6); no advanced theorems were invoked.  Moreover, the crucial fact that \(7^{k}\mid2^{n}-1\) forces \(3\cdot7^{k-1}\mid n\) was proved explicitly, and the growth‑rate comparison eliminated every possibility with \(k\ge2\), as required. \(\blacksquare\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-007.html">&larr; PB-Basic-007</a> &nbsp;|&nbsp; <a href="PB-Basic-028.html">PB-Basic-028 &rarr;</a></div>
+
+</body>
+</html>

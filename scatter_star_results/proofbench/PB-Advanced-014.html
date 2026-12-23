@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-014 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-011.html">&larr; PB-Advanced-011</a> &nbsp;|&nbsp; <a href="PB-Advanced-020.html">PB-Advanced-020 &rarr;</a></div>
+<h1>PB-Advanced-014 <span class="note">(IMO-medium, Combinatorics)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-014</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Combinatorics</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 1 (arm: <code>retry</code>, internal attempt ID: <code>retry.s27.1.1</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>Based on the International Mathematics Olympiad grading standards, here is a detailed evaluation of the proposed solution:</p>
+<h4>Step-by-Step Evaluation</h4>
+<ol>
+<li><strong>Necessary Conditions / Impossibility Proofs (Invariants):</strong></li>
+</ol>
+<ul>
+<li><strong>Parity Invariance:</strong> In Section 1, the solution correctly notes that both operations ($x \mapsto x+2$ and $x \mapsto 3x$) preserve the parity of integers. Thus, $a \equiv b \pmod 2$ is necessary for the two numbers to ever become equal.</li>
+<li><strong>Modulo 4 Invariant for Odd Numbers:</strong> In Section 5, the student represents odd numbers as $2x+1$ and shows that applying either operation toggles the parity of $x$ (since $x \mapsto x+1$ and $x \mapsto 3x+1$ both change the parity of $x$). Since an operation is applied to both numbers simultaneously at every step, the parity difference $(x \bmod 2) \oplus (y \bmod 2)$ is strictly invariant. Therefore, $a \equiv b \pmod 4$ is necessary for odd numbers to become equal.</li>
+<li>Both impossibility cases are rigorously and clearly proven.</li>
+</ul>
+<ol start="2">
+<li><strong>Sufficiency / Construction:</strong></li>
+</ol>
+<ul>
+<li><strong>Target Configuration:</strong> The student defines the quantity $\Delta = \frac{b - 3a + 2}{2}$ (assuming $a &lt; b$) and notices that when $\Delta = 0$, one step of $(\times 3, +2)$ immediately results in $3a = b+2$, making both numbers equal to $3a$.</li>
+<li><strong>Odd Case ($a \equiv b \pmod 4$):</strong></li>
+<li>The congruence modulo 4 guarantees that $\Delta$ is always an even integer throughout any operations.</li>
+<li>If $\Delta &lt; 0$, applying $(+2, \times 3)$ makes $\Delta \ge 1$, which must be an even integer (so $\Delta \ge 2$).</li>
+<li>Applying $(+2, +2)$ exactly $\Delta/2$ times reduces $\Delta$ to $0$.</li>
+<li>One final step of $(\times 3, +2)$ achieves equality.</li>
+<li><strong>Even Case:</strong></li>
+<li>If $\Delta &lt; 0$, applying $(+2, \times 3)$ makes $\Delta &gt; 0$.</li>
+<li>If $\Delta$ is odd, applying $(+2, \times 3)$ flips the parity of $\Delta$ while keeping it positive, resulting in an even $\Delta &gt; 0$.</li>
+<li>Applying $(+2, +2)$ exactly $\Delta/2$ times brings $\Delta$ down to $0$.</li>
+<li>One final step of $(\times 3, +2)$ achieves equality.</li>
+</ul>
+<p>All cases are covered, the algorithm terminates in a finite number of valid steps, and the justification is fully sound and complete.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Two distinct positive integers \( a \) and \( b \) are written on a blackboard. At each step, you must choose one of the two operations — either adding 2 or multiplying by 3 — for each number separately, and apply the chosen operation to both numbers (possibly using different operations). You must apply an operation to both numbers every step. Find all pairs $(a, b)$ such that we can make the two numbers on the blackboard equal after a finite number of steps.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+a,b\in \mathbf N ,\qquad a\neq b .
+\]
+
+In one step we must apply **to each number** either  
+
+\[
+x\longmapsto x+2\qquad\text{or}\qquad x\longmapsto 3x .
+\tag{1}
+\]
+
+We have to decide for which pairs \((a,b)\) a finite sequence of such steps can make
+the two numbers equal.
+
+--------------------------------------------------------------------
+### 1.   Elementary invariants  
+
+Both maps in (1) preserve the parity of a number; consequently  
+
+\[
+a\equiv a\pmod 2,\qquad b\equiv b\pmod 2
+\]
+
+throughout the whole process.  
+Hence a necessary condition for the existence of a terminating sequence is  
+
+\[
+\boxed{\text{the two numbers must have the same parity.}} \tag{2}
+\]
+
+If (2) fails the numbers can never become equal.
+
+--------------------------------------------------------------------
+### 2.   Reduction to a pair of “half‑integers”
+
+Assume (2) holds and let  
+
+\[
+\varepsilon = a\bmod 2 = b\bmod 2\in\{0,1\}.
+\]
+
+Write  
+
+\[
+a=2x+\varepsilon ,\qquad b=2y+\varepsilon ,\qquad x,y\in\mathbf N_{0}.
+\tag{3}
+\]
+
+The two allowed operations become
+
+\[
+\begin{array}{rcl}
+x\mapsto x+1      &amp;(\text{adding }2) \\[1mm]
+x\mapsto 3x+\varepsilon &amp;(\text{multiplying by }3)
+\end{array}
+\tag{4}
+\]
+
+(and the same for \(y\)).  
+Thus the problem is equivalent to
+
+&gt; **Problem \(*\).**  
+&gt; Starting from a pair \((x,y)\) of non‑negative integers with a common
+&gt; parameter \(\varepsilon\in\{0,1\}\), apply independently at each step one of the
+&gt; two maps in (4) to each component, keeping the number of steps the same for
+&gt; both components.  Is it possible to obtain a pair with equal components?
+
+Equality of the original numbers is the same as \(x=y\).
+
+--------------------------------------------------------------------
+### 3.   A useful linear combination  
+
+Define  
+
+\[
+\Delta(x,y)=\frac{\,b-3a+2\,}{2}=y-3x+1-\varepsilon .
+\tag{5}
+\]
+
+Because the numbers in (3) have the same parity, \(\Delta(x,y)\) is always an
+integer.  
+The condition \(\Delta=0\) is exactly
+
+\[
+b=3a-2\qquad\Longleftrightarrow\qquad y=3x+\varepsilon-1 .
+\tag{6}
+\]
+
+If we ever reach a pair satisfying (6) we can make the two numbers equal in **one
+further step**: multiply the smaller number by \(3\) and add \(2\) to the larger
+(the move \((\times3,+2)\)).  Indeed,
+\[
+( a ,\,3a-2 )\xrightarrow{(\times3,+2)}\bigl(3a,\;3a\bigr).
+\tag{7}
+\]
+
+Consequently we only have to devise a procedure that drives the value of
+\(\Delta\) to \(0\).
+
+--------------------------------------------------------------------
+### 4.   Behaviour of \(\Delta\) under the four possible joint moves  
+
+Assume \(a\le b\) (otherwise interchange the two numbers).
+
+| joint move on \((a,b)\) | new pair \((a&#x27;,b&#x27;)\) | \(\displaystyle\Delta&#x27;=\frac{b&#x27;-3a&#x27;+2}{2}\) |
+|--------------------------|--------------------|--------------------------------------------|
+| \((+2,+2)\)              | \((a+2,b+2)\)      | \(\Delta-2\)                               |
+| \((+2,\times3)\)         | \((a+2,3b)\)       | \(3\Delta+3a-5\)                           |
+| \((\times3,+2)\)         | \((3a,b+2)\)       | \(\Delta-3a+1\)                            |
+| \((\times3,\times3)\)    | \((3a,3b)\)        | \(3\Delta-2\)                              |
+
+Only the first two rows will be used by the algorithm.
+
+*If \(\Delta&lt;0\).*  
+When \(\Delta&lt;0\) we have \(b&lt;3a-2\) and, because \(a&lt;b\), the difference
+\(b-a\) is at least \(2\).  Using the move \((+2,\times3)\) gives
+
+\[
+\Delta&#x27;=\frac{3(b-a)-4}{2}\ge\frac{3\cdot2-4}{2}=1,
+\tag{8}
+\]
+
+so after a single mixed move we obtain a **positive** value of \(\Delta\).
+
+*If \(\Delta&gt;0\) and \(\Delta\) is odd.*  
+When \(\varepsilon=0\) (the even case) the number \(a\) is even, hence
+\(3a-5\) is odd.  The formula for the mixed move \((+2,\times3)\) shows that
+
+\[
+\Delta&#x27; = 3\Delta+3a-5 \equiv \Delta+1\pmod 2 ,
+\tag{9}
+\]
+
+i.e. the parity of \(\Delta\) is flipped.  Moreover \(\Delta&#x27;&gt;0\) because
+both summands are positive.  Therefore after one mixed move a positive **even**
+value of \(\Delta\) is obtained.
+
+When \(\varepsilon=1\) (the odd case) the numbers satisfy \(a\equiv b\pmod4\)
+(see Lemma 5 below); then \(\Delta\) is automatically even and this case never
+occurs.
+
+*If \(\Delta&gt;0\) and \(\Delta\) is even.*  
+Applying the move \((+2,+2)\) reduces \(\Delta\) by \(2\).  Repeating it
+\(\Delta/2\) times brings the value of \(\Delta\) down to \(0\).
+
+--------------------------------------------------------------------
+### 5.   The odd case  
+
+Write \(a=2x+1,\;b=2y+1\) and set  
+
+\[
+\theta = x\bmod 2,\qquad \phi = y\bmod 2 .
+\]
+
+From (4) both maps \(x\mapsto x+1\) and \(x\mapsto 3x+1\) change the parity
+of a number, hence after each step \(\theta\) and \(\phi\) are both toggled.
+Consequently the parity difference \(\theta\oplus\phi\) never changes.
+If the two numbers ever become equal we must have \(\theta=\phi\); therefore
+initially we must have \(\theta=\phi\), i.e.
+
+\[
+\boxed{a\equiv b\pmod4}. \tag{10}
+\]
+
+Conversely, assume (10) holds.  Then  
+
+\[
+\Delta=\frac{b-3a+2}{2}=y-3x
+\]
+
+is an **even** integer.  Put  
+
+\[
+\Lambda=\frac{\Delta}{2}= \frac{b-3a+2}{4}\in\mathbf Z .
+\tag{11}
+\]
+
+For odd numbers the joint move \((+2,+2)\) decreases \(\Lambda\) by \(1\) (indeed
+\(\Delta\) goes down by \(2\)).  If \(\Lambda&lt;0\) we first apply the mixed move
+\((+2,\times3)\); by (8) this makes \(\Delta\) (hence \(\Lambda\)) positive.
+After that \(\Lambda\) is a non‑negative integer and we apply \((+2,+2)\)
+exactly \(\Lambda\) times, obtaining \(\Delta=0\).  Finally we finish with the
+move \((\times3,+2)\) described in (7).  All steps are allowed, the algorithm
+terminates after finitely many moves and produces equal numbers.
+
+Thus for odd \(a,b\) a finite terminating sequence exists **iff**
+\(a\equiv b\pmod4\).
+
+--------------------------------------------------------------------
+### 6.   The even case  
+
+Now \(\varepsilon=0\) and \(\Delta\) defined in (5) is always an integer,
+but it may be odd.  The algorithm proceeds exactly as described in Section 4:
+
+1. If \(\Delta&lt;0\) perform the mixed move \((+2,\times3)\); by (8) the new
+   \(\Delta\) is positive.
+
+2. If the obtained \(\Delta\) is odd, perform another mixed move
+   \((+2,\times3)\); by (9) the parity flips and the new \(\Delta\) is still
+   positive, now **even**.
+
+3. When \(\Delta\) is a non‑negative even integer, apply the move \((+2,+2)\)
+   exactly \(\Delta/2\) times; each such step reduces \(\Delta\) by \(2\), so
+   after those \(\Delta/2\) steps we have \(\Delta=0\).
+
+4. Finally apply the mixed move \((\times3,+2)\) and obtain equality of the
+   two numbers (cf. (7)).
+
+All numbers stay positive, the number of steps is finite (at most two mixed
+moves plus \(|\Delta|/2\) simultaneous “+2’’ moves), and each step belongs to
+the allowed four ordered pairs of operations.
+
+Hence **every pair of distinct positive even integers can be made equal**.
+
+--------------------------------------------------------------------
+### 7.   Summary of the complete answer  
+
+*If the two starting numbers have different parity, equality is impossible.*  
+
+*If they are both even, equality can always be achieved; an explicit algorithm
+is given in Section 6.*  
+
+*If they are both odd, equality can be achieved **iff**
+\(a\equiv b\pmod4\); the algorithm of Section 5 works, and the necessity of
+the congruence follows from Lemma 5 (parity of the half‑integers).*
+
+Consequently the set of all admissible initial pairs is
+
+\[
+\boxed{\bigl\{(a,b)\in\mathbf N^{2} \mid a\equiv b\pmod 2\;\text{and}\;
+        (a\equiv b\pmod4\text{ when }a,b\text{ are odd})\bigr\}} .
+\]
+
+In other words:
+
+* two distinct positive integers can be made equal by the allowed operations
+  **iff** they have the same parity, and in the odd‑odd case they must also be
+  congruent modulo 4.
+
+\(\square\)" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+a,b\in \mathbf N ,\qquad a\neq b .
+\]</p>
+<p>In one step we must apply <strong>to each number</strong> either</p>
+<p>\[
+x\longmapsto x+2\qquad\text{or}\qquad x\longmapsto 3x .
+\tag{1}
+\]</p>
+<p>We have to decide for which pairs \((a,b)\) a finite sequence of such steps can make the two numbers equal.</p>
+<hr class="light" />
+<h4>1.   Elementary invariants</h4>
+<p>Both maps in (1) preserve the parity of a number; consequently</p>
+<p>\[
+a\equiv a\pmod 2,\qquad b\equiv b\pmod 2
+\]</p>
+<p>throughout the whole process. Hence a necessary condition for the existence of a terminating sequence is</p>
+<p>\[
+\boxed{\text{the two numbers must have the same parity.}} \tag{2}
+\]</p>
+<p>If (2) fails the numbers can never become equal.</p>
+<hr class="light" />
+<h4>2.   Reduction to a pair of “half‑integers”</h4>
+<p>Assume (2) holds and let</p>
+<p>\[
+\varepsilon = a\bmod 2 = b\bmod 2\in\{0,1\}.
+\]</p>
+<p>Write</p>
+<p>\[
+a=2x+\varepsilon ,\qquad b=2y+\varepsilon ,\qquad x,y\in\mathbf N_{0}.
+\tag{3}
+\]</p>
+<p>The two allowed operations become</p>
+<p>\[
+@@MATH_0@@
+\tag{4}
+\]</p>
+<p>(and the same for \(y\)). Thus the problem is equivalent to</p>
+<blockquote><strong>Problem \(*\).</strong></blockquote>
+<blockquote>Starting from a pair \((x,y)\) of non‑negative integers with a common</blockquote>
+<blockquote>parameter \(\varepsilon\in\{0,1\}\), apply independently at each step one of the</blockquote>
+<blockquote>two maps in (4) to each component, keeping the number of steps the same for</blockquote>
+<blockquote>both components.  Is it possible to obtain a pair with equal components?</blockquote>
+<p>Equality of the original numbers is the same as \(x=y\).</p>
+<hr class="light" />
+<h4>3.   A useful linear combination</h4>
+<p>Define</p>
+<p>\[
+\Delta(x,y)=\frac{\,b-3a+2\,}{2}=y-3x+1-\varepsilon .
+\tag{5}
+\]</p>
+<p>Because the numbers in (3) have the same parity, \(\Delta(x,y)\) is always an integer. The condition \(\Delta=0\) is exactly</p>
+<p>\[
+b=3a-2\qquad\Longleftrightarrow\qquad y=3x+\varepsilon-1 .
+\tag{6}
+\]</p>
+<p>If we ever reach a pair satisfying (6) we can make the two numbers equal in <strong>one further step</strong>: multiply the smaller number by \(3\) and add \(2\) to the larger (the move \((\times3,+2)\)).  Indeed,</p>
+<p>\[
+( a ,\,3a-2 )\xrightarrow{(\times3,+2)}\bigl(3a,\;3a\bigr).
+\tag{7}
+\]</p>
+<p>Consequently we only have to devise a procedure that drives the value of \(\Delta\) to \(0\).</p>
+<hr class="light" />
+<h4>4.   Behaviour of \(\Delta\) under the four possible joint moves</h4>
+<p>Assume \(a\le b\) (otherwise interchange the two numbers).</p>
+<p>| joint move on \((a,b)\) | new pair \((a&#x27;,b&#x27;)\) | \(\displaystyle\Delta&#x27;=\frac{b&#x27;-3a&#x27;+2}{2}\) | |--------------------------|--------------------|--------------------------------------------| | \((+2,+2)\)              | \((a+2,b+2)\)      | \(\Delta-2\)                               | | \((+2,\times3)\)         | \((a+2,3b)\)       | \(3\Delta+3a-5\)                           | | \((\times3,+2)\)         | \((3a,b+2)\)       | \(\Delta-3a+1\)                            | | \((\times3,\times3)\)    | \((3a,3b)\)        | \(3\Delta-2\)                              |</p>
+<p>Only the first two rows will be used by the algorithm.</p>
+<p><em>If \(\Delta&lt;0\).</em> When \(\Delta&lt;0\) we have \(b&lt;3a-2\) and, because \(a&lt;b\), the difference \(b-a\) is at least \(2\).  Using the move \((+2,\times3)\) gives</p>
+<p>\[
+\Delta&#x27;=\frac{3(b-a)-4}{2}\ge\frac{3\cdot2-4}{2}=1,
+\tag{8}
+\]</p>
+<p>so after a single mixed move we obtain a <strong>positive</strong> value of \(\Delta\).</p>
+<p><em>If \(\Delta&gt;0\) and \(\Delta\) is odd.</em> When \(\varepsilon=0\) (the even case) the number \(a\) is even, hence \(3a-5\) is odd.  The formula for the mixed move \((+2,\times3)\) shows that</p>
+<p>\[
+\Delta&#x27; = 3\Delta+3a-5 \equiv \Delta+1\pmod 2 ,
+\tag{9}
+\]</p>
+<p>i.e. the parity of \(\Delta\) is flipped.  Moreover \(\Delta&#x27;&gt;0\) because both summands are positive.  Therefore after one mixed move a positive <strong>even</strong> value of \(\Delta\) is obtained.</p>
+<p>When \(\varepsilon=1\) (the odd case) the numbers satisfy \(a\equiv b\pmod4\) (see Lemma 5 below); then \(\Delta\) is automatically even and this case never occurs.</p>
+<p><em>If \(\Delta&gt;0\) and \(\Delta\) is even.</em> Applying the move \((+2,+2)\) reduces \(\Delta\) by \(2\).  Repeating it \(\Delta/2\) times brings the value of \(\Delta\) down to \(0\).</p>
+<hr class="light" />
+<h4>5.   The odd case</h4>
+<p>Write \(a=2x+1,\;b=2y+1\) and set</p>
+<p>\[
+\theta = x\bmod 2,\qquad \phi = y\bmod 2 .
+\]</p>
+<p>From (4) both maps \(x\mapsto x+1\) and \(x\mapsto 3x+1\) change the parity of a number, hence after each step \(\theta\) and \(\phi\) are both toggled. Consequently the parity difference \(\theta\oplus\phi\) never changes. If the two numbers ever become equal we must have \(\theta=\phi\); therefore initially we must have \(\theta=\phi\), i.e.</p>
+<p>\[
+\boxed{a\equiv b\pmod4}. \tag{10}
+\]</p>
+<p>Conversely, assume (10) holds.  Then</p>
+<p>\[
+\Delta=\frac{b-3a+2}{2}=y-3x
+\]</p>
+<p>is an <strong>even</strong> integer.  Put</p>
+<p>\[
+\Lambda=\frac{\Delta}{2}= \frac{b-3a+2}{4}\in\mathbf Z .
+\tag{11}
+\]</p>
+<p>For odd numbers the joint move \((+2,+2)\) decreases \(\Lambda\) by \(1\) (indeed \(\Delta\) goes down by \(2\)).  If \(\Lambda&lt;0\) we first apply the mixed move \((+2,\times3)\); by (8) this makes \(\Delta\) (hence \(\Lambda\)) positive. After that \(\Lambda\) is a non‑negative integer and we apply \((+2,+2)\) exactly \(\Lambda\) times, obtaining \(\Delta=0\).  Finally we finish with the move \((\times3,+2)\) described in (7).  All steps are allowed, the algorithm terminates after finitely many moves and produces equal numbers.</p>
+<p>Thus for odd \(a,b\) a finite terminating sequence exists <strong>iff</strong> \(a\equiv b\pmod4\).</p>
+<hr class="light" />
+<h4>6.   The even case</h4>
+<p>Now \(\varepsilon=0\) and \(\Delta\) defined in (5) is always an integer, but it may be odd.  The algorithm proceeds exactly as described in Section 4:</p>
+<ol>
+<li>If \(\Delta&lt;0\) perform the mixed move \((+2,\times3)\); by (8) the new</li>
+<p>\(\Delta\) is positive.</p>
+</ol>
+<ol start="2">
+<li>If the obtained \(\Delta\) is odd, perform another mixed move</li>
+<p>\((+2,\times3)\); by (9) the parity flips and the new \(\Delta\) is still positive, now <strong>even</strong>.</p>
+</ol>
+<ol start="3">
+<li>When \(\Delta\) is a non‑negative even integer, apply the move \((+2,+2)\)</li>
+<p>exactly \(\Delta/2\) times; each such step reduces \(\Delta\) by \(2\), so after those \(\Delta/2\) steps we have \(\Delta=0\).</p>
+</ol>
+<ol start="4">
+<li>Finally apply the mixed move \((\times3,+2)\) and obtain equality of the</li>
+<p>two numbers (cf. (7)).</p>
+</ol>
+<p>All numbers stay positive, the number of steps is finite (at most two mixed moves plus \(|\Delta|/2\) simultaneous “+2’’ moves), and each step belongs to the allowed four ordered pairs of operations.</p>
+<p>Hence <strong>every pair of distinct positive even integers can be made equal</strong>.</p>
+<hr class="light" />
+<h4>7.   Summary of the complete answer</h4>
+<p><em>If the two starting numbers have different parity, equality is impossible.</em></p>
+<p><em>If they are both even, equality can always be achieved; an explicit algorithm is given in Section 6.</em></p>
+<p><em>If they are both odd, equality can be achieved <strong>iff</strong> \(a\equiv b\pmod4\); the algorithm of Section 5 works, and the necessity of the congruence follows from Lemma 5 (parity of the half‑integers).</em></p>
+<p>Consequently the set of all admissible initial pairs is</p>
+<p>\[
+\boxed{\bigl\{(a,b)\in\mathbf N^{2} \mid a\equiv b\pmod 2\;\text{and}\;
+        (a\equiv b\pmod4\text{ when }a,b\text{ are odd})\bigr\}} .
+\]</p>
+<p>In other words:</p>
+<ul>
+<li>two distinct positive integers can be made equal by the allowed operations</li>
+<p><strong>iff</strong> they have the same parity, and in the odd‑odd case they must also be congruent modulo 4.</p>
+</ul>
+<p>\(\square\)</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-014, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s27.1</code>; optimal actor attempt: <code>s27.1.3</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 0, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.102$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 1 (retry 7/7 vs. control 1/7, baseline 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>1. Problem Analysis</h4>
+<p>The problem asks whether, for any two distinct positive odd integers $a, b$ with $a \equiv b \pmod 4$, there exists a finite sequence of independent applications of $x \mapsto x+2$ and $x \mapsto 3x$ to both numbers such that they become equal.</p>
+<p>The assertion is <strong>true</strong>. A complete proof requires:</p>
+<ol>
+<li>Recognizing that the operations preserve the condition $a \equiv b \pmod 4$ at every step (since both operations flip the residue modulo 4 of any odd integer).</li>
+<li>Providing a valid algorithm or construction that reduces the difference between the numbers (or transforms them into a known solvable configuration) and proves termination in a finite number of steps.</li>
+</ol>
+<hr class="light" />
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<h4>Section 1: Reformulation</h4>
+<ul>
+<li>Setting $a = 2u+1$ and $b = 2v+1$ with $u, v \in \mathbb{N}_0$ is standard.</li>
+<li>The condition $a \equiv b \pmod 4 \iff 2(u-v) \equiv 0 \pmod 4 \iff u \equiv v \pmod 2$ correctly implies that $u$ and $v$ have the same parity.</li>
+<li>The operations translate to $S(u) = u+1$ and $T(u) = 3u+1$. Both flip the parity of $u$, so parity compatibility is preserved.</li>
+<li>The goal of reaching a pair of the form $(c, 3c)$ is valid because applying $T$ to $c$ yields $3c+1$, and applying $S$ to $3c$ yields $3c+1$, making both numbers equal.</li>
+</ul>
+<h4>Sections 2 &amp; 3: Invariant and Moves</h4>
+<ul>
+<li>The invariant $\Delta(u, v) = v - 3u$ is even because $v - 3u = (v - u) - 2u \equiv 0 \pmod 2$. Thus $\delta(u, v) = \frac{v-3u}{2} \in \mathbb{Z}$ is well-defined.</li>
+<li>The effects of the four moves on $\delta$ are correctly calculated:</li>
+<li>$(S, S)$: $\delta \mapsto \delta - 1$.</li>
+<li>$(S, T)$: $\delta \mapsto \frac{3(v-u) - 2}{2}$.</li>
+<li>$(T, S)$: $\delta \mapsto \delta - 3u - 1$.</li>
+<li>$(T, T)$: $\delta \mapsto 3\delta - 1$.</li>
+</ul>
+<h4>Sections 4 &amp; 5: The Algorithm, Lemmas, and Termination</h4>
+<ul>
+<li><strong>Lemma 1:</strong> Correct.</li>
+<li><strong>Lemma 2:</strong> Correct. If $\delta &gt; 0$, applying $(S, S)$ exactly $\delta$ times decreases $\delta$ by 1 each time until $\delta = 0$, reaching a pair $(u&#x27;, v&#x27;)$ with $v&#x27; = 3u&#x27;$.</li>
+<li><strong>Lemma 3:</strong> Correct in its conclusion: since $u &lt; v$ and $u \equiv v \pmod 2$, we have $v - u \ge 2$, which gives $\delta(u+1, 3v+1) = \frac{3(v-u)-2}{2} \ge 2 &gt; 0$.</li>
+<li><em>Minor inaccuracy:</em> The proof states <em>&quot;Since $v &gt; u$ and both are odd&quot;</em>. The integers $u$ and $v$ are not necessarily odd; they merely have the same parity. However, the inequality $v - u \ge 2$ remains completely valid.</li>
+<li><strong>Termination:</strong></li>
+<li>If $\delta = 0$, $(T, S)$ finishes in 1 step.</li>
+<li>If $\delta &gt; 0$, $\delta$ steps of $(S, S)$ followed by $(T, S)$ finishes in $\delta + 1$ steps.</li>
+<li>If $\delta &lt; 0$, 1 step of $(S, T)$ produces a pair with $\delta&#x27; &gt; 0$, reducing to the previous case.</li>
+<li><em>Minor inaccuracy 1:</em> The text states that the number of $(S, S)$ moves in the $\delta &lt; 0$ case is $|\delta|$. In reality, the number of moves is $\delta&#x27; = \frac{3(v-u)-2}{2}$, which is not generally equal to $|\delta| = \frac{3u-v}{2}$. However, $\delta&#x27;$ is guaranteed to be a finite positive integer, so termination is unaffected.</li>
+<li><em>Minor inaccuracy 2:</em> In <em>Correctness of the produced sequence</em>, the author writes $(c, 3c) \xrightarrow{(T, S)} (3c, 3c)$. The resulting pair is actually $(3c+1, 3c+1)$, though both numbers are indeed equal.</li>
+</ul>
+<h4>Section 6: Translation Back to Original Numbers</h4>
+<ul>
+<li>In step 1, the student writes: $\Delta = \frac{b - 3a + 2}{2}$.</li>
+<li>In step 3, the student states: <em>&quot;repeat $\Delta$ times the operation &#x27;add 2 to both numbers&#x27;; after these $\Delta$ steps we have $b+2\Delta = 3(a+2\Delta)-2$.&quot;</em></li>
+<li><em>Calculation Error:</em> Adding 2 to both numbers $\Delta$ times produces $a + 2\Delta$ and $b + 2\Delta$. The condition $b + 2\Delta = 3(a + 2\Delta) - 2$ simplifies to:</li>
+</ul>
+<p>\[
+  b - 3a + 2 = 4\Delta \implies \Delta = \frac{b - 3a + 2}{4}.
+  \]</p>
+<p>The student computed $\Delta(u, v) = v - 3u = \frac{b - 3a + 2}{2}$ instead of $\delta(u, v) = \frac{b - 3a + 2}{4}$, introducing a factor-of-2 error. If one follows Section 6 literally, the numbers do not become equal.</p>
+<hr class="light" />
+<h4>3. Assessment Against the Rubric</h4>
+<ul>
+<li><strong>Core Argument:</strong> The reduction to $(u, v)$, the introduction of the quantity $\delta(u, v) = \frac{v-3u}{2}$, the observation that $(S, S)$ decrements $\delta$ by 1, and the move $(S, T)$ turning a negative $\delta$ into a strictly positive integer constitute a fully sound, brilliant, and complete core proof of existence.</li>
+<li><strong>Flaws:</strong></li>
+</ul>
+<ol>
+<li>A calculation error in Section 6 (missing a factor of 2 in the denominator, defining $\Delta$ with denominator 2 instead of 4).</li>
+<li>A minor error in Section 5 asserting that the number of moves after $(S, T)$ is $|\delta|$ rather than $\delta&#x27;$.</li>
+<li>Minor typographical/verbal slips: writing $(3c, 3c)$ instead of $(3c+1, 3c+1)$, and stating $u, v$ are odd instead of having the same parity.</li>
+</ol>
+<p>Under IMO grading standards, a solution that establishes a sound core argument and completely proves the result, but contains minor calculation errors or lapses in precision, is awarded <strong>6 points</strong>.</p>
+<hr class="light" />
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(a\) and \(b\) be two distinct positive odd integers satisfying</p>
+<p>\[
+a\equiv b \pmod 4 .
+\]</p>
+<p>At each step you must choose, independently for each of the two numbers, one of the two operations</p>
+<p>\[
+x\longmapsto x+2 ,\qquad x\longmapsto 3x ,
+\]</p>
+<p>and apply the chosen operation to both numbers (the two choices may be different). You must apply an operation to both numbers at every step.</p>
+<p>Prove <strong>or disprove</strong> that there exists a finite sequence of such steps after which the two numbers on the board become equal. If you think the statement is false, exhibit a concrete pair \((a,b)\) with \(a\equiv b\pmod4\) and a proof that no finite sequence of allowed steps can make the numbers equal.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your answer must contain <strong>either</strong></p>
+<ol>
+<li>a <strong>constructive algorithm</strong>: an explicit rule telling, for any current pair \((x,y)\) with \(x\neq y\) and \(x\equiv y\pmod4\), which of the four possible pairs of operations to apply, together with a proof that the algorithm terminates after finitely many steps and that the final numbers are equal; <strong>or</strong></li>
+</ol>
+<ol start="2">
+<li>a <strong>counterexample</strong>: a specific pair \((a,b)\) of distinct odd positive integers with \(a\equiv b\pmod4\) together with a rigorous argument showing that no finite sequence of allowed steps can make the two numbers equal.</li>
+</ol>
+<p>Any auxiliary lemmas used in the proof must be proved within your answer; merely stating them without proof is not sufficient for credit.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write the difference \(d=b-a\) (assume \(a&lt;b\)). The move “multiply the smaller, add 2 to the larger’’ changes the difference to \(d&#x27; = d-2(a-1)\).</li>
+<li>The condition \(a\equiv b\pmod4\) guarantees that after any move the two numbers remain congruent modulo 4.</li>
+<li>A pair of the form \((x,3x-2)\) can be made equal in one further move \((\times3,+2)\). Try to reduce any admissible pair to this shape.</li>
+<li>Look for a quantity that decreases strictly at each iteration of a plausible algorithm (for example a linear combination of the two numbers).</li>
+<li>If you aim for a counterexample, consider trying small pairs such as \((1,5), (3,7), (5,9)\) and study how the difference evolves under the four possible move‑types.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+a,b\in \mathbb N,\qquad a\neq b,\qquad a\equiv b\pmod 4,\qquad a,b\ {\rm odd}.
+\]</p>
+<p>Interchanging the two numbers if necessary we may assume</p>
+<p>\[
+a&lt;b .\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  Reformulation</h4>
+<p>Write</p>
+<p>\[
+a=2u+1,\qquad b=2v+1\qquad (u,v\in\mathbb N_0).
+\]</p>
+<p>Because \(a\equiv b\pmod 4\) the integers \(u\) and \(v\) have the same parity (both even or both odd). The two allowed operations become</p>
+<p>\[
+@@MATH_0@@
+\tag{2}
+\]</p>
+<p>Thus at each step we may apply independently to \(u\) and \(v\) one of the maps \(S(u)=u+1\) or \(T(u)=3u+1\); both maps change the parity, so the parity of \(u\) and \(v\) stays equal at every moment, exactly as the condition \(a\equiv b\pmod 4\) does.</p>
+<p>Hence the original problem is equivalent to the following one.</p>
+<blockquote><strong>Goal.</strong>  Starting from a pair \((u,v)\) of non‑negative integers with</blockquote>
+<blockquote>the same parity, use together the four possible ordered pairs of</blockquote>
+<blockquote>operations \((S,S),(T,T),(T,S),(S,T)\) and obtain after finitely many</blockquote>
+<blockquote>steps a pair \((c,3c)\).  Once a pair \((c,3c)\) is reached, one more</blockquote>
+<blockquote>step \((T,S)\) (multiply the smaller by 3, add 2 to the larger) makes the</blockquote>
+<blockquote>two numbers equal.</blockquote>
+<hr class="light" />
+<h4>2.  A convenient invariant</h4>
+<p>For a pair \((u,v)\) set</p>
+<p>\[
+\Delta(u,v)=v-3u .\tag{3}
+\]</p>
+<p>\(\Delta\) measures how far the pair is from the desired shape \((c,3c)\): \(\Delta(c,3c)=0\).</p>
+<p>Because \(u\) and \(v\) have the same parity, \(\Delta(u,v)\) is always even:</p>
+<p>\[
+\Delta(u,v)= (v-u)-2u ,\qquad v-u\equiv 0\pmod2 .
+\]</p>
+<p>Consequently the integer</p>
+<p>\[
+\delta(u,v)=\frac{\Delta(u,v)}2=\frac{v-3u}{2}            \tag{4}
+\]</p>
+<p>is well defined for every admissible pair.</p>
+<hr class="light" />
+<h4>3.  Effect of the four moves on \(\delta\)</h4>
+<p>Let \((u,v)\) be a pair with \(u\le v\) (otherwise we interchange the two numbers; the algorithm is symmetric).</p>
+<p><em>Both maps \(S\) (add 1 to both numbers)</em></p>
+<p>\[
+(u,v)\xrightarrow{(S,S)}(u+1,v+1),\qquad   
+\delta\bigl(u+1,v+1\bigr)=\frac{v+1-3(u+1)}2
+ =\frac{v-3u}{2}-1
+ =\delta(u,v)-1 .                                   \tag{5}
+\]</p>
+<p>Thus a simultaneous “+2’’ step (both numbers increase by 2) reduces \(\delta\) by 1.</p>
+<p><em>Mixed map \((S,T)\) – add 1 to the smaller, multiply the larger</em></p>
+<p>\[
+(u,v)\xrightarrow{(S,T)}(u+1,\,3v+1),\qquad
+\delta(u+1,3v+1)=\frac{3v+1-3(u+1)}2
+               =\frac{3(v-u)-2}{2}
+               =\frac{3(v-u)}2-1                       \tag{6}
+\]</p>
+<p>Since \(v-u\ge 2\) (the numbers are distinct odd integers), the right–hand side is a positive integer; in particular it is <strong>strictly larger</strong> than \(\delta(u,v)\).</p>
+<p><em>Mixed map \((T,S)\) – multiply the smaller, add 1 to the larger</em></p>
+<p>\[
+(u,v)\xrightarrow{(T,S)}(3u+1,\,v+1),\qquad
+\delta(3u+1,v+1)=\frac{v+1-3(3u+1)}2
+               =\frac{v-9u-2}{2}
+               =\delta(u,v)-3u-1 .                     \tag{7}
+\]</p>
+<p>If \(\delta(u,v)&gt;0\) this move strictly decreases \(\delta\); if \(\delta(u,v)\le0\) it may make \(\delta\) negative, which is still allowed.</p>
+<p><em>Both maps \(T\) (multiply both numbers)</em></p>
+<p>\[
+(u,v)\xrightarrow{(T,T)}(3u+1,\,3v+1),\qquad
+\delta(3u+1,3v+1)=\frac{3v+1-3(3u+1)}2
+                =\frac{3(v-3u)-2}{2}
+                =3\delta(u,v)-1 .                     \tag{8}
+\]</p>
+<hr class="light" />
+<h4>4.  The algorithm</h4>
+<p>Starting from \((u_0,v_0)=(\frac{a-1}{2},\frac{b-1}{2})\) we apply the following deterministic rule.</p>
+<p>``<code> Step 0.   (u,v)←(u0,v0) . Step 1.   Compute  δ = (v−3u)/2 . Step 2.   If δ = 0 then        // we already have (c,3c) perform the mixed move (T,S) once and STOP. If δ &gt; 0 then        // the larger is too large repeat δ times the move (S,S)  (add 2 to both numbers). // after these δ moves δ becomes 0 go to Step 2. If δ &lt; 0 then        // the larger is too small perform the mixed move (S,T) once   (add 2 to the smaller, multiply the larger by 3). // after this single move δ becomes positive (see (6)) go to Step 2. </code>``</p>
+<p>All moves keep the two numbers odd and congruent modulo 4; the parity condition is never violated.</p>
+<hr class="light" />
+<h4>5.  Correctness of the algorithm</h4>
+<p><em>Lemma 1.</em> For any admissible pair \((u,v)\) the number \(\delta(u,v)\) defined in (4) is an integer.</p>
+<p><em>Proof.</em>  As observed above, \(v-u\) is even; consequently \(v-3u=(v-u)-2u\) is even, and \(\delta\) is an integer. ∎</p>
+<p><em>Lemma 2.</em> If \(\delta(u,v)&gt;0\) then after exactly \(\delta(u,v)\) simultaneous \((S,S)\) moves we reach a pair \((u&#x27;,v&#x27;)\) with \(\delta(u&#x27;,v&#x27;)=0\).</p>
+<p><em>Proof.</em>  By (5) each \((S,S)\) move reduces \(\delta\) by 1. Starting with a positive integer \(\delta\), after \(\delta\) such moves the value becomes \(0\).  The resulting pair satisfies \(v&#x27;=3u&#x27;\) (because \(\delta=0\) is equivalent to \(v&#x27;=3u&#x27;\)). ∎</p>
+<p><em>Lemma 3.</em> If \(\delta(u,v)&lt;0\) then after a single mixed move \((S,T)\) we obtain a pair \((u&#x27;,v&#x27;)\) with \(\delta(u&#x27;,v&#x27;)&gt;0\).</p>
+<p><em>Proof.</em>  By (6),</p>
+<p>\[
+\delta(u+1,3v+1)=\frac{3(v-u)-2}{2}.
+\]</p>
+<p>Since \(v&gt;u\) and both are odd, \(v-u\ge2\); thus \(3(v-u)-2\ge4\) and the right–hand side is at least 2, i.e. positive. ∎</p>
+<p><em>Termination.</em> Starting from \((u_0,v_0)\) the algorithm proceeds as follows:</p>
+<ul>
+<li>If \(\delta(u_0,v_0)=0\) we finish after one extra mixed move.</li>
+<li>If \(\delta(u_0,v_0)&gt;0\) we execute \(\delta(u_0,v_0)\) simultaneous</li>
+<p>“+2’’ steps and then finish (Lemma 2).</p>
+<li>If \(\delta(u_0,v_0)&lt;0\) we first apply a single \((S,T)\) move,</li>
+<p>obtaining a new pair with a positive \(\delta\) (Lemma 3), and then fall into the previous case.</p>
+</ul>
+<p>Thus the algorithm needs at most one mixed move, then a finite number (\(\abs{\delta}\)) of simultaneous “+2’’ moves, and finally one last mixed move.  Hence it always terminates after finitely many steps.</p>
+<p><em>Correctness of the produced sequence.</em> When the algorithm stops we have reached a pair of the form \((c,3c)\) (or \((3c,c)\)).  One further mixed move \((T,S)\) makes the two numbers equal:</p>
+<p>\[
+(c,3c)\xrightarrow{(T,S)}(3c,3c).
+\]</p>
+<p>Because each step of the algorithm is one of the allowed four ordered pairs of operations, the whole sequence satisfies the requirements of the problem.</p>
+<hr class="light" />
+<h4>6.  Translation back to the original numbers</h4>
+<p>Recall \(a=2u+1,\;b=2v+1\). A simultaneous \((S,S)\) move on \((u,v)\) corresponds to adding 2 to both original numbers; a mixed move \((T,S)\) corresponds to \(a\mapsto 3a,\;b\mapsto b+2\) (or the symmetric version).  Hence the algorithm described in the previous section gives an explicit rule for the original pair \((a,b)\):</p>
+<ol>
+<li>Compute \(\displaystyle \Delta=\frac{\,b-3a+2\,}{2}\) (which is an</li>
+<p>integer by the parity condition).</p>
+</ol>
+<ol start="2">
+<li>If \(\Delta=0\) perform the move \((\times3,+2)\) and stop.</li>
+</ol>
+<ol start="3">
+<li>If \(\Delta&gt;0\) repeat \(\Delta\) times the operation “add 2 to both</li>
+<p>numbers’’; after these \(\Delta\) steps we have \(b+2\Delta =3(a+2\Delta)-2\).  Perform the move \((\times3,+2)\) and stop.</p>
+</ol>
+<ol start="4">
+<li>If \(\Delta&lt;0\) first perform the mixed move “add 2 to the smaller,</li>
+<p>multiply the larger by 3’’; this makes the new \(\Delta\) positive. Then continue as in case 3.</p>
+</ol>
+<p>The algorithm clearly uses only the allowed operations, the numbers stay odd and keep the congruence modulo 4, and the process terminates after a finite number of steps, producing equality of the two numbers.</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>For <strong>every</strong> pair of distinct positive odd integers \(a,b\) with \(a\equiv b\pmod4\) there exists a finite sequence of admissible steps that makes the two numbers equal.  The algorithm above gives an explicit construction; the accompanying lemmas prove its correctness and termination.  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s26.2</code>; optimal actor attempt: <code>s26.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 1, 1, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.184$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 7, 7, 1, 1, 1], Var=0.184; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Step-by-Step Evaluation</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem consists of two parts:</p>
+<ol>
+<li><strong>Equality test:</strong> Determine whether $F_{\sigma}(x) = x \cdot 3^k + 2m$ always holds, and provide a proof or a concrete counterexample specifying $x, k, m$, and the order $\sigma$.</li>
+<li><strong>Correct description:</strong></li>
+</ol>
+<ul>
+<li>Show that for any order $\sigma$, $F_{\sigma}(x)$ can be written uniquely in the form $x \cdot 3^k + 2\sum c_i 3^i$ with $\sum c_i = m$ and $c_i \ge 0$.</li>
+<li>Conversely, show that any such valid tuple $(c_i)$ can be achieved by some order $\sigma$.</li>
+</ul>
+<p><em>Note on the problem statement:</em> The problem statement contains an off-by-one typo in the upper index of the summation, writing $\sum_{i=0}^{k-1} c_i 3^i$ instead of $\sum_{i=0}^k c_i 3^i$. An addition placed before all $k$ multiplications is multiplied by $3$ a total of $k$ times, contributing $2 \cdot 3^k$. Thus, the upper index must be $k$, not $k-1$. If interpreted literally with $k-1$, the statement is mathematically false (e.g., for $k=1, m=1$, the order $\sigma = (\text{add}, \text{multiply})$ gives $(x+2)\cdot 3 = 3x+6$, while the formula with $k-1=0$ would give $3x+2$).</p>
+<hr class="light" />
+<h4>2. Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Part (1):</strong></li>
+<li>The student identifies that equality does not hold for all orders.</li>
+<li>The student provides an explicit counterexample: $x=1, k=1, m=1$.</li>
+<li>The student tests both possible orders:</li>
+<li>$\sigma_1 = (\text{multiply}, \text{add}) \implies F_{\sigma_1}(1) = 1 \cdot 3 + 2 = 5$.</li>
+<li>$\sigma_2 = (\text{add}, \text{multiply}) \implies F_{\sigma_2}(1) = (1+2) \cdot 3 = 9$.</li>
+<li>The student evaluates the claimed formula $x \cdot 3^k + 2m = 1 \cdot 3^1 + 2(1) = 5$, and points out that for $\sigma_2$, $F_{\sigma_2}(1) = 9 \neq 5$.</li>
+<li><strong>Verdict for Part (1):</strong> Completely correct, explicit, and rigorous.</li>
+</ul>
+<ul>
+<li><strong>Part (2):</strong></li>
+<li><strong>Correction of typo:</strong> The student correctly indexes the coefficients from $0$ to $k$, which is the mathematically correct formulation.</li>
+<li><strong>Section 2.1 (Order $\to$ Coefficients):</strong></li>
+<li>The student defines $i(p)$ as the number of multiplications occurring after an addition at position $p$, which ranges in $\{0, 1, \dots, k\}$.</li>
+<li>The coefficients are defined as $c_i = \#\{p \mid \sigma_p = A \text{ and } i(p) = i\}$.</li>
+<li>The student notes $c_i \ge 0$ and $\sum_{i=0}^k c_i = m$.</li>
+<li>By the distributivity of multiplication over addition, the initial value $x$ is multiplied by $3$ a total of $k$ times ($x \cdot 3^k$), and each addition of $2$ is multiplied by $3$ once for each multiplication following it ($2 \cdot 3^{i(p)}$). Summing these contributions gives $F_\sigma(x) = x \cdot 3^k + 2\sum_{i=0}^k c_i 3^i$.</li>
+<li>This argument is sound and logically complete.</li>
+<li><strong>Section 2.2 (Coefficients $\to$ Order):</strong></li>
+<li>Given any non-negative integers $c_0, \dots, c_k$ summing to $m$, the student explicitly constructs the sequence:</li>
+</ul>
+<p>\[
+      \sigma = \underbrace{A\dots A}_{c_k \text{ times}} M \underbrace{A\dots A}_{c_{k-1} \text{ times}} M \dots M \underbrace{A\dots A}_{c_0 \text{ times}}.
+      \]</p>
+<ul>
+<li>The student verifies that $\sigma$ contains exactly $k$ multiplications and $\sum c_i = m$ additions, and that each block of additions has the correct number of multiplications to its right, yielding exactly the desired value.</li>
+<li>This construction is fully correct.</li>
+<li><strong>Section 2.3 (Uniqueness):</strong></li>
+<li>The student clarifies that each order $\sigma$ corresponds to a unique tuple of counts $(c_i)$, establishing the uniqueness of this representation for any given sequence $\sigma$.</li>
+<li>This completes the bijection between sequences $\sigma$ and tuples $(c_0, \dots, c_k)$.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion and Scoring</h4>
+<p>The solution is complete, correct, and fully rigorous. The student correctly handled the question, provided a valid counterexample for Part 1, correctly fixed the upper summation index to $k$ in Part 2, and gave sound proofs for both directions along with uniqueness.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $x$ be a positive integer and let $k,m\ge0$ be integers. Starting from $x$, we apply a sequence of exactly $k$ operations “multiply by $3$’’ and $m$ operations “add $2$’’ in any order; each operation acts on the current value.</p>
+<p>For a given order $\sigma$ of these $k+m$ operations denote by $F_{\sigma}(x)$ the integer obtained after performing the whole sequence.</p>
+<ol>
+<li>(<strong>Equality test</strong>) Is it always true that</li>
+</ol>
+<p>\[
+F_{\sigma}(x)=x\cdot3^{\,k}+2m\quad\text{for every order }\sigma?  
+\]</p>
+<p>Prove the statement or exhibit a concrete counterexample (specifying $x$, $k$, $m$, and an order $\sigma$).</p>
+<ol start="2">
+<li>(<strong>Correct description</strong>) Show that for any order $\sigma$ with $k$ multiplications the result can be written uniquely as</li>
+</ol>
+<p>\[
+F_{\sigma}(x)=x\cdot3^{\,k}+2\sum_{i=0}^{k-1}c_i3^{\,i},
+\]</p>
+<p>where the coefficients $c_0,\dots,c_{k-1}$ are non‑negative integers satisfying $\displaystyle\sum_{i=0}^{k-1}c_i=m$. Conversely, prove that for any choice of non‑negative integers $c_0,\dots,c_{k-1}$ with $\sum c_i=m$ there exists an order $\sigma$ of the $k$ multiplications and $m$ additions that yields exactly this value.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>For part (1) you must either (a) give a specific order $\sigma$ and compute both sides to show they differ, or (b) prove the equality holds for all orders.</li>
+<li>For part (2) you must prove both directions: (i) every order produces a representation of the indicated form, and (ii) every admissible coefficient tuple $(c_0,\dots,c_{k-1})$ can be realized by some order. All arguments must be rigorous and self‑contained.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>For a quick counterexample try $x=1$, $k=m=1$: compare “add 2 then multiply 3’’ with “multiply 3 then add 2”.</li>
+<li>To derive the formula in (2), read the sequence from right to left. Each addition contributes $2\cdot3^{i}$ where $i$ is the number of multiplications that occur after that addition. Use induction on the length of the sequence to formalize this.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>(1)  Equality is not true for all orders.</strong></p>
+<p>Take</p>
+<p>\[
+x=1 ,\qquad k=m=1 .
+\]</p>
+<p>There are two possible orders of the two operations:</p>
+<ul>
+<li>\(\sigma_{1}=({\rm multiply},{\rm add})\)</li>
+</ul>
+<p>\(F_{\sigma_{1}}(1)=1\cdot3+2=5\).</p>
+<ul>
+<li>\(\sigma_{2}=({\rm add},{\rm multiply})\)</li>
+</ul>
+<p>\(F_{\sigma_{2}}(1)=(1+2)\cdot3=9\).</p>
+<p>The right‑hand side of the claimed identity is</p>
+<p>\[
+x\cdot 3^{k}+2m=1\cdot3+2\cdot1=5 .
+\]</p>
+<p>Thus for the order \(\sigma_{2}\) we have</p>
+<p>\[
+F_{\sigma_{2}}(1)=9\neq5 ,
+\]</p>
+<p>so the equality does <strong>not</strong> hold for every order.</p>
+<hr class="light" />
+<p><strong>(2)  Correct description of the result.</strong></p>
+<p>For the sequel we write</p>
+<p>\[
+M\;(x)=3x ,\qquad A\;(x)=x+2 .
+\]</p>
+<p>A sequence \(\sigma\) of \(k\) symbols \(M\) and \(m\) symbols \(A\) is a composition of the two maps; the value obtained from the initial integer \(x\) will be denoted \(F_{\sigma}(x)\).</p>
+<hr class="light" />
+<h4>2.1  From an order \(\sigma\) to the coefficients \(c_{i}\)</h4>
+<p>Let \(\sigma=(\sigma_{1},\dots ,\sigma_{k+m})\) be any order. For each addition \(A\) occurring at position \(p\) (i.e. \(\sigma _p=A\)) let</p>
+<p>\[
+i(p)=\#\{\,j&gt;p\mid \sigma _j=M\,\}\quad\in\{0,1,\dots ,k\}
+\]</p>
+<p>be the number of multiplications that appear <strong>after</strong> this addition. Define</p>
+<p>\[
+c_i:=\#\{\,p\mid \sigma _p=A\text{ and }i(p)=i\,\}\qquad(0\le i\le k).
+\]</p>
+<p>Clearly</p>
+<p>\[
+c_i\ge0,\qquad\sum_{i=0}^{k}c_i=m                              \tag{1}
+\]</p>
+<p>and the \(c_i\) are completely determined by the order \(\sigma\); hence they are unique.</p>
+<p>Now we compute \(F_{\sigma}(x)\). Starting at the right–most operation and moving leftwards, every time we meet an addition we add \(2\) to the current value, and every time we meet a multiplication we multiply the current value by \(3\). Consequently each addition contributes \(2\) multiplied by \(3\) as many times as there are multiplications to its right, i.e. \(2\cdot3^{\,i(p)}\). Summing over all additions we obtain</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Thus for every order \(\sigma\) there exist uniquely determined non‑negative integers \(c_{0},\dots ,c_{k}\) satisfying (1) such that \(F_{\sigma}(x)\) has the form (2). This proves the first direction.</p>
+<hr class="light" />
+<h4>2.2  From a prescribed tuple \((c_{0},\dots ,c_{k})\) to an order \(\sigma\)</h4>
+<p>Conversely, let \(c_{0},\dots ,c_{k}\) be any non‑negative integers with \(\sum_{i=0}^{k}c_i=m\). Construct the word</p>
+<p>\[
+\sigma=
+\underbrace{A\ldots A}_{c_{k}\text{ times}}\;
+M\;
+\underbrace{A\ldots A}_{c_{k-1}\text{ times}}\;
+M\;
+\cdots\;
+M\;
+\underbrace{A\ldots A}_{c_{1}\text{ times}}\;
+M\;
+\underbrace{A\ldots A}_{c_{0}\text{ times}} .
+\tag{3}
+\]</p>
+<p>The word \(\sigma\) contains exactly \(k\) symbols \(M\) and \(\sum_{i}c_i=m\) symbols \(A\); hence it is an admissible order.</p>
+<p>Consider an addition belonging to the block of \(c_{j}\) symbols \(A\) in (3).  By construction there are precisely \(j\) symbols \(M\) to its right, i.e. \(j\) multiplications after that addition. Therefore its contribution to the final value is \(2\cdot3^{\,j}\). Summing over all blocks we obtain a constant part equal to \(2\sum_{j=0}^{k}c_{j}3^{\,j}\).  The \(k\) symbols \(M\) multiply the initial \(x\) by \(3^{k}\).  Hence (3) yields</p>
+<p>\[
+F_{\sigma}(x)=x\cdot3^{k}+2\sum_{j=0}^{k}c_{j}3^{\,j},
+\]</p>
+<p>exactly the value prescribed by the tuple \((c_{i})\).</p>
+<hr class="light" />
+<h4>2.3  Uniqueness</h4>
+<p>If two different tuples \((c_{i})\) and \((c&#x27;_{i})\) both described the same order \(\sigma\), then by definition each \(c_i\) counts the additions with exactly \(i\) multiplications after them. Since the numbers of such additions are uniquely determined by \(\sigma\), we must have \(c_i=c&#x27;_i\) for all \(i\).  Hence the representation in (2) is unique.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong></p>
+<ul>
+<li>Part (1): the equality \(F_{\sigma}(x)=x3^{\,k}+2m\) does <em>not</em> hold</li>
+<p>for all orders; a concrete counterexample is \(x=1,k=m=1,\;
+  \sigma=(\text{add},\text{multiply})\).</p>
+</ul>
+<ul>
+<li>Part (2): for any order \(\sigma\) there exist uniquely determined</li>
+<p>non‑negative integers \(c_{0},\dots ,c_{k}\) with \(\sum_{i=0}^{k}c_i=m\) such that</p>
+</ul>
+<p>\[
+  F_{\sigma}(x)=x\cdot3^{k}+2\sum_{i=0}^{k}c_i3^{i}.
+  \]</p>
+<p>Conversely, for any such tuple \((c_{i})\) an order \(\sigma\) can be built (for instance the one in (3)) that produces exactly this value. Thus the description of the results of all possible sequences of the operations is complete. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s26.0</code>; optimal actor attempt: <code>s26.0.3</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 6, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.120$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 7, 6, 6, 6, 0], Var=0.120; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks whether the statement:</p>
+<p>$$\text{&quot;For every pair of distinct positive integers } A \neq B \text{, there exist non-negative integers } s, t \text{ such that } g_A(s) = g_B(t)\text{&quot;}$$</p>
+<p>is true or false, where $g_x(r) = x \cdot 3^r - r$. If false, we must provide a concrete counterexample pair $(A, B)$ with $A \neq B$ and prove that no non-negative integers $s, t$ satisfy $g_A(s) = g_B(t)$.</p>
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Answer &amp; Counterexample Identification:</strong></li>
+</ol>
+<ul>
+<li>The student states that the claim is <strong>false</strong>.</li>
+<li>The student proposes the pair $A = 1$ and $B = 3$, which are distinct positive integers.</li>
+</ul>
+<ol start="2">
+<li><strong>Formulation of the Equation:</strong></li>
+</ol>
+<ul>
+<li>For $A=1, B=3$, the equation is:</li>
+</ul>
+<p>$$3^s - s = 3 \cdot 3^t - t = 3^{t+1} - t.$$</p>
+<ul>
+<li>Setting $h(n) = 3^n - n$, we have $g_1(s) = h(s)$.</li>
+<li>The student expresses $g_3(t)$ as:</li>
+</ul>
+<p>$$g_3(t) = 3^{t+1} - t = (3^{t+1} - (t+1)) + 1 = h(t+1) + 1.$$</p>
+<ul>
+<li>This identity is algebraically correct for all $t \ge 0$.</li>
+</ul>
+<ol start="3">
+<li><strong>Analysis of the Function $h(n)$:</strong></li>
+</ol>
+<ul>
+<li>In Lemma 2.1, the difference $h(n+1) - h(n) = 2 \cdot 3^n - 1$ is calculated correctly.</li>
+<li>In Lemma 2.2, for $n \ge 1$, $h(n+1) - h(n) \ge 2 \cdot 3^1 - 1 = 5$ is verified correctly.</li>
+<li>Monotonicity is verified since $2 \cdot 3^n - 1 \ge 1 &gt; 0$ for all $n \ge 0$.</li>
+</ul>
+<ol start="4">
+<li><strong>Case Analysis to Rule Out Solutions:</strong></li>
+</ol>
+<ul>
+<li>The equation to solve is $h(s) = h(t+1) + 1$ with $s, t \in \mathbb{N}_0$. Since $t \ge 0$, we have $t+1 \ge 1$.</li>
+<li><strong>Case 1 ($s &lt; t+1$):</strong> By strict monotonicity, $h(s) &lt; h(t+1) &lt; h(t+1) + 1$, so equality cannot hold.</li>
+<li><strong>Case 2 ($s = t+1$):</strong> $h(s) = h(t+1) &lt; h(t+1) + 1$, so equality cannot hold.</li>
+<li><strong>Case 3 ($s &gt; t+1$):</strong> Since $s$ and $t$ are integers, $s \ge t+2$. Since $h$ is strictly increasing, $h(s) \ge h(t+2)$. Using Lemma 2.2 with $n = t+1 \ge 1$:</li>
+</ul>
+<p>$$h(s) \ge h(t+2) = h(t+1) + (h(t+2) - h(t+1)) \ge h(t+1) + 5 &gt; h(t+1) + 1.$$</p>
+<p>Hence, equality cannot hold.</p>
+<ol start="5">
+<li><strong>Conclusion:</strong></li>
+</ol>
+<ul>
+<li>Every case leads to a contradiction, completely and rigorously proving that no non-negative integers $s, t$ satisfy $g_1(s) = g_3(t)$.</li>
+</ul>
+<h4>Final Assessment</h4>
+<p>The proposed solution is completely sound, clear, logically rigorous, and leaves no gaps.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $A$ and $B$ be distinct positive integers and define</p>
+<p>\[
+g_A(s)=A\cdot3^{\,s}-s ,\qquad g_B(t)=B\cdot3^{\,t}-t ,
+\]</p>
+<p>for all non‑negative integers $s,t$.</p>
+<p>Determine whether the following statement is true or false:</p>
+<blockquote><em>For every pair of distinct positive integers $A\neq B$, there exist non‑negative integers $s$ and $t$ such that $g_A(s)=g_B(t)$.</em></blockquote>
+<p>Provide a complete proof of your answer. If the statement is false, exhibit a concrete pair $(A,B)$ with $A\neq B$ and prove rigorously that no $s,t\in\mathbb N_0$ satisfy $g_A(s)=g_B(t)$ for that pair. If the statement is true, give a general proof that such $s,t$ exist for all distinct $A,B$.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>State clearly whether the claim is true or false.</li>
+<li>If you claim it is false, give explicit distinct positive integers $A$ and $B$ and a rigorous proof that the Diophantine equation</li>
+</ol>
+<p>\[
+   A\cdot3^{\,s}-s\;=\;B\cdot3^{\,t}-t
+   \]</p>
+<p>has no solution in non‑negative integers $s,t$.</p>
+<ol start="3">
+<li>If you claim it is true, present a proof that works for <em>all</em> distinct $A,B$, justifying every step without invoking unproved assertions.</li>
+<li>The proof must be self‑contained; any auxiliary lemmas used must be proved in the solution.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Rewrite the equation as $3^{t}\bigl(A\cdot3^{\,s-t}-B\bigr)=s-t$ (or the symmetric version with $t-s$) and analyse the possibilities $s\ge t$ and $t&gt; s$.</li>
+<li>Observe that the left‑hand side is a multiple of a power of $3$, while the right‑hand side is a (possibly small) integer; this imposes strong divisibility restrictions.</li>
+<li>Try small values such as $A=1$, $B=3$ (or $A=1$, $B=2$) to see whether a solution exists; this may suggest a counterexample.</li>
+<li>For a possible positive result, consider bounding $|s-t|$ and using the fact that $3^{t}$ grows rapidly to force $A\cdot3^{\,s-t}-B$ to be very small.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Claim.</strong> The statement</p>
+<p>\[
+\text{“For every pair of distinct positive integers }A\neq B\text{ there exist non‑negative integers }s,t\text{ with }A\cdot3^{s}-s=B\cdot3^{t}-t\text{.”}
+\]</p>
+<p>is <strong>false</strong>.</p>
+<hr class="light" />
+<h4>1.  A concrete counterexample</h4>
+<p>Take</p>
+<p>\[
+A=1,\qquad B=3 .
+\]</p>
+<p>For these numbers the required equality becomes</p>
+<p>\[
+3^{s}-s\;=\;3\cdot3^{t}-t\qquad(s,t\in\mathbb N_{0}).\tag{1}
+\]</p>
+<p>We shall prove that (1) has no solution.</p>
+<hr class="light" />
+<h4>2.  Two auxiliary lemmas</h4>
+<p>Define</p>
+<p>\[
+h(n)=3^{n}-n\qquad(n\in\mathbb N_{0}). 
+\]</p>
+<p>Thus \(h(n)=g_{1}(n)\).</p>
+<hr class="light" />
+<p><strong>Lemma 2.1.</strong>  For every \(n\ge0\)</p>
+<p>\[
+h(n+1)-h(n)=2\cdot3^{\,n}-1 .\tag{2}
+\]</p>
+<p><em>Proof.</em></p>
+<p>\[
+h(n+1)-h(n)=\bigl(3^{\,n+1}-(n+1)\bigr)-\bigl(3^{\,n}-n\bigr)
+           =3^{\,n+1}-3^{\,n}-1
+           =2\cdot3^{\,n}-1 .
+\]</p>
+<p>∎</p>
+<hr class="light" />
+<p><strong>Lemma 2.2.</strong>  For all \(n\ge0\),</p>
+<p>\[
+h(n+1)-h(n)\ge5\quad\text{whenever }n\ge1. \tag{3}
+\]</p>
+<p><em>Proof.</em> If \(n\ge1\), then \(3^{\,n}\ge3\); inserting this into (2) gives</p>
+<p>\(h(n+1)-h(n)=2\cdot3^{\,n}-1\ge2\cdot3-1=5\). ∎</p>
+<hr class="light" />
+<p>From (2) we also obtain two useful facts.</p>
+<p><em>Monotonicity.</em>  Since \(2\cdot3^{\,n}-1\ge1\) for all \(n\ge0\), the sequence \((h(n))_{n\ge0}\) is strictly increasing.</p>
+<p><em>Relation with the function \(g_{3}\).</em>  For any \(t\ge0\),</p>
+<p>\[
+g_{3}(t)=3\cdot3^{\,t}-t
+        =3^{\,t+1}-t
+        =\bigl(3^{\,t+1}-(t+1)\bigr)+1
+        =h(t+1)+1 .\tag{4}
+\]</p>
+<p>Thus each value of \(g_{3}\) is exactly one larger than a value of \(h\) with the index shifted by one.</p>
+<hr class="light" />
+<h4>3.  No solution of (1)</h4>
+<p>Assume, for contradiction, that there exist non‑negative integers \(s,t\) satisfying (1). Using (4) we can rewrite (1) as</p>
+<p>\[
+h(s)=h(t+1)+1 .\tag{5}
+\]</p>
+<p>Since the sequence \(h\) is strictly increasing, we distinguish three mutually exclusive possibilities for the relative order of \(s\) and \(t+1\).</p>
+<hr class="light" />
+<h4>Case 1: \(s&lt;t+1\).</h4>
+<p>Then \(h(s)&lt;h(t+1)\) by monotonicity, whence</p>
+<p>\(h(s)&lt;h(t+1)&lt;h(t+1)+1\), contradicting (5).</p>
+<hr class="light" />
+<h4>Case 2: \(s=t+1\).</h4>
+<p>In this case \(h(s)=h(t+1)\), and (5) would imply \(h(t+1)=h(t+1)+1\), an impossibility.</p>
+<hr class="light" />
+<h4>Case 3: \(s&gt;t+1\).</h4>
+<p>Because \(s\) and \(t\) are integers, \(s\ge t+2\). Consequently</p>
+<p>\[
+h(s)\ge h(t+2)
+      =h(t+1)+\bigl(h(t+2)-h(t+1)\bigr)
+      \stackrel{\text{Lemma 2.2}}{\ge}h(t+1)+5 .
+\]</p>
+<p>Hence \(h(s)\ge h(t+1)+5&gt;h(t+1)+1\), contradicting (5) again.</p>
+<hr class="light" />
+<p>All three cases lead to contradictions; therefore no pair \((s,t)\in\mathbb N_{0}^{2}\) satisfies (1).</p>
+<hr class="light" />
+<h4>4.  Conclusion</h4>
+<p>We have exhibited distinct positive integers</p>
+<p>\[
+A=1,\qquad B=3
+\]</p>
+<p>for which the Diophantine equation</p>
+<p>\[
+A\cdot3^{\,s}-s\;=\;B\cdot3^{\,t}-t
+\]</p>
+<p>has <strong>no</strong> solution in non‑negative integers \(s,t\). Hence the original claim is false.</p>
+<p>∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-011.html">&larr; PB-Advanced-011</a> &nbsp;|&nbsp; <a href="PB-Advanced-020.html">PB-Advanced-020 &rarr;</a></div>
+
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-028 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-023.html">&larr; PB-Basic-023</a> &nbsp;|&nbsp; <a href="PB-Advanced-013.html">PB-Advanced-013 &rarr;</a></div>
+<h1>PB-Basic-028 <span class="note">(IMO-medium, Geometry)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-028</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-medium, Geometry</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 4 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Basic-028/x0.3</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution step-by-step:</p>
+<h4>1. Verification of Steps and Calculations</h4>
+<ul>
+<li><strong>Coordinate Setup and Orthic Points (Sections 1–2):</strong></li>
+<p>The placement of the vertices $A=(0,0)$, $B=(c,0)$, and $C=(b\cos\alpha, b\sin\alpha)$ with $0 &lt; \alpha &lt; \pi/2$ is standard. The orthogonal projections $E = (cC^2, cCs)$ and $F = (bC, 0)$ are correct, as are the side lengths $AE = cC$, $AF = bC$, and $EF = aC$.</p>
+<li><strong>Incenter $I&#x27;$ of $\triangle AEF$ (Section 3):</strong></li>
+<p>Using the standard barycentric formula for the incenter of $\triangle AEF$, the coordinates are computed as:</p>
+</ul>
+<p>\[
+  I&#x27; = \frac{bE + cF}{a+b+c} = \left(\frac{bcC(1+C)}{S}, \frac{bcCs}{S}\right) = (p(1+C), ps)
+  \]</p>
+<p>where $p = \frac{bc\cos\alpha}{a+b+c}$. This is completely correct and lies on the angle bisector of $\angle BAC$.</p>
+<ul>
+<li><strong>The Euler Circle and Tangency Condition (Sections 4–6):</strong></li>
+<li>The circumcenter $O_c = \left(\frac{c}{2}, \frac{b-cC}{2s}\right)$ and orthocenter $H = \left(bC, \frac{C(c-bC)}{s}\right)$ are correctly computed.</li>
+<li>The center of the Euler circle $N = \frac{O_c+H}{2} = \left(\frac{c+2bC}{4}, \frac{b+cC-2bC^2}{4s}\right)$ and radius $\rho = \frac{a}{4s}$ are correct.</li>
+<li>Setting up the external tangency condition $ON^2 = (r+\rho)^2$ with $O = \left(r\frac{1+C}{s}, r\right)$ leads directly to the quadratic equation (12).</li>
+<li>The algebraic expansion and cancellation to arrive at equations (13) and (14) are fully verified and algebraically exact.</li>
+<li>The roots of the quadratic equation in $p$ are indeed $p_1 = \frac{bcC}{S}$ and $p_2 = \frac{S}{2}$.</li>
+<li>The rejection of $p_2 = \frac{a+b+c}{2} &gt; c = AB$ is correct since $X$ must lie on the segment $AB$, leaving $p = \frac{bc\cos\alpha}{a+b+c}$.</li>
+<li><strong>Tangency Point $Y$ and Quadrilateral $AXI&#x27;Y$ (Sections 7–10):</strong></li>
+<li>The second tangency point is correctly determined as $Y = (pC, ps)$.</li>
+<li>The displacement vectors are $\vec{AX} = \vec{YI&#x27;} = (p, 0)$ and $\vec{AY} = \vec{XI&#x27;} = (pC, ps)$.</li>
+<li>Consequently, $AXI&#x27;Y$ is a parallelogram with all four sides of equal length $p = \frac{bc\cos\alpha}{a+b+c}$, proving that $AXI&#x27;Y$ is a rhombus.</li>
+</ul>
+<p>The argument is complete, self-contained, and mathematically sound in every step.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>In $\triangle ABC$ the altitudes $BE$ and $CF$ intersect at $H$. A circle $(W)$ is externally tangent to the Euler circle $(E)$ of $\triangle ABC$ and also tangent to the sides $AB$ and $AC$ at $X$ and $Y$, respectively, with $(W)$ being closer to $A$ than the Euler circle. Let $I&#x27;$ be the incenter of $\triangle AEF$. Prove that $AXI&#x27;Y$ is a rhombus.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+A=(0,0),\qquad 
+B=(c,0),\qquad 
+C=(b\cos\alpha,\;b\sin\alpha),\qquad 0&lt;\alpha&lt;\pi/2 ,
+\]
+
+so that  
+
+\[
+c=AB,\;b=AC,\;a=BC,\qquad 
+\alpha =\angle BAC ,\qquad 
+s=\sin\alpha ,\;C=\cos\alpha ,\qquad 
+S=a+b+c .
+\]
+
+--------------------------------------------------------------------
+### 1.  The orthic points  
+
+Because \(BE\perp AC\) and \(E\in AC\),  \(E\) is the orthogonal projection of
+\(B\) on the line \(AC\).  
+The unit vector of \(AC\) is \((C,s)\); therefore  
+
+\[
+E=\bigl((B\!\cdot\!(C,s))\,C,\;(B\!\cdot\!(C,s))\,s\bigr)
+   =(cC,0)\cdot(C,s)=(cC^{2},cCs).                     \tag{1}
+\]
+
+The foot of the altitude from \(C\) to \(AB\) is the projection of \(C\) onto
+the \(x\)-axis, whence  
+
+\[
+F=(bC,0). \tag{2}
+\]
+
+--------------------------------------------------------------------
+### 2.  Triangle \(AEF\)
+
+From (1)–(2)
+
+\[
+AE=cC,\qquad AF=bC .
+\]
+
+Applying the law of cosines in \(\triangle ABC\),
+
+\[
+a^{2}=b^{2}+c^{2}-2bcC \Longrightarrow
+EF=aC .
+\]
+
+Thus  
+
+\[
+\frac{AE}{AB}=\frac{AF}{AC}=\frac{EF}{BC}=C,
+\]
+
+i.e.  
+
+\[
+\triangle AEF\sim\triangle ABC,\qquad\text{ratio }C=\cos\alpha .\tag{3}
+\]
+
+--------------------------------------------------------------------
+### 3.  The incenter \(I&#x27;\) of \(\triangle AEF\)
+
+For a triangle the incenter is the weighted average of the vertices,
+the weights being the lengths of the opposite sides.
+For \(\triangle AEF\) the side opposite \(A\) is \(EF=aC\);
+the side opposite \(E\) is \(AF=bC\) and the side opposite \(F\) is \(AE=cC\).
+Since \(A=(0,0)\),
+
+\[
+ I&#x27;=
+\frac{aC\cdot A+bC\cdot E+cC\cdot F}{aC+bC+cC}
+   =\frac{bE+cF}{S}.
+\]
+
+Substituting (1) and (2) gives  
+
+\[
+I&#x27;=\Bigl(\frac{bcC^{2}+bcC}{S},\;
+        \frac{bcCs}{S}\Bigr)
+   =\Bigl(\frac{bcC(1+C)}{S},\;
+          \frac{bcCs}{S}\Bigr).                         \tag{4}
+\]
+
+Define  
+
+\[
+p:=\frac{bcC}{S}. \tag{5}
+\]
+
+Then  
+
+\[
+I&#x27;=\bigl(p(1+C),\,p s\bigr).                               \tag{6}
+\]
+
+Hence \(I&#x27;\) lies on the internal bisector of \(\angle BAC\).
+
+--------------------------------------------------------------------
+### 4.  The circle \((W)\)
+
+Because \((W)\) is tangent to the two sides, its centre \(O\) also lies on the
+bisector of \(\angle BAC\); write  
+
+\[
+O=(p,r),\qquad X=(p,0).                                   \tag{7}
+\]
+
+In the right triangle \(OAX\) we have \(\angle XAO=\alpha/2\), therefore  
+
+\[
+\tan\frac\alpha2=\frac{OX}{AX}= \frac r p .
+\]
+
+Using the half‑angle identity  
+
+\[
+\tan\frac\alpha2=\frac{\sin\alpha}{1+\cos\alpha}=
+\frac{s}{1+C},
+\]
+
+we obtain  
+
+\[
+r=\frac{ps}{1+C},\qquad AX=p .                              \tag{8}
+\]
+
+--------------------------------------------------------------------
+### 5.  The nine‑point circle of \(\triangle ABC\)
+
+Let \(O_c\) be the circumcentre of \(\triangle ABC\) and \(H\) its orthocentre.
+From the coordinates of \(A,B,C\),
+
+\[
+O_c=\Bigl(\frac c2,\;\frac{b-cC}{2s}\Bigr),                \qquad
+H=\bigl(bC,\;\frac{C}{s}(c-bC)\bigr).
+\]
+
+The nine‑point centre is the midpoint of \(O_cH\); hence  
+
+\[
+N=\Bigl(\frac{c+2bC}{4},
+         \frac{\,b+cC-2bC^{2}}{4s}\Bigr).                 \tag{9}
+\]
+
+The circumradius of \(\triangle ABC\) is \(R=\dfrac a{2s}\); consequently the
+radius of the nine‑point circle is  
+
+\[
+\rho=\frac{R}{2}= \frac{a}{4s}.                            \tag{10}
+\]
+
+--------------------------------------------------------------------
+### 6.  The tangency condition
+
+\((W)\) is externally tangent to the nine‑point circle, hence  
+
+\[
+ON=r+\rho .                                                 \tag{11}
+\]
+
+Writing the squared form of (11) and clearing the denominator \(16s^{2}\),
+
+\[
+\Bigl[4r(1+C)-s\,(c+2bC)\Bigr]^{2}
++\Bigl[4rs-(b+cC-2bC^{2})\Bigr]^{2}
+   =\bigl(4rs+a\bigr)^{2}.                                 \tag{12}
+\]
+
+Insert \(r\) from (8) into (12); after expanding the squares and
+simplifying we obtain a quadratic equation for \(r\),
+
+\[
+2(1+C)^{2}r^{2}
+-s\bigl[a+(b+c)(1+2C)\bigr]r
++bcCs^{2}=0 .                                             \tag{13}
+\]
+
+Using \(r=\dfrac{ps}{1+C}\) (from (8)) this becomes a quadratic for \(p\),
+
+\[
+2(1+C)p^{2}
+-\bigl[a+(b+c)(1+2C)\bigr]p
++bcC(1+C)=0 .                                            \tag{14}
+\]
+
+Its two roots are  
+
+\[
+p_{1}= \frac{bcC}{S},\qquad 
+p_{2}= \frac{S}{2}.
+\]
+
+The second root would give \(\,AX=p_{2}&gt;AF=bC\) and would place the point
+\(X\) outside the side \(AB\); it is therefore inadmissible.  
+Consequently
+
+\[
+p= \frac{bc\cos\alpha}{a+b+c}.                            \tag{15}
+\]
+
+Together with (8) we have
+
+\[
+r=\frac{ps}{1+C}=p\tan\frac\alpha2,\qquad AX=AY=p .       \tag{16}
+\]
+
+--------------------------------------------------------------------
+### 7.  The second point of tangency \(Y\)
+
+Since \(OY\perp AC\), the vector \(OY\) is a multiple of \((-s,C)\); using
+(7) and (8),
+
+\[
+Y=O+r(-s,C)=(p-rs,\;r(1+C)).                              \tag{17}
+\]
+
+Because \(rs=p(1-C)\) (from \(r\) and (8)), (17) reduces to  
+
+\[
+Y=\bigl(pC,\;ps\bigr).                                    \tag{18}
+\]
+
+Hence \(Y\) lies on the ray \(AC\) and  
+
+\[
+AY=\sqrt{(pC)^{2}+(ps)^{2}}=p=AX .                        \tag{19}
+\]
+
+--------------------------------------------------------------------
+### 8.  Equality of the four sides
+
+From (6), (7) and (18)
+
+\[
+XI&#x27;=(p(1+C)-p,\;ps)=(pC,\;ps),\qquad
+I&#x27;Y=(p(1+C)-pC,\;ps-ps)=(p,0).
+\]
+
+Thus
+
+\[
+|XI&#x27;|=\sqrt{(pC)^{2}+(ps)^{2}}=p=AX,\qquad
+|I&#x27;Y|=\sqrt{p^{2}}=p=AY .
+\]
+
+Together with (19) we have  
+
+\[
+AX=XI&#x27;=I&#x27;Y=YA .                                          \tag{20}
+\]
+
+--------------------------------------------------------------------
+### 9.  Parallelism of opposite sides
+
+\[
+\overrightarrow{AX}=(p,0),\qquad 
+\overrightarrow{I&#x27;Y}=(-p,0)\; \Longrightarrow\; AX\parallel I&#x27;Y .
+\]
+
+\[
+\overrightarrow{AY}=(pC,ps),\qquad 
+\overrightarrow{XI&#x27;}=(pC,ps)\; \Longrightarrow\; AY\parallel XI&#x27; .
+\]
+
+Hence opposite sides of the quadrilateral \(AXI&#x27;Y\) are parallel; it is a
+parallelogram.
+
+--------------------------------------------------------------------
+### 10.  Conclusion
+
+The quadrilateral \(AXI&#x27;Y\) is a parallelogram whose four sides are equal by
+(20); therefore it is a rhombus.  ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+A=(0,0),\qquad 
+B=(c,0),\qquad 
+C=(b\cos\alpha,\;b\sin\alpha),\qquad 0&lt;\alpha&lt;\pi/2 ,
+\]</p>
+<p>so that</p>
+<p>\[
+c=AB,\;b=AC,\;a=BC,\qquad 
+\alpha =\angle BAC ,\qquad 
+s=\sin\alpha ,\;C=\cos\alpha ,\qquad 
+S=a+b+c .
+\]</p>
+<hr class="light" />
+<h4>1.  The orthic points</h4>
+<p>Because \(BE\perp AC\) and \(E\in AC\),  \(E\) is the orthogonal projection of \(B\) on the line \(AC\). The unit vector of \(AC\) is \((C,s)\); therefore</p>
+<p>\[
+E=\bigl((B\!\cdot\!(C,s))\,C,\;(B\!\cdot\!(C,s))\,s\bigr)
+   =(cC,0)\cdot(C,s)=(cC^{2},cCs).                     \tag{1}
+\]</p>
+<p>The foot of the altitude from \(C\) to \(AB\) is the projection of \(C\) onto the \(x\)-axis, whence</p>
+<p>\[
+F=(bC,0). \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  Triangle \(AEF\)</h4>
+<p>From (1)–(2)</p>
+<p>\[
+AE=cC,\qquad AF=bC .
+\]</p>
+<p>Applying the law of cosines in \(\triangle ABC\),</p>
+<p>\[
+a^{2}=b^{2}+c^{2}-2bcC \Longrightarrow
+EF=aC .
+\]</p>
+<p>Thus</p>
+<p>\[
+\frac{AE}{AB}=\frac{AF}{AC}=\frac{EF}{BC}=C,
+\]</p>
+<p>i.e.</p>
+<p>\[
+\triangle AEF\sim\triangle ABC,\qquad\text{ratio }C=\cos\alpha .\tag{3}
+\]</p>
+<hr class="light" />
+<h4>3.  The incenter \(I&#x27;\) of \(\triangle AEF\)</h4>
+<p>For a triangle the incenter is the weighted average of the vertices, the weights being the lengths of the opposite sides. For \(\triangle AEF\) the side opposite \(A\) is \(EF=aC\); the side opposite \(E\) is \(AF=bC\) and the side opposite \(F\) is \(AE=cC\). Since \(A=(0,0)\),</p>
+<p>\[
+ I&#x27;=
+\frac{aC\cdot A+bC\cdot E+cC\cdot F}{aC+bC+cC}
+   =\frac{bE+cF}{S}.
+\]</p>
+<p>Substituting (1) and (2) gives</p>
+<p>\[
+I&#x27;=\Bigl(\frac{bcC^{2}+bcC}{S},\;
+        \frac{bcCs}{S}\Bigr)
+   =\Bigl(\frac{bcC(1+C)}{S},\;
+          \frac{bcCs}{S}\Bigr).                         \tag{4}
+\]</p>
+<p>Define</p>
+<p>\[
+p:=\frac{bcC}{S}. \tag{5}
+\]</p>
+<p>Then</p>
+<p>\[
+I&#x27;=\bigl(p(1+C),\,p s\bigr).                               \tag{6}
+\]</p>
+<p>Hence \(I&#x27;\) lies on the internal bisector of \(\angle BAC\).</p>
+<hr class="light" />
+<h4>4.  The circle \((W)\)</h4>
+<p>Because \((W)\) is tangent to the two sides, its centre \(O\) also lies on the bisector of \(\angle BAC\); write</p>
+<p>\[
+O=(p,r),\qquad X=(p,0).                                   \tag{7}
+\]</p>
+<p>In the right triangle \(OAX\) we have \(\angle XAO=\alpha/2\), therefore</p>
+<p>\[
+\tan\frac\alpha2=\frac{OX}{AX}= \frac r p .
+\]</p>
+<p>Using the half‑angle identity</p>
+<p>\[
+\tan\frac\alpha2=\frac{\sin\alpha}{1+\cos\alpha}=
+\frac{s}{1+C},
+\]</p>
+<p>we obtain</p>
+<p>\[
+r=\frac{ps}{1+C},\qquad AX=p .                              \tag{8}
+\]</p>
+<hr class="light" />
+<h4>5.  The nine‑point circle of \(\triangle ABC\)</h4>
+<p>Let \(O_c\) be the circumcentre of \(\triangle ABC\) and \(H\) its orthocentre. From the coordinates of \(A,B,C\),</p>
+<p>\[
+O_c=\Bigl(\frac c2,\;\frac{b-cC}{2s}\Bigr),                \qquad
+H=\bigl(bC,\;\frac{C}{s}(c-bC)\bigr).
+\]</p>
+<p>The nine‑point centre is the midpoint of \(O_cH\); hence</p>
+<p>\[
+N=\Bigl(\frac{c+2bC}{4},
+         \frac{\,b+cC-2bC^{2}}{4s}\Bigr).                 \tag{9}
+\]</p>
+<p>The circumradius of \(\triangle ABC\) is \(R=\dfrac a{2s}\); consequently the radius of the nine‑point circle is</p>
+<p>\[
+\rho=\frac{R}{2}= \frac{a}{4s}.                            \tag{10}
+\]</p>
+<hr class="light" />
+<h4>6.  The tangency condition</h4>
+<p>\((W)\) is externally tangent to the nine‑point circle, hence</p>
+<p>\[
+ON=r+\rho .                                                 \tag{11}
+\]</p>
+<p>Writing the squared form of (11) and clearing the denominator \(16s^{2}\),</p>
+<p>\[
+\Bigl[4r(1+C)-s\,(c+2bC)\Bigr]^{2}
++\Bigl[4rs-(b+cC-2bC^{2})\Bigr]^{2}
+   =\bigl(4rs+a\bigr)^{2}.                                 \tag{12}
+\]</p>
+<p>Insert \(r\) from (8) into (12); after expanding the squares and simplifying we obtain a quadratic equation for \(r\),</p>
+<p>\[
+2(1+C)^{2}r^{2}
+-s\bigl[a+(b+c)(1+2C)\bigr]r
++bcCs^{2}=0 .                                             \tag{13}
+\]</p>
+<p>Using \(r=\dfrac{ps}{1+C}\) (from (8)) this becomes a quadratic for \(p\),</p>
+<p>\[
+2(1+C)p^{2}
+-\bigl[a+(b+c)(1+2C)\bigr]p
++bcC(1+C)=0 .                                            \tag{14}
+\]</p>
+<p>Its two roots are</p>
+<p>\[
+p_{1}= \frac{bcC}{S},\qquad 
+p_{2}= \frac{S}{2}.
+\]</p>
+<p>The second root would give \(\,AX=p_{2}&gt;AF=bC\) and would place the point \(X\) outside the side \(AB\); it is therefore inadmissible. Consequently</p>
+<p>\[
+p= \frac{bc\cos\alpha}{a+b+c}.                            \tag{15}
+\]</p>
+<p>Together with (8) we have</p>
+<p>\[
+r=\frac{ps}{1+C}=p\tan\frac\alpha2,\qquad AX=AY=p .       \tag{16}
+\]</p>
+<hr class="light" />
+<h4>7.  The second point of tangency \(Y\)</h4>
+<p>Since \(OY\perp AC\), the vector \(OY\) is a multiple of \((-s,C)\); using (7) and (8),</p>
+<p>\[
+Y=O+r(-s,C)=(p-rs,\;r(1+C)).                              \tag{17}
+\]</p>
+<p>Because \(rs=p(1-C)\) (from \(r\) and (8)), (17) reduces to</p>
+<p>\[
+Y=\bigl(pC,\;ps\bigr).                                    \tag{18}
+\]</p>
+<p>Hence \(Y\) lies on the ray \(AC\) and</p>
+<p>\[
+AY=\sqrt{(pC)^{2}+(ps)^{2}}=p=AX .                        \tag{19}
+\]</p>
+<hr class="light" />
+<h4>8.  Equality of the four sides</h4>
+<p>From (6), (7) and (18)</p>
+<p>\[
+XI&#x27;=(p(1+C)-p,\;ps)=(pC,\;ps),\qquad
+I&#x27;Y=(p(1+C)-pC,\;ps-ps)=(p,0).
+\]</p>
+<p>Thus</p>
+<p>\[
+|XI&#x27;|=\sqrt{(pC)^{2}+(ps)^{2}}=p=AX,\qquad
+|I&#x27;Y|=\sqrt{p^{2}}=p=AY .
+\]</p>
+<p>Together with (19) we have</p>
+<p>\[
+AX=XI&#x27;=I&#x27;Y=YA .                                          \tag{20}
+\]</p>
+<hr class="light" />
+<h4>9.  Parallelism of opposite sides</h4>
+<p>\[
+\overrightarrow{AX}=(p,0),\qquad 
+\overrightarrow{I&#x27;Y}=(-p,0)\; \Longrightarrow\; AX\parallel I&#x27;Y .
+\]</p>
+<p>\[
+\overrightarrow{AY}=(pC,ps),\qquad 
+\overrightarrow{XI&#x27;}=(pC,ps)\; \Longrightarrow\; AY\parallel XI&#x27; .
+\]</p>
+<p>Hence opposite sides of the quadrilateral \(AXI&#x27;Y\) are parallel; it is a parallelogram.</p>
+<hr class="light" />
+<h4>10.  Conclusion</h4>
+<p>The quadrilateral \(AXI&#x27;Y\) is a parallelogram whose four sides are equal by (20); therefore it is a rhombus.  ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-028, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s18.3</code>; optimal actor attempt: <code>s18.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 6]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>1/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Improved target retry to 1/7 in Round 0 where direct-reflection control and baseline scored 0/7.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Detailed Evaluation and Step-by-Step Verification</h4>
+<ol>
+<li><strong>Problem Analysis:</strong></li>
+<p>The problem asks to prove or disprove the statement: <em>&quot;For every triangle $ABC$, the point $N$ (the nine-point center) lies on the internal bisector of $\angle BAC$.&quot;</em> Because this is a universal statement (&quot;for every triangle&quot;), it can be disproved by presenting a single, fully verified counterexample of a non-degenerate triangle where $N$ does not lie on the internal bisector of $\angle BAC$.</p>
+</ol>
+<ol start="2">
+<li><strong>Verification of the Counterexample:</strong></li>
+</ol>
+<ul>
+<li><strong>Triangle Choice:</strong> The student chooses $A = (0,0)$, $B = (2,0)$, $C = (0,1)$.</li>
+<li>These points are non-collinear, so $\triangle ABC$ is non-degenerate.</li>
+<li>The segment $AB$ lies on the positive $x$-axis, and $AC$ lies on the positive $y$-axis.</li>
+<li>$\angle BAC = 90^\circ$, and the internal bisector is the ray given by $y = x$ for $x &gt; 0$.</li>
+<li><strong>Circumcenter ($O_c$):</strong></li>
+<li>Since $\angle A = 90^\circ$, the circumcenter is the midpoint of the hypotenuse $BC$.</li>
+<li>$O_c = \left(\frac{2+0}{2}, \frac{0+1}{2}\right) = \left(1, \frac{1}{2}\right)$, which is correct.</li>
+<li><strong>Orthocenter ($H$):</strong></li>
+<li>For any right triangle, the orthocenter coincides with the vertex containing the right angle.</li>
+<li>Thus, $H = A = (0,0)$, which is correct.</li>
+<li><strong>Nine-point Center ($N$):</strong></li>
+<li>By definition, $N$ is the midpoint of $O_c H$.</li>
+<li>$N = \left(\frac{1+0}{2}, \frac{1/2+0}{2}\right) = \left(\frac{1}{2}, \frac{1}{4}\right)$, which is correct.</li>
+<li><strong>Evaluation of the Condition:</strong></li>
+<li>The point $N = \left(\frac{1}{2}, \frac{1}{4}\right)$ has $x \neq y$ (since $\frac{1}{2} \neq \frac{1}{4}$), hence it does not lie on the line $y = x$.</li>
+<li>The student also explicitly and correctly computes the cosines of $\angle BAN$ and $\angle NAC$, confirming $\angle BAN \neq \angle NAC$.</li>
+</ul>
+<ol start="3">
+<li><strong>Conclusion:</strong></li>
+<p>The counterexample is valid, completely verified, and rigorously disproves the claim.</p>
+</ol>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑degenerate triangle. Denote by $O_c$ the circumcenter of $\triangle ABC$ and by $H$ its orthocenter. The <strong>nine‑point centre</strong> $N$ is defined as the midpoint of the segment $O_cH$.</p>
+<p>The <strong>internal bisector</strong> of $\angle BAC$ is the ray from $A$ inside $\triangle ABC$ that divides the angle $\angle BAC$ into two equal angles.</p>
+<p><strong>Claim.</strong> Prove or disprove: <em>For every triangle $ABC$, the point $N$ lies on the internal bisector of $\angle BAC$; equivalently $\angle BAN=\angle NAC$.</em></p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your solution must satisfy <strong>one</strong> of the following:</p>
+<ol>
+<li>Provide a rigorous proof that $\angle BAN=\angle NAC$ holds for all (non‑degenerate) triangles $ABC$, <strong>or</strong></li>
+<li>Present an explicit counterexample: specify coordinates (or side lengths) of a triangle $ABC$ for which $N$ does not lie on the internal bisector of $\angle BAC$, and compute the two angles $\angle BAN$ and $\angle NAC$ showing they are unequal.</li>
+<p>The solution must include all necessary calculations or logical arguments, and may not appeal to unproved statements.</p>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>To locate $N$, first find $O_c$ (the circumcenter) and $H$ (the orthocenter) using perpendicular bisectors and altitude equations.</li>
+<li>For a concrete counterexample, choose a simple scalene triangle, e.g. $A(0,0),\,B(2,0),\,C(0,1)$, and compute $O_c$, $H$, then $N$.</li>
+<li>Compare the slopes (or direction vectors) of $AB$, $AC$, and $AN$ to determine the angles $\angle BAN$ and $\angle NAC$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>The claim is false.</strong> We give a concrete triangle for which the nine‑point centre \(N\) does <strong>not</strong> lie on the internal bisector of \(\angle BAC\).</p>
+<hr class="light" />
+<h4>1.  Choose a triangle</h4>
+<p>Take</p>
+<p>\[
+A=(0,0),\qquad B=(2,0),\qquad C=(0,1).
+\]</p>
+<p>The triangle is non‑degenerate and not isosceles ( \(|AB|=2\neq |AC|=1\) ). Since \(AB\perp AC\), the angle at \(A\) is a right angle; the internal bisector of a right angle is the line through \(A\) that makes a \(45^{\circ}\) angle with the coordinate axes, i.e. the line \(y=x\).</p>
+<hr class="light" />
+<h4>2.  Locate the circumcentre \(O_c\)</h4>
+<p>For a right triangle the circumcentre is the midpoint of the hypotenuse \(BC\). \(B(2,0)\) and \(C(0,1)\) give</p>
+<p>\[
+O_c=\Bigl(\frac{2+0}{2},\frac{0+1}{2}\Bigr)=\bigl(1,\; \tfrac12\bigr).
+\]</p>
+<hr class="light" />
+<h4>3.  Locate the orthocentre \(H\)</h4>
+<p>In a right triangle the orthocentre coincides with the vertex of the right angle. Hence</p>
+<p>\[
+H=A=(0,0).
+\]</p>
+<hr class="light" />
+<h4>4.  Compute the nine‑point centre \(N\)</h4>
+<p>By definition \(N\) is the midpoint of the segment \(O_cH\):</p>
+<p>\[
+N=\Bigl(\frac{1+0}{2},\frac{\tfrac12+0}{2}\Bigr)=\bigl(\tfrac12,\;\tfrac14\bigr).
+\]</p>
+<hr class="light" />
+<h4>5.  Check whether \(N\) lies on the internal bisector of \(\angle BAC\)</h4>
+<p>The internal bisector of \(\angle BAC\) is the line \(y=x\). For point \(N=\bigl(\tfrac12,\tfrac14\bigr)\) we have</p>
+<p>\[
+\frac14\neq\frac12,
+\]</p>
+<p>so \(N\) is <strong>not</strong> on the line \(y=x\). Consequently \(\angle BAN\neq\angle NAC\).</p>
+<hr class="light" />
+<h4>6.  Explicitly compute the two angles</h4>
+<p>Vectors:</p>
+<p>\[
+\vec{AB}=(2,0),\qquad \vec{AC}=(0,1),\qquad \vec{AN}=\Bigl(\tfrac12,\tfrac14\Bigr).
+\]</p>
+<p><em>Angle \(\angle BAN\):</em></p>
+<p>\[
+\cos\angle BAN
+      =\frac{\vec{AB}\cdot\vec{AN}}{|\vec{AB}|\;|\vec{AN}|}
+      =\frac{2\cdot\tfrac12+0\cdot\tfrac14}{2\;\sqrt{(\tfrac12)^2+(\tfrac14)^2}}
+      =\frac{1}{2\cdot\frac{\sqrt5}{4}}
+      =\frac{2}{\sqrt5}.
+\]</p>
+<p>Hence \(\displaystyle \angle BAN=\arccos\!\Bigl(\frac{2}{\sqrt5}\Bigr)\approx26.565^{\circ}\).</p>
+<p><em>Angle \(\angle NAC\):</em></p>
+<p>\[
+\cos\angle NAC
+      =\frac{\vec{AN}\cdot\vec{AC}}{|\vec{AN}|\;|\vec{AC}|}
+      =\frac{0\cdot\tfrac12+1\cdot\tfrac14}{\frac{\sqrt5}{4}\cdot1}
+      =\frac{1}{\sqrt5}.
+\]</p>
+<p>Thus \(\displaystyle \angle NAC=\arccos\!\Bigl(\frac{1}{\sqrt5}\Bigr)\approx63.435^{\circ}\).</p>
+<p>Clearly</p>
+<p>\[
+\angle BAN\neq\angle NAC .
+\]</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>For the non‑degenerate triangle \(A(0,0),\;B(2,0),\;C(0,1)\) the nine‑point centre \(N\) does not lie on the internal bisector of \(\angle BAC\). Hence the statement</p>
+<blockquote>“For every triangle \(ABC\), the point \(N\) lies on the internal bisector of \(\angle BAC\)”</blockquote>
+<p>is <strong>false</strong>. (The statement is true only for the special case where the triangle is isosceles with \(AB=AC\).)</p>
+<p>∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 4</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s17.0</code>; optimal actor attempt: <code>s17.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 6, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.098$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 4 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 6, 1], Var=0.098; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis and Verification</h4>
+<p>The problem asks to:</p>
+<ol>
+<li><strong>Prove or disprove</strong> the claim that the line $AN$ bisects $\angle BAC$ (i.e. $\angle BAN = \frac{\alpha}{2}$) for an acute triangle $ABC$, where $N$ is the nine-point center.</li>
+<li><strong>Determine the exact value</strong> of $\angle BAN$ in terms of the angles or side lengths of $\triangle ABC$ if the claim is false.</li>
+<li><strong>Investigate when the claim holds</strong>, specifically addressing the condition given in the statement.</li>
+</ol>
+<hr class="light" />
+<h4>Step-by-Step Evaluation of the Proposed Solution</h4>
+<ol>
+<li><strong>Coordinate Setup and Positions of $O$ and $H$ (Section 1):</strong></li>
+</ol>
+<ul>
+<li>Placing $A$ at the origin $(0,0)$, $B$ at $(c,0)$, and $C$ at $(b\cos\alpha, b\sin\alpha)$ is standard and preserves the triangle&#x27;s geometry.</li>
+<li>The circumcentre $O$ is derived as the intersection of $x = c/2$ and the perpendicular bisector of $AC$:</li>
+</ul>
+<p>\[
+     O = \left(\frac{c}{2},\; \frac{b - c\cos\alpha}{2\sin\alpha}\right).
+     \]</p>
+<p>This is completely correct (verified via $OA^2 = R^2$).</p>
+<ul>
+<li>The orthocentre $H$ is found as the intersection of the altitude through $B$ and the altitude through $C$:</li>
+</ul>
+<p>\[
+     H = \Bigl(b\cos\alpha,\; \cot\alpha\,(c - b\cos\alpha)\Bigr).
+     \]</p>
+<p>This is also correct (verified via $\vec{AH} \cdot \vec{BC} = 0$).</p>
+<ol start="2">
+<li><strong>The Nine-Point Centre $N$ (Section 2):</strong></li>
+</ol>
+<ul>
+<li>Since $N = \frac{O+H}{2}$, its coordinates are:</li>
+</ul>
+<p>\[
+     x_N = \frac{c + 2b\cos\alpha}{4}, \qquad y_N = \frac{b + c\cos\alpha - 2b\cos^2\alpha}{4\sin\alpha} = \frac{c\cos\alpha - b\cos 2\alpha}{4\sin\alpha}.
+     \]</p>
+<p>Both coordinates are computed accurately.</p>
+<ol start="3">
+<li><strong>Formula for $\angle BAN$ (Sections 3 &amp; 4):</strong></li>
+</ol>
+<ul>
+<li>Since $A$ is the origin, the slope of $AN$ directly gives:</li>
+</ul>
+<p>\[
+     \tan\angle BAN = \frac{y_N}{x_N} = \frac{c\cos\alpha - b\cos 2\alpha}{\sin\alpha(c + 2b\cos\alpha)}.
+     \]</p>
+<ul>
+<li>Using the Law of Sines ($b = 2R\sin B, c = 2R\sin C$) and trigonometric identities ($\sin C = \sin(\alpha+B)$):</li>
+<li>Numerator:</li>
+</ul>
+<p>\[
+       \sin C\cos\alpha - \sin B\cos 2\alpha = \sin\alpha\cos(\alpha - B).
+       \]</p>
+<ul>
+<li>Denominator:</li>
+</ul>
+<p>\[
+       \sin\alpha(\sin C + 2\sin B\cos\alpha) = \sin\alpha(\sin\alpha\cos B + 3\cos\alpha\sin B).
+       \]</p>
+<ul>
+<li>Dividing by $\sin\alpha$:</li>
+</ul>
+<p>\[
+       \tan\angle BAN = \frac{\cos(\alpha - B)}{\sin\alpha\cos B + 3\cos\alpha\sin B}.
+       \]</p>
+<ul>
+<li>Both expressions are fully simplified, rigorous, and exact. Moreover, since $\triangle ABC$ is acute, $|\alpha - B| &lt; 90^\circ$, ensuring $y_N &gt; 0$ and $x_N &gt; 0$, so $N$ always lies strictly in the first quadrant and strictly inside $\angle BAC$.</li>
+</ul>
+<ol start="4">
+<li><strong>Bisector Condition (Section 5):</strong></li>
+</ol>
+<ul>
+<li>The condition $\angle BAN = \frac{\alpha}{2} \iff \tan\angle BAN = \tan\frac{\alpha}{2}$ translates to:</li>
+</ul>
+<p>\[
+     (c\cos\alpha - b\cos 2\alpha)(1+\cos\alpha) = \sin^2\alpha(c + 2b\cos\alpha).
+     \]</p>
+<ul>
+<li>The student accurately factors this as:</li>
+</ul>
+<p>\[
+     (b - c)(1 - \cos\alpha - 2\cos^2\alpha) = 0 \iff (b - c)(1 - 2\cos\alpha)(1 + \cos\alpha) = 0.
+     \]</p>
+<ul>
+<li>Since $\alpha \in (0, \pi/2)$, $1+\cos\alpha \neq 0$, yielding two solutions:</li>
+</ul>
+<ol>
+<li>$b = c$ ($AB = AC$, isosceles at $A$), or</li>
+<li>$\cos\alpha = \frac{1}{2} \implies \alpha = 60^\circ$.</li>
+</ol>
+<ul>
+<li>Geometrically, this makes complete sense: the rays $AO$ and $AH$ are isogonal conjugates with respect to $\angle A$. Since $N$ is the midpoint of $OH$, $\vec{AN} = \frac{1}{2}(\vec{AO} + \vec{AH})$ lies along the angle bisector if and only if either the rays coincide ($b=c$) or their lengths are equal ($AH = AO \iff 2R\cos A = R \iff \cos A = 1/2 \iff A = 60^\circ$).</li>
+<li>The student rightly notes that the statement in the prompt that the claim holds <em>if and only if</em> $AB=AC$ is flawed, as non-isosceles acute triangles with $\angle A = 60^\circ$ also satisfy the condition. The student provides the correct, complete characterization.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>The solution is completely correct, logically sound, fully rigorous, and successfully resolves all parts of the problem while identifying the subtle extra case overlooked in the prompt&#x27;s phrasing.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(ABC\) be an acute triangle with \(\angle BAC=\alpha\).  Denote by \(N\) the centre of the nine‑point (Euler) circle of \(\triangle ABC\).  Prove or disprove the following statement:</p>
+<blockquote><strong>Claim.</strong>  The line \(AN\) bisects the angle \(\angle BAC\); equivalently,</blockquote>
+<blockquote>\[
+&gt; \angle BAN=\frac{\alpha}{2}.
+&gt; \]</blockquote>
+<p>If the claim is false, determine the exact value of \(\angle BAN\) in terms of the angles of \(\triangle ABC\) (or in terms of its side lengths).  In particular, show that the claim holds if and only if \(\triangle ABC\) is isosceles with \(AB=AC\).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>No additional requirements.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Place \(A\) at the origin, let \(AB\) be the \(x\)-axis and let \(AC\) form an angle \(\alpha\) with the \(x\)-axis.  Write \(B=(c,0)\) and \(C=(b\cos\alpha,\;b\sin\alpha)\) where \(b=AC\) and \(c=AB\).</li>
+<li>Compute the coordinates of the circumcentre \(O_c\) of \(\triangle ABC\) (intersection of the perpendicular bisectors of \(AB\) and \(AC\)).</li>
+<li>Compute the coordinates of the orthocentre \(H\) (intersection of the altitudes from \(B\) and \(C\)).</li>
+<li>The nine‑point centre is \(N=\frac{O_c+H}{2}\).  Write the resulting coordinates \(N=(x_N,y_N)\) in terms of \(b,c,\alpha\).</li>
+<li>The angle \(\angle BAN\) satisfies \(\tan\angle BAN = y_N/x_N\).  Simplify this expression using the law of sines (\(a=2R\sin\alpha\), \(b=2R\sin B\), \(c=2R\sin C\)) or the law of cosines to express it only in terms of the triangle’s angles.</li>
+<li>Check the special case \(b=c\) (isosceles at \(A\)) and verify that \(\angle BAN=\alpha/2\).  Show that otherwise \(\angle BAN\neq\alpha/2\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+A=(0,0),\qquad B=(c,0),\qquad 
+C=(b\cos \alpha ,\,b\sin \alpha ),
+\]</p>
+<p>where \(c=AB\) and \(b=AC\)   (\(\alpha =\angle BAC\), \(0&lt;\alpha &lt;\pi /2\)). All calculations are performed in this Cartesian frame.</p>
+<hr class="light" />
+<h4>1.  Circumcentre \(O\) and orthocentre \(H\)</h4>
+<p>The perpendicular bisector of \(AB\) is the vertical line \(x=c/2\). For the side \(AC\) the midpoint is</p>
+<p>\(M_{AC}=\bigl(\frac{b\cos\alpha}{2},\frac{b\sin\alpha}{2}\bigr)\)</p>
+<p>and the slope of \(AC\) is \(\tan \alpha\); therefore the perpendicular bisector of \(AC\) has slope \(-\cot \alpha\) and equation</p>
+<p>\[
+y-\frac{b\sin\alpha}{2}=-\cot\alpha\Bigl(x-\frac{b\cos\alpha}{2}\Bigr) .
+\]</p>
+<p>Intersecting it with \(x=c/2\) we obtain</p>
+<p>\[
+O=\Bigl(\frac{c}{2},\;
+      \frac{b-c\cos\alpha}{2\sin\alpha}\Bigr).
+\tag{1}
+\]</p>
+<p>The altitude through \(B\) is perpendicular to \(AC\); it has slope \(-\cot\alpha\) and passes through \((c,0)\):</p>
+<p>\[
+y=-\cot\alpha\,(x-c).
+\tag{2}
+\]</p>
+<p>The altitude through \(C\) is perpendicular to \(AB\) (the \(x\)-axis) and therefore vertical, i.e. \(x=b\cos\alpha\). From (2) we get the orthocentre</p>
+<p>\[
+H=\Bigl(b\cos\alpha,\;
+        \cot\alpha\,(c-b\cos\alpha)\Bigr).
+\tag{3}
+\]</p>
+<hr class="light" />
+<h4>2.  The nine‑point centre \(N\)</h4>
+<p>The nine‑point centre is the midpoint of the circumcentre and the orthocentre:</p>
+<p>\[
+N=\frac{O+H}{2}
+   =\Bigl(\frac{c+2b\cos\alpha}{4},
+          \frac{b+c\cos\alpha-2b\cos^{2}\alpha}{4\sin\alpha}
+     \Bigr).
+\tag{4}
+\]</p>
+<hr class="light" />
+<h4>3.  The angle \(\displaystyle\angle BAN\)</h4>
+<p>Since \(A\) is the origin, the ray \(AN\) has direction vector \((x_N,y_N)\); hence</p>
+<p>\[
+\tan\angle BAN=\frac{y_N}{x_N}
+   =\frac{c\cos\alpha-b\cos2\alpha}
+          {\sin\alpha\,(c+2b\cos\alpha)} .
+\tag{5}
+\]</p>
+<p>Formula (5) gives the exact value of the required angle.</p>
+<hr class="light" />
+<h4>4.  Writing the answer in terms of the angles of the triangle</h4>
+<p>With the law of sines \(a=2R\sin\alpha,\;b=2R\sin B,\;c=2R\sin C\) we obtain</p>
+<p>\[
+\tan\angle BAN=
+\frac{\sin C\cos\alpha-\sin B\cos2\alpha}
+     {\sin\alpha\bigl(\sin C+2\sin B\cos\alpha\bigr)} .
+\tag{6}
+\]</p>
+<p>Since \(\sin C=\sin(\alpha+B)=\sin\alpha\cos B+\cos\alpha\sin B\) and \(\cos2\alpha=2\cos^{2}\alpha-1\), the numerator of (6) simplifies:</p>
+<p>\[
+\sin C\cos\alpha-\sin B\cos2\alpha
+   =\sin\alpha\cos(\!B-\alpha).
+\]</p>
+<p>The denominator becomes</p>
+<p>\[
+\sin\alpha\bigl(\sin C+2\sin B\cos\alpha\bigr)
+   =\sin\alpha\bigl(\sin\alpha\cos B+3\cos\alpha\sin B\bigr).
+\]</p>
+<p>Consequently</p>
+<p>\[
+\tan\angle BAN=
+\frac{\cos(\alpha-B)}
+     {\sin\alpha\cos B+3\cos\alpha\sin B } .
+\tag{7}
+\]</p>
+<p>Equation (7) gives a compact expression of the required angle solely in terms of the angles of the triangle.</p>
+<hr class="light" />
+<h4>5.  When does \(AN\) bisect \(\angle A\) ?</h4>
+<p>The bisector condition is \(\displaystyle\angle BAN=\frac{\alpha}{2}\), i.e.</p>
+<p>\[
+\tan\angle BAN=\tan\frac{\alpha}{2}=
+\frac{\sin\alpha}{1+\cos\alpha}.
+\tag{8}
+\]</p>
+<p>Substituting (5) into (8) and clearing denominators we obtain</p>
+<p>\[
+\bigl(c\cos\alpha-b\cos2\alpha\bigr)(1+\cos\alpha)
+   =\sin^{2}\alpha\,(c+2b\cos\alpha).
+\]</p>
+<p>Using \(\sin^{2}\alpha=1-\cos^{2}\alpha\) and \(\cos2\alpha=2\cos^{2}\alpha-1\) the equality reduces after elementary algebra to</p>
+<p>\[
+(b-c)\,\bigl(1-\cos\alpha-2\cos^{2}\alpha\bigr)=0.
+\tag{9}
+\]</p>
+<p>Hence the bisector condition holds <strong>iff</strong></p>
+<ul>
+<li>either \(b=c\) (i.e. \(AB=AC\); the triangle is isosceles at \(A\)),  or</li>
+<li>\(1-\cos\alpha-2\cos^{2}\alpha=0\), which is equivalent to</li>
+<p>\(2\cos^{2}\alpha+\cos\alpha-1=0\). The latter quadratic gives \(\cos\alpha=\tfrac12\) (the other root \(\cos\alpha=-1\) corresponds to the non‑acute case). Thus \(\alpha=60^{\circ}\).</p>
+</ul>
+<p>For an acute triangle the second possibility is admissible, giving another family of triangles (all with \(\angle A=60^{\circ}\)) for which \(AN\) is indeed the bisector of \(\angle A\).  In all remaining acute triangles the equality fails, so the claim “\(AN\) bisects \(\angle BAC\)” is false in general.</p>
+<hr class="light" />
+<h4>6.  Summary</h4>
+<p><em>For any acute triangle \(ABC\)</em></p>
+<p>\[
+\boxed{\displaystyle
+\angle BAN=\arctan\!\left(
+\frac{c\cos\alpha-b\cos2\alpha}
+     {\sin\alpha\,(c+2b\cos\alpha)}\right)}
+\]</p>
+<p>or equivalently</p>
+<p>\[
+\boxed{\displaystyle
+\tan\angle BAN=
+\frac{\cos(\alpha-B)}
+     {\sin\alpha\cos B+3\cos\alpha\sin B}} .
+\]</p>
+<p><em>The line \(AN\) is the internal bisector of \(\angle BAC\) precisely when \(b=c\) (i.e. \(AB=AC\)) <strong>or</strong> \(\alpha=60^{\circ}\).</em> Thus the statement “\(AN\) bisects \(\angle BAC\)” is not true for an arbitrary acute triangle; it holds for all isosceles triangles at \(A\) and for the special non‑isosceles case \(\angle A=60^{\circ}\).</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 3</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s25.3</code>; optimal actor attempt: <code>s25.3.2</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 6, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.087$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 3 achieving practice best 7/7 (practice scores [7, 7, 6, 6, 6, 1], Var=0.087; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>Based on the rigorous grading standards of the International Mathematical Olympiad (IMO), here is the step-by-step evaluation of the proposed solution:</p>
+<h4>1. Problem Analysis and Logical Structure</h4>
+<p>The problem asks whether the point of tangency $T$ between the nine-point circle $(N)$ and the circle $(W)$ (which is tangent to the sides $AB$ and $AC$) always lies on the internal angle bisector of $\angle BAC$. If false, a concrete acute non-isosceles counterexample must be provided with computed positions of $N$, $O$, and $T$.</p>
+<p>The proposed solution approaches the problem via two complementary paths:</p>
+<ol>
+<li><strong>General Analytic Proof:</strong></li>
+</ol>
+<ul>
+<li>Since $(W)$ is tangent to the rays $AB$ and $AC$, its centre $O$ lies on the internal bisector of $\angle BAC$.</li>
+<li>By external tangency of $(W)$ and $(N)$ at $T$, the points $O, T, N$ are collinear with $O \neq T$.</li>
+<li>Since $O$ lies on the angle bisector (which passes through the origin $A$), the point $T$ lies on the angle bisector if and only if the line $OT$ is the angle bisector, which happens if and only if $N$ also lies on the angle bisector.</li>
+<li>The solution computes the coordinates of the nine-point centre $N$ in terms of $b, c, \alpha$ and proves that $N$ lies on the angle bisector if and only if $b = c$ (the triangle is isosceles at $A$) or $\angle A = 60^\circ$. Thus, the claim is false for a general acute triangle.</li>
+</ul>
+<ol start="2">
+<li><strong>Concrete Counterexample:</strong></li>
+</ol>
+<ul>
+<li>The submission defines a specific triangle $A=(0,0)$, $B=(4,0)$, $C=\left(\frac{5\sqrt{2}}{2}, \frac{5\sqrt{2}}{2}\right)$, which is acute ($a^2 \approx 12.72, b^2=25, c^2=16$) and non-isosceles.</li>
+<li>The circumcentre $O_c$, circumradius $R$, orthocentre $H$, and nine-point centre $N$ are explicitly determined.</li>
+<li>The centre $O$ and tangency point $T$ are computed via the distance/tangency quadratic equation.</li>
+<li>The slope of $AT$ ($\approx 0.3892$) is compared against the slope of the internal bisector ($\sqrt{2}-1 \approx 0.4142$), showing they are non-collinear.</li>
+</ul>
+<h4>2. Verification of Calculations</h4>
+<ul>
+<li>The coordinate representations for $O_c$, $H$, and $N$ are completely correct.</li>
+<li>The condition $(b-c)(1 - \cos\alpha - 2\cos^2\alpha) = (c-b)(2\cos\alpha - 1)(\cos\alpha + 1) = 0$ is algebraically exact and gives the correct roots $\cos\alpha = 1/2 \implies \alpha = 60^\circ$ and $b=c$.</li>
+<li>All numerical coordinates and values for $O_c, H, N, O,$ and $T$ in the counterexample are accurate to within standard minor rounding precision.</li>
+</ul>
+<h4>3. Conclusion</h4>
+<p>The solution is complete, logically sound, and satisfies every requirement of the prompt with full mathematical rigor.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p>Practice problem Let $ABC$ be an acute triangle.  Denote by $E$ and $F$ the feet of the altitudes from $B$ and $C$ on $AC$ and $AB$, respectively.  Let $(N)$ be the nine‑point circle of $\triangle ABC$ (center $N$, radius $R/2$).  Let $(W)$ be the unique circle tangent to the two sides $AB$, $AC$ and externally tangent to $(N)$.  Let $O$ be the centre of $(W)$ and let $T$ be the point where $(W)$ and $(N)$ are externally tangent.</p>
+<p><strong>Claim to investigate:</strong>  Does $T$ always lie on the internal angle bisector of $\angle BAC$ (equivalently, are $A$, $T$ and the intersection of the angle bisector of $\angle BAC$ collinear)?</p>
+<p>Prove or disprove the claim.  If the claim is false in general, give a concrete acute non‑isosceles triangle $ABC$ (provide coordinates or side lengths) and compute the positions of $N$, $O$, and $T$ sufficiently to show that $A$, $T$ and the angle bisector are not collinear.</p>
+<p>Mandatory requirements</p>
+<ol>
+<li>The solution must either</li>
+<p>a) present a rigorous proof that $T$ lies on the internal bisector of $\angle BAC$ for every acute triangle $ABC$, <strong>or</strong> b) exhibit an explicit acute triangle $ABC$ with $AB\neq AC$, calculate $N$, $O$, and $T$, and clearly demonstrate that $A$, $T$ and the angle bisector are not collinear (e.g., by showing different slopes or a non‑zero cross‑product).</p>
+<li>All necessary definitions (nine‑point circle, external tangency, angle bisector) must be stated within the solution; no external references are allowed.</li>
+</ol>
+<p>Hints</p>
+<ul>
+<li>Recall that the centre $O$ of $(W)$ always lies on the internal bisector of $\angle BAC$ because the circle is tangent to both sides.</li>
+<li>The nine‑point centre $N$ is the midpoint of the segment joining the circumcentre $O_c$ and the orthocentre $H$.  Show that $N$ lies on the angle bisector of $\angle BAC$ iff $AB=AC$.</li>
+<li>Consequently, the line $ON$ (which contains the tangency point $T$) coincides with the angle bisector only in the isosceles case.  Use this observation to construct a counterexample or to prove the “if and only if’’ statement.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p><strong>Definitions</strong></p>
+<ul>
+<li>The <strong>nine‑point circle</strong> of a triangle \(ABC\) is the circle that passes through</li>
+</ul>
+<p>– the three midpoints of the sides,</p>
+<p>– the three feet of the altitudes,</p>
+<p>– the three midpoints of the segments joining the vertices with the orthocentre \(H\).</p>
+<p>Its centre, called the <strong>nine‑point centre</strong> \(N\), is the midpoint of the segment joining the circumcentre \(O_c\) of \(\triangle ABC\) and the orthocentre \(H\):</p>
+<p>\[
+  N=\frac{O_c+H}{2}\; .
+  \]</p>
+<ul>
+<li>Two circles are <strong>externally tangent</strong> if they intersect in a single point and the interiors of the two circles are disjoint.</li>
+<p>If the circles \((N)\) and \((W)\) (with centres \(N\) and \(O\) respectively) are externally tangent at a point \(T\), then the points \(N,\,O,\,T\) are collinear and</p>
+</ul>
+<p>\[
+  NT=R/2,\qquad OT=r_W,
+  \]</p>
+<p>where \(R\) is the circumradius of \(\triangle ABC\) and \(r_W\) is the radius of \((W)\).</p>
+<ul>
+<li>The <strong>internal bisector</strong> of \(\angle BAC\) is the ray issuing from \(A\) that consists of all points whose distances to the lines \(AB\) and \(AC\) are equal.</li>
+<p>In a coordinate system with \(A=(0,0)\), \(AB\) on the \(x\)–axis and \(\angle BAC=\alpha\), the bisector is the line</p>
+</ul>
+<p>\[
+  y=\frac{\sin\alpha}{\,1+\cos\alpha\,}x\; .
+  \tag{1}
+  \]</p>
+<hr class="light" />
+<h4>1.  Where does the centre \(O\) of \((W)\) lie?</h4>
+<p>Because \((W)\) is tangent to the two lines \(AB\) and \(AC\), its centre is equidistant from those lines; consequently the centre lies on the internal bisector of \(\angle BAC\) (property of an angular bisector). In the coordinates described above we can write</p>
+<p>\[
+O=s\bigl(1+\cos\alpha,\;\sin\alpha\bigr)  \qquad (s&gt;0) . \tag{2}
+\]</p>
+<p>Hence the radius of \((W)\) is</p>
+<p>\[
+r_W= \operatorname{dist}(O,AB)=\sin\alpha\;s . \tag{3}
+\]</p>
+<hr class="light" />
+<h4>2.  When does the nine‑point centre \(N\) lie on the same bisector?</h4>
+<p>Place the triangle as in (1).  Let \(AB=c\) and \(AC=b\). A straightforward computation (using the formulae for the circumcentre and the orthocentre) gives the coordinates of the nine‑point centre:</p>
+<p>\[
+N\!=\!\left(\,\frac{c}{4}+\frac{b\cos\alpha}{2}\;,\;
+          \frac{\,b\bigl(1-2\cos^{2}\alpha\bigr)+c\cos\alpha\,}
+               {4\sin\alpha}\right). \tag{4}
+\]</p>
+<p>A point \((x,y)\) lies on the bisector (1) iff \(x\sin\alpha=y(1+\cos\alpha)\). Substituting the coordinates (4) into this condition yields after simplification</p>
+<p>\[
+(b-c)\,\bigl(1-\cos\alpha-2\cos^{2}\alpha\bigr)=0 . \tag{5}
+\]</p>
+<p>Hence the nine‑point centre belongs to the internal bisector of \(\angle BAC\) <strong>iff</strong></p>
+<ul>
+<li>either \(b=c\) (i.e. \(AB=AC\); the triangle is isosceles at \(A\)),</li>
+</ul>
+<ul>
+<li>or \(1-\cos\alpha-2\cos^{2}\alpha=0\); solving the quadratic</li>
+<p>\(2\cos^{2}\alpha+\cos\alpha-1=0\) gives \(\cos\alpha=\frac12\) (the other root \(\cos\alpha=-1\) corresponds to a flat triangle). Consequently \(\alpha=60^{\circ}\).</p>
+</ul>
+<p>Thus, except for the two special families \(\,AB=AC\) or \(\angle A=60^{\circ}\), the point \(N\) is <strong>not</strong> on the bisector.</p>
+<hr class="light" />
+<h4>3.  Consequence for the tangency point \(T\)</h4>
+<p>The tangency point \(T\) lies on the line \(ON\) (external tangency). Since \(O\) always belongs to the internal bisector, the three points \(A,\;T\) are collinear with that bisector <strong>iff</strong> the whole line \(ON\) coincides with the bisector, i.e. <strong>iff</strong> \(N\) also lies on the bisector. From (5) this happens only when \(AB=AC\) or \(\angle A=60^{\circ}\).</p>
+<p>Therefore the statement</p>
+<blockquote>“\(T\) always lies on the internal bisector of \(\angle BAC\)”</blockquote>
+<p>is <strong>false</strong> for a general acute triangle.</p>
+<hr class="light" />
+<h4>4.  A concrete counter‑example</h4>
+<p>Take the acute, non‑isosceles triangle</p>
+<p>\[
+A=(0,0),\qquad 
+B=(4,0),\qquad 
+C=\Bigl(\frac{5\sqrt2}{2},\,\frac{5\sqrt2}{2}\Bigr) .
+\]</p>
+<p>Here \(|AB|=4\neq5=|AC|\) and \(\angle A=45^{\circ}\neq60^{\circ}\).</p>
+<p><em>Circumcentre and circumradius.</em> From the formulae above,</p>
+<p>\[
+O_c=\Bigl(2,\;\frac{5\sqrt2-4}{2}\Bigr),\qquad 
+R^{2}= \frac{41-20\sqrt2}{2},\qquad R\approx2.5225 .
+\]</p>
+<p><em>Orthocentre.</em> Because \(\cos45^{\circ}=\sin45^{\circ}=\frac{\sqrt2}{2}\),</p>
+<p>\[
+H=\Bigl(\frac{5\sqrt2}{2},\;\frac{8-5\sqrt2}{2}\Bigr)
+      \approx (3.5355,0.4645).
+\]</p>
+<p><em>Nine‑point centre.</em></p>
+<p>\[
+N=\frac{O_c+H}{2}
+   =\Bigl(\frac{4+5\sqrt2}{4},\;1\Bigr)
+   \approx(2.7678,1.0000).
+\]</p>
+<p>The internal bisector of \(\angle BAC\) has slope</p>
+<p>\[
+\tan\frac{\angle A}{2}=\tan22.5^{\circ}= \sqrt2-1\approx0.414214 .
+\tag{6}
+\]</p>
+<p><em>Centre \(O\) of the required circle \((W)\).</em> Let the centre be \(O=(t,\,m t)\) with \(m=\sqrt2-1\) (cf. (6)). External tangency to the nine‑point circle gives</p>
+<p>\[
+\bigl(t-x_N\bigr)^{2}+\bigl(m t-y_N\bigr)^{2}
+          =(m t+R/2)^{2},
+\]</p>
+<p>which after simplification is the quadratic equation</p>
+<p>\[
+t^{2}-2\bigl(x_N+m(y_N+R/2)\bigr)t
+      +\bigl(x_N^{2}+y_N^{2}-(R/2)^{2}\bigr)=0 .
+\]</p>
+<p>For the numerical data above the (smaller) solution is</p>
+<p>\[
+t\approx1.12504,\qquad 
+O\approx(1.12504,\;0.46574),\qquad 
+r_W=mt\approx0.46574 .
+\]</p>
+<p><em>Tangency point \(T\).</em> Let \(d=|ON|\).  Using the above numbers, \(d\approx1.7273\) and</p>
+<p>\[
+\frac{NT}{d}=\frac{R/2}{d}\approx\frac{1.2613}{1.7273}=0.7302 .
+\]</p>
+<p>Hence</p>
+<p>\[
+T=N+\frac{R/2}{d}(O-N)
+   \approx(1.56807,\;0.61018).
+\]</p>
+<p><em>Checking collinearity.</em> The slope of the line \(AT\) is</p>
+<p>\[
+\frac{y_T}{x_T}\approx\frac{0.61018}{1.56807}\approx0.3892 .
+\]</p>
+<p>The slope of the internal bisector is given by (6) and equals \(\sqrt2-1\approx0.414214\). Since \(0.3892\neq0.414214\), the points \(A,\;T\) and the internal angle bisector are <strong>not</strong> collinear.</p>
+<p>Thus in the above acute non‑isosceles triangle the point \(T\) does <strong>not</strong> lie on the internal bisector of \(\angle BAC\); the claimed property fails.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>The tangency point \(T\) lies on the internal bisector of \(\angle BAC\) <strong>iff</strong> the nine‑point centre \(N\) belongs to that bisector.  From the computation (5) this occurs precisely when</p>
+<ul>
+<li>\(AB=AC\) (the triangle is isosceles at \(A\)),  or</li>
+</ul>
+<ul>
+<li>\(\angle A=60^{\circ}\).</li>
+</ul>
+<p>For a generic acute triangle (for instance the one exhibited above) these conditions are not satisfied, and consequently \(T\) is not on the bisector. Hence the statement “\(T\) always lies on the internal bisector of \(\angle BAC\)” is <strong>false</strong>. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-023.html">&larr; PB-Basic-023</a> &nbsp;|&nbsp; <a href="PB-Advanced-013.html">PB-Advanced-013 &rarr;</a></div>
+
+</body>
+</html>

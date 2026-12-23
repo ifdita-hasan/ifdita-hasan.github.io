@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-016 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-013.html">&larr; PB-Advanced-013</a> &nbsp;|&nbsp; <a href="PB-Advanced-017.html">PB-Advanced-017 &rarr;</a></div>
+<h1>PB-Advanced-016 <span class="note">(IMO-easy, Geometry)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-016</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Geometry</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 4 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-016/x0.3</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO standards and the provided grading rubric is detailed below.</p>
+<h4>Verification of the Steps</h4>
+<ol>
+<li><strong>Step 1: Collinearity of $U, V, L$</strong></li>
+</ol>
+<ul>
+<li><strong>Lengths of segments:</strong> Using the Angle Bisector Theorem, the student correctly finds $AE = \frac{bc}{a+c}$ and $AF = \frac{bc}{a+b}$. With $AU = AE$ and $AV = AF$, the ratios $\frac{AU}{UB} = \frac{b}{a+c-b}$ and $\frac{CV}{VA} = \frac{a+b-c}{c}$ are accurately computed.</li>
+<li><strong>Ratio $\frac{BL}{LC}$:</strong> The student notes that the line through $I$ perpendicular to $AI$ forms angles $\frac{C}{2}$ and $\frac{B}{2}$ with $IB$ and $IC$ respectively. Applying the Law of Sines in $\triangle BIL$ and $\triangle CIL$ (using the fact that $\sin \angle ILB = \sin \angle ILC$), they obtain $\frac{BL}{LC} = \left(\frac{\sin(C/2)}{\sin(B/2)}\right)^2$. Using the standard half-angle formulas, this simplifies correctly to $\frac{BL}{LC} = \frac{c(a+c-b)}{b(a+b-c)}$.</li>
+<li><strong>Menelaus&#x27; Theorem:</strong> The product $\frac{AU}{UB} \cdot \frac{BL}{LC} \cdot \frac{CV}{VA} = 1$ is verified. Since $U$ and $V$ lie on the segments $AB$ and $AC$ while $L$ lies on the extension of segment $BC$, Menelaus&#x27; Theorem rigorously confirms that $U, V, L$ are collinear on a line $\ell$.</li>
+</ul>
+<ol start="2">
+<li><strong>Step 2 &amp; 3: Concyclicity of $B, I, C, P$</strong></li>
+</ol>
+<ul>
+<li>Since $X, Y \in \ell$, the lines $LX$ and $LY$ coincide with $\ell$.</li>
+<li>Using directed angles modulo $180^\circ$:</li>
+<li>On $\omega_C = (ILC)$, the inscribed angle theorem gives $\angle(CP, CI) = \angle(CX, CI) = \angle(LX, LI) = \angle(\ell, IL)$.</li>
+<li>On $\omega_B = (ILB)$, the inscribed angle theorem gives $\angle(BP, BI) = \angle(BY, BI) = \angle(LY, LI) = \angle(\ell, IL)$.</li>
+<li>Equating these gives $\angle(CP, CI) = \angle(BP, BI)$, which implies that $P$ lies on the circumcircle $\omega = (BIC)$.</li>
+</ul>
+<ol start="3">
+<li><strong>Step 4: Tangency of $IL$ to $(BIC)$</strong></li>
+</ol>
+<ul>
+<li>The line $IL$ satisfies the tangent-chord theorem condition: $\angle(IL, IB) = \frac{C}{2} = \angle(CI, CB)$. Alternatively, this is evident because the circumcenter of $(BIC)$ lies on the angle bisector $AI$, making $AI$ the normal to $\omega$ at $I$, so $IL \perp AI$ is tangent to $\omega$ at $I$.</li>
+</ul>
+<ol start="4">
+<li><strong>Step 5: Parallelism $IP \parallel XY$</strong></li>
+</ol>
+<ul>
+<li>Applying the tangent-chord theorem to chord $IP$ with tangent $IL$ gives $\angle(IP, IL) = \angle(BP, BI)$.</li>
+<li>From Step 3, $\angle(BP, BI) = \angle(\ell, IL)$.</li>
+<li>Therefore, $\angle(IP, IL) = \angle(\ell, IL)$, which implies $IP \parallel \ell$. Since $X, Y \in \ell$ and $X \neq Y$, line $\ell$ is line $XY$, concluding $IP \parallel XY$.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The argument is fully rigorous, correct, and self-contained, with all steps properly justified using directed angles and elementary theorems.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Let $ABC$ be a non-isosceles triangle with incenter $I$. Let line $BI$ intersect $AC$ at $E$, and line $CI$ intersect $AB$ at $F$. Two Points $U$ and $V$ are on segments $AB$ and $AC$ respectively, such that $AU = AE$ and $AV = AF$. Let the line passing through $I$ and perpendicular to $AI$ intersect line $BC$ at $L$. The circumcircle of $\triangle ILC$ intersects line $LU$ at $X$ (other than $L$), and the circumcircle of triangle $\triangle ILB$ intersects line $LV$ at $Y$ (other than $L$). Prove that if $P$ is the intersection of lines $YB$ and $XC$, then line $IP$ is parallel to line $XY$.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+E=BI\cap AC ,\qquad F=CI\cap AB ,
+\]
+
+\[
+U\in AB\;\text{with}\;AU=AE ,\qquad 
+V\in AC\;\text{with}\;AV=AF ,
+\]
+
+\[
+L=BC\cap\bigl(\text{the line through }I\text{ perpendicular to }AI\bigr) .
+\]
+
+Denote by  
+
+\[
+\omega_C=(ILC),\qquad \omega_B=(ILB)
+\]
+
+the circumcircles of \(\triangle ILC\) and \(\triangle ILB\).  
+Put  
+
+\[
+X=\omega_C\cap(LU),\qquad X\neq L ,\qquad 
+Y=\omega_B\cap(LV),\qquad Y\neq L ,
+\]
+
+and  
+
+\[
+P=YB\cap XC .
+\]
+
+All angles are directed angles modulo \(180^{\circ}\).
+
+--------------------------------------------------------------------
+### 1.  The points \(U,V,L\) are collinear  
+
+Write  
+
+\[
+a=BC,\qquad b=CA,\qquad c=AB,\qquad s=\frac{a+b+c}{2}.
+\]
+
+From the angle–bisector theorem applied to \(BI\) and \(CI\),
+
+\[
+\frac{AE}{EC}= \frac{c}{a},\qquad 
+\frac{AF}{FB}= \frac{b}{a}.
+\]
+
+Hence  
+
+\[
+AE=\frac{bc}{a+c},\qquad 
+AF=\frac{bc}{a+b}.
+\tag{1}
+\]
+
+Because \(AU=AE\) and \(AV=AF\),
+
+\[
+\frac{AU}{UB}
+   =\frac{AE}{AB-AE}
+   =\frac{bc/(a+c)}{c-bc/(a+c)}
+   =\frac{b}{\,a+c-b\,},                         \tag{2}
+\]
+\[
+\frac{CV}{VA}
+   =\frac{CA-AF}{AF}
+   =\frac{b-bc/(a+b)}{bc/(a+b)}
+   =\frac{a+b-c}{c}.                              \tag{3}
+\]
+
+--------------------------------------------------------------------
+#### 1.1  The ratio \(\displaystyle\frac{BL}{LC}\)
+
+Since \(IL\perp AI\), the angles at \(I\) are
+
+\[
+\angle BIL = 90^{\circ}-\angle BIA ,\qquad
+\angle CIL = 90^{\circ}-\angle CIA .
+\]
+
+Because \(I\) is the incenter,
+\(\angle BIA = 90^{\circ}+ \frac{C}{2}\) and \(\angle CIA = 90^{\circ}+ \frac{B}{2}\); therefore  
+
+\[
+\angle BIL =\frac{C}{2},\qquad 
+\angle CIL =\frac{B}{2}.                         \tag{4}
+\]
+
+Applying the law of sines in \(\triangle BIL\) and \(\triangle CIL\),
+
+\[
+\frac{BL}{LC}
+   =\frac{BI}{CI}\cdot\frac{\sin\angle BIL}{\sin\angle CIL}
+   =\frac{BI}{CI}\cdot\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}} .
+\tag{5}
+\]
+
+For the incenter we have \(BI =\dfrac{r}{\sin\frac{B}{2}}\) and
+\(CI =\dfrac{r}{\sin\frac{C}{2}}\) (\(r\) is the inradius).  Hence  
+
+\[
+\frac{BI}{CI}= \frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}
+\]
+
+and (5) becomes  
+
+\[
+\frac{BL}{LC}= \Bigl(\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}\Bigr)^{\!2}.
+\tag{6}
+\]
+
+Using the half‑angle identities  
+
+\[
+\sin\frac{B}{2}= \sqrt{\frac{(s-a)(s-c)}{ac}},\qquad 
+\sin\frac{C}{2}= \sqrt{\frac{(s-a)(s-b)}{ab}},
+\]
+
+we obtain  
+
+\[
+\frac{BL}{LC}= \frac{c\,(a+c-b)}{b\,(a+b-c)}.
+\tag{7}
+\]
+
+--------------------------------------------------------------------
+#### 1.2  Menelaus’ theorem  
+
+For triangle \(ABC\) the points \(U\in AB\), \(V\in AC\), \(L\in BC\) are collinear
+iff  
+
+\[
+\frac{AU}{UB}\cdot\frac{BL}{LC}\cdot\frac{CV}{VA}=1 .
+\tag{8}
+\]
+
+Substituting (2), (3) and (7) into (8) gives  
+
+\[
+\frac{b}{a+c-b}\cdot\frac{c\,(a+c-b)}{b\,(a+b-c)}\cdot\frac{a+b-c}{c}=1 .
+\]
+
+Thus (8) holds and consequently  
+
+\[
+U,\;L,\;V\ \text{are collinear}. \qquad\blacksquare
+\]
+
+--------------------------------------------------------------------
+### 2.  Consequences of the collinearity  
+
+Because \(U,V,L\) are collinear, every line through two of them coincides.  Set  
+
+\[
+\ell:=UV=UL=VL .
+\tag{9}
+\]
+
+By definition, \(X\in LU\) and \(Y\in LV\); hence from (9)
+
+\[
+\ell = XL = YL .
+\tag{10}
+\]
+
+--------------------------------------------------------------------
+### 3.  The point \(P\) lies on the circumcircle of \(\triangle BIC\)
+
+Since \(X\) belongs to the circumcircle \(\omega_C\) of \(\triangle ILC\),
+
+\[
+\angle XCI = \angle XLI            \qquad\text{(equal angles subtended by chord }IX).
+\tag{11}
+\]
+
+Because \(P\) lies on \(XC\), \(\angle PCI = \angle XCI\); together with (11) we obtain  
+
+\[
+\angle PCI = \angle XLI .          \tag{12}
+\]
+
+Similarly, from \(\omega_B\) we get  
+
+\[
+\angle YBI = \angle YLI .
+\tag{13}
+\]
+
+Since \(P\in YB\), \(\angle PBI = \angle YBI\); using (13),
+
+\[
+\angle PBI = \angle YLI .          \tag{14}
+\]
+
+From (10) the points \(X,Y,L\) are collinear, whence \(\angle XLI=\angle YLI\).
+Combining (12) and (14) yields  
+
+\[
+\angle PCI = \angle PBI .
+\]
+
+Therefore the four points \(B,I,C,P\) are concyclic; denote this circle by  
+
+\[
+\omega := (BIC). \qquad\blacksquare
+\]
+
+--------------------------------------------------------------------
+### 4.  The line \(IL\) is tangent to \(\omega\) at \(I\)
+
+From (4) we have  
+
+\[
+\angle BIL = \frac{C}{2}= \angle ICB ,\qquad
+\angle CIL = \frac{B}{2}= \angle IBC .
+\]
+
+These equalities are precisely the tangent–chord conditions for the circle
+\(\omega\); consequently \(IL\) is tangent to \(\omega\) at \(I\). \(\blacksquare\)
+
+--------------------------------------------------------------------
+### 5.  Parallelism \(IP\parallel XY\)
+
+Apply the tangent–chord theorem to the chord \(IP\) of \(\omega\) with the
+tangent \(IL\).  It gives  
+
+\[
+\angle (IL,IP)=\angle IBP .
+\tag{15}
+\]
+
+Because the three points \(I,B,P\) lie on \(\omega\), \(\angle IBP = -\angle
+PBI\); thus (15) may be rewritten as  
+
+\[
+\angle (IP,IL)=\angle PBI . \tag{16}
+\]
+
+From (14) and (10) we have \(\angle PBI = \angle YLI = \angle(\ell,IL)\).
+Combining this with (16) we obtain  
+
+\[
+\angle (IP,IL)=\angle(\ell,IL).
+\]
+
+Two lines that form equal directed angles with a third line are parallel;
+hence  
+
+\[
+IP\parallel\ell .
+\]
+
+By (10) the line \(\ell\) coincides with \(XY\); consequently  
+
+\[
+\boxed{\,IP\parallel XY\,}.
+\]
+
+--------------------------------------------------------------------
+Thus for any non‑isosceles triangle \(ABC\) the construction described in
+the statement indeed yields a point \(P\) such that the line \(IP\) is
+parallel to the line \(XY\). ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+E=BI\cap AC ,\qquad F=CI\cap AB ,
+\]</p>
+<p>\[
+U\in AB\;\text{with}\;AU=AE ,\qquad 
+V\in AC\;\text{with}\;AV=AF ,
+\]</p>
+<p>\[
+L=BC\cap\bigl(\text{the line through }I\text{ perpendicular to }AI\bigr) .
+\]</p>
+<p>Denote by</p>
+<p>\[
+\omega_C=(ILC),\qquad \omega_B=(ILB)
+\]</p>
+<p>the circumcircles of \(\triangle ILC\) and \(\triangle ILB\). Put</p>
+<p>\[
+X=\omega_C\cap(LU),\qquad X\neq L ,\qquad 
+Y=\omega_B\cap(LV),\qquad Y\neq L ,
+\]</p>
+<p>and</p>
+<p>\[
+P=YB\cap XC .
+\]</p>
+<p>All angles are directed angles modulo \(180^{\circ}\).</p>
+<hr class="light" />
+<h4>1.  The points \(U,V,L\) are collinear</h4>
+<p>Write</p>
+<p>\[
+a=BC,\qquad b=CA,\qquad c=AB,\qquad s=\frac{a+b+c}{2}.
+\]</p>
+<p>From the angle–bisector theorem applied to \(BI\) and \(CI\),</p>
+<p>\[
+\frac{AE}{EC}= \frac{c}{a},\qquad 
+\frac{AF}{FB}= \frac{b}{a}.
+\]</p>
+<p>Hence</p>
+<p>\[
+AE=\frac{bc}{a+c},\qquad 
+AF=\frac{bc}{a+b}.
+\tag{1}
+\]</p>
+<p>Because \(AU=AE\) and \(AV=AF\),</p>
+<p>\[
+\frac{AU}{UB}
+   =\frac{AE}{AB-AE}
+   =\frac{bc/(a+c)}{c-bc/(a+c)}
+   =\frac{b}{\,a+c-b\,},                         \tag{2}
+\]</p>
+<p>\[
+\frac{CV}{VA}
+   =\frac{CA-AF}{AF}
+   =\frac{b-bc/(a+b)}{bc/(a+b)}
+   =\frac{a+b-c}{c}.                              \tag{3}
+\]</p>
+<hr class="light" />
+<h4>1.1  The ratio \(\displaystyle\frac{BL}{LC}\)</h4>
+<p>Since \(IL\perp AI\), the angles at \(I\) are</p>
+<p>\[
+\angle BIL = 90^{\circ}-\angle BIA ,\qquad
+\angle CIL = 90^{\circ}-\angle CIA .
+\]</p>
+<p>Because \(I\) is the incenter, \(\angle BIA = 90^{\circ}+ \frac{C}{2}\) and \(\angle CIA = 90^{\circ}+ \frac{B}{2}\); therefore</p>
+<p>\[
+\angle BIL =\frac{C}{2},\qquad 
+\angle CIL =\frac{B}{2}.                         \tag{4}
+\]</p>
+<p>Applying the law of sines in \(\triangle BIL\) and \(\triangle CIL\),</p>
+<p>\[
+\frac{BL}{LC}
+   =\frac{BI}{CI}\cdot\frac{\sin\angle BIL}{\sin\angle CIL}
+   =\frac{BI}{CI}\cdot\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}} .
+\tag{5}
+\]</p>
+<p>For the incenter we have \(BI =\dfrac{r}{\sin\frac{B}{2}}\) and \(CI =\dfrac{r}{\sin\frac{C}{2}}\) (\(r\) is the inradius).  Hence</p>
+<p>\[
+\frac{BI}{CI}= \frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}
+\]</p>
+<p>and (5) becomes</p>
+<p>\[
+\frac{BL}{LC}= \Bigl(\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}\Bigr)^{\!2}.
+\tag{6}
+\]</p>
+<p>Using the half‑angle identities</p>
+<p>\[
+\sin\frac{B}{2}= \sqrt{\frac{(s-a)(s-c)}{ac}},\qquad 
+\sin\frac{C}{2}= \sqrt{\frac{(s-a)(s-b)}{ab}},
+\]</p>
+<p>we obtain</p>
+<p>\[
+\frac{BL}{LC}= \frac{c\,(a+c-b)}{b\,(a+b-c)}.
+\tag{7}
+\]</p>
+<hr class="light" />
+<h4>1.2  Menelaus’ theorem</h4>
+<p>For triangle \(ABC\) the points \(U\in AB\), \(V\in AC\), \(L\in BC\) are collinear iff</p>
+<p>\[
+\frac{AU}{UB}\cdot\frac{BL}{LC}\cdot\frac{CV}{VA}=1 .
+\tag{8}
+\]</p>
+<p>Substituting (2), (3) and (7) into (8) gives</p>
+<p>\[
+\frac{b}{a+c-b}\cdot\frac{c\,(a+c-b)}{b\,(a+b-c)}\cdot\frac{a+b-c}{c}=1 .
+\]</p>
+<p>Thus (8) holds and consequently</p>
+<p>\[
+U,\;L,\;V\ \text{are collinear}. \qquad\blacksquare
+\]</p>
+<hr class="light" />
+<h4>2.  Consequences of the collinearity</h4>
+<p>Because \(U,V,L\) are collinear, every line through two of them coincides.  Set</p>
+<p>\[
+\ell:=UV=UL=VL .
+\tag{9}
+\]</p>
+<p>By definition, \(X\in LU\) and \(Y\in LV\); hence from (9)</p>
+<p>\[
+\ell = XL = YL .
+\tag{10}
+\]</p>
+<hr class="light" />
+<h4>3.  The point \(P\) lies on the circumcircle of \(\triangle BIC\)</h4>
+<p>Since \(X\) belongs to the circumcircle \(\omega_C\) of \(\triangle ILC\),</p>
+<p>\[
+\angle XCI = \angle XLI            \qquad\text{(equal angles subtended by chord }IX).
+\tag{11}
+\]</p>
+<p>Because \(P\) lies on \(XC\), \(\angle PCI = \angle XCI\); together with (11) we obtain</p>
+<p>\[
+\angle PCI = \angle XLI .          \tag{12}
+\]</p>
+<p>Similarly, from \(\omega_B\) we get</p>
+<p>\[
+\angle YBI = \angle YLI .
+\tag{13}
+\]</p>
+<p>Since \(P\in YB\), \(\angle PBI = \angle YBI\); using (13),</p>
+<p>\[
+\angle PBI = \angle YLI .          \tag{14}
+\]</p>
+<p>From (10) the points \(X,Y,L\) are collinear, whence \(\angle XLI=\angle YLI\). Combining (12) and (14) yields</p>
+<p>\[
+\angle PCI = \angle PBI .
+\]</p>
+<p>Therefore the four points \(B,I,C,P\) are concyclic; denote this circle by</p>
+<p>\[
+\omega := (BIC). \qquad\blacksquare
+\]</p>
+<hr class="light" />
+<h4>4.  The line \(IL\) is tangent to \(\omega\) at \(I\)</h4>
+<p>From (4) we have</p>
+<p>\[
+\angle BIL = \frac{C}{2}= \angle ICB ,\qquad
+\angle CIL = \frac{B}{2}= \angle IBC .
+\]</p>
+<p>These equalities are precisely the tangent–chord conditions for the circle \(\omega\); consequently \(IL\) is tangent to \(\omega\) at \(I\). \(\blacksquare\)</p>
+<hr class="light" />
+<h4>5.  Parallelism \(IP\parallel XY\)</h4>
+<p>Apply the tangent–chord theorem to the chord \(IP\) of \(\omega\) with the tangent \(IL\).  It gives</p>
+<p>\[
+\angle (IL,IP)=\angle IBP .
+\tag{15}
+\]</p>
+<p>Because the three points \(I,B,P\) lie on \(\omega\), \(\angle IBP = -\angle
+PBI\); thus (15) may be rewritten as</p>
+<p>\[
+\angle (IP,IL)=\angle PBI . \tag{16}
+\]</p>
+<p>From (14) and (10) we have \(\angle PBI = \angle YLI = \angle(\ell,IL)\). Combining this with (16) we obtain</p>
+<p>\[
+\angle (IP,IL)=\angle(\ell,IL).
+\]</p>
+<p>Two lines that form equal directed angles with a third line are parallel; hence</p>
+<p>\[
+IP\parallel\ell .
+\]</p>
+<p>By (10) the line \(\ell\) coincides with \(XY\); consequently</p>
+<p>\[
+\boxed{\,IP\parallel XY\,}.
+\]</p>
+<hr class="light" />
+<p>Thus for any non‑isosceles triangle \(ABC\) the construction described in the statement indeed yields a point \(P\) such that the line \(IP\) is parallel to the line \(XY\). ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-016, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s22.1</code>; optimal actor attempt: <code>s22.1.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 6, 6, 6, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.163$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 7/7 in Round 2 while direct-reflection control stayed at 1/7 (baseline 1/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Detailed Assessment of the Proposed Solution</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks to prove or disprove whether the three points $U$, $V$, and $L$ are collinear for any non-isosceles triangle $ABC$. The claim is <strong>true</strong>: the three points are indeed collinear. A standard and complete approach uses Menelaus&#x27; Theorem on $\triangle ABC$ with transversal $U-V-L$, requiring the computation of the three ratios $\frac{AU}{UB}$, $\frac{CV}{VA}$, and $\frac{BL}{LC}$, and verifying that their product is $1$ with an odd number of division points lying on the extensions of the sides.</p>
+<hr class="light" />
+<h4>2. Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 &amp; 2 (Ratios $\frac{AU}{UB}$ and $\frac{CV}{VA}$):</strong></li>
+<li>The student correctly applies the Angle Bisector Theorem to determine $AE = \frac{bc}{a+c}$ and $AF = \frac{bc}{a+b}$.</li>
+<li>Since $AU = AE$ and $AV = AF$, the student calculates:</li>
+</ul>
+<p>\[
+    UB = c - \frac{bc}{a+c} = \frac{c(a+c-b)}{a+c} \implies \frac{AU}{UB} = \frac{b}{a+c-b}
+    \]</p>
+<p>\[
+    CV = b - \frac{bc}{a+b} = \frac{b(a+b-c)}{a+b} \implies \frac{CV}{VA} = \frac{a+b-c}{c}
+    \]</p>
+<ul>
+<li>These ratios and the algebra are completely correct.</li>
+</ul>
+<ul>
+<li><strong>Section 3 (Ratio $\frac{BL}{LC}$):</strong></li>
+<li>The student computes $\angle AIB = 90^\circ + \frac{C}{2}$.</li>
+<li>Applying the Law of Sines in $\triangle BIL$ and $\triangle CIL$:</li>
+</ul>
+<p>\[
+    \frac{BL}{LC} = \frac{BI}{CI} \cdot \frac{\sin\angle BIL}{\sin\angle CIL} \cdot \frac{\sin\angle CLI}{\sin\angle BLI}
+    \]</p>
+<ul>
+<li>Using $BI = \frac{r}{\sin(B/2)}$ and $IC = \frac{r}{\sin(C/2)}$ together with the half-angle formulas, the ratio simplifies to:</li>
+</ul>
+<p>\[
+    \frac{BL}{LC} = \frac{c(a+c-b)}{b(a+b-c)}
+    \]</p>
+<ul>
+<li>The final algebraic expression for $\frac{BL}{LC}$ is correct.</li>
+</ul>
+<ul>
+<li><strong>Section 4 (Application of Menelaus&#x27; Theorem):</strong></li>
+<li>The student computes the product:</li>
+</ul>
+<p>\[
+    \frac{AU}{UB} \cdot \frac{BL}{LC} \cdot \frac{CV}{VA} = \frac{b}{a+c-b} \cdot \frac{c(a+c-b)}{b(a+b-c)} \cdot \frac{a+b-c}{c} = 1
+    \]</p>
+<ul>
+<li>The product correctly evaluates to $1$.</li>
+</ul>
+<hr class="light" />
+<h4>3. Flaws and Logical Gaps</h4>
+<p>While the algebraic skeleton of the proof is sound, there are several geometric and configuration gaps:</p>
+<ol>
+<li><strong>Simultaneous Angle Claim ($\angle BIL = C/2$ and $\angle CIL = B/2$):</strong></li>
+</ol>
+<ul>
+<li>The line through $I$ perpendicular to $AI$ consists of two opposite rays emanating from $I$. One ray makes an angle of $\frac{C}{2}$ with ray $IB$, while the opposite ray makes an angle of $\frac{B}{2}$ with ray $IC$.</li>
+<li>The point $L$ lies on only <strong>one</strong> of these rays. Consequently, one of the angles $\angle BIL$ or $\angle CIL$ is acute, while the other is obtuse (specifically, $180^\circ - \frac{C}{2}$ or $180^\circ - \frac{B}{2}$).</li>
+<li>They cannot simultaneously be $\frac{C}{2}$ and $\frac{B}{2}$, as that would imply $\angle BIC \le \angle BIL + \angle CIL = \frac{B+C}{2} &lt; 90^\circ$, directly contradicting $\angle BIC = 90^\circ + \frac{A}{2} &gt; 90^\circ$.</li>
+<li><em>Impact:</em> Since $\sin(180^\circ - \theta) = \sin \theta$, the sines of the angles are indeed $\sin\frac{C}{2}$ and $\sin\frac{B}{2}$, meaning the ratio of sines is algebraically correct, but the angle claims as written are geometrically impossible.</li>
+</ul>
+<ol start="2">
+<li><strong>Supplementary Angles Claim:</strong></li>
+</ol>
+<ul>
+<li>The student writes: <em>&quot;Because $BL$ and $LC$ lie on the straight line $BC$, $\angle BLI$ and $\angle CLI$ are supplementary; their sines are equal.&quot;</em></li>
+<li>In reality, $L$ lies strictly on the extension of segment $BC$ (outside $\triangle ABC$). Therefore, rays $LB$ and $LC$ coincide, which means $\angle BLI = \angle CLI$ (they are the identical angle, not supplementary). Their sines are still equal, so the calculation holds, but this reveals an incorrect assumption about the location of $L$.</li>
+</ul>
+<ol start="3">
+<li><strong>Menelaus&#x27; Theorem Condition on Extensions:</strong></li>
+</ol>
+<ul>
+<li>In Lemma 3 and Section 4, the student uses the unsigned form of Menelaus&#x27; Theorem as an &quot;if and only if&quot; condition without accounting for point positions.</li>
+<li>For three points on the sidelines of a triangle to be collinear, exactly $1$ or $3$ of them must lie externally on the extensions of the sides (a straight line cannot intersect the interiors of all three sides of a triangle).</li>
+<li>Since $AU = AE &lt; c$ and $AV = AF &lt; b$, $U$ and $V$ lie strictly inside the segments $AB$ and $AC$. Thus, for collinearity to hold, $L$ must lie strictly outside the segment $BC$. The student never verifies this condition.</li>
+</ul>
+<hr class="light" />
+<h4>4. Conclusion and Scoring</h4>
+<p>The core argument is completely sound and all ratio computations are algebraically correct. The errors are standard configuration/orientation gaps (acute vs. obtuse angles with equal sines, order of points on the line, and omission of the external division check for Menelaus&#x27; theorem) that do not invalidate the overall strategy. Under IMO grading standards, these minor gaps prevent the solution from receiving full marks.</p>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑isosceles triangle and let $I$ be its incenter. Define</p>
+<p>\[
+E=BI\cap AC,\qquad F=CI\cap AB.
+\]</p>
+<p>Choose $U\in AB$ such that $AU=AE$ and $V\in AC$ such that $AV=AF$. Let $L$ be the intersection of $BC$ with the line through $I$ that is perpendicular to $AI$.</p>
+<p><strong>Prove or disprove:</strong> the three points $U$, $V$, and $L$ are collinear. If you claim they are collinear, give a complete, rigorous proof using only standard geometric facts (e.g. angle‑bisector theorem, law of sines, Menelaus, Ceva, similarity, etc.). If you claim they are not collinear, exhibit a concrete triangle (by side lengths or coordinates) and compute a quantity (such as a determinant of coordinates or a non‑zero signed area) that shows $U$, $V$, $L$ are not on a single line.  All definitions used must be stated in the solution.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>State clearly which case you are handling (collinear or not).</li>
+<li>In the collinear case, the proof must reference the specific theorems employed and must not assume the desired collinearity as a premise.</li>
+<li>In the non‑collinear case, provide explicit numerical data for $A,B,C$ (e.g. coordinates) and calculate a non‑zero value for the determinant</li>
+</ol>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>or an equivalent slope/area argument that proves the three points do not lie on a line.</p>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Use the angle‑bisector theorem to express $AE/EC$ and $AF/FB$ in terms of the side lengths $a=BC$, $b=CA$, $c=AB$.</li>
+<li>Compute $AU/UB$ and $CV/VA$ from $AU=AE$ and $AV=AF$.</li>
+<li>Find the ratio $BL/LC$ using the fact that $IL\perp AI$; the law of sines in $\triangle BIL$ and $\triangle CIL$ may help.</li>
+<li>Apply Menelaus’ theorem to $\triangle ABC$ with transversal $U\!-\!V\!-\!L$; the product of the three ratios equals $1$ exactly when $U,V,L$ are collinear.</li>
+<li>If you prefer coordinates, place $A=(0,0)$, $B=(c,0)$, $C=(x_C,y_C)$, compute $I$ as the intersection of the internal angle bisectors, then determine $E,F,U,V,L$ and test collinearity directly.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p><strong>Claim.</strong> For any non‑isosceles triangle \(ABC\) with incenter \(I\), let</p>
+<p>\[
+E = BI\cap AC , \qquad   F = CI\cap AB ,
+\]</p>
+<p>choose the points</p>
+<p>\[
+U\in AB \ \text{with}\ AU=AE ,\qquad     V\in AC \ \text{with}\ AV=AF ,
+\]</p>
+<p>and let \(L\) be the intersection of \(BC\) with the line through \(I\) that is perpendicular to the internal bisector \(AI\). Then the three points \(U,\;V,\;L\) are collinear.</p>
+<p>The proof uses only elementary facts: the angle–bisector theorem, the law of sines, the relation \(IB=r/\sin\frac{B}{2}\) for the incenter, the half‑angle formulas for \(\sin\frac{B}{2},\sin\frac{C}{2}\), and Menelaus’ theorem.</p>
+<hr class="light" />
+<h4>1.  Notation and elementary lemmas</h4>
+<p>Denote the side lengths</p>
+<p>\[
+a=BC,\qquad b=CA,\qquad c=AB,
+\qquad s=\frac{a+b+c}{2}\;( \text{semiperimeter}),\qquad r=\text{inradius}.
+\]</p>
+<p>The <strong>angle‑bisector theorem</strong> : If a bisector of \(\angle B\) meets side \(AC\) at \(E\), then</p>
+<p>\[
+\frac{AE}{EC}= \frac{AB}{BC}= \frac{c}{a}.
+\tag{1}
+\]</p>
+<p>Analogously, for the bisector of \(\angle C\) meeting \(AB\) at \(F\),</p>
+<p>\[
+\frac{AF}{FB}= \frac{AC}{BC}= \frac{b}{a}.
+\tag{2}
+\]</p>
+<p><strong>Lemma 1 (distance from the incenter to a vertex).</strong> Let \(D\) be the point of tangency of the incircle with side \(AB\). Since \(ID\perp AB\) and \(\angle IBD=\frac{B}{2}\),</p>
+<p>\[
+\sin\frac{B}{2}= \frac{ID}{IB}= \frac{r}{IB}
+\qquad\Longrightarrow\qquad
+IB=\frac{r}{\sin\frac{B}{2}} .
+\tag{3}
+\]</p>
+<p>Similarly</p>
+<p>\[
+IC=\frac{r}{\sin\frac{C}{2}} .
+\tag{4}
+\]</p>
+<p><strong>Lemma 2 (half–angle formulas).</strong> From the area identities \(K=rs=\frac{1}{2}bc\sin A\) and the law of sines \(a=2R\sin A\) we obtain</p>
+<p>\[
+\sin\frac{B}{2}= \sqrt{\frac{(s-a)(s-c)}{ac}},\qquad
+\sin\frac{C}{2}= \sqrt{\frac{(s-a)(s-b)}{ab}} .
+\tag{5}
+\]</p>
+<p><strong>Lemma 3 (Menelaus’ theorem).</strong> For a triangle \(ABC\) and points \(U\in AB,\;V\in AC,\;L\in BC\) (possibly on the extensions), the points \(U,V,L\) are collinear iff</p>
+<p>\[
+\frac{AU}{UB}\cdot\frac{BL}{LC}\cdot\frac{CV}{VA}=1 .
+\tag{6}
+\]</p>
+<hr class="light" />
+<h4>2.  The ratios \(\displaystyle\frac{AU}{UB}\) and \(\displaystyle\frac{CV}{VA}\)</h4>
+<p>From (1) we have</p>
+<p>\[
+AE=\frac{c}{a+c}\,b .
+\]</p>
+<p>Because \(AU=AE\) by definition of \(U\),</p>
+<p>\[
+AU =\frac{bc}{a+c},\qquad
+UB =AB-AU =c-\frac{bc}{a+c}= \frac{c(a+c-b)}{a+c}.
+\]</p>
+<p>Hence</p>
+<p>\[
+\frac{AU}{UB}= \frac{bc}{a+c}\;\Big/\;
+\frac{c(a+c-b)}{a+c}
+          =\frac{b}{a+c-b}.                       \tag{7}
+\]</p>
+<p>From (2) we get</p>
+<p>\[
+AF=\frac{b}{a+b}\,c .
+\]</p>
+<p>Since \(AV=AF\),</p>
+<p>\[
+AV =\frac{bc}{a+b}, \qquad
+CV = AC-AV = b-\frac{bc}{a+b}= \frac{b(a+b-c)}{a+b}.
+\]</p>
+<p>Consequently</p>
+<p>\[
+\frac{CV}{VA}= \frac{b(a+b-c)}{a+b}\;\Big/\;
+\frac{bc}{a+b}
+          =\frac{a+b-c}{c}.                       \tag{8}
+\]</p>
+<hr class="light" />
+<h4>3.  The ratio \(\displaystyle\frac{BL}{LC}\)</h4>
+<p>The line through \(I\) perpendicular to the internal bisector \(AI\) meets \(BC\) at \(L\).  Because \(AI\) bisects \(\angle A\) we have</p>
+<p>\[
+\angle BAI=\frac{A}{2},\qquad \angle CAI=\frac{A}{2}.
+\]</p>
+<p>Since \(BI\) bisects \(\angle B\),</p>
+<p>\[
+\angle ABI=\frac{B}{2},\qquad \angle CBI=\frac{B}{2}.
+\]</p>
+<p>In triangle \(AIB\),</p>
+<p>\[
+\angle BAI+\angle ABI+\angle AIB=180^{\circ}
+\Longrightarrow
+\angle AIB=180^{\circ}-\frac{A+B}{2}=90^{\circ}+\frac{C}{2}.
+\]</p>
+<p>The ray \(IL\) is perpendicular to \(AI\); therefore</p>
+<p>\[
+\angle BIL = \angle BIA-90^{\circ}= \Bigl(90^{\circ}+\frac{C}{2}\Bigr)-90^{\circ}
+          =\frac{C}{2},                                 \tag{9}
+\]</p>
+<p>and similarly</p>
+<p>\[
+\angle CIL=\frac{B}{2}.                                 \tag{10}
+\]</p>
+<p>Apply the law of sines to the two triangles \(BIL\) and \(CIL\):</p>
+<p>\[
+\frac{BL}{\sin\angle BIL}= \frac{BI}{\sin\angle BLI},\qquad
+\frac{LC}{\sin\angle CIL}= \frac{CI}{\sin\angle CLI}.
+\]</p>
+<p>Because \(BL\) and \(LC\) lie on the straight line \(BC\), \(\angle BLI\) and \(\angle CLI\) are supplementary; their sines are equal. Hence</p>
+<p>\[
+\frac{BL}{LC}
+   =\frac{BI}{CI}\;\frac{\sin\angle BIL}{\sin\angle CIL}
+   =\frac{BI}{CI}\;\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}} .
+\tag{11}
+\]</p>
+<p>Using Lemma 1 (3)–(4),</p>
+<p>\[
+\frac{BI}{CI}
+   =\frac{r/\sin\frac{B}{2}}{r/\sin\frac{C}{2}}
+   =\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}} .
+\]</p>
+<p>Insert this into (11) to obtain</p>
+<p>\[
+\frac{BL}{LC}= \Bigl(\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}\Bigr)^{2}.
+\tag{12}
+\]</p>
+<p>Now employ the half‑angle formulas (5):</p>
+<p>\[
+\Bigl(\frac{\sin\frac{C}{2}}{\sin\frac{B}{2}}\Bigr)^{2}
+ =\frac{\dfrac{(s-a)(s-b)}{ab}}{\dfrac{(s-a)(s-c)}{ac}}
+ =\frac{c\,(s-b)}{b\,(s-c)}
+ =\frac{c\,(a+c-b)}{b\,(a+b-c)} .
+\tag{13}
+\]</p>
+<p>Thus</p>
+<p>\[
+\boxed{\displaystyle\frac{BL}{LC}= 
+       \frac{c\,(a+c-b)}{b\,(a+b-c)} } .
+\]</p>
+<hr class="light" />
+<h4>4.  Application of Menelaus’ theorem</h4>
+<p>Substituting the three ratios (7), (13) and (8) into the product in (6) we obtain</p>
+<p>\[
+\frac{AU}{UB}\cdot\frac{BL}{LC}\cdot\frac{CV}{VA}
+= \frac{b}{a+c-b}\;
+  \frac{c\,(a+c-b)}{b\,(a+b-c)}\;
+  \frac{a+b-c}{c}=1 .
+\]</p>
+<p>All denominators are positive because the triangle inequalities give \(a+c&gt;b,\;a+b&gt;c\). Consequently the condition (6) of Menelaus’ theorem is satisfied, and therefore the points \(U,\;V,\;L\) lie on a single straight line.</p>
+<hr class="light" />
+<h4>5.  Conclusion</h4>
+<p>We have proved, using only the angle‑bisector theorem, the law of sines, the elementary relation \(IB=r/\sin\frac{B}{2}\), the half‑angle formulas, and Menelaus’ theorem, that the points \(U\), \(V\) and \(L\) are collinear for every non‑isosceles triangle \(ABC\). ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s22.2</code>; optimal actor attempt: <code>s22.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 0, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.240$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 1/7 (baseline: 1/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 7, 0, 0, 0, 0], Var=0.240; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks to <strong>prove or disprove</strong> that the points $I$, $P$, and $L$ are collinear, given a non-isosceles triangle $ABC$ and the geometric construction specified in the statement:</p>
+<ul>
+<li>$I$ is the incenter of $\triangle ABC$.</li>
+<li>$E = BI \cap AC$, $F = CI \cap AB$.</li>
+<li>$U \in AB$ and $V \in AC$ such that $AU = AE$ and $AV = AF$.</li>
+<li>$L$ is the intersection of $BC$ with the line through $I$ perpendicular to $AI$.</li>
+<li>$\omega_B = (ILB)$ and $\omega_C = (ILC)$.</li>
+<li>$X \neq L$ is the second intersection of line $LU$ with $\omega_C$.</li>
+<li>$Y \neq L$ is the second intersection of line $LV$ with $\omega_B$.</li>
+<li>$P = BY \cap CX$.</li>
+</ul>
+<p>A universal claim (&quot;$I, P, L$ are collinear for all such triangles&quot;) can be disproved by exhibiting a single valid counterexample where all conditions are met and the points $I, P, L$ are not collinear.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of Proposed Solution</h4>
+<ol>
+<li><strong>Triangle Choice (Section 1):</strong></li>
+</ol>
+<ul>
+<li>The student chooses $A = (0,0)$, $B = (4,0)$, $C = (0,3)$.</li>
+<li>Side lengths are $c = AB = 4$, $b = AC = 3$, $a = BC = 5$.</li>
+<li>The triangle is non-isosceles. This choice is valid.</li>
+</ul>
+<ol start="2">
+<li><strong>Incenter $I$ (Section 2):</strong></li>
+</ol>
+<ul>
+<li>Using the standard weighted average formula, $I = (1,1)$.</li>
+<li>Correct for a $3-4-5$ right triangle aligned with the coordinate axes.</li>
+</ul>
+<ol start="3">
+<li><strong>Points $E, F, U, V$ (Section 3):</strong></li>
+</ol>
+<ul>
+<li>Line $BI$ intersects $AC$ ($x=0$) at $E = (0, \frac{4}{3})$, so $AE = \frac{4}{3}$.</li>
+<li>$U \in AB$ with $AU = AE = \frac{4}{3} \implies U = (\frac{4}{3}, 0)$.</li>
+<li>Line $CI$ intersects $AB$ ($y=0$) at $F = (\frac{3}{2}, 0)$, so $AF = \frac{3}{2}$.</li>
+<li>$V \in AC$ with $AV = AF = \frac{3}{2} \implies V = (0, \frac{3}{2})$.</li>
+<li>All coordinates are correct.</li>
+</ul>
+<ol start="4">
+<li><strong>Point $L$ (Section 4):</strong></li>
+</ol>
+<ul>
+<li>Line $AI$ is $y = x$.</li>
+<li>The line through $I(1,1)$ perpendicular to $AI$ has equation $y = -x + 2$.</li>
+<li>Line $BC$ has equation $3x + 4y = 12$.</li>
+<li>Solving the linear system gives $x = -4$, $y = 6$, so $L = (-4, 6)$.</li>
+<li>Correct.</li>
+</ul>
+<ol start="5">
+<li><strong>Collinearity and Parametrization of $\ell = UV$ (Section 5):</strong></li>
+</ol>
+<ul>
+<li>The slope of $UV$ is $-\frac{9}{8}$, and the slope of $UL$ is $-\frac{9}{8}$, confirming that $U, V, L$ are collinear.</li>
+<li>Parametric form $\ell(\lambda) = (-4 + 8\lambda, 6 - 9\lambda)$ is accurate.</li>
+</ul>
+<ol start="6">
+<li><strong>Circles $\omega_C$ and $\omega_B$ (Section 6):</strong></li>
+</ol>
+<ul>
+<li>$\omega_C = (ILC)$: The center is determined via the perpendicular bisectors of $IL$ ($y = x + 5$) and $IC$ ($y = \frac{1}{2}x + \frac{7}{4}$), yielding $O_C = (-\frac{13}{2}, -\frac{3}{2})$ and $R_C^2 = \frac{125}{2}$. The equation $(x + \frac{13}{2})^2 + (y + \frac{3}{2})^2 = \frac{125}{2}$ is verified.</li>
+<li>$\omega_B = (ILB)$: The center is determined via the perpendicular bisectors of $IL$ ($y = x + 5$) and $IB$ ($y = 3x - 7$), yielding $O_B = (6, 11)$ and $R_B^2 = 125$. The equation $(x-6)^2 + (y-11)^2 = 125$ is verified.</li>
+</ul>
+<ol start="7">
+<li><strong>Points $X$ and $Y$ (Section 7):</strong></li>
+</ol>
+<ul>
+<li>Substituting $\ell(\lambda)$ into $\omega_C$ yields $145\lambda^2 - 95\lambda = 0 \implies \lambda_X = \frac{19}{29}$, giving $X = (\frac{36}{29}, \frac{3}{29})$.</li>
+<li>Substituting $\ell(\lambda)$ into $\omega_B$ yields $145\lambda^2 - 70\lambda = 0 \implies \lambda_Y = \frac{14}{29}$, giving $Y = (-\frac{4}{29}, \frac{48}{29})$.</li>
+<li>Both calculations are verified and correct.</li>
+</ul>
+<ol start="8">
+<li><strong>Point $P = BY \cap CX$ (Section 8):</strong></li>
+</ol>
+<ul>
+<li>The line $BY$ has slope $-\frac{2}{5}$ with equation $y = -\frac{2}{5}x + \frac{8}{5}$.</li>
+<li>The line $CX$ has slope $-\frac{7}{3}$ with equation $y = -\frac{7}{3}x + 3$.</li>
+<li>Solving the two equations gives $x = \frac{21}{29}$, $y = \frac{38}{29}$, so $P = (\frac{21}{29}, \frac{38}{29})$.</li>
+<li>Verified and correct.</li>
+</ul>
+<ol start="9">
+<li><strong>Collinearity Test (Section 9):</strong></li>
+</ol>
+<ul>
+<li>Slope of $IL$ is $-1$.</li>
+<li>Slope of $IP$ is $-\frac{9}{8}$.</li>
+<li>Determinant / signed area is $-\frac{5}{58} \neq 0$.</li>
+<li>Because $-1 \neq -\frac{9}{8}$, the points $I, P, L$ are strictly non-collinear.</li>
+</ul>
+<ol start="10">
+<li><strong>Conclusion (Section 10):</strong></li>
+</ol>
+<ul>
+<li>The student correctly concludes that the statement is false.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>The proposed solution provides a complete, precise, and fully verified counterexample that successfully disproves the statement. Every coordinate, equation, and geometric intersection is exact.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑isosceles triangle with incenter $I$. Define</p>
+<p>\[
+E = BI\cap AC,\qquad F = CI\cap AB .
+\]</p>
+<p>Choose points $U\in AB$ and $V\in AC$ such that</p>
+<p>\[
+AU = AE,\qquad AV = AF .
+\]</p>
+<p>Let $L$ be the intersection of $BC$ with the line through $I$ that is perpendicular to $AI$. Let $X\neq L$ be the second intersection of line $LU$ with the circumcircle of $\triangle ILC$, and let $Y\neq L$ be the second intersection of line $LV$ with the circumcircle of $\triangle ILB$. Finally set</p>
+<p>\[
+P = BY\cap CX .
+\]</p>
+<p><strong>Problem:</strong> Prove or disprove that the points $I$, $P$, and $L$ are collinear.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ul>
+<li>If you assert that $I$, $P$, $L$ are collinear, you must give a complete, gap‑free proof that works for every non‑isosceles $ABC$ (synthetic, vector, or coordinate proof is acceptable).</li>
+<li>If you assert that they are <strong>not</strong> always collinear, you must exhibit an explicit triangle (e.g. give coordinates or side lengths), carry out the entire construction, compute coordinates (or vectors) of $I$, $L$, and $P$, and show that the signed area of $\triangle ILP$ is non‑zero (or that the slopes of $IL$ and $IP$ differ). All calculations must be shown.</li>
+</ul>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Place $A$ at the origin, $B$ on the $x$‑axis, and $C$ in the upper half‑plane; then the incenter $I$ can be expressed using side lengths $a,b,c$.</li>
+<li>Use the angle‑bisector theorem to locate $E$ and $F$, then solve for $U$ and $V$ from the equal‑length conditions.</li>
+<li>For $L$, note that $AI$ is the angle bisector; the line through $I$ perpendicular to $AI$ has a simple direction vector.</li>
+<li>To find $X$ and $Y$, write the equations of the circles $(ILC)$ and $(ILB)$ and intersect them with $LU$ and $LV$.</li>
+<li>Compute $P$ as the intersection of $BY$ and $CX$, then test collinearity of $I$, $L$, $P$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>We show that the points \(I,P,L\) need <strong>not</strong> be collinear by giving a concrete non‑isosceles triangle and carrying out the whole construction with exact coordinates.</p>
+<hr class="light" />
+<h4>1.  The triangle</h4>
+<p>Take</p>
+<p>\[
+A=(0,0),\qquad B=(4,0),\qquad C=(0,3).
+\]</p>
+<p>The side lengths are</p>
+<p>\[
+AB=4,\qquad AC=3,\qquad BC=\sqrt{4^{2}+3^{2}}=5,
+\]</p>
+<p>hence \(\triangle ABC\) is scalene (indeed a \(3\!-\!4\!-\!5\) right triangle).</p>
+<hr class="light" />
+<h4>2.  Incenter \(I\)</h4>
+<p>For a triangle the incenter is</p>
+<p>\[
+I=\Bigl(\frac{aA_{x}+bB_{x}+cC_{x}}{a+b+c},
+        \frac{aA_{y}+bB_{y}+cC_{y}}{a+b+c}\Bigr)
+\qquad\bigl(a=BC,\;b=CA,\;c=AB\bigr).
+\]</p>
+<p>Here \(a=5,\;b=3,\;c=4\); consequently</p>
+<p>\[
+I=\Bigl(\frac{5\cdot0+3\cdot4+4\cdot0}{12},
+        \frac{5\cdot0+3\cdot0+4\cdot3}{12}\Bigr)=(1,1).
+\]</p>
+<hr class="light" />
+<h4>3.  Points \(E,F,U,V\)</h4>
+<p><em>The points \(E,F\) are the intersections of the internal bisectors \(BI\) and \(CI\) with the opposite sides.</em></p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>so \(E=(0,\frac{4}{3})\) and \(|AE|=\frac{4}{3}\).</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>hence \(F=(\frac32,0)\) and \(|AF|=\frac32\).</p>
+<p><em>Now we place on the sides points at the same distances from \(A\):</em></p>
+<p>\[
+U\in AB,\quad AU=AE=\frac43\;\Longrightarrow\;U=\Bigl(\frac43,0\Bigr),
+\]</p>
+<p>\[
+V\in AC,\quad AV=AF=\frac32\;\Longrightarrow\;V=\Bigl(0,\frac32\Bigr).
+\]</p>
+<hr class="light" />
+<h4>4.  Point \(L\)</h4>
+<p>The line \(AI\) is the bisector of \(\angle A\); because \(A=(0,0)\) and \(I=(1,1)\) it is the line \(y=x\). The line through \(I\) perpendicular to \(AI\) therefore has equation \(y=-x+2\).</p>
+<p>The side \(BC\) joins \((4,0)\) and \((0,3)\); its equation is \(y=-\frac34x+3\). Their intersection is</p>
+<p>\[
+L=(-4,6).
+\]</p>
+<hr class="light" />
+<h4>5.  Collinearity of \(U,V,L\)</h4>
+<p>The slope of \(UV\) equals</p>
+<p>\[
+\frac{3/2-0}{0-\frac43}= -\frac98 .
+\]</p>
+<p>The slope of \(UL\) is</p>
+<p>\[
+\frac{0-6}{\frac43+4}= -\frac98 ,
+\]</p>
+<p>hence \(U,V,L\) are collinear.  We denote this line by</p>
+<p>\[
+\ell =UV=UL=VL.
+\]</p>
+<p>A convenient parametric form of \(\ell\) is</p>
+<p>\[
+\ell:\ \ (x,y)=(-4,6)+\lambda\,(8,-9),\qquad\lambda\in\mathbb R,
+\tag{1}
+\]</p>
+<p>because the direction vector \((8,-9)\) is parallel to \(UV\).</p>
+<hr class="light" />
+<h4>6.  Circles \((ILC)\) and \((ILB)\)</h4>
+<p><em>Circle \(\omega_{C}=(ILC)\).</em> The perpendicular bisector of \(IL\) passes through the midpoint \((-1.5,3.5)\) and has slope \(1\); its equation is \(y=x+5\). The perpendicular bisector of \(IC\) passes through \((0.5,2)\) with slope \(\tfrac12\); its equation is \(y=\tfrac12x+\tfrac{7}{4}\). Their intersection gives the centre</p>
+<p>\[
+O_{C}=(-\tfrac{13}{2},-\tfrac32),\qquad
+R_{C}^{2}=O_{C}I^{2}= \Bigl(1+\frac{13}{2}\Bigr)^{2}
+               +\Bigl(1+\frac32\Bigr)^{2}= \frac{125}{2}=62.5 .
+\]</p>
+<p>Thus</p>
+<p>\[
+\omega_{C}:\ (x+\frac{13}{2})^{2}+(y+\frac32)^{2}= \frac{125}{2}.
+\tag{2}
+\]</p>
+<p><em>Circle \(\omega_{B}=(ILB)\).</em> The perpendicular bisector of \(IB\) passes through \((2.5,0.5)\) with slope \(3\); its equation is \(y=3x-7\). Together with the bisector of \(IL\) (equation \(y=x+5\)) we obtain the centre</p>
+<p>\[
+O_{B}=(6,11),\qquad R_{B}^{2}=O_{B}I^{2}=125 .
+\]</p>
+<p>Hence</p>
+<p>\[
+\omega_{B}:\ (x-6)^{2}+(y-11)^{2}=125 .
+\tag{3}
+\]</p>
+<hr class="light" />
+<h4>7.  Points \(X\) and \(Y\)</h4>
+<p>Both \(X\) and \(Y\) belong to the line \(\ell\), therefore we substitute the parametric representation (1) into the equations of the circles.</p>
+<p><em>Intersection with \(\omega_{C}\).</em> Insert \((x,y)=(-4+8\lambda,\,6-9\lambda)\) into (2):</p>
+<p>\[
+(2.5+8\lambda)^{2}+(7.5-9\lambda)^{2}=62.5
+\Longrightarrow145\lambda^{2}-95\lambda=0 .
+\]</p>
+<p>Besides \(\lambda=0\) (point \(L\)) we obtain</p>
+<p>\[
+\lambda_{X}=\frac{95}{145}= \frac{19}{29},
+\]</p>
+<p>and consequently</p>
+<p>\[
+X=\bigl(-4+8\cdot\frac{19}{29},\,6-9\cdot\frac{19}{29}\bigr)
+   =\left(\frac{36}{29},\frac{3}{29}\right).
+\tag{4}
+\]</p>
+<p><em>Intersection with \(\omega_{B}\).</em> Substituting (1) into (3) gives</p>
+<p>\[
+(-10+8\lambda)^{2}+(-5-9\lambda)^{2}=125
+\Longrightarrow145\lambda^{2}-70\lambda=0 .
+\]</p>
+<p>Again \(\lambda=0\) yields \(L\); the second solution is</p>
+<p>\[
+\lambda_{Y}= \frac{70}{145}= \frac{14}{29},
+\]</p>
+<p>hence</p>
+<p>\[
+Y=\bigl(-4+8\cdot\frac{14}{29},\,6-9\cdot\frac{14}{29}\bigr)
+  =\left(-\frac{4}{29},\frac{48}{29}\right).
+\tag{5}
+\]</p>
+<hr class="light" />
+<h4>8.  Point \(P=BY\cap CX\)</h4>
+<p>The line \(BY\) passes through \(B(4,0)\) and \(Y\) from (5); its slope is</p>
+<p>\[
+m_{BY}=\frac{48/29-0}{-4/29-4}= \frac{48}{-120}= -\frac25 ,
+\]</p>
+<p>so its equation is</p>
+<p>\[
+y=-\frac25\,(x-4)= -\frac25x+\frac85 .
+\tag{6}
+\]</p>
+<p>The line \(CX\) passes through \(C(0,3)\) and \(X\) from (4); its slope is</p>
+<p>\[
+m_{CX}= \frac{3/29-3}{36/29}
+      =\frac{-84/29}{36/29}= -\frac73 ,
+\]</p>
+<p>hence</p>
+<p>\[
+y=-\frac73 x+3 .
+\tag{7}
+\]</p>
+<p>Solving (6) and (7) we obtain</p>
+<p>\[
+x=\frac{21}{29},\qquad y=\frac{38}{29},
+\]</p>
+<p>i.e.</p>
+<p>\[
+P=\left(\frac{21}{29},\frac{38}{29}\right).
+\tag{8}
+\]</p>
+<hr class="light" />
+<h4>9.  Collinearity test for \(I,\,L,\,P\)</h4>
+<p>The line \(IL\) has slope</p>
+<p>\[
+m_{IL}= \frac{6-1}{-4-1}= \frac5{-5}= -1 .
+\]</p>
+<p>The line \(IP\) has slope</p>
+<p>\[
+m_{IP}= \frac{38/29-1}{21/29-1}
+      =\frac{9/29}{-8/29}= -\frac98 .
+\]</p>
+<p>Since \(-1\neq -\frac98\), the three points are <strong>not</strong> collinear.</p>
+<p>Equivalently, the signed area of \(\triangle ILP\) is</p>
+<p>\[
+\frac12\det
+@@MATH_2@@
+=
+\frac12\det
+@@MATH_3@@
+=
+\frac12\Bigl(-\frac{45}{29}+\frac{40}{29}\Bigr)
+=-\frac{5}{58}\neq0 .
+\]</p>
+<p>Thus \(\;I, P, L\;\) are not collinear.</p>
+<hr class="light" />
+<h4>10.  Conclusion</h4>
+<p>For the explicit non‑isosceles triangle</p>
+<p>\[
+A=(0,0),\;B=(4,0),\;C=(0,3)
+\]</p>
+<p>the complete construction produces</p>
+<p>\[
+I=(1,1),\ L=(-4,6),\ P=\Bigl(\frac{21}{29},\frac{38}{29}\Bigr),
+\]</p>
+<p>and the points \(I,P,L\) are not on a single line.  Consequently the statement “\(I,P,L\) are always collinear’’ is <strong>false</strong>.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 2</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s23.0</code>; optimal actor attempt: <code>s23.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 0, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.240$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 2 achieving practice best 7/7 (practice scores [7, 7, 7, 0, 0, 0], Var=0.240; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>Based on the International Mathematics Olympiad (IMO) grading standards, here is the detailed evaluation of the proposed solution:</p>
+<h4>1. Mathematical Analysis of the Problem</h4>
+<p>The problem asks whether $\angle AIU = \angle BIA$ for any non-isosceles triangle $ABC$, where $I$ is the incenter, $E = BI \cap AC$, and $U \in AB$ satisfies $AU = AE$. If false, we must show why they are not equal and find the correct value of $\angle AIU$ in terms of $A, B, C$.</p>
+<ul>
+<li><strong>Direct evaluation:</strong> Since $AE = AU$, $\angle IAE = \angle IAU = A/2$, and $AI$ is shared, $\triangle AIE \cong \triangle AIU$ by Side-Angle-Side (SAS).</li>
+<li>Since $I$ lies on the angle bisector segment $BE$, the points $B, I, E$ are collinear with $I$ between $B$ and $E$. Hence, $\angle AIE$ and $\angle BIA$ are supplementary:</li>
+</ul>
+<p>\[
+  \angle AIU = \angle AIE = 180^\circ - \angle BIA = 180^\circ - \left(90^\circ + \frac{C}{2}\right) = 90^\circ - \frac{C}{2} = \frac{A+B}{2}.
+  \]</p>
+<ul>
+<li>Since $C &gt; 0$ in any non-degenerate triangle, $\angle AIU = 90^\circ - C/2 \neq 90^\circ + C/2 = \angle BIA$. Thus, the statement is false.</li>
+</ul>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<p>Instead of the one-line SAS congruence, the student takes an alternative, constructive angle-chasing route:</p>
+<ol>
+<li><strong>Section 1:</strong> Correctly applies the Angle Bisector Theorem to determine $AE = \frac{bc}{a+c}$, noting that $AU = AE$.</li>
+<li><strong>Section 2:</strong> In the isosceles triangle $\triangle AEU$, the angle bisector $AI$ is the perpendicular bisector of $EU$. Since $I$ lies on $AI$, $IE = IU$, making $\triangle IUE$ isosceles. This is completely correct.</li>
+<li><strong>Section 3:</strong> Determines the angle $\angle IEU$ between the lines $IE$ and $EU$ using directed angles relative to the reference line $AB$. Since base angles of the isosceles triangle $\triangle IUE$ must be acute, the acute value $\angle IEU = 90^\circ - \frac{A+B}{2}$ is correctly selected.</li>
+<li><strong>Section 4 &amp; 5:</strong> Evaluates $\angle EUA = 90^\circ - \frac{A}{2}$ and observes the correct order of rays at $U$ (which holds universally for all triangles because $AI &gt; AM \iff a+c &gt; b$ by the triangle inequality). Then, $\angle AUI = 180^\circ - A - \frac{B}{2}$ is obtained, leading to:</li>
+</ol>
+<p>\[
+   \angle AIU = 180^\circ - (\angle IAU + \angle AUI) = \frac{A+B}{2} = 90^\circ - \frac{C}{2}.
+   \]</p>
+<ol start="5">
+<li><strong>Section 6 &amp; 7:</strong> Compares $\angle AIU$ with the known formula $\angle BIA = 90^\circ + \frac{C}{2}$, demonstrating that they are supplementary and hence unequal for any triangle with $C &gt; 0$. In addition, a fully verified numerical counterexample ($a=7, b=5, c=6$) is provided, fulfilling all requirements of the prompt.</li>
+</ol>
+<h4>3. Conclusion</h4>
+<p>All steps, calculations, and geometric assertions are mathematically correct, fully rigorous, and complete.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABC$ be a non‑isosceles triangle and let $I$ denote its incenter. Define</p>
+<ul>
+<li>$E=BI\cap AC$, the intersection of the $B$‑angle bisector with side $AC$;</li>
+<li>$U\in AB$ to be the unique point on $AB$ satisfying $AU=AE$.</li>
+</ul>
+<p>Prove or disprove the following statement:</p>
+<p>\[
+\angle AIU = \angle BIA .
+\]</p>
+<p>If the statement is false, give a complete argument (e.g. a general computation or a concrete counterexample) showing why the two angles are not equal for a non‑isosceles triangle, and determine the correct value of $\angle AIU$ in terms of the angles $A=\angle BAC$, $B=\angle ABC$, $C=\angle ACB$.</p>
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The solution must either (a) present a rigorous proof that $\angle AIU=\angle BIA$ holds for every non‑isosceles triangle $ABC$, <strong>or</strong> (b) present a rigorous disproof. A disproof must include either a general derivation showing $\angle AIU\neq\angle BIA$ for all non‑isosceles triangles, or a specific counterexample (with explicit numerical angles or side lengths) together with a clear computation of both $\angle AIU$ and $\angle BIA$ that demonstrates the inequality.</li>
+<li>In the case of a disproof, the solution must also state the correct formula for $\angle AIU$ in terms of $A,B,C$, and justify it.</li>
+<li>All steps must be justified using elementary geometry (angle bisector theorem, properties of the incenter, similarity, trigonometry, or coordinate/vector methods). No unproved claims may be used.</li>
+</ol>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Use the angle‑bisector theorem to express $AE$ in terms of the side lengths $b=CA$ and $c=AB$.</li>
+<li>Since $AU=AE$, you can write the ratio $AU:UB$ and obtain the barycentric or coordinate position of $U$ on $AB$.</li>
+<li>The incenter $I$ has barycentric coordinates $(a:b:c)$ (or trilinear coordinates $(1:1:1)$), where $a=BC$, $b=CA$, $c=AB$. Use this to locate $I$ in a convenient coordinate system (e.g. place $A$ at the origin, $AB$ on the $x$‑axis).</li>
+<li>Compute $\angle BIA$ using the well‑known formula $\angle BIA = 90^\circ+\frac{C}{2}$.</li>
+<li>Compute $\angle AIU$ by finding the direction vectors of $AI$ and $IU$ in your coordinate model, then using the dot‑product or slope formula for the angle between two lines.</li>
+<li>You will find that $\angle AIU = \frac{A+B}{2}=90^\circ-\frac{C}{2}$, which is generally different from $\angle BIA$.</li>
+</ul></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+a=BC,\qquad b=CA,\qquad c=AB,
+\]</p>
+<p>and denote the angles</p>
+<p>\[
+A=\angle BAC ,\qquad B=\angle ABC ,\qquad C=\angle ACB .
+\]</p>
+<p>\(I\) is the incenter of \(\triangle ABC\); therefore the lines \(AI,\;BI,\;CI\) are the internal bisectors of the angles \(A,\;B,\;C\). Define</p>
+<p>\[
+E=BI\cap AC ,\qquad U\in AB\text{ with }AU=AE .
+\]</p>
+<hr class="light" />
+<h4>1.  The length \(AE\)</h4>
+<p>Because \(BI\) is the bisector of \(\angle B\),</p>
+<p>\[
+\frac{AE}{EC}=\frac{AB}{BC}= \frac{c}{a},
+\qquad\text{and}\qquad
+AE+EC=AC=b .
+\]</p>
+<p>Hence</p>
+<p>\[
+AE=\frac{c}{a+c}\,b=\frac{bc}{a+c}.                                    \tag{1}
+\]</p>
+<p>Since \(AU=AE\), from (1)</p>
+<p>\[
+\frac{AU}{AB}= \frac{AE}{c}= \frac{b}{a+c}.                            \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  The triangle \(AEU\)</h4>
+<p>In \(\triangle AEU\) we have \(AE=AU\) by definition; its apex angle at \(A\) is \(\angle EAU=\angle CAB=A\). Consequently the internal bisector of \(\angle A\), i.e. the line \(AI\), is simultaneously the median and the altitude to the base \(EU\). Thus</p>
+<p>\[
+AI\perp EU\qquad\text{and}\qquad AI\text{ bisects }EU .                \tag{3}
+\]</p>
+<p>Because the perpendicular bisector of a segment consists of the points equidistant from its ends, (3) yields</p>
+<p>\[
+IE = IU .                                                             \tag{4}
+\]</p>
+<p>So \(\triangle IUE\) is isosceles with equal sides \(IE\) and \(IU\).</p>
+<hr class="light" />
+<h4>3.  The angle \(\angle IEU\)</h4>
+<p>Let us compute the (interior) angle at \(E\) of \(\triangle IUE\).</p>
+<ul>
+<li>The line \(AB\) makes an angle \(\dfrac A2\) with the bisector \(AI\);</li>
+<p>since \(AI\perp EU\), the acute angle between \(AB\) and \(EU\) equals</p>
+</ul>
+<p>\[
+  \angle (AB,EU)=90^{\circ}-\frac A2 .                                   \tag{5}
+  \]</p>
+<ul>
+<li>The line \(IE\) (the continuation of the bisector \(BI\)) makes an</li>
+<p>angle \(\dfrac B2\) with \(AB\), but on the opposite side of \(AB\); in signed‐angle notation</p>
+</ul>
+<p>\[
+  \angle (IE,AB)=-\frac B2 .                                            \tag{6}
+  \]</p>
+<p>Adding (5) and (6) we obtain the signed angle from \(IE\) to \(EU\):</p>
+<p>\[
+\angle (IE,EU)= -\frac B2-\bigl(-\bigl(90^{\circ}-\frac A2\bigr)\bigr)
+                =90^{\circ}-\frac{A+B}{2}.
+\]</p>
+<p>The interior angle is the absolute value, hence</p>
+<p>\[
+\boxed{\;\angle IEU
+      =90^{\circ}-\frac{A+B}{2}\;}
+      \tag{7}
+\]</p>
+<p>which is acute because \(A+B&lt;180^{\circ}\).</p>
+<hr class="light" />
+<h4>4.  Angles at \(U\)</h4>
+<p>Since \(IE=IU\) by (4), the base angles of the isosceles triangle \(\triangle IUE\) are equal; together with (7)</p>
+<p>\[
+\angle IUE = \angle IEU = 90^{\circ}-\frac{A+B}{2}.                     \tag{8}
+\]</p>
+<p>In the isosceles triangle \(AEU\) we also have</p>
+<p>\[
+\angle EUA = \angle AEU = \frac{180^{\circ}-A}{2}.                      \tag{9}
+\]</p>
+<p>At the point \(U\) the rays appear in the order</p>
+<p>\[
+UA\;(=AB),\; UE,\; UI .
+\]</p>
+<p>Hence</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<hr class="light" />
+<h4>5.  The angle \(\displaystyle\angle AIU\)</h4>
+<p>In \(\triangle AIU\)</p>
+<p>\[
+\angle IAU = \frac A2      \qquad(\text{because }AI\text{ bisects }\angle A),\\
+\angle AUI = 180^{\circ}-A-\frac B2 \quad\text{from (10)}.
+\]</p>
+<p>Therefore</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Thus we have proved</p>
+<p>\[
+\boxed{\;\angle AIU =\frac{A+B}{2}=90^{\circ}-\frac C2\;}.               \tag{11}
+\]</p>
+<hr class="light" />
+<h4>6.  Comparison with \(\displaystyle\angle BIA\)</h4>
+<p>A standard property of the incenter gives</p>
+<p>\[
+\angle BIA = 90^{\circ}+ \frac C2 .                                    \tag{12}
+\]</p>
+<p>Because a non‑isosceles triangle has \(C&gt;0\), the right–hand sides of (11) and (12) are different; in fact they are supplementary: \(\angle AIU+\angle BIA=180^{\circ}\).</p>
+<p>Hence the statement</p>
+<p>\[
+\angle AIU = \angle BIA
+\]</p>
+<p>is <strong>false</strong> for every non‑isosceles triangle.</p>
+<hr class="light" />
+<h4>7.  A concrete counter‑example</h4>
+<p>Take a triangle with side lengths \(a=7,\;b=5,\;c=6\). Its angles are</p>
+<p>\[
+A\approx78.46^{\circ},\qquad B\approx44.41^{\circ},\qquad
+C\approx57.13^{\circ}.
+\]</p>
+<p>From (12)</p>
+<p>\[
+\angle BIA = 90^{\circ}+\frac C2 \approx118.56^{\circ},
+\]</p>
+<p>whereas (11) gives</p>
+<p>\[
+\angle AIU = \frac{A+B}{2}\approx61.44^{\circ}.
+\]</p>
+<p>The two angles are clearly not equal, confirming the disproof.</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> For a non‑isosceles triangle \(ABC\) with incenter \(I\), the point \(U\in AB\) defined by \(AU=AE\) satisfies</p>
+<p>\[
+\boxed{\displaystyle\angle AIU=\frac{A+B}{2}=90^{\circ}-\frac C2},
+\]</p>
+<p>whereas \(\displaystyle\angle BIA =90^{\circ}+ \frac C2\). Therefore the proposed equality \(\angle AIU=\angle BIA\) does not hold. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-013.html">&larr; PB-Advanced-013</a> &nbsp;|&nbsp; <a href="PB-Advanced-017.html">PB-Advanced-017 &rarr;</a></div>
+
+</body>
+</html>

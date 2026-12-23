@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-030 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-027.html">&larr; PB-Basic-027</a></div>
+<h1>PB-Basic-030 <span class="note">(IMO-easy, Geometry)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (1)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-030</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Geometry</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 0 (arm: <code>retry</code>, internal attempt ID: <code>retry.s2.1.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><h4>Analysis and Verification of the Proposed Solution</h4>
+<p>The proposed solution provides an analytic/vector proof of the problem. Below is a step-by-step verification of the argument:</p>
+<h4>1. Geometry of the Circles and Normal Vectors (Sections 1–3)</h4>
+<ul>
+<li><strong>Radius and Center Formulas:</strong></li>
+<p>For a chord of length $2a$, the circle through its endpoints with inscribed angle $\varphi \in (0, \pi)$ intercepting the arc on the given side has radius $R(\varphi) = \frac{a}{\sin \varphi}$, and its center is located at a directed distance $a \cot \varphi$ along the perpendicular bisector in the direction of the outward unit normal $\mathbf{n}$.</p>
+<li>If $\varphi &lt; \frac{\pi}{2}$, $\cot \varphi &gt; 0$, and the center is displaced outwards by $a \cot \varphi$, making the outward arc the major arc whose inscribed angle is indeed $\varphi$.</li>
+<li>If $\varphi &gt; \frac{\pi}{2}$, $\cot \varphi &lt; 0$, placing the center inward, so the outward arc is the minor arc, and the inscribed angle remains $\varphi$.</li>
+<p>This formulation is uniformly valid for all $\varphi \in (0, \pi)$.</p>
+</ul>
+<ul>
+<li><strong>Normals and Midpoints:</strong></li>
+<p>With $A = (0,0), D = (L,0), B = (x_1, H), C = (x_2, H)$ and $H &gt; 0$:</p>
+</ul>
+<p>$$\vec{AB} = (x_1, H), \quad \vec{CD} = (L - x_2, -H)$$</p>
+<p>Rotating each by $90^\circ$ counter-clockwise gives the outward unit normals:</p>
+<p>$$\mathbf{n}_{AB} = \frac{(-H, x_1)}{2a}, \quad \mathbf{n}_{CD} = \frac{(H, L - x_2)}{2b}$$</p>
+<p>The midpoints are $M_{AB} = \left(\frac{x_1}{2}, \frac{H}{2}\right)$ and $M_{CD} = \left(\frac{L+x_2}{2}, \frac{H}{2}\right)$, so the displacement vector is purely horizontal:</p>
+<p>$$\Delta = M_{CD} - M_{AB} = \left(\frac{L + x_2 - x_1}{2}, 0\right) = (d, 0), \quad \text{with } d = \frac{AD + BC}{2} &gt; 0.$$</p>
+<h4>2. Tangency of $W_1$ and $W_2$ (Section 4)</h4>
+<p>The displacement between the centers $O_1$ and $O_2$ is:</p>
+<p>$$\overrightarrow{O_1 O_2} = \Delta + b \cot \beta \, \mathbf{n}_{CD} - a \cot \alpha \, \mathbf{n}_{AB}$$</p>
+<p>Computing the dot products:</p>
+<p>$$\Delta \cdot \mathbf{n}_{AB} = (d, 0) \cdot \frac{(-H, x_1)}{2a} = -\frac{Hd}{2a}$$</p>
+<p>$$\Delta \cdot \mathbf{n}_{CD} = (d, 0) \cdot \frac{(H, L - x_2)}{2b} = \frac{Hd}{2b}$$</p>
+<p>Substituting these into $|\overrightarrow{O_1 O_2}|^2$:</p>
+<p>$$@@MATH_0@@$$</p>
+<p>where $D = \mathbf{n}_{AB} \cdot \mathbf{n}_{CD}$.</p>
+<p>On the other hand, since $R_1 = \frac{a}{\sin \alpha}$ and $R_2 = \frac{b}{\sin \beta}$:</p>
+<p>$$(R_1 + R_2)^2 = a^2(1 + \cot^2 \alpha) + b^2(1 + \cot^2 \beta) + \frac{2ab}{\sin \alpha \sin \beta} = a^2 \cot^2 \alpha + b^2 \cot^2 \beta + a^2 + b^2 + \frac{2ab}{\sin \alpha \sin \beta}$$</p>
+<p>Equating $|O_1 O_2|^2 = (R_1 + R_2)^2$ cancels the terms $a^2 \cot^2 \alpha + b^2 \cot^2 \beta$, yielding the identity:</p>
+<p>$$d^2 + Hd(\cot \alpha + \cot \beta) - 2ab D \cot \alpha \cot \beta = a^2 + b^2 + \frac{2ab}{\sin \alpha \sin \beta}$$</p>
+<h4>3. Tangency of $W_3$ and $W_4$ (Section 5)</h4>
+<p>For the circles $W_3$ and $W_4$, the angles $\alpha$ and $\beta$ are swapped:</p>
+<p>$$\overrightarrow{O_3 O_4} = \Delta + b \cot \alpha \, \mathbf{n}_{CD} - a \cot \beta \, \mathbf{n}_{AB}$$</p>
+<p>Expanding $|O_3 O_4|^2$:</p>
+<p>$$|O_3 O_4|^2 = d^2 + a^2 \cot^2 \beta + b^2 \cot^2 \alpha + Hd(\cot \alpha + \cot \beta) - 2ab D \cot \alpha \cot \beta$$</p>
+<p>Notice that the terms $d^2 + Hd(\cot \alpha + \cot \beta) - 2ab D \cot \alpha \cot \beta$ are completely symmetric under swapping $\alpha \leftrightarrow \beta$. Substituting the fundamental identity into $|O_3 O_4|^2$:</p>
+<p>$$|O_3 O_4|^2 = a^2 \cot^2 \beta + b^2 \cot^2 \alpha + a^2 + b^2 + \frac{2ab}{\sin \alpha \sin \beta} = \left(\frac{a}{\sin \beta} + \frac{b}{\sin \alpha}\right)^2 = (R_3 + R_4)^2$$</p>
+<p>Since distances and radii are positive, $|O_3 O_4| = R_3 + R_4$, which proves that $W_3$ and $W_4$ are tangent.</p>
+<h4>4. Completeness and Edge Cases</h4>
+<ul>
+<li><strong>Parallel Legs ($AB \parallel CD$):</strong> In synthetic solutions using inversion centered at $X = AB \cap CD$, the case $AB \parallel CD$ requires separate handling. However, this vector/coordinate solution does not define or use an intersection point $X$. The quantities $a, b, H, d, D$ are well-defined and positive/finite regardless of whether $AB$ and $CD$ are parallel. The proof holds uniformly for all trapezoids.</li>
+<li><strong>Rigor:</strong> All calculations, signs, and algebraic identities are completely accurate.</li>
+</ul>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Given a trapezoid $ABCD$ with $AB,CD$ as the two legs. Circle $(W_{1})$ passes through $A,B$, and $(W_{2})$ passes through $C,D$ so that they are tangent to each other. The inscribed angle on circle $W_1$ corresponding to the arc AB on the side opposite to C and D is alpha, and the inscribed angle on circle $W_2$ corresponding to the arc CD on the side opposite to  A and B is beta. Construct $(W_{3})$ passing through $A,B$, $(W_{4})$ passing through $C,D$ such that the inscribed angle on circle W3 corresponding to the arc AB on the side opposite to C and D is $\beta$, and the inscribed angle on circle $W_4$ corresponding to the arc CD on the side opposite to  A and B is b $\alpha$. Prove that $(W_{3}),(W_{4})$ are tangent to each other.</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+A=(0,0),\qquad D=(L,0),\qquad 
+B=(x_{1},H),\qquad C=(x_{2},H)
+\]
+
+be a coordinate description of the trapezoid \(ABCD\); the two bases
+\(AD\parallel BC\) lie on the horizontal lines \(y=0\) and \(y=H\) and
+\(0\le x_{1}\le x_{2}\le L\).
+Denote  
+
+\[
+AB=2a,\qquad CD=2b\qquad (a,b&gt;0),\qquad 
+H&gt;0 .
+\]
+
+--------------------------------------------------------------------
+### 1.  Geometry of a circle through a chord and a given inscribed angle  
+
+Let a chord of length \(2a\) be fixed.  For a number \(\varphi\in(0,\pi)\) the
+unique circle which passes through the two ends of the chord and for which
+the inscribed angle subtended by the chord on the prescribed side equals
+\(\varphi\) has
+
+* radius  
+\[
+R(\varphi)=\frac{a}{\sin\varphi},
+\tag{1}
+\]
+
+* centre situated on the perpendicular bisector of the chord at a distance  
+
+\[
+d(\varphi)=\frac{a\cos\varphi}{\sin\varphi}=a\cot\varphi
+\tag{2}
+\]
+
+from the chord’s midpoint,
+on the side where the angle \(\varphi\) is measured.
+(Indeed, in the isosceles triangle formed by the chord and the centre,
+\(AB=2R\sin\varphi\) and the altitude from the centre equals
+\(R\cos\varphi\), whence (1)–(2).)
+
+--------------------------------------------------------------------
+### 2.  Unit outward normals of the legs  
+
+The directed vectors of the legs are  
+
+\[
+\vec{AB}=(x_{1},H),\qquad\vec{CD}=(L-x_{2},-H).
+\]
+
+Rotating each of them \(90^{\circ}\) counter‑clockwise and dividing by its
+length gives the outward unit normals (the side opposite to the interior of
+the trapezoid)
+
+\[
+\mathbf n_{AB}= \frac{(-H,\;x_{1})}{2a},\qquad
+\mathbf n_{CD}= \frac{( H,\;L-x_{2})}{2b}.
+\tag{3}
+\]
+
+The mid‑points of the legs are  
+
+\[
+M_{AB}=\Bigl(\frac{x_{1}}2,\frac H2\Bigr),\qquad 
+M_{CD}=\Bigl(\frac{L+x_{2}}2,\frac H2\Bigr).
+\tag{4}
+\]
+
+Put  
+
+\[
+\Delta:=M_{CD}-M_{AB}=
+\Bigl(\frac{L+x_{2}-x_{1}}2,0\Bigr)
+=: (d,0),                     \tag{5}
+\]
+a horizontal vector; concretely \(d&gt;0\).
+
+--------------------------------------------------------------------
+### 3.  The four circles  
+
+Let  
+
+\[
+\alpha\in(0,\pi),\qquad\beta\in(0,\pi)
+\]
+
+be the given inscribed angles:  
+
+* on \(W_{1}\) the arc \(AB\) (measured on the side opposite \(C,D\))
+subtends \(\alpha\);
+* on \(W_{2}\) the arc \(CD\) (measured on the side opposite \(A,B\))
+subtends \(\beta\).
+
+Using (1)–(2) and (3)–(5) we obtain the centres and radii of the four circles.
+
+\[
+\begin{aligned}
+O_{1}&amp;=M_{AB}+a\cot\alpha\;\mathbf n_{AB},
+      &amp;R_{1}&amp;=\dfrac a{\sin\alpha},
+\\[2mm]
+O_{2}&amp;=M_{CD}+b\cot\beta\;\mathbf n_{CD},
+      &amp;R_{2}&amp;=\dfrac b{\sin\beta},
+\\[2mm]
+O_{3}&amp;=M_{AB}+a\cot\beta\;\mathbf n_{AB},
+      &amp;R_{3}&amp;=\dfrac a{\sin\beta},
+\\[2mm]
+O_{4}&amp;=M_{CD}+b\cot\alpha\;\mathbf n_{CD},
+      &amp;R_{4}&amp;=\dfrac b{\sin\alpha}.
+\end{aligned}
+\tag{6}
+\]
+
+In particular the vectors that join the corresponding centres are  
+
+\[
+\begin{aligned}
+\overrightarrow{O_{1}O_{2}}&amp;=\Delta+b\cot\beta\;\mathbf n_{CD}-a\cot\alpha\;\mathbf n_{AB},
+\\[1mm]
+\overrightarrow{O_{3}O_{4}}&amp;=\Delta+b\cot\alpha\;\mathbf n_{CD}-a\cot\beta\;\mathbf n_{AB}.
+\end{aligned}
+\tag{7}
+\]
+
+--------------------------------------------------------------------
+### 4.  The tangency condition for \(W_{1}\) and \(W_{2}\)
+
+The circles \(W_{1}\) and \(W_{2}\) are externally tangent; therefore  
+
+\[
+|O_{1}O_{2}|=R_{1}+R_{2}.                                          \tag{8}
+\]
+
+Square both sides, insert (7) and use the elementary scalar products
+
+\[
+\begin{aligned}
+\Delta\!\cdot\!\Delta&amp;=d^{\,2},
+\\
+\Delta\!\cdot\!\mathbf n_{AB}&amp;= -\frac{Hd}{2a},
+\qquad
+\Delta\!\cdot\!\mathbf n_{CD}= \frac{Hd}{2b},
+\\
+\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}&amp;=:D,
+\end{aligned}
+\tag{9}
+\]
+
+where the last quantity can be expressed (via the coordinates) as  
+
+\[
+D=\frac{x_{1}(L-x_{2})-H^{2}}{4ab}
+   =\frac{\sqrt{(4a^{2}-H^{2})(4b^{2}-H^{2})}-H^{2}}{4ab}.
+\tag{10}
+\]
+
+A straightforward computation gives
+
+\[
+|O_{1}O_{2}|^{2}
+=
+d^{2}+a^{2}\cot^{2}\alpha+b^{2}\cot^{2}\beta
++Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta .
+\tag{11}
+\]
+
+Because of (8) we also have  
+
+\[
+(R_{1}+R_{2})^{2}= 
+a^{2}\cot^{2}\alpha+b^{2}\cot^{2}\beta
++a^{2}+b^{2}
++\frac{2ab}{\sin\alpha\sin\beta}.                            \tag{12}
+\]
+
+Equating (11) and (12) (the terms \(\,a^{2}\cot^{2}\alpha,\;b^{2}\cot^{2}\beta\) cancel) we obtain the **fundamental identity**
+
+\[
+d^{2}+Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta
+=
+a^{2}+b^{2}+\frac{2ab}{\sin\alpha\sin\beta}.                \tag{13}
+\]
+
+All quantities on the left–hand side depend only on the trapezoid
+\((a,b,H,d,D)\); the right–hand side depends only on the angles
+\(\alpha,\beta\).  Identity (13) is a direct consequence of the given
+tangency of \(W_{1}\) and \(W_{2}\).
+
+--------------------------------------------------------------------
+### 5.  Tangency of \(W_{3}\) and \(W_{4}\)
+
+Now consider the pair \(W_{3},W_{4}\).  
+From (7) we have, similarly to (11),
+
+\[
+|O_{3}O_{4}|^{2}
+=
+d^{2}+a^{2}\cot^{2}\beta+b^{2}\cot^{2}\alpha
++Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta .
+\tag{14}
+\]
+
+The right–hand side of (14) is obtained from (11) simply by swapping
+\(\alpha\leftrightarrow\beta\); therefore the same identity (13) also
+yields
+
+\[
+|O_{3}O_{4}|^{2}
+=
+a^{2}\cot^{2}\beta+b^{2}\cot^{2}\alpha
++a^{2}+b^{2}
++\frac{2ab}{\sin\alpha\sin\beta}
+=
+\Bigl(\frac{a}{\sin\beta}+\frac{b}{\sin\alpha}\Bigr)^{2},
+\]
+
+i.e.
+
+\[
+|O_{3}O_{4}| = R_{3}+R_{4}.                                   \tag{15}
+\]
+
+Equation (15) is exactly the condition that the two circles
+\(W_{3}\) and \(W_{4}\) are externally tangent.
+
+--------------------------------------------------------------------
+### 6.  Conclusion  
+
+Starting from the given tangency of the circles \(W_{1}\) and \(W_{2}\) we
+derived the symmetric relation (13).  The same relation shows that the
+distance between the centres of \(W_{3}\) and \(W_{4}\) equals the sum of
+their radii, therefore the circles \(W_{3}\) and \(W_{4}\) are also
+externally tangent.
+
+Hence, after swapping the inscribed angles on the two legs, the newly
+constructed circles \(W_{3}\) (through \(A,B\) with angle \(\beta\)) and
+\(W_{4}\) (through \(C,D\) with angle \(\alpha\)) are tangent to each
+other. ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+A=(0,0),\qquad D=(L,0),\qquad 
+B=(x_{1},H),\qquad C=(x_{2},H)
+\]</p>
+<p>be a coordinate description of the trapezoid \(ABCD\); the two bases \(AD\parallel BC\) lie on the horizontal lines \(y=0\) and \(y=H\) and \(0\le x_{1}\le x_{2}\le L\). Denote</p>
+<p>\[
+AB=2a,\qquad CD=2b\qquad (a,b&gt;0),\qquad 
+H&gt;0 .
+\]</p>
+<hr class="light" />
+<h4>1.  Geometry of a circle through a chord and a given inscribed angle</h4>
+<p>Let a chord of length \(2a\) be fixed.  For a number \(\varphi\in(0,\pi)\) the unique circle which passes through the two ends of the chord and for which the inscribed angle subtended by the chord on the prescribed side equals \(\varphi\) has</p>
+<ul>
+<li>radius</li>
+</ul>
+<p>\[
+R(\varphi)=\frac{a}{\sin\varphi},
+\tag{1}
+\]</p>
+<ul>
+<li>centre situated on the perpendicular bisector of the chord at a distance</li>
+</ul>
+<p>\[
+d(\varphi)=\frac{a\cos\varphi}{\sin\varphi}=a\cot\varphi
+\tag{2}
+\]</p>
+<p>from the chord’s midpoint, on the side where the angle \(\varphi\) is measured. (Indeed, in the isosceles triangle formed by the chord and the centre, \(AB=2R\sin\varphi\) and the altitude from the centre equals \(R\cos\varphi\), whence (1)–(2).)</p>
+<hr class="light" />
+<h4>2.  Unit outward normals of the legs</h4>
+<p>The directed vectors of the legs are</p>
+<p>\[
+\vec{AB}=(x_{1},H),\qquad\vec{CD}=(L-x_{2},-H).
+\]</p>
+<p>Rotating each of them \(90^{\circ}\) counter‑clockwise and dividing by its length gives the outward unit normals (the side opposite to the interior of the trapezoid)</p>
+<p>\[
+\mathbf n_{AB}= \frac{(-H,\;x_{1})}{2a},\qquad
+\mathbf n_{CD}= \frac{( H,\;L-x_{2})}{2b}.
+\tag{3}
+\]</p>
+<p>The mid‑points of the legs are</p>
+<p>\[
+M_{AB}=\Bigl(\frac{x_{1}}2,\frac H2\Bigr),\qquad 
+M_{CD}=\Bigl(\frac{L+x_{2}}2,\frac H2\Bigr).
+\tag{4}
+\]</p>
+<p>Put</p>
+<p>\[
+\Delta:=M_{CD}-M_{AB}=
+\Bigl(\frac{L+x_{2}-x_{1}}2,0\Bigr)
+=: (d,0),                     \tag{5}
+\]</p>
+<p>a horizontal vector; concretely \(d&gt;0\).</p>
+<hr class="light" />
+<h4>3.  The four circles</h4>
+<p>Let</p>
+<p>\[
+\alpha\in(0,\pi),\qquad\beta\in(0,\pi)
+\]</p>
+<p>be the given inscribed angles:</p>
+<ul>
+<li>on \(W_{1}\) the arc \(AB\) (measured on the side opposite \(C,D\))</li>
+<p>subtends \(\alpha\);</p>
+<li>on \(W_{2}\) the arc \(CD\) (measured on the side opposite \(A,B\))</li>
+<p>subtends \(\beta\).</p>
+</ul>
+<p>Using (1)–(2) and (3)–(5) we obtain the centres and radii of the four circles.</p>
+<p>\[
+@@MATH_0@@
+\tag{6}
+\]</p>
+<p>In particular the vectors that join the corresponding centres are</p>
+<p>\[
+@@MATH_1@@
+\tag{7}
+\]</p>
+<hr class="light" />
+<h4>4.  The tangency condition for \(W_{1}\) and \(W_{2}\)</h4>
+<p>The circles \(W_{1}\) and \(W_{2}\) are externally tangent; therefore</p>
+<p>\[
+|O_{1}O_{2}|=R_{1}+R_{2}.                                          \tag{8}
+\]</p>
+<p>Square both sides, insert (7) and use the elementary scalar products</p>
+<p>\[
+@@MATH_2@@
+\tag{9}
+\]</p>
+<p>where the last quantity can be expressed (via the coordinates) as</p>
+<p>\[
+D=\frac{x_{1}(L-x_{2})-H^{2}}{4ab}
+   =\frac{\sqrt{(4a^{2}-H^{2})(4b^{2}-H^{2})}-H^{2}}{4ab}.
+\tag{10}
+\]</p>
+<p>A straightforward computation gives</p>
+<p>\[
+|O_{1}O_{2}|^{2}
+=
+d^{2}+a^{2}\cot^{2}\alpha+b^{2}\cot^{2}\beta
++Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta .
+\tag{11}
+\]</p>
+<p>Because of (8) we also have</p>
+<p>\[
+(R_{1}+R_{2})^{2}= 
+a^{2}\cot^{2}\alpha+b^{2}\cot^{2}\beta
++a^{2}+b^{2}
++\frac{2ab}{\sin\alpha\sin\beta}.                            \tag{12}
+\]</p>
+<p>Equating (11) and (12) (the terms \(\,a^{2}\cot^{2}\alpha,\;b^{2}\cot^{2}\beta\) cancel) we obtain the <strong>fundamental identity</strong></p>
+<p>\[
+d^{2}+Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta
+=
+a^{2}+b^{2}+\frac{2ab}{\sin\alpha\sin\beta}.                \tag{13}
+\]</p>
+<p>All quantities on the left–hand side depend only on the trapezoid \((a,b,H,d,D)\); the right–hand side depends only on the angles \(\alpha,\beta\).  Identity (13) is a direct consequence of the given tangency of \(W_{1}\) and \(W_{2}\).</p>
+<hr class="light" />
+<h4>5.  Tangency of \(W_{3}\) and \(W_{4}\)</h4>
+<p>Now consider the pair \(W_{3},W_{4}\). From (7) we have, similarly to (11),</p>
+<p>\[
+|O_{3}O_{4}|^{2}
+=
+d^{2}+a^{2}\cot^{2}\beta+b^{2}\cot^{2}\alpha
++Hd(\cot\alpha+\cot\beta)-2abD\cot\alpha\cot\beta .
+\tag{14}
+\]</p>
+<p>The right–hand side of (14) is obtained from (11) simply by swapping \(\alpha\leftrightarrow\beta\); therefore the same identity (13) also yields</p>
+<p>\[
+|O_{3}O_{4}|^{2}
+=
+a^{2}\cot^{2}\beta+b^{2}\cot^{2}\alpha
++a^{2}+b^{2}
++\frac{2ab}{\sin\alpha\sin\beta}
+=
+\Bigl(\frac{a}{\sin\beta}+\frac{b}{\sin\alpha}\Bigr)^{2},
+\]</p>
+<p>i.e.</p>
+<p>\[
+|O_{3}O_{4}| = R_{3}+R_{4}.                                   \tag{15}
+\]</p>
+<p>Equation (15) is exactly the condition that the two circles \(W_{3}\) and \(W_{4}\) are externally tangent.</p>
+<hr class="light" />
+<h4>6.  Conclusion</h4>
+<p>Starting from the given tangency of the circles \(W_{1}\) and \(W_{2}\) we derived the symmetric relation (13).  The same relation shows that the distance between the centres of \(W_{3}\) and \(W_{4}\) equals the sum of their radii, therefore the circles \(W_{3}\) and \(W_{4}\) are also externally tangent.</p>
+<p>Hence, after swapping the inscribed angles on the two legs, the newly constructed circles \(W_{3}\) (through \(A,B\) with angle \(\beta\)) and \(W_{4}\) (through \(C,D\) with angle \(\alpha\)) are tangent to each other. ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-030, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s2.1</code>; optimal actor attempt: <code>s2.1.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 7, 7]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.000$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Directly produced the confirmed [7,7,7] solve in Round 0 (retry 7/7 vs. control 0/7, baseline 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks us to investigate the claim:</p>
+<p>\[
+\mathbf n_{AB} \cdot \mathbf n_{CD} = \frac{H^2 - ab}{ab} \tag{*}
+\]</p>
+<p>for every convex trapezoid $ABCD$ with parallel bases $AD$ and $BC$, legs $AB$ and $CD$, height $H$, and $a = \frac{AB}{2}$, $b = \frac{CD}{2}$. The vectors $\mathbf n_{AB}$ and $\mathbf n_{CD}$ are outward unit normal vectors to the legs $AB$ and $CD$, respectively.</p>
+<p>We must either prove the identity holds for all such trapezoids, or provide a concrete counterexample with explicit coordinates and calculations of both sides of $(*)$.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Setup and Orientation (Section 1):</strong></li>
+</ol>
+<ul>
+<li>The solution introduces Cartesian coordinates with base $AD$ on the $x$-axis: $A = (0,0)$, $D = (L,0)$, and base $BC$ on $y = H$: $B = (x_1, H)$, $C = (x_2, H)$ with $0 \le x_1 \le x_2 \le L$.</li>
+<li>The ordering $A \to B \to C \to D$ goes clockwise around the trapezoid.</li>
+<li>For edge $AB$, vector $\vec{v}_{AB} = (x_1, H)$. Rotating by $90^\circ$ counter-clockwise gives the outward normal direction $(-H, x_1)$. Normalizing by the length $\| \vec{v}_{AB} \| = 2a$, we get:</li>
+</ul>
+<p>\[
+     \mathbf n_{AB} = \frac{(-H, x_1)}{2a}.
+     \]</p>
+<p>This is completely correct and points away from the interior.</p>
+<ul>
+<li>For edge $CD$, vector $\vec{v}_{CD} = D - C = (L - x_2, -H)$. Rotating by $90^\circ$ counter-clockwise gives $(H, L - x_2)$. Normalizing by the length $\| \vec{v}_{CD} \| = 2b$, we get:</li>
+</ul>
+<p>\[
+     \mathbf n_{CD} = \frac{(H, L - x_2)}{2b}.
+     \]</p>
+<p>This is also completely correct and points away from the interior.</p>
+<ol start="2">
+<li><strong>General Dot Product (Section 2):</strong></li>
+</ol>
+<ul>
+<li>Computing the dot product:</li>
+</ul>
+<p>\[
+     \mathbf n_{AB} \cdot \mathbf n_{CD} = \frac{-H^2 + x_1(L - x_2)}{4ab}.
+     \]</p>
+<p>Using $x_1 = \sqrt{4a^2 - H^2}$ and $L - x_2 = \sqrt{4b^2 - H^2}$ (for trapezoids where both legs tilt inward), this yields:</p>
+<p>\[
+     \mathbf n_{AB} \cdot \mathbf n_{CD} = \frac{\sqrt{(4a^2 - H^2)(4b^2 - H^2)} - H^2}{4ab}.
+     \]</p>
+<p>This is algebraically correct.</p>
+<ol start="3">
+<li><strong>Concrete Counterexample (Section 3):</strong></li>
+</ol>
+<ul>
+<li>The submission chooses $a = 1, b = 1, H = 1$, and $L = 4$.</li>
+<li>This gives:</li>
+</ul>
+<p>\[
+     A = (0,0), \quad B = (\sqrt{3}, 1), \quad C = (4 - \sqrt{3}, 1), \quad D = (4,0).
+     \]</p>
+<ul>
+<li>Verification of trapezoid properties:</li>
+<li>$AD$ and $BC$ are parallel horizontal segments with lengths $4$ and $4 - 2\sqrt{3} &gt; 0$.</li>
+<li>Leg lengths: $|AB| = \sqrt{(\sqrt{3})^2 + 1^2} = 2 \implies a = 1$.</li>
+<li>$|CD| = \sqrt{(\sqrt{3})^2 + (-1)^2} = 2 \implies b = 1$.</li>
+<li>Distance between bases: $H = 1$.</li>
+<li>The trapezoid is convex and non-degenerate.</li>
+<li>Unit outward normals:</li>
+</ul>
+<p>\[
+     \mathbf n_{AB} = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right), \qquad \mathbf n_{CD} = \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right).
+     \]</p>
+<ul>
+<li>Left-hand side of $(*)$:</li>
+</ul>
+<p>\[
+     \mathbf n_{AB} \cdot \mathbf n_{CD} = \left(-\frac{1}{2}\right)\left(\frac{1}{2}\right) + \left(\frac{\sqrt{3}}{2}\right)^2 = -\frac{1}{4} + \frac{3}{4} = \frac{1}{2}.
+     \]</p>
+<ul>
+<li>Right-hand side of $(*)$:</li>
+</ul>
+<p>\[
+     \frac{H^2 - ab}{ab} = \frac{1^2 - 1 \cdot 1}{1 \cdot 1} = 0.
+     \]</p>
+<ul>
+<li>Since $\frac{1}{2} \neq 0$, the identity $(*)$ is disproven.</li>
+</ul>
+<ol start="4">
+<li><strong>Optional Remark (Section 4):</strong></li>
+</ol>
+<ul>
+<li>Although the re-expression in Section 4 contains a minor algebraic typo in the numerator, this part was explicitly optional in the problem statement and does not affect the validity of the counterexample.</li>
+</ul>
+<hr class="light" />
+<h4>Conclusion and Scoring</h4>
+<p>The student has successfully, clearly, and rigorously constructed a valid concrete counterexample, explicitly computed both sides of the identity, and shown that the claim is false. The solution meets all the criteria specified in the problem statement.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABCD$ be a convex trapezoid whose bases $AD$ and $BC$ are parallel and whose legs are $AB$ and $CD$. Set</p>
+<p>\[
+a=\tfrac{AB}{2},\qquad b=\tfrac{CD}{2},
+\]</p>
+<p>and let $H$ be the distance between the two bases (the height of the trapezoid). For the line $AB$ define $\mathbf n_{AB}$ as the unit vector perpendicular to $AB$ pointing to the side of $AB$ opposite the interior of the trapezoid; define $\mathbf n_{CD}$ analogously for $CD$.</p>
+<p><strong>Claim to investigate:</strong></p>
+<p>\[
+\mathbf n_{AB}\cdot\mathbf n_{CD}\;=\;\frac{H^{2}-ab}{ab}\,. \tag{*}
+\]</p>
+<p>Prove that $(*)$ holds for every such trapezoid, or give a concrete counterexample (e.g. by specifying coordinates of $A,B,C,D$) that shows $(*)$ is false. If you present a counterexample, compute both sides of $(*)$ explicitly to demonstrate the inequality. (You may also, optionally, derive the correct formula for $\mathbf n_{AB}\cdot\mathbf n_{CD}$ in terms of $a,b,H$ and any horizontal offset between the legs.)</p>
+<p><strong>Mandatory requirements</strong> Your solution must satisfy one of the following, both of which are checkable from the text of the proof:</p>
+<ol>
+<li>A rigorous proof that the equality $(*)$ holds for all admissible trapezoids; <strong>or</strong></li>
+<li>A specific trapezoid (coordinates or exact side lengths) for which you calculate $\mathbf n_{AB}\cdot\mathbf n_{CD}$ and $\dfrac{H^{2}-ab}{ab}$ and show they differ.</li>
+<p>No other unverified claims are acceptable.</p>
+</ol>
+<p><strong>Hints</strong> Place $AD$ on the $x$‑axis, let $A=(0,0)$, $D=(L,0)$, and assign coordinates $B=(x_{1},H)$, $C=(x_{2},H)$. Express the unit outward normals in terms of these coordinates, then compute the dot product.</p></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+A=(0,0),\qquad D=(L,0),\qquad B=(x_{1},H),\qquad C=(x_{2},H),
+\]</p>
+<p>where \(H&gt;0\) is the height of the trapezoid and the bases \(AD\) and \(BC\) are horizontal. Since the trapezoid is convex we have</p>
+<p>\[
+0\le x_{1}\le x_{2}\le L .
+\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  Unit outward normals of the legs</h4>
+<p>The vector along the left leg \(AB\) is</p>
+<p>\[
+\vec{v}_{AB}=B-A=(x_{1},H).
+\]</p>
+<p>When we go around the quadrilateral in the order \(A\to B\to C\to D\) (the vertices are taken clockwise, which is the usual orientation for a trapezoid with the lower base on the \(x\)-axis), the interior of the trapezoid lies to the <strong>right</strong> of the directed edge \(AB\). Hence the outward normal to \(AB\) is obtained by a counter‑clockwise rotation of \(\vec v_{AB}\) through \(90^{\circ}\):</p>
+<p>\[
+\mathbf n_{AB}=\frac{(-H,\;x_{1})}{\|\vec v_{AB}\|}.
+\]</p>
+<p>Because \(\|\vec v_{AB}\|=|AB|=2a\),</p>
+<p>\[
+\boxed{\displaystyle 
+\mathbf n_{AB}= \frac{(-H,\;x_{1})}{2a}} .
+\tag{2}
+\]</p>
+<p>Similarly, the vector along the right leg \(CD\) (directed from \(C\) to \(D\)) is</p>
+<p>\[
+\vec v_{CD}=D-C=(L-x_{2},-H).
+\]</p>
+<p>Rotating \(\vec v_{CD}\) counter‑clockwise gives the outward normal</p>
+<p>\[
+\mathbf n_{CD}= \frac{(H,\;L-x_{2})}{\|\vec v_{CD}\|}
+            =\frac{(H,\;L-x_{2})}{2b},
+\tag{3}
+\]</p>
+<p>because \(\|\vec v_{CD}\|=|CD|=2b\).</p>
+<hr class="light" />
+<h4>2.  General expression for the dot product</h4>
+<p>From (2) and (3),</p>
+<p>\[
+\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}
+   =\frac{(-H)\,H+x_{1}(L-x_{2})}{(2a)(2b)}
+   =\frac{x_{1}(L-x_{2})-H^{2}}{4ab}.           \tag{4}
+\]</p>
+<p>The lengths of the legs give the relations</p>
+<p>\[
+x_{1}^{2}+H^{2}=|AB|^{2}=4a^{2},
+\qquad
+(L-x_{2})^{2}+H^{2}=|CD|^{2}=4b^{2}.
+\tag{5}
+\]</p>
+<p>Hence</p>
+<p>\[
+x_{1}=\sqrt{4a^{2}-H^{2}},\qquad 
+L-x_{2}= \sqrt{4b^{2}-H^{2}} .
+\tag{6}
+\]</p>
+<p>Inserting (6) into (4) yields the exact formula</p>
+<p>\[
+\boxed{\displaystyle 
+\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}
+   =\frac{\sqrt{(4a^{2}-H^{2})(\,4b^{2}-H^{2}\,)}-H^{2}}{4ab}} .
+\tag{7}
+\]</p>
+<p>Formula \((*)\) in the statement would require</p>
+<p>\[
+\frac{\sqrt{(4a^{2}-H^{2})(4b^{2}-H^{2})}-H^{2}}{4ab}
+   =\frac{H^{2}-ab}{ab},
+\]</p>
+<p>i.e.</p>
+<p>\[
+\sqrt{(4a^{2}-H^{2})(4b^{2}-H^{2})}=5H^{2}-4ab .
+\tag{8}
+\]</p>
+<p>The equality (8) does <strong>not</strong> hold in general; a single concrete counterexample suffices to disprove \((*)\).</p>
+<hr class="light" />
+<h4>3.  Counterexample</h4>
+<p>Choose</p>
+<p>\[
+a=1,\qquad b=1,\qquad H=1 .
+\]</p>
+<p>Then \(|AB|=|CD|=2\). From (6) we obtain</p>
+<p>\[
+x_{1}= \sqrt{4a^{2}-H^{2}}=\sqrt{3},\qquad 
+L-x_{2}= \sqrt{4b^{2}-H^{2}}=\sqrt{3}.
+\]</p>
+<p>Take \(L=4\) (any \(L\ge 2\sqrt3\) satisfies (1)). Consequently</p>
+<p>\[
+B=\bigl(\sqrt3,\;1\bigr),\qquad
+C=\bigl(4-\sqrt3,\;1\bigr).
+\]</p>
+<p>The outward unit normals are</p>
+<p>\[
+\mathbf n_{AB}= \frac{(-1,\;\sqrt3)}{2}
+               =\Bigl(-\frac12,\;\frac{\sqrt3}{2}\Bigr),\qquad
+\mathbf n_{CD}= \frac{(1,\;\sqrt3)}{2}
+               =\Bigl(\frac12,\;\frac{\sqrt3}{2}\Bigr).
+\]</p>
+<p>Their dot product is</p>
+<p>\[
+\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}
+= \Bigl(-\frac12\Bigr)\Bigl(\frac12\Bigr)
+  +\Bigl(\frac{\sqrt3}{2}\Bigr)^{2}
+= -\frac14+\frac34
+= \frac12 .
+\tag{9}
+\]</p>
+<p>On the other hand the right‑hand side of \((*)\) is</p>
+<p>\[
+\frac{H^{2}-ab}{ab}
+   =\frac{1-1\cdot1}{1\cdot1}=0 .
+\tag{10}
+\]</p>
+<p>Since \(\displaystyle\frac12\neq0\), the claimed identity \((*)\) is false for this trapezoid.</p>
+<hr class="light" />
+<h4>4.  Remark – the correct formula</h4>
+<p>Equation (7) gives the correct relationship between the outward normals and the geometric data.  In terms of the horizontal offset \(\Delta:=x_{2}-x_{1}\) between the legs (the length of the top base \(BC\) is \(\Delta\)), one may write</p>
+<p>\[
+\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}
+   =\frac{\,\bigl(L-\Delta\bigr)^{2}
+          -\bigl(4a^{2}-H^{2}\bigr)
+          -\bigl(4b^{2}-H^{2}\bigr)}{4ab},
+\]</p>
+<p>which reduces to (7) after using \(L-\Delta = x_{1}+L-x_{2}\).</p>
+<hr class="light" />
+<p><strong>Conclusion.</strong> The identity \(\mathbf n_{AB}\cdot\mathbf n_{CD}=\dfrac{H^{2}-ab}{ab}\) does not hold for all convex trapezoids.  A concrete counterexample is given above, and the exact formula for the dot product is (7).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s2.3</code>; optimal actor attempt: <code>s2.3.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.005$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 0 while direct-reflection control stayed at 0/7.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Evaluation and Justification</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem asks whether the midline segment $M_{AB}M_{CD}$ connecting the midpoints of legs $AB$ and $CD$ of a trapezoid $ABCD$ (with bases $AD \parallel BC$) is parallel to the bases. The prompt explicitly specifies that the solver must either:</p>
+<ul>
+<li><strong>(i)</strong> Prove that for every trapezoid, the slopes of $AD$, $BC$, and $M_{AB}M_{CD}$ are equal; or</li>
+<li><strong>(ii)</strong> Provide a concrete counterexample.</li>
+</ul>
+<p>This is the classical Midline Theorem for trapezoids. Thus, option (i) is the correct path.</p>
+<h4>2. Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Parameterization / Setup:</strong></li>
+<p>The student represents the vertices in Cartesian coordinates:</p>
+</ol>
+<p>\[
+   A = (a, b), \quad D = (a+u, b+w), \quad B = (c, d), \quad C = (c+\lambda u, d+\lambda w),
+   \]</p>
+<p>with $(u, w) \neq (0, 0)$ and $\lambda \neq -1$.</p>
+<ul>
+<li><strong>Generality:</strong> Any trapezoid with bases $AD \parallel BC$ can be represented in this form without loss of generality: $A$ is an arbitrary point, $D$ is uniquely determined by the vector $\overrightarrow{AD} = (u,w) \neq (0,0)$, $B$ is an arbitrary point, and since $BC \parallel AD$, the vector $\overrightarrow{BC}$ must be a scalar multiple $\lambda(u,w)$ of $\overrightarrow{AD}$.</li>
+<li><strong>The condition $\lambda \neq -1$:</strong> In any non-self-intersecting (convex) trapezoid, the vectors $\overrightarrow{AD}$ and $\overrightarrow{BC}$ must have the same orientation along the parallel lines, meaning $\lambda &gt; 0$. Hence $\lambda \neq -1$ is inherently guaranteed for all non-degenerate trapezoids.</li>
+</ul>
+<ol start="2">
+<li><strong>Midpoint Calculations:</strong></li>
+</ol>
+<ul>
+<li>Midpoint of $AB$:</li>
+</ul>
+<p>\[
+     M_{AB} = \left(\frac{a+c}{2}, \frac{b+d}{2}\right)
+     \]</p>
+<ul>
+<li>Midpoint of $CD$:</li>
+</ul>
+<p>\[
+     M_{CD} = \left(\frac{a+c+(1+\lambda)u}{2}, \frac{b+d+(1+\lambda)w}{2}\right)
+     \]</p>
+<p>Both calculations are completely correct.</p>
+<ol start="3">
+<li><strong>Vector and Parallelism:</strong></li>
+</ol>
+<ul>
+<li>The vector connecting the midpoints is:</li>
+</ul>
+<p>\[
+     \overrightarrow{M_{AB}M_{CD}} = M_{CD} - M_{AB} = \frac{1+\lambda}{2}(u, w) = \frac{1+\lambda}{2}\overrightarrow{AD}
+     \]</p>
+<ul>
+<li>Since $\overrightarrow{M_{AB}M_{CD}}$ is a non-zero scalar multiple of $\overrightarrow{AD}$, the segment $M_{AB}M_{CD}$ is parallel to $AD$ and $BC$.</li>
+</ul>
+<ol start="4">
+<li><strong>Slope Equalities:</strong></li>
+</ol>
+<ul>
+<li>For non-vertical bases ($u \neq 0$), the student verifies that:</li>
+</ul>
+<p>\[
+     \operatorname{slope}(AD) = \operatorname{slope}(BC) = \frac{w}{u} = \operatorname{slope}(M_{AB}M_{CD})
+     \]</p>
+<ul>
+<li>For vertical bases ($u = 0$), the student properly treats the case of undefined/infinite slopes, showing all three segments are vertical and therefore parallel.</li>
+</ul>
+<ol start="5">
+<li><strong>Conclusion:</strong></li>
+<p>The solution correctly concludes that the statement is true for every trapezoid.</p>
+</ol>
+<h4>3. Assessment against Rubric</h4>
+<p>The solution is fully general, mathematically rigorous, correct in all calculations, and addresses all cases (including vertical bases). There are no gaps or logical flaws.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABCD$ be a quadrilateral with $AD\parallel BC$ (so $ABCD$ is a trapezoid) and with legs $AB$ and $CD$. Denote by $M_{AB}$ the midpoint of segment $AB$ and by $M_{CD}$ the midpoint of segment $CD$.</p>
+<p>Prove or disprove the following statement:</p>
+<blockquote>The segment $M_{AB}M_{CD}$ is parallel to the bases $AD$ and $BC$ (i.e. the vector $\overrightarrow{M_{AB}M_{CD}}$ is horizontal).</blockquote>
+<p>Explicitly, you must either (i) show that for every trapezoid the slopes of $AD$, $BC$, and $M_{AB}M_{CD}$ are equal, or (ii) exhibit a concrete trapezoid (with coordinates) for which $AD\parallel BC$ but $M_{AB}M_{CD}$ is not parallel to them.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof (or counterexample) must begin by specifying coordinates for $A,B,C,D$ that satisfy $AD\parallel BC$ and that $AB,CD$ are the non‑parallel sides.</li>
+<li>If you claim the statement is true, give a rigorous proof that the slopes of $AD$, $BC$, and $M_{AB}M_{CD}$ are equal for arbitrary coordinates satisfying the trapezoid condition.</li>
+<li>If you claim the statement is false, provide explicit coordinates (with rational or integer values) for $A,B,C,D$, verify $AD\parallel BC$, compute $M_{AB}$ and $M_{CD}$, and show that the slopes of $AD$ (or $BC$) and $M_{AB}M_{CD}$ differ.</li>
+<li>No other auxiliary claims may be used without justification.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Place the bases on a horizontal line: set $A=(0,0)$, $D=(d,0)$ and require $B=(x_1,h)$, $C=(x_2,h)$ for some height $h\neq0$.</li>
+<li>Compute $M_{AB}=(\tfrac{x_1}{2},\tfrac{h}{2})$ and $M_{CD}=(\tfrac{d+x_2}{2},\tfrac{h}{2})$.</li>
+<li>The $y$‑coordinates of the midpoints are equal; however, notice that this uses the specific choice $B$ and $C$ having the same $y$‑coordinate, which need not hold for a general trapezoid. Try a configuration where $B$ and $C$ have different $y$‑coordinates while still keeping $AD\parallel BC$.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let us fix a Cartesian coordinate system. Choose arbitrary real numbers</p>
+<p>\[
+a,b,\quad u,w\quad\text{with }\;(u,w)\neq(0,0),
+\qquad 
+c,d,\quad \lambda\neq-1 .
+\]</p>
+<p>Define the four vertices of a quadrilateral by</p>
+<p>\[
+A=(a,b),\qquad 
+D=(a+u,\;b+w),\qquad 
+B=(c,d),\qquad 
+C=(c+\lambda u,\;d+\lambda w). \tag{1}
+\]</p>
+<hr class="light" />
+<h4>Verification that \(ABCD\) is a trapezoid</h4>
+<p>The vector of the side \(AD\) is</p>
+<p>\[
+\overrightarrow{AD}=D-A=(u,w).
+\]</p>
+<p>The vector of the side \(BC\) is</p>
+<p>\[
+\overrightarrow{BC}=C-B=\bigl(c+\lambda u-c,\;d+\lambda w-d\bigr)=(\lambda u,\;\lambda w)
+           =\lambda (u,w).
+\]</p>
+<p>Hence \(\overrightarrow{BC}\) is a scalar multiple of \(\overrightarrow{AD}\); therefore</p>
+<p>\[
+AD\parallel BC .
+\]</p>
+<p>Since the other two sides are</p>
+<p>\[
+\overrightarrow{AB}=B-A=(c-a,\;d-b),\qquad
+\overrightarrow{CD}=D-C=(a+u-c-\lambda u,\;b+w-d-\lambda w)
+                  =(a-c+(1-\lambda)u,\;b-d+(1-\lambda)w),
+\]</p>
+<p>and for generic choices of the parameters the vectors \(\overrightarrow{AB}\) and \(\overrightarrow{CD}\) are not scalar multiples of each other (e.g. take \(\lambda\neq0\) and \((c-a,d-b)\) not parallel to \((u,w)\)), the sides \(AB\) and \(CD\) are indeed the non‑parallel legs of a trapezoid.</p>
+<hr class="light" />
+<h4>Midpoints of the legs</h4>
+<p>The midpoint of \(AB\) is</p>
+<p>\[
+M_{AB}\;=\;\Bigl(\frac{a+c}{2},\,\frac{b+d}{2}\Bigr).
+\]</p>
+<p>The midpoint of \(CD\) is</p>
+<p>\[
+M_{CD}\;=\;\Bigl(\frac{a+u+c+\lambda u}{2},\,
+                    \frac{b+w+d+\lambda w}{2}\Bigr)
+        =\Bigl(\frac{a+c+(1+\lambda)u}{2},\,
+               \frac{b+d+(1+\lambda)w}{2}\Bigr).
+\]</p>
+<hr class="light" />
+<h4>Vector of the segment \(M_{AB}M_{CD}\)</h4>
+<p>Subtracting the coordinates of \(M_{AB}\) from those of \(M_{CD}\) we obtain</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Thus \(\overrightarrow{M_{AB}M_{CD}}\) is a scalar multiple of the vector \((u,w)=\overrightarrow{AD}\). Consequently</p>
+<p>\[
+\overrightarrow{M_{AB}M_{CD}}\parallel\overrightarrow{AD}
+\qquad\text{and}\qquad
+\overrightarrow{M_{AB}M_{CD}}\parallel\overrightarrow{BC}.
+\]</p>
+<hr class="light" />
+<h4>Equality of slopes</h4>
+<p>If \(u\neq0\) the slope of the bases is</p>
+<p>\[
+\operatorname{slope}(AD)=\operatorname{slope}(BC)=\frac{w}{u}.
+\]</p>
+<p>The slope of the segment joining the midpoints is</p>
+<p>\[
+\operatorname{slope}(M_{AB}M_{CD})
+   =\frac{\frac{1+\lambda}{2}w}{\frac{1+\lambda}{2}u}
+   =\frac{w}{u},
+\]</p>
+<p>the same number.</p>
+<p>If \(u=0\) (the bases are vertical) then \(w\neq0\) and the vectors \((u,w)=(0,w)\), \((\lambda u,\lambda w)=(0,\lambda w)\) and</p>
+<p>\(\bigl(\frac{1+\lambda}{2}u,\frac{1+\lambda}{2}w\bigr)=(0,\frac{1+\lambda}{2}w)\)</p>
+<p>are all vertical; that is, the three sides have undefined (infinite) slope, i.e. they are parallel.</p>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>For <strong>every</strong> quadrilateral \(ABCD\) with \(AD\parallel BC\) (a trapezoid) the segment that joins the midpoints of the legs \(AB\) and \(CD\) is parallel to the bases \(AD\) and \(BC\). In other words, the vector \(\overrightarrow{M_{AB}M_{CD}}\) is horizontal (or vertical) exactly when the bases are. This proves the stated claim.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s2.0</code>; optimal actor attempt: <code>s2.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 6, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 6, 0], Var=0.003; target retry max 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks to either prove or disprove the claim:</p>
+<p>$$\mathbf n_{AB}\cdot\mathbf n_{CD} = \frac{H^{2}-ab}{ab}$$</p>
+<p>for a convex trapezoid $ABCD$ with bases $AD \parallel BC$, legs $AB, CD$, height $H$, and $a = \frac{AB}{2}$, $b = \frac{CD}{2}$, where $\mathbf n_{AB}$ and $\mathbf n_{CD}$ are the outward unit normals of the legs.</p>
+<p>If disproved, the instructions require:</p>
+<ol>
+<li>Exhibiting a concrete trapezoid by giving the coordinates of its vertices.</li>
+<li>Computing both sides explicitly to demonstrate the discrepancy.</li>
+</ol>
+<hr class="light" />
+<h4>Step-by-Step Verification of Proposed Solution</h4>
+<ol>
+<li><strong>Choice of Trapezoid:</strong></li>
+</ol>
+<ul>
+<li>The student chooses vertices $A=(0,0)$, $B=(0,2)$, $C=(5,2)$, and $D=(5,0)$.</li>
+<li>Vertices are listed in order $A \to B \to C \to D$, forming a convex quadrilateral (a rectangle).</li>
+<li>The bases are $AD$ (along $y=0$) and $BC$ (along $y=2$), which are parallel with distance $H = 2$.</li>
+<li>Under standard mathematical convention (including at the IMO), a trapezoid is defined inclusively as a quadrilateral with at least one pair of parallel sides; a rectangle is a valid trapezoid.</li>
+</ul>
+<ol start="2">
+<li><strong>Computation of Leg Lengths:</strong></li>
+</ol>
+<ul>
+<li>$AB = 2 \implies a = \frac{AB}{2} = 1$.</li>
+<li>$CD = 2 \implies b = \frac{CD}{2} = 1$.</li>
+<li>$ab = 1$.</li>
+<li>These values are correct.</li>
+</ul>
+<ol start="3">
+<li><strong>Computation of Outward Unit Normals:</strong></li>
+</ol>
+<ul>
+<li>The interior of the trapezoid is $[0,5] \times [0,2]$.</li>
+<li>The leg $AB$ lies on the line $x=0$. The outward direction (pointing away from the interior $x &gt; 0$) is along the negative $x$-axis: $\mathbf n_{AB} = (-1, 0)$.</li>
+<li>The leg $CD$ lies on the line $x=5$. The outward direction (pointing away from the interior $x &lt; 5$) is along the positive $x$-axis: $\mathbf n_{CD} = (1, 0)$.</li>
+<li>Both are unit vectors and perpendicular to their respective legs. These are correct.</li>
+</ul>
+<ol start="4">
+<li><strong>Evaluation of the Left-Hand Side (LHS):</strong></li>
+</ol>
+<ul>
+<li>$\mathbf n_{AB} \cdot \mathbf n_{CD} = (-1, 0) \cdot (1, 0) = -1$.</li>
+<li>Correct.</li>
+</ul>
+<ol start="5">
+<li><strong>Evaluation of the Right-Hand Side (RHS):</strong></li>
+</ol>
+<ul>
+<li>$\frac{H^2 - ab}{ab} = \frac{2^2 - 1}{1} = 3$.</li>
+<li>Correct.</li>
+</ul>
+<ol start="6">
+<li><strong>Comparison and Conclusion:</strong></li>
+</ol>
+<ul>
+<li>$-1 \neq 3$, successfully disproving the claim with a fully computed, valid counterexample.</li>
+<li>Note: In Section 7, the student makes a brief extraneous remark stating that $H \gg a,b$ is possible for a trapezoid, which is geometrically impossible since the legs connect the two parallel lines (so $2a \ge H$ and $2b \ge H$). However, this comment is purely informal, supplementary commentary outside of the counterexample itself, and does not affect the validity, completeness, or rigor of the required counterexample provided in sections 1–6 and 8.</li>
+</ul>
+<hr class="light" />
+<h4>Final Score Determination</h4>
+<p>The proposed solution completely and rigorously satisfies all conditions set forth in the problem statement.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $ABCD$ be a convex trapezoid with bases $AD\parallel BC$ and legs $AB,\,CD$ (the vertices are taken in order $A\to B\to C\to D$). Denote by $H$ the distance between the two bases.  Set</p>
+<p>\[
+a=\frac{AB}{2},\qquad b=\frac{CD}{2}.
+\]</p>
+<p>For each leg define the <strong>outward unit normal</strong> as the unit vector perpendicular to the leg that points to the side of the leg opposite the interior of the trapezoid.  Write $\mathbf n_{AB}$ for the outward normal of $AB$ and $\mathbf n_{CD}$ for that of $CD$.</p>
+<p><strong>Claim.</strong></p>
+<p>\[
+\mathbf n_{AB}\cdot\mathbf n_{CD}\;=\;\frac{H^{2}-ab}{ab}.
+\]</p>
+<p>Prove or disprove this claim.  If you prove it, give a complete derivation that holds for any trapezoid satisfying the hypotheses.  If you disprove it, exhibit a concrete trapezoid (by giving coordinates for its vertices) for which the equality fails, and compute both sides explicitly to show the discrepancy.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof must treat the two possibilities (prove or disprove) exhaustively; it may not assume the claim is true without verification.</li>
+<li>If a counterexample is given, the coordinates of all four vertices must be listed, and the values of $H$, $a$, $b$, $\mathbf n_{AB}\cdot\mathbf n_{CD}$, and $(H^{2}-ab)/(ab)$ must be computed explicitly.</li>
+<li>If the claim is proved, the argument must use a coordinate or vector representation of the trapezoid and derive the dot product from first principles (no citation of unproved geometric theorems).</li>
+<li>The solution must not refer to any external problem or prior attempt; only the definitions above may be used.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong> Place the bases on horizontal lines $y=0$ and $y=H$.  Let $A=(0,0)$, $D=(d,0)$, $B=(x_{B},H)$, $C=(x_{C},H)$.  Compute $AB$, $CD$, the outward normals (e.g. rotate the leg vectors by $90^\circ$ and normalize), and then the dot product.  Compare the resulting expression with $(H^{2}-ab)/(ab)$.</p>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>We show that the stated identity is <strong>false</strong> by exhibiting a concrete convex trapezoid for which the two sides of the claimed equality are different.</p>
+<hr class="light" />
+<h4>1.  A convenient trapezoid</h4>
+<p>Place the two bases on the horizontal lines \(y=0\) and \(y=H\) as suggested in the hint. Take</p>
+<p>\[
+A=(0,0),\qquad 
+D=(5,0),\qquad 
+B=(0,2),\qquad 
+C=(5,2).
+\]</p>
+<p>The quadrilateral \(ABCD\) is convex, the sides \(AD\) and \(BC\) are parallel (\(y=0\) and \(y=2\)), hence \(ABCD\) is a trapezoid satisfying all hypotheses. The distance between the two bases is \(H=2\).</p>
+<hr class="light" />
+<h4>2.  Lengths of the legs and the numbers \(a,b\)</h4>
+<p>\[
+AB=|B-A|=|(0,2)-(0,0)|=2,\qquad 
+CD=|D-C|=|(5,0)-(5,2)|=2.
+\]</p>
+<p>Therefore</p>
+<p>\[
+a=\frac{AB}{2}=1,\qquad b=\frac{CD}{2}=1,
+\qquad\text{and}\qquad ab=1 .
+\]</p>
+<hr class="light" />
+<h4>3.  Outward unit normals of the legs</h4>
+<p>The leg vectors are</p>
+<p>\[
+\mathbf v_{AB}=B-A=(0,2),\qquad 
+\mathbf v_{CD}=D-C=(0,-2).
+\]</p>
+<p>In the order \(A\to B\to C\to D\) the interior of the trapezoid lies to the <strong>right</strong> of each directed edge (the vertices are listed clockwise). Hence the outward unit normal of a leg is obtained by rotating the leg vector \(90^\circ\) <strong>counter‑clockwise</strong>, then normalising.</p>
+<ul>
+<li>For \(AB\): \(\mathbf v_{AB}=(0,2)\).</li>
+<p>Counter‑clockwise rotation gives \((-2,0)\); after dividing by its length \(2\),</p>
+</ul>
+<p>\[
+  \mathbf n_{AB}=(-1,0).
+  \]</p>
+<ul>
+<li>For \(CD\): \(\mathbf v_{CD}=(0,-2)\).</li>
+<p>Counter‑clockwise rotation gives \((2,0)\); normalising,</p>
+</ul>
+<p>\[
+  \mathbf n_{CD}=(1,0).
+  \]</p>
+<p>Both \(\mathbf n_{AB}\) and \(\mathbf n_{CD}\) are unit vectors, as required.</p>
+<hr class="light" />
+<h4>4.  The dot product \(\mathbf n_{AB}\!\cdot\!\mathbf n_{CD}\)</h4>
+<p>\[
+\mathbf n_{AB}\cdot\mathbf n_{CD}=(-1,0)\cdot(1,0)=-1 .
+\]</p>
+<hr class="light" />
+<h4>5.  The right‑hand side of the claimed formula</h4>
+<p>\[
+\frac{H^{2}-ab}{ab}
+   =\frac{2^{2}-1}{1}
+   =\frac{4-1}{1}=3 .
+\]</p>
+<hr class="light" />
+<h4>6.  Comparison</h4>
+<p>\[
+\mathbf n_{AB}\cdot\mathbf n_{CD}=-1\neq 3=
+\frac{H^{2}-ab}{ab}.
+\]</p>
+<p>Thus the equality asserted in the claim does <strong>not</strong> hold for this trapezoid.</p>
+<hr class="light" />
+<h4>7.  Why the claim cannot be true in general</h4>
+<p>For any two unit vectors \(\mathbf u,\mathbf v\) one always has \(-1\le \mathbf u\!\cdot\!\mathbf v\le 1\). However the quantity \(\displaystyle\frac{H^{2}-ab}{ab}\) can be arbitrarily large: in a rectangle (the present example) \(a=b=H/2\) and the expression equals \(3\); for a very flat trapezoid with \(\displaystyle H\gg a,b\) it tends to \(+\infty\).  Consequently the claimed identity can never be valid for all convex trapezoids.</p>
+<hr class="light" />
+<h4>8.  Conclusion</h4>
+<p>The claim</p>
+<p>\[
+\mathbf n_{AB}\cdot\mathbf n_{CD}
+   \;=\;\frac{H^{2}-ab}{ab}
+\]</p>
+<p>is <strong>false</strong>.  The trapezoid with vertices</p>
+<p>\[
+A=(0,0),\; B=(0,2),\; C=(5,2),\; D=(5,0)
+\]</p>
+<p>provides a concrete counterexample: the left‑hand side equals \(-1\), whereas the right‑hand side equals \(3\).</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Basic-027.html">&larr; PB-Basic-027</a></div>
+
+</body>
+</html>

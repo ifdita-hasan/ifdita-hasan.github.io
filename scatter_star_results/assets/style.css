@@ -1,0 +1,253 @@
+/* Plain academic / mathematician-style stylesheet */
+body {
+  background: #ffffff;
+  color: #111111;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 860px;
+  margin: 36px auto 64px;
+  padding: 0 22px;
+}
+
+h1 { font-size: 1.85em; margin: 0 0 0.45em; font-weight: bold; }
+h2 { font-size: 1.35em; margin: 1.3em 0 0.45em; font-weight: bold; }
+h3 { font-size: 1.12em; margin: 1.1em 0 0.35em; font-weight: bold; }
+h4 { font-size: 1.0em; margin: 0.9em 0 0.3em; font-weight: bold; }
+
+p { margin: 0 0 0.85em; }
+ul, ol { margin: 0.35em 0 0.9em; padding-left: 1.6em; }
+li { margin-bottom: 0.3em; }
+
+a { color: #0000ee; text-decoration: underline; }
+a:visited { color: #551a8b; }
+a:hover { text-decoration: underline; }
+
+hr {
+  border: 0;
+  border-top: 1px solid #333333;
+  margin: 1.4em 0;
+}
+
+hr.light {
+  border-top: 1px solid #cccccc;
+  margin: 1.1em 0;
+}
+
+.back-nav {
+  font-size: 0.92em;
+  margin-bottom: 1.1em;
+}
+
+.note {
+  color: #444444;
+  font-size: 0.94em;
+}
+
+.toc-item {
+  margin: 0.9em 0;
+}
+
+.toc-item-title {
+  font-size: 1.12em;
+  margin-bottom: 0.25em;
+}
+
+/* Plain bordered Metadata box */
+details.meta-box {
+  border: 1px solid #aaaaaa;
+  background: #fafafa;
+  padding: 8px 12px;
+  margin: 0.85em 0 1.1em;
+  font-size: 0.91em;
+}
+
+details.meta-box > summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #222222;
+}
+
+details.meta-box[open] > summary {
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #dddddd;
+}
+
+table.meta-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95em;
+}
+
+table.meta-table th, table.meta-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 4px 10px 4px 0;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+table.meta-table th {
+  width: 210px;
+  color: #333333;
+  font-weight: bold;
+}
+
+table.meta-table tr:last-child th,
+table.meta-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Simple data tables (scores, circle coords) */
+table.plain-table {
+  border-collapse: collapse;
+  margin: 0.7em 0 1em;
+  font-size: 0.92em;
+}
+
+table.plain-table th, table.plain-table td {
+  border: 1px solid #bbbbbb;
+  padding: 5px 10px;
+  text-align: left;
+}
+
+table.plain-table th {
+  background: #f4f4f4;
+  font-weight: bold;
+}
+
+table.plain-table td.num, table.plain-table th.num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Action links & copy button */
+.actions {
+  margin: 0.6em 0 0.8em;
+  font-size: 0.92em;
+}
+
+button.plain-btn {
+  font-family: inherit;
+  font-size: 0.95em;
+  background: #f5f5f5;
+  color: #111111;
+  border: 1px solid #888888;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+
+button.plain-btn:hover { background: #e8e8e8; }
+
+/* Code blocks */
+.code-box {
+  border: 1px solid #cccccc;
+  background: #fbfbfb;
+  max-height: 520px;
+  overflow: auto;
+  margin: 0.6em 0 1em;
+}
+
+.code-box pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.8px;
+  line-height: 1.48;
+}
+
+.code-box code.hljs { background: transparent; padding: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  background: #f3f3f3;
+  padding: 1px 4px;
+}
+
+/* Figures & SVGs */
+.figure-box {
+  border: 1px solid #cccccc;
+  padding: 10px;
+  background: #ffffff;
+  margin: 0.8em 0;
+}
+
+.figure-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-box img {
+  display: block;
+  max-width: 480px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hover-readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  color: #444444;
+  margin-top: 6px;
+}
+
+/* Plain collapsible sections for long proofs / arrays / attempts */
+details.plain-details {
+  margin: 0.7em 0 1em;
+  border: 1px solid #cccccc;
+  padding: 8px 12px;
+  background: #ffffff;
+}
+
+details.plain-details > summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details.plain-details[open] > summary {
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.raw-pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.8px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 180px;
+  overflow: auto;
+  margin: 6px 0 0;
+  padding: 8px;
+  background: #f7f7f7;
+  border: 1px solid #e2e2e2;
+}
+
+/* Math prose blocks */
+.statement-block {
+  border-left: 3px solid #333333;
+  padding: 2px 0 2px 14px;
+  margin: 0.8em 0 1.1em;
+}
+
+.math-prose blockquote {
+  margin: 0.7em 0;
+  padding: 4px 12px;
+  border-left: 2px solid #999999;
+  background: #fafafa;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+}
+
+.synth-block {
+  margin: 1.2em 0 1.6em;
+  padding-top: 0.4em;
+}

@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Advanced-017 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-016.html">&larr; PB-Advanced-016</a> &nbsp;|&nbsp; <a href="PB-Advanced-019.html">PB-Advanced-019 &rarr;</a></div>
+<h1>PB-Advanced-017 <span class="note">(IMO-easy, Number theory)</span></h1>
+<p class="note">Source: Novel Problem &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (2)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Advanced-017</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Number theory</td></tr>
+    <tr><th>Source</th><td>Novel Problem</td></tr>
+    <tr><th>Confirmed in</th><td>Round 6 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Advanced-017/x0.4</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO scoring standards:</p>
+<h4>1. Verification of Key Components</h4>
+<ul>
+<li><strong>Problem Formulation (Section 0 &amp; 1):</strong></li>
+<p>The student correctly translates the remainder condition into the Diophantine equation</p>
+</ul>
+<p>\[
+  a^2 + b^2 + c = k ab
+  \]</p>
+<p>where $a = d, b = n/d$, and $k \ge 1$ is an integer.</p>
+<ul>
+<li><strong>Vieta Jumping and Value of $k$ (Section 2):</strong></li>
+<p>The student fixes $c \in \{1, 2\}$ and applies the Vieta root-jump transformation:</p>
+</ul>
+<p>\[
+  (a, b) \mapsto (a&#x27;, b) = \left(\frac{b^2+c}{a}, b\right) = (kb - a, b).
+  \]</p>
+<ul>
+<li>For $a &gt; b \ge 1$, since $c \le 2$, we have $a^2 - b^2 \ge (b+1)^2 - b^2 = 2b+1 \ge 3 &gt; c$, which guarantees $a&#x27; &lt; a$.</li>
+<li>The sum $a+b$ strictly decreases while remaining in $\mathbb{Z}^+ \times \mathbb{Z}^+$, so the descent must terminate.</li>
+<li>Termination can only occur when $a = b = t$, which gives $k = 2 + \frac{c}{t^2}$. Since $t^2 \mid c$ and $c \in \{1, 2\}$, this forces $t = 1$ and uniquely determines $k = c + 2$ for all solutions.</li>
+</ul>
+<ul>
+<li><strong>Ruling out $c = 1$ and $c = 2$ (Sections 3 &amp; 4):</strong></li>
+<p>Substituting $k = c+2$ into the equation yields the identity:</p>
+</ul>
+<p>\[
+  (a-b)^2 = c(ab-1).
+  \]</p>
+<p>Since $n = ab \equiv 6 \pmod 7$, this gives:</p>
+<p>\[
+  (a-b)^2 \equiv 5c \pmod 7.
+  \]</p>
+<p>The quadratic residues modulo $7$ are $\{0, 1, 2, 4\}$.</p>
+<ul>
+<li>For $c = 1$: $(a-b)^2 \equiv 5 \pmod 7$, which has no solutions.</li>
+<li>For $c = 2$: $(a-b)^2 \equiv 3 \pmod 7$, which has no solutions.</li>
+<p>Hence, $c \ge 3$.</p>
+</ul>
+<ul>
+<li><strong>Construction for $c = 3$ (Section 5):</strong></li>
+<p>The student tests $n = 76$ and $d = 4$ ($a=4, b=19$):</p>
+</ul>
+<p>\[
+  n = 76 \equiv 6 \pmod 7, \qquad \left(4 + \frac{76}{4}\right)^2 = 23^2 = 529 = 6 \cdot 76 + 73 = 6n + (n-3),
+  \]</p>
+<p>which correctly proves that $c = 3$ is attainable.</p>
+<h4>2. Rigor and Completeness</h4>
+<p>All steps of the proof are mathematically sound, complete, and clearly presented. The approach used to eliminate $c=1, 2$ via the identity $(a-b)^2 = c(ab-1)$ is notably direct and correct.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Let $n$ be a positive integer that has a remainder of 6 when divided by 7. Let $d$ be any divisor of $n$.</p>
+<p>Define $c$ such that when the expression $\left(d+\frac{n}{d}\right)^{2}$ is divided by $n$, the remainder is $n-c$.</p>
+<p>What is the smallest possible value of $c$ among all $d$ and $n$ satisfying the conditions above?</p>
+<p>(Note that the remainder when a positive integer $a$ is divided by a positive integer $b$ is the value of $r$ in the expression $a=b q+r, 0 \leq r \leq b-1$.)</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+n&gt;0,\qquad n\equiv6\pmod7 ,\qquad d\mid n .
+\]
+
+Write  
+
+\[
+a=d,\qquad b=\frac nd\;(&gt;0),
+\]
+
+so that \(n=ab\).  
+Because  
+
+\[
+(d+\frac nd)^2=(a+b)^2=a^{2}+2ab+b^{2}\equiv a^{2}+b^{2}\pmod{ab},
+\]
+
+the remainder of \((d+n/d)^{2}\) upon division by \(n=ab\) is  
+
+\[
+r\equiv a^{2}+b^{2}\pmod{ab}.
+\]
+
+By definition this remainder equals \(n-c=ab-c\); hence  
+
+\[
+a^{2}+b^{2}\equiv -c\pmod{ab}\qquad\Longrightarrow\qquad 
+a^{2}+b^{2}+c=k\,ab                     \tag{1}
+\]
+
+for some integer \(k\ge 1\).  (In fact \(k\ge2\) because \(a^{2}+b^{2}\ge2ab\) and
+\(c\ge1\).)
+
+--------------------------------------------------------------------
+### 1.  The cases \(c=1\) and \(c=2\) force \(\gcd(a,b)=1\)
+
+Assume \(c\in\{1,2\}\) and let \(g=\gcd(a,b)&gt;1\).  Write \(a=g a_{1},\;b=g b_{1}\)
+with \(\gcd(a_{1},b_{1})=1\).  Substituting in (1) gives  
+
+\[
+g^{2}(a_{1}^{2}+b_{1}^{2})+c=k\,g^{2}a_{1}b_{1}
+\Longrightarrow 
+g^{2}\bigl(a_{1}^{2}+b_{1}^{2}-k a_{1}b_{1}\bigr)=-c .
+\]
+
+The left–hand side is a multiple of \(g^{2}&gt;1\) whereas \(c=1\) or \(2\); a
+contradiction.  Hence for \(c=1,2\) we may (and shall) assume  
+
+\[
+\gcd(a,b)=1.                                                 \tag{2}
+\]
+
+--------------------------------------------------------------------
+### 2.  Vieta jumping and the value of \(k\)
+
+Treat (1) as a quadratic equation in the variable \(a\):
+
+\[
+a^{2}-(k b)a+(b^{2}+c)=0 .
+\]
+
+Since \(a\) is an integer root, the other root   
+
+\[
+a&#x27; =k b-a \tag{3}
+\]
+
+is also an integer.  From the product of the two roots we obtain  
+
+\[
+a\,a&#x27;=b^{2}+c&gt;0\quad\Longrightarrow\quad a&#x27;&gt;0,
+\]
+
+so \((a&#x27;,b)\) is another positive solution of (1) with the same
+integer \(k\).
+
+Assume without loss of generality that \(a\ge b\).  Using \(a a&#x27;=b^{2}+c\) we
+get  
+
+\[
+a&#x27;=\frac{b^{2}+c}{a}\;&lt;\;\frac{a^{2}+c}{a}=a+\frac c a\le a+1 .
+\]
+
+If \(a&gt;b\) then \(b^{2}&lt;a^{2}\), whence \(a&#x27;&lt;a\).  Thus the transformation
+\((a,b)\mapsto(a&#x27;,b)\) (together with the interchange of the two numbers
+when necessary) strictly decreases the sum \(a+b\) unless \(a=b\).
+
+Repeatedly applying this operation we obtain a strictly decreasing
+sequence of positive integer pairs, which must therefore terminate.
+The terminal pair must satisfy \(a=b\); inserting \(a=b=t\) into (1) yields  
+
+\[
+2t^{2}+c=k t^{2}\quad\Longrightarrow\quad k=2+\frac{c}{t^{2}} .
+\]
+
+Because \(k\) is an integer, \(t^{2}\mid c\).  For \(c=1\) or \(c=2\) the only
+possibility is \(t=1\).  Consequently the unique terminal pair is
+\((a,b)=(1,1)\), and for it (1) gives  
+
+\[
+k=2+c.                                                 \tag{4}
+\]
+
+Since the Vieta transformation (3) never changes the value of \(k\),
+(4) holds for **every** solution of (1) with \(c=1\) or \(c=2\).
+
+--------------------------------------------------------------------
+### 3.  A convenient form of the equation for \(c=1,2\)
+
+Substituting \(k=2+c\) from (4) into (1) we obtain
+
+\[
+a^{2}+b^{2}+c=(c+2)ab .
+\]
+
+Rearranging gives  
+
+\[
+(a-b)^{2}=c(ab-1).                                   \tag{5}
+\]
+
+--------------------------------------------------------------------
+### 4.  Excluding \(c=1\) and \(c=2\)
+
+Because \(n=ab\equiv6\pmod7\), we have \(ab-1\equiv5\pmod7\).  Reducing (5)
+modulo \(7\) we get
+
+\[
+(a-b)^{2}\equiv5c\pmod7.                              \tag{6}
+\]
+
+The quadratic residues modulo \(7\) are \(0,1,2,4\).  Hence the
+right‑hand side of (6) must belong to this set.  Multiplying (6) by the
+inverse of \(5\bmod7\) (which is \(3\)) yields  
+
+\[
+c\equiv0,3,5,6\pmod7 .
+\]
+
+In particular \(c\not\equiv1,2\pmod7\); consequently \(c\neq1\) and
+\(c\neq2\).  Thus any admissible pair \((n,d)\) satisfies  
+
+\[
+c\ge3.                                                  \tag{7}
+\]
+
+--------------------------------------------------------------------
+### 5.  Attaining \(c=3\)
+
+Take \(a=4,\;b=19\).  Then  
+
+\[
+ab=76\equiv6\pmod7 ,\qquad
+a^{2}+b^{2}+3=16+361+3=380=5\cdot76 .
+\]
+
+Hence (1) holds with \(k=5=c+2\); consequently (5) holds as well.
+Returning to the original notation,
+\(n=ab=76\) and \(d=a=4\).  We compute
+
+\[
+\Bigl(d+\frac nd\Bigr)^{2}=(4+19)^{2}=23^{2}=529
+ =6\cdot76+73 =6n+(n-3).
+\]
+
+Thus the remainder upon division by \(n\) equals \(n-3\), i.e. the
+corresponding constant is \(c=3\).
+
+--------------------------------------------------------------------
+### 6.  Conclusion
+
+We have proved that \(c=1\) and \(c=2\) are impossible, while the pair
+\(n=76,\;d=4\) yields \(c=3\).  Hence the smallest possible value of
+\(c\) is  
+
+\[
+\boxed{3}.
+\]  ∎" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+n&gt;0,\qquad n\equiv6\pmod7 ,\qquad d\mid n .
+\]</p>
+<p>Write</p>
+<p>\[
+a=d,\qquad b=\frac nd\;(&gt;0),
+\]</p>
+<p>so that \(n=ab\). Because</p>
+<p>\[
+(d+\frac nd)^2=(a+b)^2=a^{2}+2ab+b^{2}\equiv a^{2}+b^{2}\pmod{ab},
+\]</p>
+<p>the remainder of \((d+n/d)^{2}\) upon division by \(n=ab\) is</p>
+<p>\[
+r\equiv a^{2}+b^{2}\pmod{ab}.
+\]</p>
+<p>By definition this remainder equals \(n-c=ab-c\); hence</p>
+<p>\[
+a^{2}+b^{2}\equiv -c\pmod{ab}\qquad\Longrightarrow\qquad 
+a^{2}+b^{2}+c=k\,ab                     \tag{1}
+\]</p>
+<p>for some integer \(k\ge 1\).  (In fact \(k\ge2\) because \(a^{2}+b^{2}\ge2ab\) and \(c\ge1\).)</p>
+<hr class="light" />
+<h4>1.  The cases \(c=1\) and \(c=2\) force \(\gcd(a,b)=1\)</h4>
+<p>Assume \(c\in\{1,2\}\) and let \(g=\gcd(a,b)&gt;1\).  Write \(a=g a_{1},\;b=g b_{1}\) with \(\gcd(a_{1},b_{1})=1\).  Substituting in (1) gives</p>
+<p>\[
+g^{2}(a_{1}^{2}+b_{1}^{2})+c=k\,g^{2}a_{1}b_{1}
+\Longrightarrow 
+g^{2}\bigl(a_{1}^{2}+b_{1}^{2}-k a_{1}b_{1}\bigr)=-c .
+\]</p>
+<p>The left–hand side is a multiple of \(g^{2}&gt;1\) whereas \(c=1\) or \(2\); a contradiction.  Hence for \(c=1,2\) we may (and shall) assume</p>
+<p>\[
+\gcd(a,b)=1.                                                 \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  Vieta jumping and the value of \(k\)</h4>
+<p>Treat (1) as a quadratic equation in the variable \(a\):</p>
+<p>\[
+a^{2}-(k b)a+(b^{2}+c)=0 .
+\]</p>
+<p>Since \(a\) is an integer root, the other root</p>
+<p>\[
+a&#x27; =k b-a \tag{3}
+\]</p>
+<p>is also an integer.  From the product of the two roots we obtain</p>
+<p>\[
+a\,a&#x27;=b^{2}+c&gt;0\quad\Longrightarrow\quad a&#x27;&gt;0,
+\]</p>
+<p>so \((a&#x27;,b)\) is another positive solution of (1) with the same integer \(k\).</p>
+<p>Assume without loss of generality that \(a\ge b\).  Using \(a a&#x27;=b^{2}+c\) we get</p>
+<p>\[
+a&#x27;=\frac{b^{2}+c}{a}\;&lt;\;\frac{a^{2}+c}{a}=a+\frac c a\le a+1 .
+\]</p>
+<p>If \(a&gt;b\) then \(b^{2}&lt;a^{2}\), whence \(a&#x27;&lt;a\).  Thus the transformation \((a,b)\mapsto(a&#x27;,b)\) (together with the interchange of the two numbers when necessary) strictly decreases the sum \(a+b\) unless \(a=b\).</p>
+<p>Repeatedly applying this operation we obtain a strictly decreasing sequence of positive integer pairs, which must therefore terminate. The terminal pair must satisfy \(a=b\); inserting \(a=b=t\) into (1) yields</p>
+<p>\[
+2t^{2}+c=k t^{2}\quad\Longrightarrow\quad k=2+\frac{c}{t^{2}} .
+\]</p>
+<p>Because \(k\) is an integer, \(t^{2}\mid c\).  For \(c=1\) or \(c=2\) the only possibility is \(t=1\).  Consequently the unique terminal pair is \((a,b)=(1,1)\), and for it (1) gives</p>
+<p>\[
+k=2+c.                                                 \tag{4}
+\]</p>
+<p>Since the Vieta transformation (3) never changes the value of \(k\), (4) holds for <strong>every</strong> solution of (1) with \(c=1\) or \(c=2\).</p>
+<hr class="light" />
+<h4>3.  A convenient form of the equation for \(c=1,2\)</h4>
+<p>Substituting \(k=2+c\) from (4) into (1) we obtain</p>
+<p>\[
+a^{2}+b^{2}+c=(c+2)ab .
+\]</p>
+<p>Rearranging gives</p>
+<p>\[
+(a-b)^{2}=c(ab-1).                                   \tag{5}
+\]</p>
+<hr class="light" />
+<h4>4.  Excluding \(c=1\) and \(c=2\)</h4>
+<p>Because \(n=ab\equiv6\pmod7\), we have \(ab-1\equiv5\pmod7\).  Reducing (5) modulo \(7\) we get</p>
+<p>\[
+(a-b)^{2}\equiv5c\pmod7.                              \tag{6}
+\]</p>
+<p>The quadratic residues modulo \(7\) are \(0,1,2,4\).  Hence the right‑hand side of (6) must belong to this set.  Multiplying (6) by the inverse of \(5\bmod7\) (which is \(3\)) yields</p>
+<p>\[
+c\equiv0,3,5,6\pmod7 .
+\]</p>
+<p>In particular \(c\not\equiv1,2\pmod7\); consequently \(c\neq1\) and \(c\neq2\).  Thus any admissible pair \((n,d)\) satisfies</p>
+<p>\[
+c\ge3.                                                  \tag{7}
+\]</p>
+<hr class="light" />
+<h4>5.  Attaining \(c=3\)</h4>
+<p>Take \(a=4,\;b=19\).  Then</p>
+<p>\[
+ab=76\equiv6\pmod7 ,\qquad
+a^{2}+b^{2}+3=16+361+3=380=5\cdot76 .
+\]</p>
+<p>Hence (1) holds with \(k=5=c+2\); consequently (5) holds as well. Returning to the original notation, \(n=ab=76\) and \(d=a=4\).  We compute</p>
+<p>\[
+\Bigl(d+\frac nd\Bigr)^{2}=(4+19)^{2}=23^{2}=529
+ =6\cdot76+73 =6n+(n-3).
+\]</p>
+<p>Thus the remainder upon division by \(n\) equals \(n-3\), i.e. the corresponding constant is \(c=3\).</p>
+<hr class="light" />
+<h4>6.  Conclusion</h4>
+<p>We have proved that \(c=1\) and \(c=2\) are impossible, while the pair \(n=76,\;d=4\) yields \(c=3\).  Hence the smallest possible value of \(c\) is</p>
+<p>\[
+\boxed{3}.
+\]  ∎</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Advanced-017, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s25.0</code>; optimal actor attempt: <code>s25.0.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 1, 0, 0, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.126$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Lifted target retry to 6/7 in Round 1 while direct-reflection control stayed at 0/7 (baseline 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis</h4>
+<p>The problem asks us to consider positive integers $n \equiv 6 \pmod 7$ and positive divisors $d \mid n$ with $m = n/d$ (so $n = dm$). We define $c$ by $(d+m)^2 = qn + r$ with $0 \le r \le n-1$ and $c = n-r$ (i.e., $(d+m)^2 \equiv -c \pmod n$). We must determine, for each $k \in \{1, 2, 3, 4\}$, whether a pair $(n, d)$ exists such that $c = k$, exhibiting an example if possible, or proving impossibility if not.</p>
+<p>Since $n \equiv 6 \pmod 7$, $n \ge 6$. Thus, for $k \in \{1, 2, 3, 4\}$, $1 \le k \le n-1$, so the condition $r = n-c$ is strictly equivalent to:</p>
+<p>\[
+n \mid (d+m)^2 + c \iff dm \mid d^2 + m^2 + c.
+\]</p>
+<p>Writing $g = \gcd(d, m)$, $d = ga$, $m = gb$ with $\gcd(a, b) = 1$, we have $g^2 ab \mid g^2(a^2+b^2) + c$, which forces $g^2 \mid c$. Thus:</p>
+<ul>
+<li>For $k \in \{1, 2, 3\}$, $g = 1$.</li>
+<li>For $k = 4$, $g \in \{1, 2\}$.</li>
+</ul>
+<p>When $g = 1$, the divisibility condition reduces to $ab \mid a^2 + b^2 + k$, or $a^2 + b^2 + k = t ab$ for some positive integer $t$.</p>
+<hr class="light" />
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Equivalence and Divisibility Reductions:</strong></li>
+</ol>
+<ul>
+<li>The deduction that $dm \mid d^2 + m^2 + c$ is correct.</li>
+<li>Lemma 1: The proof that $g^2 \mid c$ is correct, correctly concluding $g=1$ for $k \in \{1, 2, 3\}$ and $g \in \{1, 2\}$ for $k = 4$.</li>
+</ul>
+<ol start="2">
+<li><strong>Vieta Jumping (Lemma 2):</strong></li>
+</ol>
+<ul>
+<li>The quadratic equation $a^2 - tba + (b^2+k) = 0$ has roots $a$ and $a&#x27; = tb - a = \frac{b^2+k}{a}$.</li>
+<li>The coprimality $\gcd(b, a&#x27;) = \gcd(b, tb-a) = \gcd(b, a) = 1$ is correct.</li>
+<li><strong>Gap:</strong> The student asserts without proof that &quot;$a&#x27;+b &lt; b+a$ unless $a=b=1$.&quot; To rigorously prove this descent inequality:</li>
+<li>For $a &gt; b$, we have $a \ge b+1$, so $a^2 \ge b^2 + 2b + 1$.</li>
+<li>We have $a&#x27; &lt; a \iff b^2 + k &lt; a^2$.</li>
+<li>For $k=1, 2$, $2b+1 \ge 3 &gt; k$, so $a^2 &gt; b^2 + k$ holds unconditionally for $a &gt; b$.</li>
+<li>For $k=4$, $2b+1 &gt; 4$ for all $b \ge 2$; for $b=1$, $a=2$ gives $ab = 2 \nmid 2^2+1^2+4 = 9$, so $a \ge 3$, which gives $a^2 \ge 9 &gt; 5 = b^2+4$.</li>
+<li>In general (e.g. for $k=3$), this assertion is not even true (e.g., $(a,b)=(2,1)$ has $a&#x27;=2=a$). The student does not provide any justification for this inequality, which is needed to guarantee that $(1,1)$ is the unique minimal solution and that $t$ is uniquely determined.</li>
+</ul>
+<ol start="3">
+<li><strong>Case $k=1$:</strong></li>
+</ol>
+<ul>
+<li>Setting $t=3$, the recurrence $u_0 = u_1 = 1$, $u_{n+2} = 3u_{n+1} - u_n$ is analyzed modulo 7.</li>
+<li>Modulo 7, the sequence is indeed $(1, 1, 2, 5, 6, 6, 5, 2)$ of period 8.</li>
+<li>The products $u_n u_{n+1} \pmod 7$ are $\{1, 2, 3\}$.</li>
+<li>Since $6 \notin \{1, 2, 3\}$, no solution exists. The modular arithmetic and deduction are completely correct.</li>
+</ul>
+<ol start="4">
+<li><strong>Case $k=2$:</strong></li>
+</ol>
+<ul>
+<li><strong>Minor Error:</strong> The student claims that the smallest coprime solution is $(1,3)$ with $t=4$, overlooking $(1,1)$ where $1^2+1^2+2 = 4 = 4(1)(1)$.</li>
+<li>However, $(1,1)$ yields the exact same value $t=4$, and the full sequence generated from $(1,1)$ is symmetric: $\dots, 11, 3, 1, 1, 3, 11, \dots$. The only pair missing from $(v_n, v_{n+1})$ is $(1,1)$, which gives $n = 1 \not\equiv 6 \pmod 7$.</li>
+<li>Modulo 7, the sequence $(v_n)$ is $(1, 3, 4, 6, 6, 4, 3, 1)$ of period 8, giving products $\{1, 3, 5\} \pmod 7$ (which includes $1 \cdot 1 \equiv 1$).</li>
+<li>Since $6 \notin \{1, 3, 5\}$, the conclusion that no solution exists is correct.</li>
+</ul>
+<ol start="5">
+<li><strong>Case $k=3$:</strong></li>
+</ol>
+<ul>
+<li>The student exhibits $(n, d) = (76, 4)$, with $m = 19$.</li>
+<li>Verification: $dm = 76 \equiv 6 \pmod 7$, $(d+m)^2 = 23^2 = 529 = 6 \cdot 76 + 73 = 7 \cdot 76 - 3$.</li>
+<li>Thus the remainder is $r = 73 = n-3$, so $c = 3$.</li>
+<li>This example is completely correct and fully verified.</li>
+</ul>
+<ol start="6">
+<li><strong>Case $k=4$:</strong></li>
+</ol>
+<ul>
+<li>Sub-case $g=1$: Minimal solution $(1,1)$ gives $t=6$. The recurrence $w_{n+2} = 6w_{n+1} - w_n$ mod 7 has period 3: $(1, 1, 5)$, with products $\{1, 5\} \pmod 7$. None is $6 \pmod 7$. Correct.</li>
+<li>Sub-case $g=2$: Correctly shows $4ab \mid 4(a^2+b^2+1) \iff ab \mid a^2+b^2+1$, reducing directly to $k=1$. Since $ab \in \{1, 2, 3\} \pmod 7$, $n = 4ab \in \{4, 1, 5\} \pmod 7$. None is $6 \pmod 7$. Correct.</li>
+</ul>
+<hr class="light" />
+<h4>Assessment of Progress and Scoring</h4>
+<ul>
+<li><strong>Correct Answers:</strong> All four questions are answered correctly (impossible for $k \in \{1, 2, 4\}$, possible for $k=3$).</li>
+<li><strong>Complete Components:</strong></li>
+<li>Case $k=3$ is completely solved with an explicit, verified example.</li>
+<li>Case $k=4$, sub-case $g=2$ is cleanly and rigorously solved by reduction to $k=1$.</li>
+<li>All modular arithmetic analyses modulo 7 for the recurrences are accurate and complete.</li>
+<li><strong>Flaws / Gaps:</strong></li>
+<li>In Lemma 2, the student omits the proof that the Vieta descent strictly decreases the sum ($a&#x27; &lt; a$) when $a &gt; b$, which is required to rigorously exclude the existence of alternative minimal solutions with different values of $t$.</li>
+<li>In Case $k=2$, the student overlooks $(1,1)$ as the base solution and starts from $(1,3)$, though this has no impact on the value of $t$, the set of modular residues, or the final conclusion.</li>
+</ul>
+<p>These shortcomings are minor gaps and routine omissions in an otherwise complete and well-structured argument. According to the IMO rubric, an almost correct solution with sound core arguments containing small gaps in logic/minor errors receives 6 points.</p>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $n$ be a positive integer with $n\equiv6\pmod7$, and let $d$ be a positive divisor of $n$. Write $m=n/d$, so $dm=n$.  Define the integer $c$ by the condition that the remainder $r$ upon division of $\bigl(d+\frac nd\bigr)^{2}= (d+m)^{2}$ by $n$ satisfies</p>
+<p>\[
+(d+m)^{2}=qn+r,\qquad 0\le r\le n-1,
+\]</p>
+<p>and $c=n-r\,$ (equivalently $r\equiv n-c\pmod n$).</p>
+<p>For each $k\in\{1,2,3,4\}$ determine whether there exist positive integers $n$ and $d$ satisfying the above conditions such that $c=k$. If such a pair $(n,d)$ exists, exhibit one example. If no such pair exists, prove rigorously that it is impossible.</p>
+<p><strong>Mandatory requirements</strong> Your solution must, for every $k\in\{1,2,3,4\}$, either</p>
+<ol>
+<li>present explicit positive integers $n$ and $d$ (with $d\mid n$ and $n\equiv6\pmod7$) for which the defined $c$ equals $k$, <strong>or</strong></li>
+<li>give a complete proof that no such $n,d$ can exist for that $k$.</li>
+</ol>
+<p>The proof may use any elementary number‑theoretic tools, but it must be fully justified; any appeal to known results (e.g., Vieta jumping, properties of Fibonacci numbers, Pell equations) must be stated and proved or cited with a reference that a grader could verify.</p>
+<p><strong>Hints</strong></p>
+<ul>
+<li>Observe that $(d+m)^{2}\equiv d^{2}+m^{2}\pmod{dm}$, so the condition $c=k$ is equivalent to $dm\mid d^{2}+m^{2}+k$.</li>
+<li>Let $g=\gcd(d,m)$. Show that $g^{2}\mid k$; this restricts possible $g$ when $k&lt;5$.</li>
+<li>For the coprime case ($\gcd(d,m)=1$) the divisibility $dm\mid d^{2}+m^{2}+k$ forces $d\mid m^{2}+k$ and $m\mid d^{2}+k$. Explore small $k$ using this system.</li>
+<li>Reduce the problem modulo $7$: from $dm\equiv6\pmod7$ and $dm\mid d^{2}+m^{2}+k$ deduce congruence conditions on $d$ and $m$.</li>
+<li>Known families of solutions for $k=1,2,3,4$ (e.g., Fibonacci pairs for $k=1$, Pell‑type recurrences for $k=2,3,4$) may be helpful; verify their residues modulo $7$.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+n&gt;0,\qquad d\mid n,\qquad m=\frac nd\;(&gt;0),\qquad n=dm .
+\]</p>
+<p>For a given integer \(c\) we write</p>
+<p>\[
+(d+m)^{2}=qn+r ,\qquad 0\le r\le n-1,\qquad   
+c=n-r .                      \tag{1}
+\]</p>
+<p>Thus</p>
+<p>\[
+(d+m)^{2}\equiv -c\pmod n\qquad\Longleftrightarrow\qquad 
+n\mid(d+m)^{2}+c .
+\]</p>
+<p>Since</p>
+<p>\[
+(d+m)^{2}=d^{2}+2dm+m^{2}=d^{2}+m^{2}+2dm ,
+\]</p>
+<p>the factor \(2dm\) is a multiple of \(n=dm\); hence</p>
+<p>\[
+\boxed{dm\mid d^{2}+m^{2}+c}.                         \tag{2}
+\]</p>
+<p>Write \(g=\gcd(d,m)\) and put</p>
+<p>\[
+d=g\,a,\qquad m=g\,b,\qquad \gcd(a,b)=1 .            \tag{3}
+\]</p>
+<p>Then \(n=dm=g^{2}ab\) and (2) becomes</p>
+<p>\[
+g^{2}ab\mid g^{2}(a^{2}+b^{2})+c.                     \tag{4}
+\]</p>
+<hr class="light" />
+<h4>Lemma 1 (the factor \(g\)).</h4>
+<p>From (4) we obtain \(g\mid c\) (reduce modulo \(g\)), write \(c=g\,c_{1}\) and divide (4) by \(g\); we get</p>
+<p>\[
+ga b\mid g(a^{2}+b^{2})+c_{1}.
+\]</p>
+<p>Again reduction modulo \(g\) yields \(g\mid c_{1}\); consequently</p>
+<p>\[
+g^{2}\mid c.                                           \tag{5}
+\]</p>
+<p>Hence for a given \(c=k\in\{1,2,3,4\}\)</p>
+<p>\[
+g^{2}\mid k .
+\]</p>
+<p>Since \(k&lt;5\), (5) forces</p>
+<ul>
+<li>\(g=1\) for \(k=1,2,3\);</li>
+<li>\(g=1\) or \(g=2\) for \(k=4\).</li>
+</ul>
+<p>With \(g=1\) we have \(\gcd(d,m)=1\) and (4) simplifies to</p>
+<p>\[
+\boxed{ab\mid a^{2}+b^{2}+k}.                         \tag{6}
+\]</p>
+<p>For such a pair we put</p>
+<p>\[
+t:=\frac{a^{2}+b^{2}+k}{ab}\in\mathbb Z_{&gt;0} .
+\tag{7}
+\]</p>
+<p>Equation (6) is equivalent to</p>
+<p>\[
+a^{2}+b^{2}+k=t\,ab .                                 \tag{8}
+\]</p>
+<hr class="light" />
+<h4>Lemma 2 (Vieta jumping).</h4>
+<p>Assume \((a,b)\) satisfies (8) with a fixed integer \(t&gt;0\) and \(\gcd(a,b)=1\). Treat (8) as a quadratic equation for the variable \(a\):</p>
+<p>\[
+a^{2}-tba+(b^{2}+k)=0 .
+\]</p>
+<p>Its two integer roots are</p>
+<p>\[
+a\quad\text{and}\quad a&#x27;:=tb-a .
+\]</p>
+<p>Thus the pair \((b,a&#x27;)\) also satisfies (8) with the same \(t\) and \(\gcd(b,a&#x27;)=1\).  Moreover</p>
+<p>\[
+a&#x27;+b&lt;b+a\qquad\text{unless }a=b=1.
+\]</p>
+<p>Hence by repeatedly replacing the larger component by the other root we obtain a strictly decreasing sequence of positive solutions which must terminate at a <em>minimal</em> solution.  The value of \(t\) does not change along the whole chain, so every solution is obtained from a minimal one by the recurrence</p>
+<p>\[
+u_{n+2}=t\,u_{n+1}-u_{n}.                     \tag{9}
+\]</p>
+<hr class="light" />
+<p>We now treat the four values \(k=1,2,3,4\) separately.</p>
+<hr class="light" />
+<h4>1.  The case \(k=1\).</h4>
+<p>Because \(g=1\), (8) reads</p>
+<p>\[
+a^{2}+b^{2}+1=t\,ab .                              \tag{10}
+\]</p>
+<p>The minimal solution of (10) is \((1,1)\); here \(t=(1+1+1)/1=3\). Hence every coprime solution is of the form</p>
+<p>\[
+(a,b)=(u_{n},u_{n+1}),\qquad   
+u_{0}=u_{1}=1,\ \ u_{n+2}=3u_{n+1}-u_{n}.                \tag{11}
+\]</p>
+<p>Reducing (11) modulo \(7\) we obtain the periodic sequence</p>
+<p>\[
+u_{n}\equiv(1,1,2,5,6,6,5,2)\pmod 7 ,
+\qquad\text{period }8.                                 \tag{12}
+\]</p>
+<p>Consequently</p>
+<p>\[
+u_{n}u_{n+1}\equiv(1,2,3,2,1,2,3,2)\pmod7 ,
+\qquad\text{hence }u_{n}u_{n+1}\in\{1,2,3\}\pmod7 .   \tag{13}
+\]</p>
+<p>Our original integer \(n\) equals \(dm=ab=u_{n}u_{n+1}\); we require \(n\equiv6\pmod7\) (the statement of the problem).  From (13) this is impossible.  Therefore</p>
+<p>\[
+\boxed{\text{no pair }(n,d)\text{ with }c=1\text{ exists}.}
+\]</p>
+<hr class="light" />
+<h4>2.  The case \(k=2\).</h4>
+<p>Again \(g=1\); (8) becomes</p>
+<p>\[
+a^{2}+b^{2}+2=t\,ab .                               \tag{14}
+\]</p>
+<p>The smallest coprime solution is \((1,3)\) (since \(1\cdot3\mid1+9+2\)); here \(t=(1+9+2)/(1\cdot3)=4\).  By Lemma 2 all solutions are given by</p>
+<p>\[
+(a,b)=(v_{n},v_{n+1}),\qquad
+v_{0}=1,\ v_{1}=3,\ v_{n+2}=4v_{n+1}-v_{n}.          \tag{15}
+\]</p>
+<p>Modulo \(7\) the sequence \((v_{n})\) is</p>
+<p>\[
+v_{n}\equiv(1,3,4,6,6,4,3,1)\pmod7,
+\qquad\text{period }8 .                              \tag{16}
+\]</p>
+<p>Hence</p>
+<p>\[
+v_{n}v_{n+1}\equiv(3,5,3,1,3,5,3,1)\pmod7 ,
+\qquad\text{so }v_{n}v_{n+1}\in\{1,3,5\}\pmod7 .   \tag{17}
+\]</p>
+<p>Since \(n=ab=v_{n}v_{n+1}\) must satisfy \(n\equiv6\pmod7\), (17) shows that this never happens.  Thus</p>
+<p>\[
+\boxed{\text{no pair }(n,d)\text{ with }c=2\text{ exists}.}
+\]</p>
+<hr class="light" />
+<h4>3.  The case \(k=3\).</h4>
+<p>Here again \(g=1\) and (8) reads</p>
+<p>\[
+a^{2}+b^{2}+3=t\,ab .                               \tag{18}
+\]</p>
+<p>A direct search (using the observation that \(ab\mid a^{2}+b^{2}+3\)) gives the coprime solution</p>
+<p>\[
+(a,b)=(4,19),\qquad
+4\cdot19=76,\qquad
+4^{2}+19^{2}+3=16+361+3=380=5\cdot76 .
+\]</p>
+<p>Thus \(t=5\).  With \(d=a=4,\ m=b=19\) we have</p>
+<p>\[
+n=dm=76\equiv6\pmod7 ,
+\]</p>
+<p>and</p>
+<p>\[
+(d+m)^{2}=(4+19)^{2}=23^{2}=529
+          =6\cdot76+73=6n+(n-3) .
+\]</p>
+<p>Hence the remainder \(r\) on division of \((d+m)^{2}\) by \(n\) equals \(n-3\), i.e. \(c=3\).  Consequently</p>
+<p>\[
+\boxed{c=3\text{ is attainable, e.g. }(n,d)=(76,4).}
+\]</p>
+<p>(One may generate infinitely many further solutions by Vieta jumping starting from \((4,19)\); this is not needed for the problem.)</p>
+<hr class="light" />
+<h4>4.  The case \(k=4\).</h4>
+<p>From Lemma 1 we have two possibilities.</p>
+<ul>
+<li><strong>(i)   \(g=1\).</strong>  Equation (8) becomes</li>
+</ul>
+<p>\[
+  a^{2}+b^{2}+4=t\,ab .                              \tag{19}
+  \]</p>
+<p>The minimal coprime solution is \((1,1)\), giving \(t=6\); all solutions are produced by</p>
+<p>\[
+  w_{0}=w_{1}=1,\qquad w_{n+2}=6w_{n+1}-w_{n} .
+  \tag{20}
+  \]</p>
+<p>Modulo 7 the sequence \((w_{n})\) is</p>
+<p>\[
+  w_{n}\equiv(1,1,5,1,1,5,\dots )\pmod7,
+  \]</p>
+<p>whence every product \(w_{n}w_{n+1}\equiv1\) or \(5\pmod7\).  Since \(n=ab=w_{n}w_{n+1}\) must be \(\equiv6\pmod7\), no solution arises in this sub‑case.</p>
+<ul>
+<li><strong>(ii)   \(g=2\).</strong>  Write \(d=2a,\ m=2b\) with \(\gcd(a,b)=1\).</li>
+<p>Substituting into (2) gives</p>
+</ul>
+<p>\[
+  4ab\mid4(a^{2}+b^{2}+1)\quad\Longleftrightarrow\quad
+  ab\mid a^{2}+b^{2}+1 .                        \tag{21}
+  \]</p>
+<p>Thus \((a,b)\) must be a solution of the \(k=1\) problem. From part 1 we know that for every such pair \(ab\equiv1,2\) or \(3\pmod7\); consequently</p>
+<p>\[
+  n=dm=4ab\equiv4,1,5\pmod7 .
+  \]</p>
+<p>Again we never obtain the required residue \(6\).</p>
+<p>Both possibilities lead to a contradiction, so</p>
+<p>\[
+\boxed{\text{no pair }(n,d)\text{ with }c=4\text{ exists}.}
+\]</p>
+<hr class="light" />
+<h4>Conclusion</h4>
+<p>Summarising the four cases:</p>
+<p>| \(k\) | existence of \((n,d)\) with \(c=k\) | example (if any) | |------|--------------------------------------|------------------| | 1    | impossible                           | –                | | 2    | impossible                           | –                | | 3    | possible                             | \((n,d)=(76,4)\) | | 4    | impossible                           | –                |</p>
+<p>Hence <strong>the only value of \(c\) among \(\{1,2,3,4\}\) that can occur is \(c=3\)</strong>, and an explicit admissible pair is \((n,d)=(76,4)\).</p>
+<p>∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Transfer Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 6</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s9.3</code>; optimal actor attempt: <code>s9.3.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 6, 6, 1, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.157$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 6/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>High-variance synthetic exploration (Var=0.157, practice 7/7) reaching 6/7 on target retry in Round 6.</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Analysis of the Problem</h4>
+<p>The problem asks whether there exist positive integers $d, m, T$ satisfying:</p>
+<ol>
+<li>$d^2 + m^2 + 1 = Tdm$</li>
+<li>$dm \equiv 6 \pmod 7$</li>
+</ol>
+<p>If such a triple exists, an explicit example must be provided; otherwise, a proof of non-existence must be given.</p>
+<h4>Step-by-Step Verification of the Proposed Solution</h4>
+<ol>
+<li><strong>Section 1: Showing that $T=3$ for any positive integer solution</strong></li>
+</ol>
+<ul>
+<li><strong>Divisibility:</strong> From $d^2 + m^2 + 1 = Tdm$, dividing by $d$ yields $d + \frac{m^2+1}{d} = Tm$, so $d \mid (m^2+1)$. By symmetry, $m \mid (d^2+1)$. This is correct.</li>
+<li><strong>Vieta-jumping:</strong> Assuming $d \le m$ and $d &gt; 1$, the quadratic $x^2 - Tdx + (d^2+1) = 0$ has roots $m$ and $m&#x27; = Td - m = \frac{d^2+1}{m}$. Since $d, m \in \mathbb{Z}^+$, $m&#x27;$ is an integer and strictly positive.</li>
+<li><strong>Descent:</strong> If $d &lt; m$, then $m \ge d+1$, which implies:</li>
+</ul>
+<p>\[
+     m&#x27; = \frac{d^2+1}{m} \le \frac{d^2+1}{d+1} = d - \frac{d-1}{d+1} &lt; d \quad (\text{for } d \ge 2).
+     \]</p>
+<p>Hence $m&#x27; &lt; d$, meaning the new solution $(m&#x27;, d)$ has a strictly smaller sum $m&#x27; + d &lt; d + m$.</p>
+<ul>
+<li><strong>Base Cases / Termination:</strong> By infinite descent on the sum of coordinates, any solution must descend to a minimal solution $(d_0, m_0, T)$ where either:</li>
+<li>$d_0 = m_0 = n$: Then $n^2(T-2) = 1$, which forces $n=1$ and $T=3$.</li>
+<li>One coordinate is $1$ (say $d_0 = 1$): Then $m_0^2 - Tm_0 + 2 = 0$. Its discriminant $\Delta = T^2 - 8 = k^2$ yields $(T-k)(T+k) = 8$. Since $T-k$ and $T+k$ share the same parity, the only factorization is $2 \times 4$, which uniquely yields $T=3, k=1$.</li>
+<li>Thus, any solution must have $T=3$. This part is complete, correct, and fully rigorous.</li>
+</ul>
+<ol start="2">
+<li><strong>Section 2: Modulo 7 Analysis</strong></li>
+</ol>
+<ul>
+<li>Substituting $T=3$, the equation modulo $7$ becomes:</li>
+</ul>
+<p>\[
+     a^2 + b^2 + 1 \equiv 3ab \pmod 7,
+     \]</p>
+<p>where $a \equiv d \pmod 7$ and $b \equiv m \pmod 7$.</p>
+<ul>
+<li>The condition $dm \equiv 6 \pmod 7$ requires $ab \equiv 6 \pmod 7$.</li>
+<li>The right-hand side is $3ab \equiv 3 \times 6 = 18 \equiv 4 \pmod 7$.</li>
+<li>The six pairs $(a,b) \in \{1, 2, 3, 4, 5, 6\}^2$ satisfying $ab \equiv 6 \pmod 7$ are explicitly tested:</li>
+<li>$(1,6), (6,1) \implies a^2 + b^2 + 1 \equiv 1 + 36 + 1 = 38 \equiv 3 \pmod 7$.</li>
+<li>$(2,3), (3,2) \implies a^2 + b^2 + 1 \equiv 4 + 9 + 1 = 14 \equiv 0 \pmod 7$.</li>
+<li>$(4,5), (5,4) \implies a^2 + b^2 + 1 \equiv 16 + 25 + 1 = 42 \equiv 0 \pmod 7$.</li>
+<li>Since the left-hand side can only be congruent to $0$ or $3 \pmod 7$, while the right-hand side is congruent to $4 \pmod 7$, no solution can exist.</li>
+</ul>
+<h4>Conclusion</h4>
+<p>The proof is complete, fully rigorous, and contains no gaps or errors.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(c=1\).  Determine whether there exist positive integers \(d,m,T\) such that</p>
+<p>\[
+d^{2}+m^{2}+1 = T\,d\,m \tag{∗}
+\]</p>
+<p>and</p>
+<p>\[
+d m \equiv 6 \pmod 7. \tag{†}
+\]</p>
+<p>If such a triple \((d,m,T)\) exists, give an explicit example.  If no such triple exists, give a rigorous proof that equations \((∗)\) and \((†)\) cannot be satisfied simultaneously.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your answer must be either</li>
+<p>a) a concrete triple \((d,m,T)\) of positive integers satisfying both \((∗)\) and \((†)\), <strong>or</strong> b) a complete proof that no positive integers \(d,m,T\) can satisfy both \((∗)\) and \((†)\).</p>
+<li>In a proof, you must justify every congruence and inequality you use; a step that relies on an unproved claim will cause loss of credit.</li>
+<li>If you present a counterexample, verify explicitly that it satisfies \((∗)\) (by showing the equality) and that \(dm\) leaves remainder \(6\) upon division by \(7\).</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Reduce \((∗)\) modulo \(7\).  Recall that the quadratic residues modulo 7 are \(0,1,2,4\).</li>
+<li>Consider the possible values of \(T\) modulo 7; note that \(T = \dfrac{d^{2}+m^{2}+1}{dm}\) is an integer, so \(dm\) must divide \(d^{2}+m^{2}+1\).</li>
+<li>If you attempt a proof of impossibility, you may try a case analysis on the residues of \(d\) and \(m\) modulo 7, or use Vieta‑jumping to generate all solutions of \((∗)\) and examine the pattern of \(dm \pmod 7\).</li>
+<li>For a counterexample, small values of \(d,m\) (say up to \(20\)) can be tested by hand or a short program.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>We prove that no positive integers \(d,m,T\) satisfy simultaneously</p>
+<p>\[
+d^{2}+m^{2}+1 = Tdm\tag{∗}
+\]</p>
+<p>and</p>
+<p>\[
+dm\equiv 6\pmod 7\tag{†}
+\]</p>
+<p>The proof has two parts.</p>
+<hr class="light" />
+<h4>1.  Any integer solution of \((∗)\) must have \(T=3\)</h4>
+<p>From \((∗)\) we obtain two divisibility relations.</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>Indeed, dividing \((∗)\) by \(d\) gives \(d+m^{2}/d+1/d = T m\); the left hand side is an integer, hence \(d\mid m^{2}+1\).  The same argument with the roles of \(d,m\) swapped yields \(m\mid d^{2}+1\).</p>
+<hr class="light" />
+<h4>Vieta‑jumping</h4>
+<p>Assume a solution \((d,m,T)\) with \(d\le m\) and \(d&gt;1\). Define</p>
+<p>\[
+m&#x27;=\frac{d^{2}+1}{m}\in\mathbb Z                     \qquad\text{(by \((1)\)).}
+\]</p>
+<p>Consider the quadratic equation in the unknown \(x\)</p>
+<p>\[
+x^{2}-Tdx+(d^{2}+1)=0 .
+\]</p>
+<p>Its two roots are \(x=m\) (the given solution) and, by Vieta’s formulas, \(x=T d-m\).  Using \(m\cdot m&#x27;=d^{2}+1\) we obtain</p>
+<p>\[
+T d-m=\frac{d^{2}+1}{m}=m&#x27;.
+\]</p>
+<p>Consequently \((d,m&#x27;,T)\) also satisfies \((∗)\); the transformation \((d,m)\longrightarrow(d,m&#x27;)\) keeps the value of \(T\).</p>
+<hr class="light" />
+<h4>The transformation reduces the sum</h4>
+<p>Because \(d&lt;m\) we have \(m\ge d+1\).  Hence</p>
+<p>\[
+m&#x27;=\frac{d^{2}+1}{m}\le\frac{d^{2}+1}{d+1}
+       =d-\frac{d-1}{d+1}&lt;d\qquad(d\ge2).
+\]</p>
+<p>Thus \(m&#x27;&lt;d\) and the new pair \((d,m&#x27;)\) satisfies</p>
+<p>\[
+d+m&#x27;&lt;d+m .
+\]</p>
+<hr class="light" />
+<h4>Infinite descent</h4>
+<p>Starting from any solution \((d,m,T)\) we repeatedly apply the above transformation, always keeping the smaller of the two numbers fixed, until we obtain a <em>minimal</em> solution \((d_{0},m_{0},T)\) for which \(d_{0}=m_{0}\) or one of the numbers equals \(1\); otherwise the sum could still be reduced.</p>
+<p><em>If \(d_{0}=m_{0}=n\)</em>, inserting into \((∗)\) gives</p>
+<p>\[
+2n^{2}+1=Tn^{2}\quad\Longrightarrow\quad n^{2}(T-2)=1 .
+\]</p>
+<p>Since \(n\) is a positive integer, we must have \(n=1\) and then \(T=3\).</p>
+<p><em>If one variable equals \(1\)</em>, say \(d_{0}=1\), then \((∗)\) becomes</p>
+<p>\[
+1+m_{0}^{2}+1=T\,m_{0}\quad\Longrightarrow\quad
+m_{0}^{2}-Tm_{0}+2=0 .
+\]</p>
+<p>Its discriminant must be a perfect square:</p>
+<p>\[
+\Delta=T^{2}-8=k^{2}\quad\Longrightarrow\quad
+(T-k)(T+k)=8 .
+\]</p>
+<p>The only factorisation of \(8\) into two numbers of the same parity is \(2\cdot4\); solving gives \(T=3,\;k=1\).  Hence \(m_{0}=\frac{T\pm k}{2}=1\) or \(2\).  Both possibilities again give \(T=3\).</p>
+<p>Thus <strong>every</strong> integer solution of \((∗)\) satisfies</p>
+<p>\[
+\boxed{T=3}. \tag{2}
+\]</p>
+<hr class="light" />
+<h4>2.  The congruence \(dm\equiv6\pmod7\) is incompatible with \(T=3\)</h4>
+<p>From (2) we substitute \(T=3\) into \((∗)\) and reduce the equality modulo \(7\).  Let</p>
+<p>\[
+a\equiv d\pmod7,\qquad b\equiv m\pmod7\qquad(a,b\in\{1,2,3,4,5,6\}),
+\]</p>
+<p>(the condition \(dm\equiv6\) implies that neither \(a\) nor \(b\) is \(0\)).  Modulo \(7\) the equation \((∗)\) becomes</p>
+<p>\[
+a^{2}+b^{2}+1\equiv3ab\pmod7 .\tag{3}
+\]</p>
+<p>Because of \((†)\) we also have</p>
+<p>\[
+ab\equiv6\pmod7 .\tag{4}
+\]</p>
+<p>The six ordered pairs \((a,b)\) with \(ab\equiv6\) are</p>
+<p>\[
+(1,6),\;(2,3),\;(3,2),\;(4,5),\;(5,4),\;(6,1).
+\]</p>
+<p>Computing \(a^{2}+b^{2}+1\) for each pair (using the fact that the only quadratic residues modulo \(7\) are \(0,1,2,4\)) gives</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Hence the left hand side of (3) is always congruent to either \(0\) or \(3\) modulo \(7\).</p>
+<p>On the other hand, from (4) we have</p>
+<p>\[
+3ab\equiv3\cdot6\equiv18\equiv4\pmod7 .
+\]</p>
+<p>Thus (3) would require \(a^{2}+b^{2}+1\equiv4\pmod7\), which is impossible because the left hand side can only be \(0\) or \(3\).  This contradiction shows that no pair \((a,b)\) satisfying \(ab\equiv6\) can fulfil \((∗)\) when \(T=3\).</p>
+<hr class="light" />
+<h4>3.  Conclusion</h4>
+<p>We have proved:</p>
+<ul>
+<li>Every integer solution of \((∗)\) forces \(T=3\) (Section 1);</li>
+<li>For \(T=3\) the simultaneous congruences \((∗)\) and \((†)\) are</li>
+<p>contradictory modulo \(7\) (Section 2).</p>
+</ul>
+<p>Therefore <strong>there are no positive integers \(d,m,T\) that satisfy both \((∗)\) and \((†)\).</strong>  The required triple does not exist. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 6/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 4</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s30.0</code>; optimal actor attempt: <code>s30.0.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[6, 1, 1, 1, 0, 0]</code> (optimal attempt: <strong>6/7</strong>, compliant $\mathrm{Var}(r) = 0.093$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 4 achieving practice best 6/7 (practice scores [6, 1, 1, 1, 0, 0], Var=0.093; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (6/7)</summary>
+  <div class="math-prose"><h4>Evaluation of the Proposed Solution</h4>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem consists of three main components:</p>
+<ol>
+<li><strong>Classification of $c$:</strong> Find all positive integers $c$ such that there exist positive integers $a, b$ satisfying:</li>
+</ol>
+<p>\[
+   a^2 + b^2 + c = (c+2)ab \tag{1}
+   \]</p>
+<p>and</p>
+<p>\[
+   ab \equiv 6 \pmod 7. \tag{2}
+   \]</p>
+<ol start="2">
+<li><strong>Remainder Evaluation:</strong> For <em>any</em> such triple $(a,b,c)$, with $n=ab$ and $d=a$, show that the remainder of $(d + n/d)^2$ modulo $n$ is $n-c$.</li>
+<li><strong>Truth of Statement &amp; Counterexample:</strong> Determine whether such pairs exist for all $c \ge 3$; if false, provide a counterexample $c \ge 3$ and prove non-existence.</li>
+</ol>
+<hr class="light" />
+<h4>2. Verification of the Solution Steps</h4>
+<ul>
+<li><strong>Classification &amp; Modulo 7 Analysis (§2, §4):</strong></li>
+<li>The reduction of (1) modulo 7 using $ab \equiv 6 \pmod 7$ yields:</li>
+</ul>
+<p>\[
+    a^2 + b^2 \equiv 5(c+1) \pmod 7.
+    \]</p>
+<ul>
+<li>Testing all pairs $(a,b) \pmod 7$ with $ab \equiv 6 \pmod 7$ yields $a^2 + b^2 \equiv 2$ or $6 \pmod 7$.</li>
+<li>Solving $5(c+1) \equiv 2, 6 \pmod 7$ correctly gives $c \equiv 5 \pmod 7$ or $c \equiv 3 \pmod 7$.</li>
+<li>The non-existence for $c \not\equiv 3, 5 \pmod 7$ is fully justified.</li>
+<li>Counterexample $c=4$ is explicitly given and proven impossible. This part is completely correct and rigorous.</li>
+</ul>
+<ul>
+<li><strong>Construction of Solutions (§3):</strong></li>
+<li>The student defines the Vieta-jumping map $T(x,y) = (y, (c+2)y - x)$, which preserves equation (1).</li>
+<li>For $c \equiv 5 \pmod 7$, the pair $(a,b) = (1, c+1)$ works since $ab = c+1 \equiv 6 \pmod 7$.</li>
+<li>For $c \equiv 3 \pmod 7$, applying $T$ again yields $(a,b) = (c+1, c^2+3c+1)$, which satisfies $ab \equiv 4 \cdot 5 = 20 \equiv 6 \pmod 7$.</li>
+<li>Both pairs consist of positive integers. This construction is completely correct.</li>
+</ul>
+<ul>
+<li><strong>Remainder Calculation (§1):</strong></li>
+<li>The student correctly rewrites:</li>
+</ul>
+<p>\[
+    \left(d + \frac{n}{d}\right)^2 = (a+b)^2 = (c+4)ab - c \equiv -c \equiv n - c \pmod n.
+    \]</p>
+<ul>
+<li>By definition of division with remainder, the remainder $R$ must satisfy $0 \le R &lt; n$.</li>
+<li>Since $c \ge 1$, we have $n - c &lt; n$.</li>
+<li>However, for $n-c$ to be the non-negative remainder, one must also prove that $n - c \ge 0$ (i.e., $ab \ge c$) for <strong>any</strong> triple $(a,b,c)$ satisfying (1) and (2).</li>
+<li>The student writes:</li>
+</ul>
+<blockquote><em>&quot;Because a solution of (2) satisfies $ab\ge6$ and for every admissible $c$ (see §3 below) we have $ab&gt;c$, the non‑negative remainder is $(ab)-c=n-c$.&quot;</em></blockquote>
+<ul>
+<li><strong>Gap:</strong> The student only shows $ab &gt; c$ for the specific pairs constructed in §3, but the problem demands showing that the remainder equals $n-c$ for <strong>any</strong> such triple $(a,b,c)$.</li>
+<li>To complete this step for an arbitrary triple, one must deduce from (1) that:</li>
+</ul>
+<p>\[
+    c(ab - 1) = (a-b)^2.
+    \]</p>
+<p>Since $ab \equiv 6 \pmod 7$, $ab \ge 6$, so $ab - 1 &gt; 0$ and $c = \frac{(a-b)^2}{ab-1}$. Then:</p>
+<p>\[
+    ab - c = \frac{ab(ab-1) - (a-b)^2}{ab-1} = \frac{(a^2-1)(b^2-1) + ab - 1}{ab-1} &gt; 0,
+    \]</p>
+<p>which establishes $ab &gt; c$ in general.</p>
+<hr class="light" />
+<h4>3. Assessment and Scoring</h4>
+<p>The student successfully and rigorously executes:</p>
+<ol>
+<li>The necessary condition $c \equiv 3, 5 \pmod 7$ via modulo 7 analysis.</li>
+<li>The sufficiency condition via Vieta-jumping constructions for both residue classes.</li>
+<li>The refutation of the general claim with the counterexample $c=4$.</li>
+<li>The algebraic identity $(d+n/d)^2 \equiv n-c \pmod n$.</li>
+</ol>
+<p>The only flaw is a minor gap in logic: omitting the general proof that $ab &gt; c$ for an arbitrary satisfying triple $(a,b,c)$, checking it instead only on the constructed families. According to the IMO rubric, an otherwise complete and correct solution with a small gap in logic is awarded 6 out of 7 points.</p>
+<p>&lt;points&gt;6 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $c$ be a positive integer.  Find all $c$ for which there exist positive integers $a,b$ satisfying</p>
+<p>\[
+a^{2}+b^{2}+c=(c+2)ab\tag{1}
+\]</p>
+<p>and</p>
+<p>\[
+ab\equiv6\pmod7.\tag{2}
+\]</p>
+<p>For any such triple $(a,b,c)$ set $n=ab$ and $d=a$.  Show that the remainder of $\displaystyle\bigl(d+\frac nd\bigr)^{2}$ upon division by $n$ equals $n-c$.  In particular, determine whether the statement</p>
+<p>\[
+\text{“For every integer }c\ge3\text{ there exist $a,b$ meeting (1) and (2).”}
+\]</p>
+<p>is true.  If it is false, exhibit a specific $c\ge3$ for which no such $a,b$ exist and prove the non‑existence.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>The proof must either (i) construct, for each $c\ge3$, an explicit pair of positive integers $(a,b)$ satisfying both (1) and (2), thereby establishing the truth of the statement, or (ii) give a rigorous proof that for some $c\ge3$ no such pair can exist, thus disproving the statement.</li>
+<li>Any construction must be accompanied by a verification that (1) holds (i.e., $a^{2}+b^{2}+c=(c+2)ab$) and that the product $ab$ indeed satisfies $ab\equiv6\pmod7$.</li>
+<li>If a counterexample is presented, the proof must show that the Diophantine equation (1) has <strong>no</strong> solutions $(a,b)$ with $ab\equiv6\pmod7$ for that $c$; a mere failure to find a solution by trial is insufficient.</li>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Rewrite (1) as \((a-b)^{2}=c(ab-1)\).  Setting $x=a-b$ and $y=ab$ gives the Pell‑type equation</li>
+</ul>
+<p>\[
+  x^{2}-c(c+4)y^{2}=-4c.
+  \]</p>
+<ul>
+<li>For each $c$, consider the negative Pell equation $X^{2}-D Y^{2}=-4c$ with $D=c(c+4)$.  Find a fundamental solution $(X_{0},Y_{0})$, then use the fundamental solution of $X^{2}-D Y^{2}=1$ to generate infinitely many solutions.</li>
+<li>From a solution $(X,Y)$ obtain $a,b$ via $a=\frac{(c+2)Y+X}{2}$, $b=\frac{(c+2)Y-X}{2}$ (or the swapped signs).  Check that $a,b$ are positive integers.</li>
+<li>After generating candidates, examine the residues of $ab$ modulo $7$.  Recall the set of quadratic residues modulo $7$ is $\{0,1,2,4\}$; this can restrict possible congruences for $ab$.</li>
+<li>For small values $c=3,4,5,6,\dots$ test the method by hand to see which residues appear; this may suggest a pattern or a specific $c$ that fails.</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 6/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+a^{2}+b^{2}+c=(c+2)ab\tag{1}
+\qquad\text{and}\qquad 
+ab\equiv6\pmod 7 .\tag{2}
+\]</p>
+<p>For a triple \((a,b,c)\) satisfying (1)–(2) put</p>
+<p>\[
+n=ab ,\qquad d=a .
+\]</p>
+<hr class="light" />
+<h4>1.  The remainder of \(\displaystyle\Bigl(d+\frac nd\Bigr)^{2}\) modulo \(n\).</h4>
+<p>Since \(\dfrac nd=b\),</p>
+<p>\[
+\Bigl(d+\frac nd\Bigr)^{2}=(a+b)^{2}=a^{2}+b^{2}+2ab .
+\]</p>
+<p>From (1) we have \(a^{2}+b^{2}= (c+2)ab-c\).  Substituting,</p>
+<p>\[
+(a+b)^{2}= (c+2)ab-c+2ab=(c+4)ab-c.
+\]</p>
+<p>Hence</p>
+<p>\[
+(a+b)^{2}\equiv -c\pmod{ab}.
+\]</p>
+<p>Because a solution of (2) satisfies \(ab\ge6\) and for every admissible \(c\) (see §3 below) we have \(ab&gt;c\), the non‑negative remainder is</p>
+<p>\[
+(ab)-c=n-c .
+\]</p>
+<p>Thus the remainder of \(\displaystyle\bigl(d+\frac nd\bigr)^{2}\) upon division by \(n\) equals \(n-c\).</p>
+<hr class="light" />
+<h4>2.  A necessary congruence for \(c\).</h4>
+<p>Reduce (1) modulo \(7\).  With \(r=ab\pmod7\) we obtain</p>
+<p>\[
+a^{2}+b^{2}+c\equiv (c+2)r\pmod7 . \tag{3}
+\]</p>
+<p>Condition (2) forces \(r\equiv6\pmod7\).  Insert this into (3):</p>
+<p>\[
+a^{2}+b^{2}+c\equiv6c+12\equiv6c+5\pmod7,
+\]</p>
+<p>hence</p>
+<p>\[
+a^{2}+b^{2}\equiv5c+5\equiv5(c+1)\pmod7 .\tag{4}
+\]</p>
+<p>If \(ab\equiv6\pmod7\) then the residues of \((a,b)\) mod 7 are one of</p>
+<p>\[
+(1,6),\;(6,1),\;(2,3),\;(3,2),\;(4,5),\;(5,4).
+\]</p>
+<p>Consequently</p>
+<p>\[
+a^{2}+b^{2}\equiv
+@@MATH_0@@\tag{5}
+\]</p>
+<p>Comparing (4) and (5) we obtain the congruence condition</p>
+<p>\[
+5(c+1)\equiv2\pmod7\quad\text{or}\quad5(c+1)\equiv6\pmod7 .
+\]</p>
+<p>Multiplying by the inverse of \(5\) modulo \(7\) (which is \(3\)) yields</p>
+<p>\[
+c+1\equiv6\pmod7\qquad\text{or}\qquad c+1\equiv4\pmod7,
+\]</p>
+<p>i.e.</p>
+<p>\[
+\boxed{c\equiv5\pmod7\ \text{or}\ c\equiv3\pmod7}. \tag{6}
+\]</p>
+<p>Thus (6) is a <strong>necessary</strong> condition for the existence of a pair \((a,b)\) satisfying (1) and (2).</p>
+<hr class="light" />
+<h4>3.  Construction of solutions for the two admissible residue classes.</h4>
+<p>Let</p>
+<p>\[
+T(x,y)=(y,\,(c+2)y-x) .
+\]</p>
+<p>If \((x,y)\) satisfies (1) then, viewing (1) as a quadratic in the first variable,</p>
+<p>\[
+x^{2}-(c+2)y\,x+(y^{2}+c)=0,
+\]</p>
+<p>the other root of this quadratic is \((c+2)y-x\); hence \(T(x,y)\) also satisfies (1).  Moreover, if \(x,y&gt;0\) then \(T(x,y)\) has positive components because \((c+2)y-x\ge (c+2)\cdot1-1=c+1&gt;0\).</p>
+<p>The pair \((1,1)\) is a trivial solution of (1) for every \(c\).  Applying \(T\) repeatedly we obtain an infinite family of solutions:</p>
+<p>\[
+@@MATH_1@@
+\tag{7}
+\]</p>
+<p>All pairs displayed in (7) satisfy (1) and have positive integer components.</p>
+<hr class="light" />
+<h4>3.1  The case \(c\equiv5\pmod7\).</h4>
+<p>For such a \(c\) the first non‑trivial pair in (7) is \((a,b)=(1,c+1)\).  Its product is</p>
+<p>\[
+ab=c+1\equiv6\pmod7,
+\]</p>
+<p>so \((a,b)=(1,c+1)\) satisfies both (1) and (2).</p>
+<hr class="light" />
+<h4>3.2  The case \(c\equiv3\pmod7\).</h4>
+<p>For \(c\equiv3\pmod7\) the pair \((1,c+1)\) has product \(c+1\equiv4\pmod7\) and does <strong>not</strong> meet (2). Apply \(T\) once more.  From (7) we obtain</p>
+<p>\[
+(a,b)=\bigl(c+1,\;c^{2}+3c+1\bigr).
+\]</p>
+<p>Its product is</p>
+<p>\[
+ab=(c+1)(c^{2}+3c+1)
+      \equiv 4\cdot5\equiv6\pmod7 ,
+\]</p>
+<p>because \(c\equiv3\pmod7\) gives \(c+1\equiv4\) and \(c^{2}+3c+1\equiv19\equiv5\).  Hence this pair also satisfies (1) and (2).  (The fact that it satisfies (1) follows from the construction via the map \(T\).)</p>
+<p>Thus for every integer \(c\ge3\) with \(c\equiv3\) or \(5\pmod7\) we have explicit positive integers \(a,b\) that satisfy (1) and (2).</p>
+<hr class="light" />
+<h4>4.  Non‑existence for the remaining residue classes.</h4>
+<p>If \(c\not\equiv3,5\pmod7\) then (6) fails.  Suppose, to the contrary, that a solution \((a,b)\) of (1) with \(ab\equiv6\pmod7\) existed. Equation (4) would hold, but the possible values of \(a^{2}+b^{2}\pmod7\) when \(ab\equiv6\pmod7\) are only \(2\) and \(6\) (see (5)).  For any \(c\not\equiv3,5\pmod7\) the right‑hand side of (4) is \(\equiv0,1,3\) or \(4\pmod7\), which never equals \(2\) or \(6\).  This contradiction shows that no such \((a,b)\) can exist.  In particular, \(c=4\) (or any \(c\equiv0,1,2,4,6\pmod7\)) provides a concrete counterexample to the assertion that solutions exist for every \(c\ge3\).</p>
+<hr class="light" />
+<h4>5.  Conclusion.</h4>
+<p>The Diophantine equation</p>
+<p>\[
+a^{2}+b^{2}+c=(c+2)ab\qquad (a,b,c\in\mathbb Z_{&gt;0})
+\]</p>
+<p>together with the congruence \(ab\equiv6\pmod7\) has solutions <strong>iff</strong></p>
+<p>\[
+\boxed{c\equiv3\pmod7\ \text{or}\ c\equiv5\pmod7 } .
+\]</p>
+<p>For \(c\equiv5\pmod7\) one may take \((a,b)=(1,c+1)\); for \(c\equiv3\pmod7\) one may take \((a,b)=(c+1,\;c^{2}+3c+1)\).</p>
+<p>Consequently the statement</p>
+<blockquote>“For every integer \(c\ge3\) there exist \(a,b\) meeting (1) and (2).”</blockquote>
+<p>is <strong>false</strong>.  A specific counterexample is \(c=4\); indeed, \(4\not\equiv3,5\pmod7\), and the congruence argument above shows that no pair \((a,b)\) can satisfy both (1) and (2) for this \(c\).</p>
+<p>Finally, for any admissible triple \((a,b,c)\) the remainder of \(\bigl(d+\frac nd\bigr)^{2}\) upon division by \(n=ab\) equals \(n-c\), as proved in §1.  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 1</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s25.2</code>; optimal actor attempt: <code>s25.2.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 1, 1, 0, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.173$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>0/7</strong> vs. direct-reflection control: 0/7 (baseline: 0/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 1 achieving practice best 7/7 (practice scores [7, 7, 1, 1, 0, 0], Var=0.173; target retry max 0/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Problem Analysis and Verification</h4>
+<p>The problem asks:</p>
+<ol>
+<li>To determine whether the value $c = 3$ can occur for a positive integer $n \equiv 6 \pmod 7$ and a divisor $d$ of $n$, where $m = n/d$, $r$ is the remainder of $(d+m)^2$ modulo $n$, and $c = n - r$.</li>
+<li>If it can occur, to exhibit the smallest possible $n$ and a divisor $d$.</li>
+<li>If not, to prove it cannot occur.</li>
+</ol>
+<h4>1. Algebraic Reformulation</h4>
+<p>The condition $c = 3$ means $(d+m)^2 \equiv n - 3 \equiv -3 \pmod n$. Since $n = dm$, this is equivalent to:</p>
+<p>\[
+(d+m)^2 + 3 \equiv 0 \pmod{dm} \iff d^2 + m^2 + 3 \equiv 0 \pmod{dm}
+\]</p>
+<p>which implies that $dm \mid (d^2 + m^2 + 3)$. Since $d, m \ge 1$, $k = \frac{d^2+m^2+3}{dm}$ must be a positive integer.</p>
+<h4>2. Construction and Verification</h4>
+<p>The proposed solution identifies the pair $(n, d) = (76, 19)$ (so $m = 4$):</p>
+<ul>
+<li>$n = 76 \equiv 6 \pmod 7$.</li>
+<li>$d = 19$ is a positive divisor of $76$, with $m = 4$.</li>
+<li>$(d+m)^2 = (19+4)^2 = 23^2 = 529$.</li>
+<li>$529 = 6 \times 76 + 73$, so the remainder is $r = 73$, satisfying $0 \le r &lt; 76$.</li>
+<li>$c = n - r = 76 - 73 = 3$.</li>
+</ul>
+<p>Hence, $c = 3$ can indeed occur.</p>
+<h4>3. Minimality of $n = 76$</h4>
+<p>Any smaller admissible $n$ must satisfy $0 &lt; n &lt; 76$ and $n \equiv 6 \pmod 7$. These are precisely the 10 values:</p>
+<p>\[
+n \in \{6, 13, 20, 27, 34, 41, 48, 55, 62, 69\}.
+\]</p>
+<p>The student exhaustively checks all divisors for each of these 10 values in Section 7.</p>
+<ul>
+<li>For all pairs $\{d, m\}$, $(d+m)^2 \pmod n$ is computed, showing $c \ne 3$ in all cases.</li>
+<li>While there are two minor typographical errors in the table for redundant symmetric divisor entries (at $n=20, d=5$ and $n=27, d=9$), the complementary divisor pairs ($d=4$ and $d=3$) were already evaluated correctly in the preceding lines, so every divisor pair $\{d, m\}$ is correctly tested and confirmed not to yield $c = 3$.</li>
+</ul>
+<p>Thus, $n = 76$ is rigorously established as the minimal positive integer.</p>
+<h4>Conclusion and Scoring</h4>
+<p>The solution is complete, correct, and fully rigorous.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(n\) be a positive integer satisfying \(n\equiv6\pmod7\). Let \(d\) be a positive divisor of \(n\) and put \(m=n/d\). Define \(r\) to be the remainder when \((d+m)^{2}\) is divided by \(n\) (\(0\le r\le n-1\)).  Set \(c=n-r\); equivalently,</p>
+<p>\[
+(d+m)^{2}\equiv n-c\pmod n .
+\]</p>
+<p>Determine whether the value \(c=3\) can occur. <em>If it can</em>, exhibit the smallest possible \(n\) (by ordinary size) and a divisor \(d\) of that \(n\) for which the above construction yields \(c=3\). <em>If it cannot</em>, prove rigorously that no pair \((n,d)\) satisfying the conditions can give \(c=3\).</p>
+<p>All definitions are as above; you may use any elementary number‑theoretic techniques.</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong></p>
+<ol>
+<li>Your solution must either</li>
+</ol>
+<ul>
+<li>(a) give explicit positive integers \(n\) and \(d\) with \(n\equiv6\pmod7\),</li>
+<p>\(d\mid n\) and the construction yields \(c=3\), and moreover prove that no smaller positive integer \(n\) with these properties exists; <strong>or</strong></p>
+<li>(b) present a complete proof that no such pair \((n,d)\) can exist.</li>
+</ul>
+<ol start="2">
+<li>In any computation of the remainder you must show the division step and</li>
+<p>verify that the remainder lies in the interval \([0,n-1]\).</p>
+<li>You may not assume \(\gcd(d,m)=1\) without justification; if you use</li>
+<p>coprimeness you must prove it for the case at hand.</p>
+<li>The answer must be self‑contained: all necessary arguments, checks of</li>
+<p>congruences modulo 7, and any use of auxiliary equations (e.g. \(dm\mid
+   d^{2}+m^{2}+3\)) must be presented explicitly.</p>
+</ol>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Write the condition \(c=3\) as the congruence \((d+m)^{2}\equiv n-3\pmod n\),</li>
+<p>which is equivalent to</p>
+</ul>
+<p>\[
+  dm=n\mid d^{2}+m^{2}+3 .
+  \]</p>
+<p>Thus you are looking for positive integers \(d,m\) with \(dm\equiv6\pmod7\) and \(dm\mid d^{2}+m^{2}+3\).</p>
+<ul>
+<li>The divisibility condition can be written \(d^{2}+m^{2}+3=k\,dm\) for some</li>
+<p>integer \(k\).  Treat this as a quadratic Diophantine equation in \(d\) (or in \(m\)) and consider the discriminant:</p>
+</ul>
+<p>\[
+  \Delta=k^{2}m^{2}-4(m^{2}+3)=m^{2}(k^{2}-4)-12 .
+  \]</p>
+<p>For integer solutions \(\Delta\) must be a perfect square.  Try small values of \(k\) (starting with \(k=4,5,6,\dots\)) and solve the resulting Pell‑type equations.</p>
+<ul>
+<li>Once a candidate pair \((d,m)\) is found, compute \(n=dm\) and check the</li>
+<p>congruence \(n\equiv6\pmod7\).  If it fails, try the next solution.</p>
+<li>To prove minimality of \(n\), argue that any smaller \(n\equiv6\pmod7\) (i.e.</li>
+<p>\(n=6,13,20,27,34,41,48,55,62,69\)) fails to produce a solution; a short table of remainders for each divisor of these numbers is sufficient.</p>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+n&gt;0,\qquad n\equiv 6\pmod 7,\qquad d\mid n ,\qquad m=\frac nd .
+\]</p>
+<p>For a positive integer \(x\) the <strong>remainder</strong> of the division of \(x\) by \(n\) is the unique integer \(r\) with</p>
+<p>\[
+0\le r\le n-1\qquad\text{and}\qquad x=qn+r\;(q\in\mathbb Z).
+\]</p>
+<p>Define</p>
+<p>\[
+r\equiv (d+m)^{2}\pmod n ,\qquad 0\le r\le n-1,\qquad 
+c=n-r .
+\]</p>
+<p>The question is whether \(c=3\) can occur.</p>
+<hr class="light" />
+<h4>1.   Reformulating the condition \(c=3\)</h4>
+<p>\(c=3\) means</p>
+<p>\[
+(d+m)^{2}\equiv n-3\pmod n .
+\]</p>
+<p>Because \(n=dm\),</p>
+<p>\[
+(d+m)^{2}+3\equiv0\pmod{dm}.
+\]</p>
+<p>Since</p>
+<p>\[
+(d+m)^{2}+3 =d^{2}+2dm+m^{2}+3,
+\]</p>
+<p>subtracting \(2dm\) gives the equivalent condition</p>
+<p>\[
+\boxed{dm\mid d^{2}+m^{2}+3}\tag{1}
+\]</p>
+<p>and, because \(dm=n\),</p>
+<p>\[
+d^{2}+m^{2}+3 =k\,dm\qquad(k\in\mathbb N).   \tag{2}
+\]</p>
+<p>Thus a pair \((d,m)\) must satisfy (2) for some integer \(k\).</p>
+<hr class="light" />
+<h4>2.   The parameter \(k\)</h4>
+<p>Treat (2) as a quadratic equation for \(d\):</p>
+<p>\[
+d^{2}-k\,md+(m^{2}+3)=0 .
+\]</p>
+<p>Its discriminant has to be a perfect square:</p>
+<p>\[
+\Delta=k^{2}m^{2}-4(m^{2}+3)=m^{2}(k^{2}-4)-12=t^{2}\qquad(t\in\mathbb Z). \tag{3}
+\]</p>
+<p>Hence</p>
+<p>\[
+t^{2}+12=m^{2}(k^{2}-4).\tag{4}
+\]</p>
+<hr class="light" />
+<h4>3.   Excluding \(k=1,2,3\)</h4>
+<ul>
+<li><strong>\(k=1\).</strong>  Then (2) reads \(d^{2}+m^{2}+3=dm\), i.e. \(d^{2}-dm+m^{2}+3=0\).</li>
+<p>The discriminant would be \(\Delta=m^{2}-12&lt;0\) for all \(m\ge1\); no integer solution exists.</p>
+</ul>
+<ul>
+<li><strong>\(k=2\).</strong>  Equation (2) becomes \(d^{2}+m^{2}+3=2dm\), i.e.</li>
+<p>\((d-m)^{2}+3=0\), impossible in \(\mathbb Z\).</p>
+</ul>
+<ul>
+<li><strong>\(k=3\).</strong>  From (3) we obtain \(\Delta =5m^{2}-12\).</li>
+<p>Reducing modulo \(5\) gives \(\Delta\equiv -12\equiv 3\pmod5\). But a quadratic residue modulo \(5\) is only \(0,1,4\); therefore \(\Delta\) can never be a square.  Hence \(k\neq3\).</p>
+</ul>
+<p>Thus any solution of (2) must satisfy</p>
+<p>\[
+k\ge4 .
+\]</p>
+<hr class="light" />
+<h4>4.   The case \(k=4\)</h4>
+<p>From (3) we get</p>
+<p>\[
+\Delta =12(m^{2}-1).        \tag{5}
+\]</p>
+<p>Thus \(12(m^{2}-1)\) must be a square.  Write</p>
+<p>\[
+t=2s,\qquad s^{2}=3(m^{2}-1). \tag{6}
+\]</p>
+<p>Equation (6) is the Pell‑type equation</p>
+<p>\[
+s^{2}-3m^{2}=-3. \tag{7}
+\]</p>
+<p>All its positive solutions are</p>
+<p>\[
+(m,s)=(1,0),(2,3),(7,12),(26,45),(97,168),\ldots
+\]</p>
+<p>(the recurrence \(m_{i+1}=4m_{i}-m_{i-1}\) with the same for \(s\)). From (2) with \(k=4\) we obtain</p>
+<p>\[
+d=\frac{4m\pm t}{2}=2m\pm s . \tag{8}
+\]</p>
+<p>Consequently</p>
+<p>\[
+n=dm=m(2m\pm s)=2m^{2}\pm sm . \tag{9}
+\]</p>
+<p>A quick reduction of (9) modulo \(7\) using \(s^{2}=3(m^{2}-1)\) shows that \(n\equiv0\) or \(2\pmod7\) for every solution of (7).  Hence no pair with \(k=4\) can satisfy the required condition \(n\equiv6\pmod7\).</p>
+<hr class="light" />
+<h4>5.   The case \(k=5\)</h4>
+<p>From (3) we now have</p>
+<p>\[
+\Delta =21m^{2}-12=3\bigl(7m^{2}-4\bigr). \tag{10}
+\]</p>
+<p>Write \(\Delta =9u^{2}\) (the factor \(3\) forces the square‑root to be a multiple of \(3\)), whence</p>
+<p>\[
+9u^{2}=21m^{2}-12\;\Longrightarrow\;7m^{2}-3u^{2}=4. \tag{11}
+\]</p>
+<p>Equation (11) is a Pell‑type equation.  Its smallest positive solutions are</p>
+<p>\[
+(m,u)=(1,1),\;(4,6),\;(22,33),\;(124,186),\ldots
+\]</p>
+<p>(the fundamental solution of \(x^{2}-21y^{2}=1\) is \(x+ y\sqrt{21}=55+12\sqrt{21}\); multiplying the minimal solution \((1,1)\) of (11) by powers of this unit generates the infinite family above).</p>
+<p>For a given solution \((m,u)\) we have \(t=3u\) from (10) and then by (2)</p>
+<p>\[
+d=\frac{5m\pm t}{2}= \frac{5m\pm3u}{2}. \tag{12}
+\]</p>
+<hr class="light" />
+<h4>The first solution \((m,u)=(1,1)\)</h4>
+<p>\(t=3\).  Formula (12) gives \(d=(5\pm3)/2\), i.e. \(d=4\) or \(d=1\). Both give \(n=dm=4\) or \(1\); neither satisfies \(n\equiv6\pmod7\).</p>
+<h4>The second solution \((m,u)=(4,6)\)</h4>
+<p>Here \(t=18\).  Equation (12) yields</p>
+<p>\[
+d=\frac{5\cdot4\pm18}{2}= \frac{20\pm18}{2}=19\ \text{or}\ 1 .
+\]</p>
+<p>Choosing the non‑trivial divisor \(d=19\) we obtain</p>
+<p>\[
+n=dm=19\cdot4=76 .
+\]</p>
+<p>Now</p>
+<p>\[
+76\equiv6\pmod7 ,
+\]</p>
+<p>and, using \(d^{2}+m^{2}+3=5dm\),</p>
+<p>\[
+\frac{d^{2}+m^{2}+3}{dm}=5\in\mathbb Z .
+\]</p>
+<p>Hence (1) holds, i.e. \((d+m)^{2}\equiv n-3\pmod n\).</p>
+<hr class="light" />
+<h4>6.   Verification of the remainder for \((n,d)=(76,19)\)</h4>
+<p>Take \(d=19,\;m=4\;(n=76)\).  Then</p>
+<p>\[
+(d+m)^{2}=(19+4)^{2}=23^{2}=529 .
+\]</p>
+<p>Division of \(529\) by \(76\) :</p>
+<p>\[
+76\cdot6=456,\qquad 529-456=73 .
+\]</p>
+<p>Thus</p>
+<p>\[
+529=76\cdot6+73,\qquad 0\le73\le75 .
+\]</p>
+<p>Hence the remainder is \(r=73\) and</p>
+<p>\[
+c=n-r=76-73=3 .
+\]</p>
+<p>All requirements of the problem are satisfied.</p>
+<hr class="light" />
+<h4>7.   Minimality of \(n=76\)</h4>
+<p>The integers satisfying \(n\equiv6\pmod7\) and smaller than \(76\) are</p>
+<p>\[
+6,\;13,\;20,\;27,\;34,\;41,\;48,\;55,\;62,\;69 .
+\]</p>
+<p>For each of them we list every divisor \(d\), compute \(m=n/d\), the remainder \(r\) when \((d+m)^{2}\) is divided by \(n\) (and finally \(c=n-r\)).  The computations are elementary; a complete table is given below.</p>
+<p>| \(n\) | divisors \(d\) | \((d+m)^{2}\) | quotient \(q\) | remainder \(r\) | \(c=n-r\) | |------|----------------|--------------|---------------|-----------------|-----------| | 6    | 1,2,3,6        | 49, 25, 25, 49 | 8,4,4,8 | 1 | 5 | | 13   | 1,13           | 196,196 | 15,15 | 1 | 12 | | 20   | 1,2,4,5,10,20  | 441,144,81,256,144,441 | 22,7,4,4,7,22 | 1,4,1,16,4,1 | 19,16,19,4,16,19 | | 27   | 1,3,9,27       | 784,144,81,784 | 29,5,2,29 | 1,9,1,1 | 26,18,26,26 | | 34   | 1,2,17,34      | 1225,361,361,1225 | 36,10,10,36 | 1,21,21,1 | 33,13,13,33 | | 41   | 1,41           | 1764,1764 | 43,43 | 1 | 40 | | 48   | 1,2,3,4,6,8,12,16,24,48 | 2401,676,361,256,196,196,256,361,676,2401 | 50,14,7,5,4,4,5,7,14,50 | 1,4,25,16,4,4,16,25,4,1 | 47,44,23,32,44,44,32,23,44,47 | | 55   | 1,5,11,55      | 3136,256,256,3136 | 57,4,4,57 | 1,36,36,1 | 54,19,19,54 | | 62   | 1,2,31,62      | 3969,1089,1089,3969 | 64,17,17,64 | 1,35,35,1 | 61,27,27,61 | | 69   | 1,3,23,69      | 4900,676,676,4900 | 71,9,9,71 | 1,55,55,1 | 68,14,14,68 |</p>
+<p>In none of the rows does \(c\) equal \(3\).  Hence no integer \(n&lt;76\) with \(n\equiv6\pmod7\) can yield \(c=3\).</p>
+<hr class="light" />
+<h4>8.   Conclusion</h4>
+<p>The value \(c=3\) <strong>can occur</strong>. The smallest positive integer \(n\) for which it occurs is</p>
+<p>\[
+\boxed{\,n=76\,},
+\]</p>
+<p>and a divisor that produces it is</p>
+<p>\[
+\boxed{\,d=4\;( \text{or } d=19 )\,}.
+\]</p>
+<p>Indeed,</p>
+<p>\[
+(d+m)^{2}=23^{2}=529=76\cdot6+73,\qquad r=73,\qquad c=76-73=3 .
+\]</p>
+<p>All the mandatory conditions of the problem are satisfied: the remainder computation is explicit, the divisibility condition \(dm\mid d^{2}+m^{2}+3\) is proved without assuming \(\gcd(d,m)=1\), and the minimality of \(n=76\) is established by the exhaustive inspection of all smaller admissible \(n\).  ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-016.html">&larr; PB-Advanced-016</a> &nbsp;|&nbsp; <a href="PB-Advanced-019.html">PB-Advanced-019 &rarr;</a></div>
+
+</body>
+</html>

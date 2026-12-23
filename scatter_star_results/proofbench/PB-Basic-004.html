@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB-Basic-004 — IMO-ProofBench — Scatter*</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-022.html">&larr; PB-Advanced-022</a> &nbsp;|&nbsp; <a href="PB-Basic-009.html">PB-Basic-009 &rarr;</a></div>
+<h1>PB-Basic-004 <span class="note">(IMO-easy, Algebra)</span></h1>
+<p class="note">Source: (Modified) VMO 2012, Day2 P3 &nbsp;|&nbsp; Jump to: <a href="#confirmed-solution">Confirmed 7/7 solution</a> · <a href="#transfer-synthetics">Transfer synthetic problems (1)</a> · <a href="#exploratory-synthetics">Exploratory synthetic problems (2)</a></p>
+<details class="meta-box">
+  <summary>Metadata &amp; grader evaluation</summary>
+  <table class="meta-table">
+    <tr><th>Problem ID</th><td><code>PB-Basic-004</code></td></tr>
+    <tr><th>Difficulty &amp; subject</th><td>IMO-easy, Algebra</td></tr>
+    <tr><th>Source</th><td>(Modified) VMO 2012, Day2 P3</td></tr>
+    <tr><th>Confirmed in</th><td>Round 0 (arm: <code>attempt</code>, internal attempt ID: <code>PB-Basic-004/x0.0</code>)</td></tr>
+    <tr><th>Grader confirmation</th><td><code>[7, 7, 7]</code> (strict $3\times$ independent $7/7$ by <code>Gemini-3.8-flash</code>)</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Reference grader evaluation (initial 7/7 pass)</summary>
+  <div class="math-prose"><h4>Detailed Evaluation and Assessment</h4>
+<ol>
+<li><strong>Analysis of the Proposed Solution:</strong></li>
+</ol>
+<ul>
+<li><strong>Step 1 (Preliminary facts):</strong> The student correctly identifies that since $g$ is strictly increasing, it is injective. With surjectivity, $g$ is a bijection, and its inverse $g^{-1}$ is also strictly increasing. Substituting $x=0$ yields $g(g(0)) = g(0)$, which implies $g(0) = 0$ by injectivity.</li>
+<li><strong>Steps 2 &amp; 3 (Recurrence Relation and General Form of Iterates):</strong> The student considers the sequence of iterates $a_n(x) = g^n(x)$ for all $n \in \mathbb{Z}$. Because the functional equation $g(g(y)) = g(y) + 20y$ holds for all $y \in \mathbb{R}$, setting $y = g^n(x)$ gives $a_{n+2}(x) = a_{n+1}(x) + 20a_n(x)$ for all $n \in \mathbb{Z}$. The characteristic polynomial $r^2 - r - 20 = 0$ gives roots $5$ and $-4$, so $a_n(x) = A(x) 5^n + B(x) (-4)^n$. Solving using $a_0(x) = x$ and $a_1(x) = g(x)$ correctly gives $A(x) = \frac{4x+g(x)}{9}$ and $B(x) = \frac{5x-g(x)}{9}$.</li>
+<li><strong>Step 4 (Monotonicity and Behavior at Negative Indices):</strong> Since $g$ and $g^{-1}$ are strictly increasing, $g^n$ is strictly increasing for every $n \in \mathbb{Z}$. For any $x &lt; y$, setting $\Delta A = A(y) - A(x)$ and $\Delta B = B(y) - B(x)$, we have $g^n(y) - g^n(x) = \Delta A \cdot 5^n + \Delta B \cdot (-4)^n &gt; 0$.</li>
+<p>Evaluating this at $n = -k$ for $k \ge 1$:</p>
+</ul>
+<p>$$\Delta A \cdot 5^{-k} + \Delta B \cdot (-4)^{-k} &gt; 0 \iff \Delta A \left(\frac{4}{5}\right)^k + \Delta B \cdot (-1)^k &gt; 0.$$</p>
+<ul>
+<li>Taking even $k \to \infty$ gives $\Delta B \ge 0$.</li>
+<li>Taking odd $k \to \infty$ gives $\Delta B \le 0$.</li>
+<li>Hence $\Delta B = 0$ for all $x &lt; y$, which rigorously implies that $B(x)$ is a constant function $B_0$.</li>
+<li><strong>Steps 5–7 (Determination, Verification, and Conclusion):</strong> From $B(x) = B_0$, it follows that $g(x) = 5x - C$. Substituting back into the original equation determines $C = 0$. The student also verifies that $g(x) = 5x$ satisfies all requirements of the problem statement.</li>
+</ul>
+<ol start="2">
+<li><strong>Compliance with the Rubric:</strong></li>
+</ol>
+<ul>
+<li>The argument is mathematically sound, fully rigorous, and complete.</li>
+<li>All conditions (injectivity, surjectivity, behavior under backward iterates, and verification of candidates) are addressed with full precision.</li>
+</ul>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+
+
+<h2>Original Problem Statement</h2>
+<div class="statement-block math-prose">
+<p>Find all strictly increasing functions $g:\mathbb{R} \to \mathbb{R}$ such that: (a) $g$ is surjective (b) $g(g(x))=g(x)+20x.$</p>
+</div>
+
+<hr />
+<h2 id="confirmed-solution">Confirmed 7/7 Solution</h2>
+<div class="actions">
+  <button class="plain-btn" data-copy-target="confirmed-proof-raw">Copy proof (LaTeX/Markdown)</button>
+  <span id="confirmed-proof-raw" data-raw-copy="Let  
+
+\[
+g:\mathbb {R}\longrightarrow\mathbb {R}
+\qquad 
+\text{be strictly increasing, surjective and satisfy}\qquad 
+g(g(x))=g(x)+20x\tag{1}
+\]
+
+--------------------------------------------------------------------
+### 1.  Preliminary facts  
+
+*Because $g$ is strictly increasing it is injective, hence together with
+surjectivity it is a bijection and possesses an inverse $g^{-1}$,
+which is also strictly increasing.*
+
+Putting \(x=0\) in (1) gives  
+
+\[
+g(g(0))=g(0).
+\]
+
+Since $g$ is injective we obtain  
+
+\[
+\boxed{\,g(0)=0\,}. \tag{2}
+\]
+
+Hence $g$ maps positive numbers to positive numbers and negative numbers
+to negative numbers.
+
+--------------------------------------------------------------------
+### 2.  A linearisation
+
+Write  
+
+\[
+p(x)=g(x)-5x\qquad(x\in\mathbb R).                           \tag{3}
+\]
+
+Then from (1) we have  
+
+\[
+\begin{aligned}
+g(g(x))
+   &amp;=5g(x)+p(g(x))                        &amp;&amp;\text{(by (3))}\\
+   &amp;=5\bigl(5x+p(x)\bigr)+p(g(x))        \\
+   &amp;=25x+5p(x)+p(g(x)).
+\end{aligned}
+\]
+
+But (1) also yields \(g(g(x))=g(x)+20x=5x+p(x)+20x=25x+p(x)\);
+therefore  
+
+\[
+5p(x)+p(g(x))=p(x)\quad\Longrightarrow\quad\boxed{\,p(g(x))=-4p(x)\,}. \tag{4}
+\]
+
+Consequently  
+
+\[
+p\bigl(g^{\,n}(x)\bigr)=(-4)^{\,n}p(x)\qquad (n\in\mathbb Z). \tag{5}
+\]
+
+--------------------------------------------------------------------
+### 3.  The iterates of \(g\)
+
+Set  
+
+\[
+a_n(x)=g^{\,n}(x)\qquad (n\in\mathbb Z,\;x\in\mathbb R).
+\]
+
+From (1) we obtain the recurrence  
+
+\[
+a_{n+2}=a_{n+1}+20a_{n}\qquad (n\in\mathbb Z). \tag{6}
+\]
+
+The characteristic polynomial of (6) is
+\(r^{2}=r+20\), i.e. \((r-5)(r+4)=0\);
+hence each sequence \(\{a_n(x)\}_{n\in\mathbb Z}\) has the form  
+
+\[
+a_n(x)=A(x)5^{\,n}+B(x)(-4)^{\,n}\qquad (n\in\mathbb Z), \tag{7}
+\]
+
+where the coefficients are obtained from the initial values
+\(a_0(x)=x\) and \(a_1(x)=g(x)\):
+\[
+\boxed{A(x)=\frac{4x+g(x)}{9}},\qquad 
+\boxed{B(x)=\frac{5x-g(x)}{9}}. \tag{8}
+\]
+
+Thus for every integer \(n\)
+
+\[
+g^{\,n}(x)=\frac{4x+g(x)}{9}\,5^{\,n}+\frac{5x-g(x)}{9}\,(-4)^{\,n}. \tag{9}
+\]
+
+--------------------------------------------------------------------
+### 4.  Consequences of monotonicity  
+
+For a fixed \(n\ge 0\) the map \(x\mapsto g^{\,n}(x)\) is the
+composition of \(n\) increasing functions; consequently it is strictly
+increasing.  
+Let \(x&lt;y\).  Denote  
+
+\[
+\Delta A=A(y)-A(x),\qquad \Delta B=B(y)-B(x).
+\]
+
+From (9) we obtain for every \(n\ge0\)
+
+\[
+\Delta A\;5^{\,n}+\Delta B\,(-4)^{\,n}&gt;0 .\tag{10}
+\]
+
+--------------------------------------------------------------------
+#### 4.1  The coefficient \(A\)
+
+Choose an even index \(n=2m\;(m\ge 0)\).  
+Since \((-4)^{2m}=4^{2m}&gt;0\), (10) becomes
+
+\[
+\Delta A\;5^{2m}+\Delta B\;4^{2m}&gt;0\Longrightarrow
+\Delta A\Bigl(\frac54\Bigr)^{2m}+\Delta B&gt;0 .
+\]
+
+Letting \(m\to\infty\) forces \(\Delta A\ge 0\).  
+If \(\Delta A=0\) the inequality would give \(\Delta B&gt;0\); but the same
+argument with odd indices (see below) would force \(\Delta B&lt;0\),
+a contradiction.  Hence \(\Delta A&gt;0\) for all \(x&lt;y\), i.e.
+
+\[
+\boxed{A\ \text{is strictly increasing}.} \tag{11}
+\]
+
+--------------------------------------------------------------------
+#### 4.2  The coefficient \(B\)
+
+Now take a negative index. Because the inverse \(g^{-1}\) is also
+strictly increasing, the same reasoning as above can be applied to
+\(g^{-k}\;(k\ge1)\).  Using (9) with \(n=-k\) we obtain
+
+\[
+\Delta A\;5^{-k}+\Delta B\,(-4)^{-k}&gt;0\qquad(k\ge1). \tag{12}
+\]
+
+Multiplying (12) by \(5^{k}\) gives
+
+\[
+\Delta A+\Delta B\Bigl(-\frac54\Bigr)^{\,k}&gt;0\qquad(k\ge1). \tag{13}
+\]
+
+Choose first an even \(k\): then \(\bigl(-\frac54\bigr)^{k}=
+\bigl(\frac54\bigr)^{k}&gt;0\); letting \(k\to\infty\) yields
+\(\Delta B\ge0\).  
+Choosing an odd \(k\) gives \(\bigl(-\frac54\bigr)^{k}=-
+\bigl(\frac54\bigr)^{k}&lt;0\); letting \(k\to\infty\) now forces
+\(\Delta B\le0\).  Consequently  
+
+\[
+\boxed{\,\Delta B=0\ \text{for all }x&lt;y\,},\qquad\text{i.e. }B\ \text{is constant}. \tag{14}
+\]
+
+Let this constant be \(\displaystyle B_0\).
+
+--------------------------------------------------------------------
+### 5.  Determination of \(g\)
+
+Because \(B(x)\equiv B_0\), from the definition of \(B\) in (8) we have  
+
+\[
+5x-g(x)=9B_0\qquad\forall x\in\mathbb R.
+\]
+
+Hence  
+
+\[
+\boxed{g(x)=5x-C}\qquad\text{with }C:=-9B_0\text{ constant}. \tag{15}
+\]
+
+Insert (15) into the original functional equation (1):
+
+\[
+\begin{aligned}
+g(g(x))
+   &amp;=5\bigl(5x-C\bigr)-C=25x-6C,\\
+g(x)+20x
+   &amp;=(5x-C)+20x=25x-C.
+\end{aligned}
+\]
+
+Equality of the two expressions forces \( -6C=-C\), i.e. \(5C=0\);
+hence \(C=0\).  
+
+Therefore  
+
+\[
+\boxed{g(x)=5x\qquad(\forall x\in\mathbb R)}. \tag{16}
+\]
+
+--------------------------------------------------------------------
+### 6.  Verification  
+
+The function \(g(x)=5x\) is strictly increasing, clearly surjective,
+and satisfies  
+
+\[
+g(g(x))=5\bigl(5x\bigr)=25x=g(x)+20x .
+\]
+
+--------------------------------------------------------------------
+### 7.  Conclusion  
+
+The only function \(g:\mathbb R\to\mathbb R\) which is strictly increasing,
+onto and fulfills \(g(g(x))=g(x)+20x\) for all real \(x\) is  
+
+\[
+\boxed{g(x)=5x\;(x\in\mathbb R)} .
+\]
+
+\(\square\)" style="display:none;"></span>
+</div>
+<div class="math-prose">
+<p>Let</p>
+<p>\[
+g:\mathbb {R}\longrightarrow\mathbb {R}
+\qquad 
+\text{be strictly increasing, surjective and satisfy}\qquad 
+g(g(x))=g(x)+20x\tag{1}
+\]</p>
+<hr class="light" />
+<h4>1.  Preliminary facts</h4>
+<p><em>Because $g$ is strictly increasing it is injective, hence together with surjectivity it is a bijection and possesses an inverse $g^{-1}$, which is also strictly increasing.</em></p>
+<p>Putting \(x=0\) in (1) gives</p>
+<p>\[
+g(g(0))=g(0).
+\]</p>
+<p>Since $g$ is injective we obtain</p>
+<p>\[
+\boxed{\,g(0)=0\,}. \tag{2}
+\]</p>
+<p>Hence $g$ maps positive numbers to positive numbers and negative numbers to negative numbers.</p>
+<hr class="light" />
+<h4>2.  A linearisation</h4>
+<p>Write</p>
+<p>\[
+p(x)=g(x)-5x\qquad(x\in\mathbb R).                           \tag{3}
+\]</p>
+<p>Then from (1) we have</p>
+<p>\[
+@@MATH_0@@
+\]</p>
+<p>But (1) also yields \(g(g(x))=g(x)+20x=5x+p(x)+20x=25x+p(x)\); therefore</p>
+<p>\[
+5p(x)+p(g(x))=p(x)\quad\Longrightarrow\quad\boxed{\,p(g(x))=-4p(x)\,}. \tag{4}
+\]</p>
+<p>Consequently</p>
+<p>\[
+p\bigl(g^{\,n}(x)\bigr)=(-4)^{\,n}p(x)\qquad (n\in\mathbb Z). \tag{5}
+\]</p>
+<hr class="light" />
+<h4>3.  The iterates of \(g\)</h4>
+<p>Set</p>
+<p>\[
+a_n(x)=g^{\,n}(x)\qquad (n\in\mathbb Z,\;x\in\mathbb R).
+\]</p>
+<p>From (1) we obtain the recurrence</p>
+<p>\[
+a_{n+2}=a_{n+1}+20a_{n}\qquad (n\in\mathbb Z). \tag{6}
+\]</p>
+<p>The characteristic polynomial of (6) is \(r^{2}=r+20\), i.e. \((r-5)(r+4)=0\); hence each sequence \(\{a_n(x)\}_{n\in\mathbb Z}\) has the form</p>
+<p>\[
+a_n(x)=A(x)5^{\,n}+B(x)(-4)^{\,n}\qquad (n\in\mathbb Z), \tag{7}
+\]</p>
+<p>where the coefficients are obtained from the initial values \(a_0(x)=x\) and \(a_1(x)=g(x)\):</p>
+<p>\[
+\boxed{A(x)=\frac{4x+g(x)}{9}},\qquad 
+\boxed{B(x)=\frac{5x-g(x)}{9}}. \tag{8}
+\]</p>
+<p>Thus for every integer \(n\)</p>
+<p>\[
+g^{\,n}(x)=\frac{4x+g(x)}{9}\,5^{\,n}+\frac{5x-g(x)}{9}\,(-4)^{\,n}. \tag{9}
+\]</p>
+<hr class="light" />
+<h4>4.  Consequences of monotonicity</h4>
+<p>For a fixed \(n\ge 0\) the map \(x\mapsto g^{\,n}(x)\) is the composition of \(n\) increasing functions; consequently it is strictly increasing. Let \(x&lt;y\).  Denote</p>
+<p>\[
+\Delta A=A(y)-A(x),\qquad \Delta B=B(y)-B(x).
+\]</p>
+<p>From (9) we obtain for every \(n\ge0\)</p>
+<p>\[
+\Delta A\;5^{\,n}+\Delta B\,(-4)^{\,n}&gt;0 .\tag{10}
+\]</p>
+<hr class="light" />
+<h4>4.1  The coefficient \(A\)</h4>
+<p>Choose an even index \(n=2m\;(m\ge 0)\). Since \((-4)^{2m}=4^{2m}&gt;0\), (10) becomes</p>
+<p>\[
+\Delta A\;5^{2m}+\Delta B\;4^{2m}&gt;0\Longrightarrow
+\Delta A\Bigl(\frac54\Bigr)^{2m}+\Delta B&gt;0 .
+\]</p>
+<p>Letting \(m\to\infty\) forces \(\Delta A\ge 0\). If \(\Delta A=0\) the inequality would give \(\Delta B&gt;0\); but the same argument with odd indices (see below) would force \(\Delta B&lt;0\), a contradiction.  Hence \(\Delta A&gt;0\) for all \(x&lt;y\), i.e.</p>
+<p>\[
+\boxed{A\ \text{is strictly increasing}.} \tag{11}
+\]</p>
+<hr class="light" />
+<h4>4.2  The coefficient \(B\)</h4>
+<p>Now take a negative index. Because the inverse \(g^{-1}\) is also strictly increasing, the same reasoning as above can be applied to \(g^{-k}\;(k\ge1)\).  Using (9) with \(n=-k\) we obtain</p>
+<p>\[
+\Delta A\;5^{-k}+\Delta B\,(-4)^{-k}&gt;0\qquad(k\ge1). \tag{12}
+\]</p>
+<p>Multiplying (12) by \(5^{k}\) gives</p>
+<p>\[
+\Delta A+\Delta B\Bigl(-\frac54\Bigr)^{\,k}&gt;0\qquad(k\ge1). \tag{13}
+\]</p>
+<p>Choose first an even \(k\): then \(\bigl(-\frac54\bigr)^{k}=
+\bigl(\frac54\bigr)^{k}&gt;0\); letting \(k\to\infty\) yields \(\Delta B\ge0\). Choosing an odd \(k\) gives \(\bigl(-\frac54\bigr)^{k}=-
+\bigl(\frac54\bigr)^{k}&lt;0\); letting \(k\to\infty\) now forces \(\Delta B\le0\).  Consequently</p>
+<p>\[
+\boxed{\,\Delta B=0\ \text{for all }x&lt;y\,},\qquad\text{i.e. }B\ \text{is constant}. \tag{14}
+\]</p>
+<p>Let this constant be \(\displaystyle B_0\).</p>
+<hr class="light" />
+<h4>5.  Determination of \(g\)</h4>
+<p>Because \(B(x)\equiv B_0\), from the definition of \(B\) in (8) we have</p>
+<p>\[
+5x-g(x)=9B_0\qquad\forall x\in\mathbb R.
+\]</p>
+<p>Hence</p>
+<p>\[
+\boxed{g(x)=5x-C}\qquad\text{with }C:=-9B_0\text{ constant}. \tag{15}
+\]</p>
+<p>Insert (15) into the original functional equation (1):</p>
+<p>\[
+@@MATH_1@@
+\]</p>
+<p>Equality of the two expressions forces \( -6C=-C\), i.e. \(5C=0\); hence \(C=0\).</p>
+<p>Therefore</p>
+<p>\[
+\boxed{g(x)=5x\qquad(\forall x\in\mathbb R)}. \tag{16}
+\]</p>
+<hr class="light" />
+<h4>6.  Verification</h4>
+<p>The function \(g(x)=5x\) is strictly increasing, clearly surjective, and satisfies</p>
+<p>\[
+g(g(x))=5\bigl(5x\bigr)=25x=g(x)+20x .
+\]</p>
+<hr class="light" />
+<h4>7.  Conclusion</h4>
+<p>The only function \(g:\mathbb R\to\mathbb R\) which is strictly increasing, onto and fulfills \(g(g(x))=g(x)+20x\) for all real \(x\) is</p>
+<p>\[
+\boxed{g(x)=5x\;(x\in\mathbb R)} .
+\]</p>
+<p>\(\square\)</p>
+</div>
+
+<hr />
+<h2>Curated Synthetic Problems</h2>
+<p class="note">
+  Distinct synthetic problems generated for PB-Basic-004, separated into those that enabled transfer to the target problem and those that performed open-ended mathematical exploration. Each is paired with the actor's highest-scoring compliant attempt; internal identifiers and score breakdowns are placed in each problem's <em>Metadata</em> box.
+</p>
+<div id="transfer-synthetics"><h3>Synthetic Problems Enabling Transfer</h3>
+<div class="synth-block">
+  <h4>Transfer Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Transfer</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s20.2</code>; optimal actor attempt: <code>s20.2.0</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 1, 1, 1, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.163$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Achieved 7/7 on target retry in Round 0 (practice best 7/7, Var=0.163).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>An evaluation of the proposed solution according to the IMO criteria is presented below.</p>
+<h4>1. Analysis of the Problem</h4>
+<p>The problem consists of two parts:</p>
+<ol>
+<li>Verifying the relation $B(g(x)) = -4B(x)$ using the given functional equation $g(g(x)) = g(x) + 20x$ and the definition of $B(x) = \frac{5x - g(x)}{9}$.</li>
+<li>Proving that $B(x)$ is constant on $\mathbb{R}$.</li>
+</ol>
+<h4>2. Step-by-Step Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Part 1 (Section 1):</strong> The student computes $B(g(x))$ by substituting $g(x)$ into the definition of $B$, correctly substitutes $g(g(x)) = g(x) + 20x$, and algebraically simplifies the expression to $-4B(x)$. This is completely correct and rigorous.</li>
+<li><strong>Part 2 (Sections 2.1–2.8):</strong></li>
+<li><strong>Invertibility and iterates (2.1):</strong> The student notes that a strictly increasing surjection $g: \mathbb{R} \to \mathbb{R}$ is a bijection whose inverse $g^{-1}$ is also strictly increasing, so the iterates $g^n$ are strictly increasing for all $n \in \mathbb{Z}$.</li>
+<li><strong>Recurrence on gaps (2.3–2.4):</strong> Setting $\Delta_n = g^n(y) - g^n(x) &gt; 0$ for $x &lt; y$, applying the functional equation to $g^n(x)$ and $g^n(y)$ yields the two-sided linear recurrence $\Delta_{n+2} = \Delta_{n+1} + 20\Delta_n$ for all $n \in \mathbb{Z}$. The characteristic roots are $5$ and $-4$, giving the general solution $\Delta_n = A \cdot 5^n + B \cdot (-4)^n$.</li>
+<li><strong>Positivity and asymptotics (2.5):</strong> Because $\Delta_n &gt; 0$ for all $n \in \mathbb{Z}$, considering $n \to -\infty$ shows that $(-4)^n$ dominates $5^n$ in magnitude since $\left|\frac{-4}{5}\right|^n = \left(\frac{5}{4}\right)^{|n|} \to \infty$. If $B \neq 0$, the term $B(-4)^n$ forces $\Delta_n$ to alternate signs and take negative values for infinitely many negative integers, contradicting $\Delta_n &gt; 0$. Thus, $B = 0$.</li>
+<li><strong>Linearity and Constancy of $B$ (2.6–2.8):</strong> With $B = 0$, $\Delta_n = A \cdot 5^n$, so for $n=0$ we have $A = y - x$, and for $n=1$, $g(y) - g(x) = 5(y - x)$ for all $x, y \in \mathbb{R}$. This implies $g(x) = 5x + k$, from which $B(x) = -k/9$, proving that $B$ is constant. The student then correctly determines that $k = 0$, so $B(x) = 0$ everywhere.</li>
+</ul>
+<p>All steps are mathematically valid, logically sound, and fully justified.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(g:\mathbb{R}\to\mathbb{R}\) be a strictly increasing surjection satisfying</p>
+<p>\[
+g(g(x))=g(x)+20x\qquad\text{for all }x\in\mathbb{R}. \tag{1}
+\]</p>
+<p>Define the auxiliary function</p>
+<p>\[
+B(x)=\frac{5x-g(x)}{9}\qquad(x\in\mathbb{R}). \tag{2}
+\]</p>
+<ol>
+<li>Show that \(B\) satisfies</li>
+</ol>
+<p>\[
+B(g(x))=-4\,B(x)\qquad\text{for all }x\in\mathbb{R}. \tag{3}
+\]</p>
+<ol start="2">
+<li>Prove that \(B\) is constant on \(\mathbb{R}\); i.e., there exists a real number \(C\) such that \(B(x)=C\) for every \(x\).</li>
+</ol>
+<p><em>(If you wish, you may then deduce that \(g(x)=5x-C\) and determine the constant \(C\) from (1).)</em></p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Substitute the definition (2) into (1) to obtain (3).</li>
+<li>Iterate (3): \(B(g^{\,n}(x))=(-4)^{\,n}B(x)\) for any integer \(n\ge0\).</li>
+<li>Use the fact that each iterate \(g^{\,n}\) is strictly increasing (composition of increasing maps).</li>
+<li>For \(x&lt;y\) compare the signs of \((-4)^{n}\) for even and odd \(n\) to obtain opposite inequalities that force \(B(x)=B(y)\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+B(x)=\frac{5x-g(x)}{9},\qquad x\in\mathbb {R}.
+\]</p>
+<hr class="light" />
+<h4>1.  The relation \(B(g(x))=-4B(x)\)</h4>
+<p>From the definition of \(B\),</p>
+<p>\[
+B(g(x))=\frac{5g(x)-g(g(x))}{9}.
+\]</p>
+<p>Using the functional equation \(g(g(x))=g(x)+20x\),</p>
+<p>\[
+B(g(x))
+ =\frac{5g(x)-\bigl(g(x)+20x\bigr)}{9}
+ =\frac{4g(x)-20x}{9}
+ =4\frac{g(x)-5x}{9}
+ =-4\,\frac{5x-g(x)}{9}
+ =-4B(x) .
+\]</p>
+<p>Thus</p>
+<p>\[
+\boxed{\,B(g(x))=-4\,B(x)\,}\qquad(\forall x\in\mathbb R). \tag{3}
+\]</p>
+<hr class="light" />
+<h4>2.  The function \(B\) is constant</h4>
+<hr class="light" />
+<h4>2.1  Preliminaries</h4>
+<p>Because \(g\) is strictly increasing and surjective, it is a bijection; its inverse \(g^{-1}\) is also strictly increasing. For any integer \(n\) we write</p>
+<p>\[
+g^{\,n}= @@MATH_0@@
+\]</p>
+<p>All the maps \(g^{\,n}\) are strictly increasing.</p>
+<hr class="light" />
+<h4>2.2  Iterating (3)</h4>
+<p>From (3) we obtain by induction</p>
+<p>\[
+\boxed{\,B\bigl(g^{\,n}(x)\bigr)=(-4)^{\,n}B(x)}  \qquad (x\in\mathbb R,\;n\in\mathbb Z). \tag{4}
+\]</p>
+<p>Indeed, (3) is the case \(n=1\); assuming it for a given \(n\) and applying (3) to \(g^{\,n}(x)\) yields the formula for \(n+1\).  For negative \(n\) we use \(B(x)=-\frac14B(g^{-1}(x))\) (the version of (3) with \(g^{-1}\) in place of \(g\)).</p>
+<hr class="light" />
+<h4>2.3  A recurrence for the gaps \(g^{\,n}(y)-g^{\,n}(x)\)</h4>
+<p>Fix two numbers \(x&lt;y\) and set</p>
+<p>\[
+\Delta_n:=g^{\,n}(y)-g^{\,n}(x)\quad (n\in\mathbb Z).
+\]</p>
+<p>Because each \(g^{\,n}\) is increasing, \(\Delta_n&gt;0\) for every integer \(n\).</p>
+<p>Apply the given functional equation to the points \(g^{\,n}(x)\) and \(g^{\,n}(y)\):</p>
+<p>\[
+g\bigl(g^{\,n+1}(x)\bigr)=g^{\,n+2}(x)=g^{\,n+1}(x)+20\,g^{\,n}(x),
+\]</p>
+<p>\[
+g\bigl(g^{\,n+1}(y)\bigr)=g^{\,n+2}(y)=g^{\,n+1}(y)+20\,g^{\,n}(y).
+\]</p>
+<p>Subtracting the two equalities gives the linear recurrence</p>
+<p>\[
+\boxed{\,\Delta_{n+2}= \Delta_{n+1}+20\,\Delta_n\qquad (n\in\mathbb Z).\,} \tag{5}
+\]</p>
+<hr class="light" />
+<h4>2.4  Solving the recurrence</h4>
+<p>The characteristic equation of (5) is</p>
+<p>\[
+\lambda^{2}=\lambda+20\quad\Longleftrightarrow\quad(\lambda-5)(\lambda+4)=0,
+\]</p>
+<p>hence its distinct roots are \(\lambda_1=5\) and \(\lambda_2=-4\). Consequently there exist real numbers \(A=A(x,y)\) and \(B=B(x,y)\) such that</p>
+<p>\[
+\boxed{\,\Delta_n= A\cdot5^{\,n}+B\cdot(-4)^{\,n}\qquad(n\in\mathbb Z).\,} \tag{6}
+\]</p>
+<hr class="light" />
+<h4>2.5  Using positivity of \(\Delta_n\)</h4>
+<p>Recall that \(\Delta_n&gt;0\) for all integers \(n\). Suppose \(B\neq0\).  Consider the values of (6) for large negative integers. When \(n\to -\infty\),</p>
+<p>\[
+\frac{|(-4)^{\,n}|}{5^{\,n}}=\left|\frac{-4}{5}\right|^{\,n}\longrightarrow\infty .
+\]</p>
+<p>Thus the term \(B(-4)^{\,n}\) dominates the term \(A5^{\,n}\) and its sign alternates with the parity of \(n\); consequently \(\Delta_n\) would become negative for infinitely many negative integers – a contradiction. Therefore</p>
+<p>\[
+\boxed{B=0}. 
+\]</p>
+<p>From (6) we obtain</p>
+<p>\[
+\Delta_n=A\cdot5^{\,n}\qquad(\forall n\in\mathbb Z).
+\]</p>
+<p>Putting \(n=0\) yields \(A=\Delta_0=y-x\); hence for every integer \(n\)</p>
+<p>\[
+g^{\,n}(y)-g^{\,n}(x)=5^{\,n}(y-x). \tag{7}
+\]</p>
+<hr class="light" />
+<h4>2.6  The linearity of \(g\)</h4>
+<p>Take \(n=1\) in (7).  Since \(x&lt;y\) was arbitrary, we have</p>
+<p>\[
+g(y)-g(x)=5\,(y-x)\qquad(\forall x,y\in\mathbb R). \tag{8}
+\]</p>
+<p>Equation (8) means that the increment of \(g\) between two points equals five times the increment of the argument itself.  Hence there exists a constant \(k\in\mathbb R\) such that</p>
+<p>\[
+\boxed{\,g(x)=5x+k\quad\text{for all }x\in\mathbb R.\,} \tag{9}
+\]</p>
+<hr class="light" />
+<h4>2.7  Constancy of \(B\)</h4>
+<p>From (9) we compute</p>
+<p>\[
+B(x)=\frac{5x-(5x+k)}{9}= -\frac{k}{9},
+\]</p>
+<p>which does not depend on \(x\).  Thus \(B\) is constant on \(\mathbb R\).</p>
+<hr class="light" />
+<h4>2.8  Determination of the constant</h4>
+<p>Finally insert the affine form (9) into the original functional equation \(g(g(x))=g(x)+20x\):</p>
+<p>\[
+5(5x+k)+k = 25x+6k,\qquad\text{and}\qquad g(x)+20x = (5x+k)+20x=25x+k.
+\]</p>
+<p>Equality for every \(x\) forces \(6k=k\), whence \(k=0\). Consequently</p>
+<p>\[
+g(x)=5x\qquad\text{and}\qquad B(x)=0\quad(\forall x\in\mathbb R).
+\]</p>
+<p>Thus \(B\) is indeed constant (the constant being \(0\)), which completes the required proof. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+<div id="exploratory-synthetics"><h3>Exploratory Synthetic Problems</h3>
+<div class="synth-block">
+  <h4>Exploratory Problem 1 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s21.3</code>; optimal actor attempt: <code>s21.3.5</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 6, 6, 6, 6, 1]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.079$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>6/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 6, 6, 6, 6, 1], Var=0.079; target retry max 6/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><h4>Methodical Verification of the Proposed Solution</h4>
+<p>The problem consists of two main parts:</p>
+<ol>
+<li>Prove that any strictly increasing and surjective function $f: \mathbb{R} \to \mathbb{R}$ is continuous on $\mathbb{R}$.</li>
+<li>Prove that its inverse $f^{-1}: \mathbb{R} \to \mathbb{R}$ is continuous on $\mathbb{R}$.</li>
+</ol>
+<hr class="light" />
+<h4>1. Analysis of Section 1 &amp; Section 2: Continuity of $f$</h4>
+<ul>
+<li><strong>One-sided limits and monotonicity:</strong> The student defines the one-sided limits $L = f(a-) = \sup_{x &lt; a} f(x)$ and $R = f(a+) = \inf_{x &gt; a} f(x)$. Since $f$ is strictly increasing, for any $x &lt; a &lt; b$, we have $f(x) &lt; f(a) &lt; f(b)$. Hence, the set $\{f(x) : x &lt; a\}$ is non-empty and bounded above by $f(a)$, and $\{f(x) : x &gt; a\}$ is non-empty and bounded below by $f(a)$. Thus, the limits $f(a-)$ and $f(a+)$ exist as finite real numbers satisfying:</li>
+</ul>
+<p>$$f(a-) \le f(a) \le f(a+)$$</p>
+<ul>
+<li><strong>Absence of jump discontinuities:</strong> For a monotone function, $f$ is continuous at $a$ if and only if $f(a-) = f(a) = f(a+)$, which is equivalent to $f(a-) = f(a+)$. Thus, if $f$ is discontinuous at $a$, one must have $f(a-) &lt; f(a+)$.</li>
+<li><strong>Surjectivity contradiction:</strong> The student chooses a real number $y \in (f(a-), f(a+)) \setminus \{f(a)\}$ (such a number exists because the open interval $(f(a-), f(a+))$ contains infinitely many points). The student then checks all possibilities for $x \in \mathbb{R}$:</li>
+<li>If $x &lt; a$, then $f(x) \le f(a-) &lt; y$.</li>
+<li>If $x &gt; a$, then $f(x) \ge f(a+) &gt; y$.</li>
+<li>If $x = a$, then $f(a) \neq y$ by the choice of $y$.</li>
+</ul>
+<p>Hence, $y \notin \operatorname{Im}(f)$, directly contradicting the surjectivity of $f$. Therefore, $f(a-) = f(a+) = f(a)$ for all $a \in \mathbb{R}$, proving that $f$ is continuous on $\mathbb{R}$. This part is completely rigorous and correct.</p>
+<hr class="light" />
+<h4>2. Analysis of Section 3: Continuity of $f^{-1}$</h4>
+<ul>
+<li><strong>Existence and monotonicity of $f^{-1}$:</strong> Since $f$ is strictly increasing, it is injective. Together with surjectivity, $f$ is a bijection, so the inverse $f^{-1}: \mathbb{R} \to \mathbb{R}$ exists. Furthermore, the inverse of a strictly increasing function is strictly increasing.</li>
+<li><strong>$\varepsilon$-$\delta$ continuity proof:</strong></li>
+<li>Let $y_0 \in \mathbb{R}$ and $x_0 = f^{-1}(y_0)$. For any given $\varepsilon &gt; 0$, the student defines:</li>
+</ul>
+<p>$$\delta := \min\{f(x_0 + \varepsilon) - f(x_0),\, f(x_0) - f(x_0 - \varepsilon)\}$$</p>
+<p>Because $f$ is strictly increasing and $\varepsilon &gt; 0$, both terms are strictly positive, ensuring $\delta &gt; 0$.</p>
+<ul>
+<li>The sentence preceding this definition (<em>&quot;By continuity of $f$ at $x_0$ there is a $\delta &gt; 0$ such that $|x - x_0| &lt; \varepsilon \implies |f(x) - f(x_0)| &lt; \delta$&quot;</em>) is an extraneous, garbled remark. However, it is never used in the proof, and the definition of $\delta$ given immediately afterwards is completely explicit, independent, and self-contained. Under IMO grading guidelines, discarded or superfluous scratchwork does not penalize an otherwise complete and correct proof.</li>
+<li>For any $y \in \mathbb{R}$ satisfying $|y - y_0| &lt; \delta$, setting $x = f^{-1}(y)$, we have:</li>
+</ul>
+<p>$$f(x_0 - \varepsilon) \le y_0 - \delta &lt; y &lt; y_0 + \delta \le f(x_0 + \varepsilon)$$</p>
+<p>Since $f^{-1}$ is strictly increasing, this directly yields:</p>
+<p>$$x_0 - \varepsilon &lt; x &lt; x_0 + \varepsilon \iff |f^{-1}(y) - f^{-1}(y_0)| &lt; \varepsilon$$</p>
+<ul>
+<li>Thus, $f^{-1}$ is continuous on $\mathbb{R}$.</li>
+</ul>
+<hr class="light" />
+<h4>Final Assessment</h4>
+<p>The submission contains a sound, complete, and fully rigorous proof for both the continuity of $f$ and the continuity of $f^{-1}$.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let $f:\mathbb{R}\to\mathbb{R}$ be a function satisfying</p>
+<ul>
+<li>$f$ is <strong>strictly increasing</strong>, i.e. $x&lt;y\implies f(x)&lt;f(y)$ for all $x,y\in\mathbb{R}$;</li>
+<li>$f$ is <strong>surjective</strong> (onto), i.e. for every $y\in\mathbb{R}$ there exists $x\in\mathbb{R}$ with $f(x)=y$.</li>
+</ul>
+<p>Prove or disprove: $f$ is continuous on $\mathbb{R}$. If you prove continuity, also prove that the inverse function $f^{-1}:\mathbb{R}\to\mathbb{R}$ is continuous (so $f$ is a homeomorphism of $\mathbb{R}$).</p>
+<p><strong>Mandatory requirements</strong> No additional requirements.</p>
+<p><strong>Hints</strong></p>
+<ul>
+<li>For a monotone function the one‑sided limits $f(a-)=\lim_{x\uparrow a}f(x)$ and $f(a+)=\lim_{x\downarrow a}f(x)$ exist (possibly infinite).</li>
+<li>A point $a$ is a discontinuity exactly when $f(a-)\neq f(a+)$. Show that in this case the open interval $(f(a-),f(a+))$ contains no values of $f$, contradicting surjectivity.</li>
+<li>Once continuity of $f$ is established, use monotonicity again to argue that $f^{-1}$ has the same one‑sided‑limit property, and hence is continuous.</li>
+</ul></div>
+  <details class="plain-details" open>
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+f:\mathbb {R}\longrightarrow \mathbb {R}
+\]</p>
+<p>be <strong>strictly increasing</strong> and <strong>surjective</strong>. We shall prove</p>
+<ul>
+<li>\(f\) is continuous on \(\mathbb {R}\);</li>
+<li>the inverse map \(f^{-1}:\mathbb {R}\to\mathbb {R}\) is also continuous.</li>
+</ul>
+<hr class="light" />
+<h4>1. One–sided limits of a monotone function</h4>
+<p>For any \(a\in\mathbb {R}\) define</p>
+<p>\[
+L:=f(a-):=\sup \{f(x):x&lt;a\}, \qquad
+R:=f(a+):=\inf \{f(x):x&gt;a\}.
+\]</p>
+<p>Because \(f\) is increasing, the set \(\{f(x):x&lt;a\}\) is bounded above by any \(f(b)\) with \(b&gt;a\); hence the supremum exists in \(\mathbb {R}\cup\{\pm\infty\}\). Similarly \(\{f(x):x&gt;a\}\) is bounded below, so the infimum exists. Thus the one‑sided limits \(f(a-)\) and \(f(a+)\) exist (possibly infinite).</p>
+<p>Since \(x&lt;a\Rightarrow f(x)\le f(a)\) and \(x&gt;a\Rightarrow f(x)\ge f(a)\),</p>
+<p>\[
+f(a-)\le f(a)\le f(a+).                                     \tag{1}
+\]</p>
+<hr class="light" />
+<h4>2. No jump can occur (surjectivity forces continuity)</h4>
+<p>Assume that \(f\) is <strong>not</strong> continuous at some point \(a\). Then, by (1), we must have</p>
+<p>\[
+f(a-)\;&lt;\;f(a+).                                            \tag{2}
+\]</p>
+<p>Put</p>
+<p>\[
+L:=f(a-),\qquad R:=f(a+),\qquad L&lt;R .
+\]</p>
+<p>Choose a number \(y\) strictly between \(L\) and \(R\) but different from the value \(f(a)\); for instance</p>
+<p>\[
+y:=\frac{L+R}{2}\quad(\text{if }f(a)\neq y).
+\]</p>
+<p>We claim that such a \(y\) cannot belong to the image of \(f\), contradicting surjectivity.</p>
+<p>Indeed, let \(x\in\mathbb {R}\).</p>
+<p><em>If \(x&lt;a\):</em> then \(f(x)\le L&lt;y\). <em>If \(x&gt;a\):</em> then \(f(x)\ge R&gt;y\). <em>If \(x=a\):</em> then \(f(a)\neq y\) by the choice of \(y\).</p>
+<p>Hence no \(x\) satisfies \(f(x)=y\); consequently \((L,R)\) contains a real number that is not attained by \(f\).  This contradicts the hypothesis that \(f\) is surjective onto \(\mathbb {R}\).</p>
+<p>Therefore (2) cannot happen. Consequently for every \(a\in\mathbb {R}\)</p>
+<p>\[
+f(a-)=f(a+).                                                \tag{3}
+\]</p>
+<p>From (1) and (3) we obtain</p>
+<p>\[
+f(a)=f(a-)=f(a+),
+\]</p>
+<p>so the usual \(\varepsilon\)–\(\delta\) definition of continuity is satisfied at \(a\).  Because \(a\) was arbitrary, <strong>\(f\) is continuous on \(\mathbb
+{R}\).</strong></p>
+<hr class="light" />
+<h4>3. Continuity of the inverse map</h4>
+<p>Since \(f\) is strictly increasing, it is injective; together with surjectivity it is a bijection, and \(f^{-1}:\mathbb {R}\to\mathbb {R}\) exists. The inverse of a strictly increasing map is also strictly increasing.</p>
+<p>Let \(y_{0}\in\mathbb {R}\) and set \(x_{0}=f^{-1}(y_{0})\). Fix \(\varepsilon&gt;0\). By continuity of \(f\) at \(x_{0}\) there is a \(\delta&gt;0\) such that</p>
+<p>\[
+|x-x_{0}|&lt;\varepsilon\Longrightarrow |f(x)-f(x_{0})|&lt;\delta .
+\]</p>
+<p>Because \(f\) is increasing, we may choose</p>
+<p>\[
+\delta \;:=\; \min \Big\{\, f(x_{0}+\varepsilon)-f(x_{0})\,,\;
+                               f(x_{0})-f(x_{0}-\varepsilon)\,\Big\}&gt;0 .
+\]</p>
+<p>Now let \(y\in\mathbb {R}\) satisfy \(|y-y_{0}|&lt;\delta\) and put \(x=f^{-1}(y)\). If \(y&gt;y_{0}\) then \(y&lt;f(x_{0}+\varepsilon)\); since \(f\) is increasing this implies \(x&lt;x_{0}+\varepsilon\). Similarly \(y&gt;f(x_{0}-\varepsilon)\) gives \(x&gt;x_{0}-\varepsilon\). The same reasoning works when \(y&lt;y_{0}\).  Hence</p>
+<p>\[
+|x-x_{0}|&lt;\varepsilon .
+\]</p>
+<p>Thus for every \(\varepsilon&gt;0\) we have found a \(\delta&gt;0\) such that \(|y-y_{0}|&lt;\delta\) implies \(|f^{-1}(y)-f^{-1}(y_{0})|&lt;\varepsilon\); this is exactly the definition of continuity of \(f^{-1}\) at \(y_{0}\). Since \(y_{0}\) was arbitrary, <strong>\(f^{-1}\) is continuous on \(\mathbb {R}\).</strong></p>
+<hr class="light" />
+<h4>4. Conclusion</h4>
+<p>A strictly increasing surjection \(f:\mathbb {R}\to\mathbb {R}\) is automatically continuous, and its inverse \(f^{-1}\) is again continuous. Hence such an \(f\) is a homeomorphism of the real line.</p>
+<p>\(\square\)</p></div>
+  </details>
+</div>
+<hr class="light" />
+<div class="synth-block">
+  <h4>Exploratory Problem 2 <span class="note">(optimal actor attempt: 7/7)</span></h4>
+  <details class="meta-box">
+  <summary>Metadata &amp; scores</summary>
+  <table class="meta-table">
+    <tr><th>Category</th><td><strong>Exploratory</strong></td></tr>
+    <tr><th>Training round</th><td>Round 0</td></tr>
+    <tr><th>Internal IDs</th><td>Synthetic proposal: <code>s21.0</code>; optimal actor attempt: <code>s21.0.1</code></td></tr>
+    <tr><th>Practice scores (k=6)</th><td><code>[7, 7, 7, 7, 6, 0]</code> (optimal attempt: <strong>7/7</strong>, compliant $\mathrm{Var}(r) = 0.003$)</td></tr>
+    <tr><th>Target retry outcome</th><td>Best retry: <strong>7/7</strong> vs. direct-reflection control: 7/7 (baseline: 7/7)</td></tr>
+    <tr><th>Summary</th><td>Standalone exploration in Round 0 achieving practice best 7/7 (practice scores [7, 7, 7, 7, 6, 0], Var=0.003; target retry max 7/7).</td></tr>
+  </table>
+<details class="plain-details" style="margin-top:8px;">
+  <summary>Practice attempt grader evaluation (7/7)</summary>
+  <div class="math-prose"><p>To evaluate the proposed solution, we perform a step-by-step verification according to the high standards of the International Mathematics Olympiad.</p>
+<h4>1. Problem Analysis</h4>
+<p>The problem asks whether any strictly increasing and surjective function $f:\mathbb{R}\to\mathbb{R}$ must be continuous on the entire real line. The statement is true. The standard proof relies on the fact that any monotone function on an open interval can only have jump discontinuities (since one-sided limits $\lim_{x\to a^-} f(x)$ and $\lim_{x\to a^+} f(x)$ always exist). If a jump occurs, i.e., $\lim_{x\to a^-} f(x) &lt; \lim_{x\to a^+} f(x)$, the function omits all values in an open interval (except possibly $f(a)$), which directly contradicts surjectivity.</p>
+<h4>2. Verification of the Proposed Solution</h4>
+<ul>
+<li><strong>Section 1 (One-sided limits):</strong></li>
+<p>The existence of the one-sided limits $\ell = \lim_{x\to a^-} f(x) = \sup\{f(x): x &lt; a\}$ and $r = \lim_{x\to a^+} f(x) = \inf\{f(x): x &gt; a\}$ follows from the completeness of $\mathbb{R}$ and the monotonicity of $f$. Since the domain is $\mathbb{R}$, the sets $\{f(x): x &lt; a\}$ and $\{f(x): x &gt; a\}$ are non-empty and bounded above and below by $f(a)$ respectively. Hence, $\ell, r \in \mathbb{R}$ and $\ell \le f(a) \le r$. This step is completely correct.</p>
+<li><strong>Section 2 &amp; 3 (Jump Discontinuity $\ell &lt; r$):</strong></li>
+<p>If $\ell &lt; r$, the interval $(\ell, r)$ is non-empty. Choosing $y \in (\ell, r) \setminus \{f(a)\}$ ensures that:</p>
+<li>For all $x &lt; a$, $f(x) \le \ell &lt; y$;</li>
+<li>For $x = a$, $f(a) \neq y$;</li>
+<li>For all $x &gt; a$, $f(x) \ge r &gt; y$.</li>
+</ul>
+<p>Thus, no $x \in \mathbb{R}$ maps to $y$, which contradicts the surjectivity of $f$. This argument is flawless.</p>
+<ul>
+<li><strong>Section 4 (Case $\ell = r$ but $f(a) \neq \ell$):</strong></li>
+<p>Although this case is already impossible due to the inequality $\ell \le f(a) \le r$ derived in Section 1, the student additionally demonstrates that this case also leads to a contradiction with surjectivity.</p>
+<li><strong>Sections 5 &amp; 6 (Conclusion):</strong></li>
+<p>With $\ell &lt; r$ ruled out and $\ell \le f(a) \le r$, it follows that $\ell = r = f(a)$. Hence, $\lim_{x\to a} f(x) = f(a)$, establishing continuity at the arbitrary point $a \in \mathbb{R}$.</p>
+</ul>
+<h4>3. Conclusion</h4>
+<p>The proof is complete, fully rigorous, and well-structured, meeting all criteria for a full score.</p>
+<p>&lt;points&gt;7 out of 7&lt;/points&gt;</p></div>
+</details>
+</details>
+  <div class="math-prose"><p><strong>Practice problem</strong> Let \(f:\mathbb{R}\to\mathbb{R}\) satisfy the following two properties:</p>
+<ol>
+<li><strong>Strictly increasing</strong> – for all \(x_1,x_2\in\mathbb{R}\), \(x_1&lt;x_2\) implies \(f(x_1)&lt;f(x_2)\);</li>
+<li><strong>Surjective</strong> – for every \(y\in\mathbb{R}\) there exists at least one \(x\in\mathbb{R}\) with \(f(x)=y\).</li>
+</ol>
+<p>Prove or disprove: the function \(f\) must be continuous on the whole real line (i.e., continuous at every real point).</p>
+<hr class="light" />
+<p><strong>Mandatory requirements</strong> Your proof must explicitly use the fact that a monotone function has finite left‑hand and right‑hand limits at each point, and must show that any jump discontinuity would create an interval of real numbers not attained by \(f\), thereby contradicting surjectivity.</p>
+<hr class="light" />
+<p><strong>Hints</strong></p>
+<ul>
+<li>Recall that a monotone real‑valued function can only have jump (discontinuities of the first kind).</li>
+<li>If \(f\) had a jump at \(a\), write the left limit \(\ell=\displaystyle\lim_{x\to a^-}f(x)\) and the right limit \(r=\displaystyle\lim_{x\to a^+}f(x)\).</li>
+<li>Examine the interval \((\ell,r)\) (or \([\,\ell,r\,]\) depending on the type of jump) and argue why surjectivity forces \(\ell=r\).</li>
+</ul>
+<hr class="light" /></div>
+  <details class="plain-details" >
+    <summary>Optimal actor attempt (scored 7/7)</summary>
+    <div class="math-prose"><p>Let</p>
+<p>\[
+f:\mathbb R\longrightarrow\mathbb R
+\]</p>
+<p>be strictly increasing (hence monotone) and surjective. Fix an arbitrary point \(a\in\mathbb R\).</p>
+<hr class="light" />
+<h4>1.  One‑sided limits of a monotone function</h4>
+<p>For a monotone increasing map the following limits always exist (possibly in the extended real line):</p>
+<p>\[
+\ell:=\lim_{x\to a^{-}}f(x)=\sup\{f(x):x&lt;a\},\qquad   
+r:=\lim_{x\to a^{+}}f(x)=\inf\{f(x):x&gt;a\}.
+\]</p>
+<p>Because \(f\) takes only real values, \(\ell\) and \(r\) must be finite real numbers.  Indeed, if \(\ell=+\infty\) then for every \(M\in\mathbb R\) there would be points \(x&lt;a\) with \(f(x)&gt;M\); the monotonicity would then force \(f(a)&gt;\!M\) for every \(M\), which is impossible because \(f(a)\in\mathbb R\). An analogous argument excludes the possibility \(r=-\infty\). Consequently</p>
+<p>\[
+\ell ,\, r \in\mathbb R ,\qquad\ell\le r.
+\]</p>
+<p>Since \(f\) is strictly increasing, for every \(x&lt;a\) we have \(f(x)&lt;f(a)\) and for every \(x&gt;a\) we have \(f(x)&gt;f(a)\); hence</p>
+<p>\[
+\ell\le f(a)\le r. \tag{1}
+\]</p>
+<hr class="light" />
+<h4>2.  What would a discontinuity look like?</h4>
+<p>If \(f\) fails to be continuous at \(a\), two possibilities may occur.</p>
+<ul>
+<li><strong>(i) A genuine jump:</strong> \(\ell&lt;r\).</li>
+<li><strong>(ii) No jump but a “missed” value:</strong> \(\ell=r\) while \(f(a)\neq\ell\).</li>
+</ul>
+<p>We shall see that each case contradicts the surjectivity of \(f\).</p>
+<hr class="light" />
+<h4>3.  The case \(\ell&lt;r\) (a jump discontinuity)</h4>
+<p>Since \(\ell&lt;r\), the open interval \((\ell,r)\) is non‑empty. Pick any number</p>
+<p>\[
+y\in(\ell,r) \setminus\{f(a)\}.
+\]</p>
+<p>For \(x&lt;a\) we have \(f(x)\le\ell&lt;y\); for \(x&gt;a\) we have \(f(x)\ge r&gt;y\); and by the choice of \(y\) we also have \(f(a)\neq y\). Thus there is <strong>no</strong> \(x\in\mathbb R\) with \(f(x)=y\), i.e. \(y\) is not in the range of \(f\).  This contradicts the hypothesis that \(f\) is onto \(\mathbb R\).</p>
+<hr class="light" />
+<h4>4.  The case \(\ell=r=L\) but \(f(a)\neq L\)</h4>
+<p>Assume \(f(a)&gt;L\) (the case \(f(a)&lt;L\) is analogous). For every \(x&lt;a\) we have \(f(x)\le L &lt; f(a)\); for every \(x&gt;a\) we have \(f(x)&gt;f(a)&gt;L\) because of strict monotonicity.  Hence \(L\) is <strong>never</strong> attained by \(f\); again the range of \(f\) would miss the real number \(L\), contradicting surjectivity.</p>
+<hr class="light" />
+<h4>5.  No discontinuity can occur</h4>
+<p>Both possibilities lead to a contradiction, therefore none can happen. Hence for every \(a\in\mathbb R\) we must have</p>
+<p>\[
+\ell = r = f(a).
+\]</p>
+<p>Thus \(\displaystyle\lim_{x\to a}f(x)=f(a)\); i.e. \(f\) is continuous at \(a\).  Since \(a\) was arbitrary, \(f\) is continuous on the whole real line.</p>
+<hr class="light" />
+<h4>6.  Conclusion</h4>
+<p>A strictly increasing surjection \(f:\mathbb R\to\mathbb R\) possesses finite left‑hand and right‑hand limits at every point.  Any jump discontinuity would create a non‑empty interval of real numbers that the function never attains, contradicting surjectivity.  Consequently no such discontinuity can exist, and \(f\) is continuous at every real point. ∎</p></div>
+  </details>
+</div>
+<hr class="light" />
+</div>
+
+<div class="back-nav"><a href="../proofbench.html">&larr; Back to IMO-ProofBench</a> &nbsp;|&nbsp; <a href="../index.html">Home</a> &nbsp;|&nbsp; <a href="PB-Advanced-022.html">&larr; PB-Advanced-022</a> &nbsp;|&nbsp; <a href="PB-Basic-009.html">PB-Basic-009 &rarr;</a></div>
+
+</body>
+</html>

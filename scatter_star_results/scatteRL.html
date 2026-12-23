@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scatter* — Discovered Artifacts</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<h1>Scatter*: Discovered Constructions, Algorithms, and Proofs</h1>
+<p>
+  This page collects the optimal mathematical constructions, executable programs, algorithms, and verified proofs discovered by <strong>Scatter*</strong> across four benchmarks. Select a section below to inspect the full outputs and download source files.
+</p>
+
+<hr />
+
+<div class="toc-item">
+  <div class="toc-item-title"><a href="erdos.html">Erdős' Minimum Overlap Problem</a></div>
+  <p>
+    Optimal step-function constructions and model-generated optimizer code certifying $C_5 \le 0.3808658$ during training ($240$ bins) and $C_5 \le 0.3808637$ under extended test-time runs ($960$ bins), searched from random initializations under the $\le 1{,}000$-bin constraint.
+  </p>
+</div>
+
+<hr />
+
+<div class="toc-item">
+  <div class="toc-item-title"><a href="circles38.html">38-Circle Packing in the Unit Square</a></div>
+  <p>
+    Optimal 38-circle packing ($\sum_{i=1}^{38} r_i = 3.2059456280$), geometry visualization, exact coordinates, and the complete model-generated Python solver.
+  </p>
+</div>
+
+<hr />
+
+<div class="toc-item">
+  <div class="toc-item-title"><a href="denoising.html">Single-Cell RNA Sequencing Denoising</a></div>
+  <p>
+    Optimal denoising algorithms discovered on <code>inDrop1</code> and evaluated on held-out PBMC and Tabula Muris Senis datasets, for both the corrected OpenProblems benchmark and the original OpenProblems benchmark.
+  </p>
+</div>
+
+<hr />
+
+<div class="toc-item">
+  <div class="toc-item-title"><a href="proofbench.html">IMO-ProofBench (19/36 Confirmed Solutions &amp; Synthetic Problems)</a></div>
+  <p>
+    All 19 strictly confirmed $[7,7,7]$ solutions out of the 36 hard olympiad problems (1 IMO-hard USAMO 2025, 8 IMO-medium, 10 IMO-easy), each accompanied by curated synthetic problems labeled separately as <em>transfer</em> (23 total) or <em>exploratory</em> (38 total) together with their optimal actor attempts.
+  </p>
+</div>
+
+<hr />
+<p class="note">
+  All pages are plain static HTML. Technical provenance (training rounds, internal sample identifiers, runtime budgets, and raw grader logs) is kept in separate collapsible <em>Metadata</em> boxes on each page so the mathematical content and code remain uncluttered.
+</p>
+
+</body>
+</html>
